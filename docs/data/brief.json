@@ -1,6 +1,15 @@
 {
  "briefs": [
   {
+   "at": "2026-11-29T14:57:57Z",
+   "model": "qwen3:4b-instruct",
+   "tools": [
+    "find_variables",
+    "earthquakes_live"
+   ],
+   "markdown": "**A 5.5-magnitude earthquake struck 189 km north of Hicks Bay, New Zealand, on 2026-11-28**\n\n### What changed\n- Earthquakes past 30 days: 1770 events recorded, with 93 added and 78 removed; newest at 2026-11-29T12:37:26Z; magnitudes include 3.17, 3.1, and 4.4. Source: USGS, Earthquake Hazards Program.\n- Research papers: 14,584,900 works published in 2025 (up from 14,548,790); 70.16% open access (up from 70.15%). Source: OpenAlex.\n- Biodiversity records: 307,445,600 total records observed in 2025 (up from 307,439,400); 282,501,500 animal records (up from 282,495,600). Source: GBIF.\n\n### Worth a look\n- Explore *biodiversity-records-by-year* for global species trends over time.  \n- Explore *research-papers-by-year* to see how scientific output grows annually.  \n\n[Dataset file: https://sahiljangra12.github.io/open-data-company/datasets/earthquakes-past-30-days.json](https://sahiljangra12.github.io/open-data-company/datasets/earthquakes-past-30-days.json)"
+  },
+  {
    "at": "2026-11-28T14:49:50Z",
    "model": "qwen3:4b-instruct",
    "tools": [
