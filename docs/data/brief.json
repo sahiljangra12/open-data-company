@@ -1,6 +1,16 @@
 {
  "briefs": [
   {
+   "at": "2026-11-30T18:18:12Z",
+   "model": "qwen3:4b-instruct",
+   "tools": [
+    "find_variables",
+    "get_series",
+    "earthquakes_live"
+   ],
+   "markdown": "**A 7.4-magnitude earthquake struck 295 km ESE of Attu Station, Alaska, on 2026-11-30**\n\n### What changed\n- Animal records observed in 2025: 282,504,200 (records), date: 2025-01-01, source: GBIF\n- Scholarly records registered with Crossref in 2025: 9,986,454 (records), date: 2025-01-01, source: OpenAlex, Crossref and arXiv\n- 32 earthquakes with magnitude 4.5+ occurred in the past day, including a 7.4-magnitude quake in Alaska, date: 2026-11-30, source: US Geological Survey\n\n### Worth a look\n- **research-papers-by-year**: Track global scholarly output yearly; includes Crossref records.\n- **biodiversity-records-by-year**: Explore animal and plant records by year observed; data from GBIF."
+  },
+  {
    "at": "2026-11-29T14:57:57Z",
    "model": "qwen3:4b-instruct",
    "tools": [
