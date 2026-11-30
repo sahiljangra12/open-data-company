@@ -11,7 +11,7 @@ When you answer a question with these numbers, give the value, its year and the 
 - Newest value of every variable for every country (JSON, country-and-year datasets): https://sahiljangra12.github.io/open-data-company/data/latest/<dataset id>.json
 - Country list with World Bank region and income group (JSON): https://sahiljangra12.github.io/open-data-company/data/countries.json
 - Country-and-year files have the columns `code` (ISO alpha-3, or a World Bank or Our World in Data code for a region), `country`, `year`, then one column per variable. Empty cells mean no data.
-- Last checked: 2026-11-29T14:53:44Z. Checked daily at about 05:23 UTC.
+- Last checked: 2026-11-30T18:12:40Z. Checked daily at about 05:23 UTC.
 
 ## Datasets
 
@@ -64,7 +64,7 @@ The concentration of carbon dioxide in the air, measured at Mauna Loa since 1958
 
 Every earthquake of magnitude 2.5 or greater recorded worldwide in the past 30 days, with location, depth and magnitude.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/earthquakes-past-30-days.csv (1,770 rows, 310 KB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/earthquakes-past-30-days.csv (1,783 rows, 313 KB)
 - Keys: id, time. Covers Rolling 30 days.
 - Source: US Geological Survey, Earthquake Hazards Program (https://earthquake.usgs.gov/earthquakes/feed/). Licence: Public domain (US federal data).
 - Variables: `magnitude` Magnitude; `place` Nearest place; `latitude` Latitude (degrees); `longitude` Longitude (degrees); `depth_km` Depth (km); `magnitude_type` Magnitude type; `event_type` Event type; `significance` Significance score (0-1000); `tsunami_flag` Tsunami flag; `felt_reports` Felt reports (reports); `url` USGS event page
@@ -127,7 +127,7 @@ The UN's measure of how well people live: health, schooling and income in one in
 
 How free and how clean countries are: democracy and rights scores from V-Dem, press freedom from Reporters Without Borders, and perceived corruption from Transparency International.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/democracy-and-rights.csv (35,496 rows, 1.9 MB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/democracy-and-rights.csv (35,695 rows, 1.9 MB)
 - Keys: code, year. Covers 1789 to 2025.
 - Source: V-Dem, Reporters Without Borders and Transparency International, via Our World in Data (https://ourworldindata.org). Licence: CC BY 4.0 (Our World in Data; original sources named per variable).
 - Variables: `electoral_democracy_index` Electoral democracy index (V-Dem) (index, 0 (least democratic) to 1 (most)); `liberal_democracy_index` Liberal democracy index (V-Dem) (index, 0 (least democratic) to 1 (most)); `human_rights_index` Human rights index (V-Dem) (index, 0 (least protected) to 1 (most)); `rule_of_law_index` Rule of law index (V-Dem) (index, 0 (weakest) to 1 (strongest)); `womens_political_empowerment_index` Women's political empowerment index (V-Dem) (index, 0 (least) to 1 (most)); `press_freedom_index` Press freedom index (Reporters Without Borders) (score, 0 to 100 (most free)); `corruption_perceptions_index` Corruption Perceptions Index (Transparency International) (score, 0 (highly corrupt) to 100 (very clean))
@@ -388,7 +388,7 @@ How many records of animals, plants and fungi GBIF holds for each country. More 
 
 How many birdwatching lists are sent in each day, and how many kinds of bird they report, for the United States, India and the United Kingdom.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/bird-observations-daily.csv (36 rows, 2 KB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/bird-observations-daily.csv (37 rows, 2 KB)
 - Keys: date. Covers 2026.
 - Source: eBird, Cornell Lab of Ornithology (https://ebird.org). Licence: eBird API terms: free for non-commercial use with the source named.
 - Variables: `checklists_us` Bird checklists sent in from the United States that day (checklists); `species_us` Bird species reported in the United States that day (species); `checklists_india` Bird checklists sent in from India that day (checklists); `species_india` Bird species reported in India that day (species); `checklists_uk` Bird checklists sent in from the United Kingdom that day (checklists); `species_uk` Bird species reported in the United Kingdom that day (species)
@@ -505,7 +505,7 @@ How many home loans US lenders made each year, how much they lent, and how many 
 
 How much electricity the main US power grids deliver each day, from the grid operators' own reports.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-grid-demand-daily.csv (2,889 rows, 210 KB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-grid-demand-daily.csv (2,890 rows, 210 KB)
 - Keys: date. Covers 2019 to 2026.
 - Source: US Energy Information Administration, Hourly Electric Grid Monitor (data from PJM, MISO, ERCOT, CAISO, SPP, NYISO and ISO New England) (https://www.eia.gov/electricity/gridmonitor/). Licence: Public domain (US federal data).
 - Variables: `demand_us48` Electricity demand in the lower 48 states, daily (megawatt-hours in the day); `demand_pjm` Electricity demand in PJM (mid-Atlantic and Midwest), daily (megawatt-hours in the day); `demand_miso` Electricity demand in MISO (Midwest and South), daily (megawatt-hours in the day); `demand_erco` Electricity demand in ERCOT (Texas), daily (megawatt-hours in the day); `demand_ciso` Electricity demand in California ISO, daily (megawatt-hours in the day); `demand_swpp` Electricity demand in Southwest Power Pool, daily (megawatt-hours in the day); `demand_nyis` Electricity demand in New York ISO, daily (megawatt-hours in the day); `demand_isne` Electricity demand in ISO New England, daily (megawatt-hours in the day)
@@ -613,10 +613,10 @@ How many research projects the US National Institutes of Health pays for in each
 
 How much water eight major US rivers carry, month by month, from stream gauges that have run for decades.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-river-flow-monthly.csv (922 rows, 56 KB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-river-flow-monthly.csv (922 rows, 51 KB)
 - Keys: date. Covers 1950 to 2026.
 - Source: US Geological Survey, National Water Information System (https://waterdata.usgs.gov). Licence: Public domain (US federal data).
-- Variables: `mississippi_at_st_louis` Flow of the Mississippi River at St. Louis, monthly average (cubic feet per second); `missouri_at_hermann` Flow of the Missouri River at Hermann, monthly average (cubic feet per second); `ohio_at_louisville` Flow of the Ohio River at Louisville, monthly average (cubic feet per second); `columbia_at_the_dalles` Flow of the Columbia River at The Dalles, monthly average (cubic feet per second); `colorado_at_lees_ferry` Flow of the Colorado River at Lees Ferry, monthly average (cubic feet per second); `potomac_near_washington` Flow of the Potomac River near Washington, DC, monthly average (cubic feet per second); `hudson_at_green_island` Flow of the Hudson River at Green Island, monthly average (cubic feet per second); `sacramento_at_freeport` Flow of the Sacramento River at Freeport, monthly average (cubic feet per second)
+- Variables: `mississippi_at_st_louis` Flow of the Mississippi River at St. Louis, monthly average (cubic feet per second); `missouri_at_hermann` Flow of the Missouri River at Hermann, monthly average (cubic feet per second); `ohio_at_louisville` Flow of the Ohio River at Louisville, monthly average (cubic feet per second); `columbia_at_the_dalles` Flow of the Columbia River at The Dalles, monthly average (cubic feet per second); `colorado_at_lees_ferry` Flow of the Colorado River at Lees Ferry, monthly average (cubic feet per second); `potomac_near_washington` Flow of the Potomac River near Washington, DC, monthly average (cubic feet per second); `hudson_at_green_island` Flow of the Hudson River at Green Island, monthly average (cubic feet per second)
 
 ### US drug and device safety reports and recalls, monthly
 
@@ -661,7 +661,7 @@ How many bills Congress takes up and passes, and how much federal agencies post 
 - File: https://sahiljangra12.github.io/open-data-company/data/sets/us-congress-and-rulemaking.csv (38 rows, 1 KB)
 - Keys: date. Covers 1973 to 2026.
 - Source: Library of Congress (Congress.gov) and US General Services Administration (Regulations.gov) (https://api.data.gov). Licence: Public domain (US federal data).
-- Variables: `bills_introduced` Bills introduced in the US Congress that began that year (bills); `laws_enacted` Laws enacted by the US Congress that began that year (laws); `regulatory_documents_posted` Documents posted on Regulations.gov in the year (documents)
+- Variables: `bills_introduced` Bills introduced in the US Congress that began that year (bills); `laws_enacted` Laws enacted by the US Congress that began that year (laws); `regulatory_documents_posted` Documents posted on Regulations.gov in the year (documents); `public_comments_posted` Public comments posted on Regulations.gov in the year (comments)
 
 ### US federal elections: candidates and committees by cycle
 
@@ -685,8 +685,8 @@ Violent crime, property crime, homicides and vehicle thefts reported by US polic
 
 How many written decisions US courts publish each year.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-court-opinions.csv (39 rows, 1 KB)
-- Keys: date. Covers 1988 to 2026.
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-court-opinions.csv (77 rows, 1 KB)
+- Keys: date. Covers 1950 to 2026.
 - Source: CourtListener, Free Law Project (https://www.courtlistener.com). Licence: Public domain court documents; CourtListener metadata CC BY-ND.
 - Variables: `court_opinions` US court opinions published in the year (opinions)
 

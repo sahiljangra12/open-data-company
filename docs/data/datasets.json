@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-29T14:53:44Z",
+ "checked": "2026-11-30T18:12:40Z",
  "cron": "23 5 * * *",
  "datasets": [
   {
@@ -5692,11 +5692,11 @@
    "time": {
     "col": "time",
     "type": "date",
-    "min": "2026-10-30T15:04:05Z",
-    "max": "2026-11-29T12:37:26Z"
+    "min": "2026-10-31T17:16:16Z",
+    "max": "2026-11-30T15:50:25Z"
    },
    "entity": null,
-   "rows": 1770,
+   "rows": 1783,
    "columns": [
     {
      "name": "magnitude",
@@ -5704,7 +5704,7 @@
      "unit": "",
      "description": "",
      "type": "num",
-     "filled": 1770
+     "filled": 1783
     },
     {
      "name": "place",
@@ -5712,7 +5712,7 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 1770
+     "filled": 1783
     },
     {
      "name": "latitude",
@@ -5720,7 +5720,7 @@
      "unit": "degrees",
      "description": "",
      "type": "num",
-     "filled": 1770
+     "filled": 1783
     },
     {
      "name": "longitude",
@@ -5728,7 +5728,7 @@
      "unit": "degrees",
      "description": "",
      "type": "num",
-     "filled": 1770
+     "filled": 1783
     },
     {
      "name": "depth_km",
@@ -5736,7 +5736,7 @@
      "unit": "km",
      "description": "",
      "type": "num",
-     "filled": 1770
+     "filled": 1783
     },
     {
      "name": "magnitude_type",
@@ -5744,7 +5744,7 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 1770
+     "filled": 1783
     },
     {
      "name": "event_type",
@@ -5752,7 +5752,7 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 1770
+     "filled": 1783
     },
     {
      "name": "significance",
@@ -5760,7 +5760,7 @@
      "unit": "0-1000",
      "description": "USGS score combining magnitude, felt reports and estimated impact.",
      "type": "num",
-     "filled": 1770
+     "filled": 1783
     },
     {
      "name": "tsunami_flag",
@@ -5768,7 +5768,7 @@
      "unit": "",
      "description": "1 if the event was in an oceanic region and may warrant tsunami information; not a warning.",
      "type": "num",
-     "filled": 1770
+     "filled": 1783
     },
     {
      "name": "felt_reports",
@@ -5776,7 +5776,7 @@
      "unit": "reports",
      "description": "",
      "type": "num",
-     "filled": 317
+     "filled": 326
     },
     {
      "name": "url",
@@ -5784,11 +5784,11 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 1770
+     "filled": 1783
     }
    ],
-   "bytes": 310321,
-   "built": "2026-11-29",
+   "bytes": 312749,
+   "built": "2026-11-30",
    "coverage": "Rolling 30 days",
    "default_vars": [
     "magnitude",
@@ -11637,7 +11637,7 @@
     "label_col": "country",
     "label": "Country or region"
    },
-   "rows": 35496,
+   "rows": 35695,
    "columns": [
     {
      "name": "electoral_democracy_index",
@@ -11645,7 +11645,7 @@
      "unit": "index, 0 (least democratic) to 1 (most)",
      "description": "Central estimate of the extent to which political leaders are elected under comprehensive suffrage in free and fair elections, and freedoms of association and expression are guaranteed. Source: V-Dem (2026) – processed by Our World in Data. Our World in Data chart: electoral-democracy-index.",
      "type": "num",
-     "filled": 34238
+     "filled": 34415
     },
     {
      "name": "liberal_democracy_index",
@@ -11653,7 +11653,7 @@
      "unit": "index, 0 (least democratic) to 1 (most)",
      "description": "Central estimate of the extent of suffrage, the freedom and fairness of elections, freedoms of association and expression, individual and minority rights, equality before the law, and executive constraints. Source: V-Dem (2026) – processed by Our World in Data. Our World in Data chart: liberal-democracy-index.",
      "type": "num",
-     "filled": 32856
+     "filled": 32860
     },
     {
      "name": "human_rights_index",
@@ -11661,7 +11661,7 @@
      "unit": "index, 0 (least protected) to 1 (most)",
      "description": "Central estimate of the extent to which people are free from government torture, political killings, and forced labor, they have property rights, and enjoy the freedoms of movement, religion, expression, and association. Source: V-Dem (2026) – processed by Our World in Data. Our World in Data chart: human-rights-index-vdem.",
      "type": "num",
-     "filled": 34956
+     "filled": 35155
     },
     {
      "name": "rule_of_law_index",
@@ -11669,7 +11669,7 @@
      "unit": "index, 0 (weakest) to 1 (strongest)",
      "description": "Central estimate of the extent to which the government complies with the law, courts are independent, laws transparent, justice accessible, corruption absent, and the bureaucracy is impartial. Source: V-Dem (2026) – processed by Our World in Data. Our World in Data chart: rule-of-law-index.",
      "type": "num",
-     "filled": 34999
+     "filled": 35198
     },
     {
      "name": "womens_political_empowerment_index",
@@ -11677,7 +11677,7 @@
      "unit": "index, 0 (least) to 1 (most)",
      "description": "Central estimate of the extent to which women enjoy civil liberties, can participate in civil society, and are represented in politics. Source: V-Dem (2026) – processed by Our World in Data. Our World in Data chart: women-political-empowerment-index.",
      "type": "num",
-     "filled": 29457
+     "filled": 29344
     },
     {
      "name": "press_freedom_index",
@@ -11696,8 +11696,8 @@
      "filled": 2312
     }
    ],
-   "bytes": 1913217,
-   "built": "2026-11-26",
+   "bytes": 1923117,
+   "built": "2026-11-30",
    "coverage": "1789 to 2025",
    "entities": 234,
    "chart_entities": [
@@ -36843,8 +36843,8 @@
      "filled": 35
     }
    ],
-   "bytes": 3066,
-   "built": "2026-11-29",
+   "bytes": 3061,
+   "built": "2026-11-30",
    "coverage": "1950 to 2025",
    "step": "year",
    "cadence": "Counts grow every day as papers are indexed"
@@ -39027,8 +39027,8 @@
      "filled": 249
     }
    ],
-   "bytes": 11840,
-   "built": "2026-11-26",
+   "bytes": 11843,
+   "built": "2026-11-30",
    "coverage": "2026",
    "entities": 250,
    "chart_entities": [
@@ -40060,10 +40060,10 @@
     "col": "date",
     "type": "date",
     "min": "2026-10-22",
-    "max": "2026-11-26"
+    "max": "2026-11-27"
    },
    "entity": null,
-   "rows": 36,
+   "rows": 37,
    "columns": [
     {
      "name": "checklists_us",
@@ -40071,7 +40071,7 @@
      "unit": "checklists",
      "description": "eBird, Cornell Lab of Ornithology: lists of birds seen, sent in by birdwatchers. The newest three days are left out because lists are still arriving.",
      "type": "num",
-     "filled": 36
+     "filled": 37
     },
     {
      "name": "species_us",
@@ -40079,7 +40079,7 @@
      "unit": "species",
      "description": "eBird, Cornell Lab of Ornithology.",
      "type": "num",
-     "filled": 36
+     "filled": 37
     },
     {
      "name": "checklists_india",
@@ -40087,7 +40087,7 @@
      "unit": "checklists",
      "description": "eBird, Cornell Lab of Ornithology: lists of birds seen, sent in by birdwatchers. The newest three days are left out because lists are still arriving.",
      "type": "num",
-     "filled": 36
+     "filled": 37
     },
     {
      "name": "species_india",
@@ -40095,7 +40095,7 @@
      "unit": "species",
      "description": "eBird, Cornell Lab of Ornithology.",
      "type": "num",
-     "filled": 36
+     "filled": 37
     },
     {
      "name": "checklists_uk",
@@ -40103,7 +40103,7 @@
      "unit": "checklists",
      "description": "eBird, Cornell Lab of Ornithology: lists of birds seen, sent in by birdwatchers. The newest three days are left out because lists are still arriving.",
      "type": "num",
-     "filled": 36
+     "filled": 37
     },
     {
      "name": "species_uk",
@@ -40111,11 +40111,11 @@
      "unit": "species",
      "description": "eBird, Cornell Lab of Ornithology.",
      "type": "num",
-     "filled": 36
+     "filled": 37
     }
    ],
-   "bytes": 1514,
-   "built": "2026-11-29",
+   "bytes": 1553,
+   "built": "2026-11-30",
    "coverage": "2026",
    "step": "day",
    "cadence": "Every day"
@@ -43214,10 +43214,10 @@
     "col": "date",
     "type": "date",
     "min": "2019-01-01",
-    "max": "2026-11-28"
+    "max": "2026-11-29"
    },
    "entity": null,
-   "rows": 2889,
+   "rows": 2890,
    "columns": [
     {
      "name": "demand_us48",
@@ -43225,7 +43225,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority US48.",
      "type": "num",
-     "filled": 2889
+     "filled": 2890
     },
     {
      "name": "demand_pjm",
@@ -43233,7 +43233,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority PJM.",
      "type": "num",
-     "filled": 2888
+     "filled": 2884
     },
     {
      "name": "demand_miso",
@@ -43241,7 +43241,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority MISO.",
      "type": "num",
-     "filled": 2889
+     "filled": 2885
     },
     {
      "name": "demand_erco",
@@ -43249,7 +43249,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority ERCO.",
      "type": "num",
-     "filled": 2889
+     "filled": 2888
     },
     {
      "name": "demand_ciso",
@@ -43257,7 +43257,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority CISO.",
      "type": "num",
-     "filled": 2889
+     "filled": 2885
     },
     {
      "name": "demand_swpp",
@@ -43265,7 +43265,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority SWPP.",
      "type": "num",
-     "filled": 2889
+     "filled": 2885
     },
     {
      "name": "demand_nyis",
@@ -43273,7 +43273,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority NYIS.",
      "type": "num",
-     "filled": 2889
+     "filled": 2885
     },
     {
      "name": "demand_isne",
@@ -43281,11 +43281,11 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority ISNE.",
      "type": "num",
-     "filled": 2889
+     "filled": 2885
     }
    ],
-   "bytes": 209970,
-   "built": "2026-11-29",
+   "bytes": 209839,
+   "built": "2026-11-30",
    "coverage": "2019 to 2026",
    "step": "day",
    "cadence": "Every day"
@@ -45379,11 +45379,11 @@
      "Germanna Community College"
     ],
     [
-     "115001",
+     "104708",
      "Glendale Community College"
     ],
     [
-     "104708",
+     "115001",
      "Glendale Community College"
     ],
     [
@@ -50978,18 +50978,10 @@
      "description": "US Geological Survey stream gauge 01358000: the average of the daily mean flow in each month with at least 25 days recorded.",
      "type": "num",
      "filled": 887
-    },
-    {
-     "name": "sacramento_at_freeport",
-     "title": "Flow of the Sacramento River at Freeport, monthly average",
-     "unit": "cubic feet per second",
-     "description": "US Geological Survey stream gauge 11447650: the average of the daily mean flow in each month with at least 25 days recorded.",
-     "type": "num",
-     "filled": 789
     }
    ],
-   "bytes": 55713,
-   "built": "2026-11-29",
+   "bytes": 50927,
+   "built": "2026-11-30",
    "coverage": "1950 to 2026",
    "step": "month",
    "cadence": "A new month every month"
@@ -51380,10 +51372,18 @@
      "description": "Rules, proposed rules, notices and supporting papers posted by US federal agencies.",
      "type": "num",
      "filled": 21
+    },
+    {
+     "name": "public_comments_posted",
+     "title": "Public comments posted on Regulations.gov in the year",
+     "unit": "comments",
+     "description": "",
+     "type": "num",
+     "filled": 21
     }
    ],
-   "bytes": 955,
-   "built": "2026-11-29",
+   "bytes": 1153,
+   "built": "2026-11-30",
    "coverage": "1973 to 2026",
    "step": "year",
    "partial": true,
@@ -51528,11 +51528,11 @@
    "time": {
     "col": "date",
     "type": "date",
-    "min": "1988-01-01",
+    "min": "1950-01-01",
     "max": "2026-01-01"
    },
    "entity": null,
-   "rows": 39,
+   "rows": 77,
    "columns": [
     {
      "name": "court_opinions",
@@ -51540,12 +51540,12 @@
      "unit": "opinions",
      "description": "Written decisions of federal and state courts collected by CourtListener (Free Law Project). Coverage of lower courts is incomplete; the current year is not over. Earlier years are added a few at a time.",
      "type": "num",
-     "filled": 39
+     "filled": 77
     }
    ],
-   "bytes": 745,
-   "built": "2026-11-29",
-   "coverage": "1988 to 2026",
+   "bytes": 1429,
+   "built": "2026-11-30",
+   "coverage": "1950 to 2026",
    "step": "year",
    "partial": true,
    "cadence": "Every day"
