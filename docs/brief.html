@@ -5,8 +5,26 @@
 <div class="wrap">
 <div class="xhead"><h1>Daily brief</h1>
 <p>Each day, after the data is refreshed, the Data Agent reads what changed, checks the newest figures in the datasets and writes this short note. It runs on GitHub, with tools written for this site.</p></div>
-<section><div class="card brief"><p class="hint">30 November 2026, 18:18 UTC</p>
-<p><strong>A 7.4-magnitude earthquake struck 295 km ESE of Attu Station, Alaska, on 2026-11-30</strong></p>
+<section><div class="card brief"><p class="hint">2 December 2026, 00:43 UTC</p>
+<p><strong>Global temperature was 1.18°C above 1951–1980 average in October 2025 and rose to 1.19°C in October 2025</strong></p>
+<h3>What changed</h3>
+<ul>
+<li>Global temperature increased to 1.19°C above the 1951–1980 average in October 2025 (NASA). Previous value: 1.18°C.</li>
+<li>CO2 levels at Mauna Loa reached 426.7 parts per million on October 2026 (NOAA).</li>
+<li>A magnitude 5 earthquake occurred south of the Fiji Islands on December 1, 2026 (USGS).</li>
+</ul>
+<h3>Worth a look</h3>
+<ul>
+<li>Explore <em>atmospheric-co2</em> for global CO2 trends over time.</li>
+<li>Check <em>global-temperature</em> for monthly anomalies since 2025.</li>
+</ul>
+<p><a href="https://sahiljangra12.github.io/open-data-company/co2-and-greenhouse-gases.csv">Dataset file: https://sahiljangra12.github.io/open-data-company/co2-and-greenhouse-gases.csv</a></p>
+</div>
+<p class="hint">Written by qwen3:4b-instruct, an open model that runs on GitHub's own machines during the run (no outside AI service). Tools it called: <code>find_variables</code>, <code>get_series</code>, <code>get_values</code>, <code>earthquakes_live</code>. Before publishing, each figure in the note is matched against what the tools returned; a note that fails is replaced by a plain summary of the change log. A small model can still word things loosely, so check a figure in the <a href="datasets.html">datasets</a> or the <a href="updates.html">change log</a> before you cite it.</p></section>
+<section><h2>Ask the agent yourself</h2>
+<p>The same agent answers questions posted as GitHub issues, usually within about ten minutes, with the figures, their years and their sources. For instant answers in the browser, use <a href="ask.html">Data AI</a>.</p>
+<p><a class="btn solid" href="https://github.com/sahiljangra12/open-data-company/issues/new?template=ask-data-agent.yml">Ask on GitHub</a> <a class="btn" href="https://github.com/sahiljangra12/open-data-company/tree/main/agent">How the agent is built</a></p></section>
+<section><h2>Earlier briefs</h2><div class="faq" style="margin-top:18px"><details><summary>2026-11-30</summary><p><strong>A 7.4-magnitude earthquake struck 295 km ESE of Attu Station, Alaska, on 2026-11-30</strong></p>
 <h3>What changed</h3>
 <ul>
 <li>Animal records observed in 2025: 282,504,200 (records), date: 2025-01-01, source: GBIF</li>
@@ -17,13 +35,7 @@
 <ul>
 <li><strong>research-papers-by-year</strong>: Track global scholarly output yearly; includes Crossref records.</li>
 <li><strong>biodiversity-records-by-year</strong>: Explore animal and plant records by year observed; data from GBIF.</li>
-</ul>
-</div>
-<p class="hint">Written by qwen3:4b-instruct, an open model that runs on GitHub's own machines during the run (no outside AI service). Tools it called: <code>find_variables</code>, <code>get_series</code>, <code>earthquakes_live</code>. Before publishing, each figure in the note is matched against what the tools returned; a note that fails is replaced by a plain summary of the change log. A small model can still word things loosely, so check a figure in the <a href="datasets.html">datasets</a> or the <a href="updates.html">change log</a> before you cite it.</p></section>
-<section><h2>Ask the agent yourself</h2>
-<p>The same agent answers questions posted as GitHub issues, usually within about ten minutes, with the figures, their years and their sources. For instant answers in the browser, use <a href="ask.html">Data AI</a>.</p>
-<p><a class="btn solid" href="https://github.com/sahiljangra12/open-data-company/issues/new?template=ask-data-agent.yml">Ask on GitHub</a> <a class="btn" href="https://github.com/sahiljangra12/open-data-company/tree/main/agent">How the agent is built</a></p></section>
-<section><h2>Earlier briefs</h2><div class="faq" style="margin-top:18px"><details><summary>2026-11-29</summary><p><strong>A 5.5-magnitude earthquake struck 189 km north of Hicks Bay, New Zealand, on 2026-11-28</strong></p>
+</ul></details><details><summary>2026-11-29</summary><p><strong>A 5.5-magnitude earthquake struck 189 km north of Hicks Bay, New Zealand, on 2026-11-28</strong></p>
 <h3>What changed</h3>
 <ul>
 <li>Earthquakes past 30 days: 1770 events recorded, with 93 added and 78 removed; newest at 2026-11-29T12:37:26Z; magnitudes include 3.17, 3.1, and 4.4. Source: USGS, Earthquake Hazards Program.</li>
