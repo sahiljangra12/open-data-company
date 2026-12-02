@@ -15,6 +15,27 @@ const model = http.createServer((req, res) => {
     const send = (content, stop) => { const m = { id: "msg_x", type: "message", role: "assistant", model: j.model, content, stop_reason: stop, stop_sequence: null, usage: { input_tokens: 2600, output_tokens: 120 } };
       return j.stream ? sse(res, m, first.includes("slowly") ? { pieces: 8, pause: 120 } : { pieces: 3 }) : res.end(JSON.stringify(m)); };
     const use = (name, input, id = "toolu_" + Math.random().toString(36).slice(2, 8)) => ({ type: "tool_use", id, name, input });
+    if ((j.tools || []).some(t => t.name === "search_document")) {                                   // the "Ask your file" chat on the Your data page
+      const sys = JSON.stringify(j.system || "");
+      log[log.length - 1].file = { brief: sys.length, hasBrief: sys.includes("The file, as the browser described it"), isDoc: sys.includes("own document") };
+      if (first.includes("boom")) { res.statusCode = 500; return res.end(JSON.stringify({ type: "error", error: { type: "api_error", message: "boom" } })); }
+      if (results.length) {
+        const last = JSON.parse(results[results.length - 1].content);
+        if (last.error) return send([{ type: "text", text: "That did not work: " + last.error }], "end_turn");
+        if (last.groups) { const g = last.groups; return send([{ type: "text", text: `The average ${last.measure} is highest in **${g[0].group}** (**${g[0].value}**) and lowest in ${g[g.length - 1].group} (${g[g.length - 1].value}).\n\n>> Is sales related to units? | Top 3 rows by sales` }], "end_turn"); }
+        const test = results.map(r => JSON.parse(r.content)).find(r => r.pearson_r !== undefined);
+        if (test) return send([{ type: "text", text: `Yes: the correlation is **${test.pearson_r}** (p ${test.pearson_p}) over ${test.rows_used} rows.` }], "end_turn");
+        if (last.pearson_r !== undefined) return send([{ type: "text", text: `Yes: the correlation is **${last.pearson_r}** (p ${last.pearson_p}) over ${last.rows_used} rows.` }], "end_turn");
+        if (last.drawn) return send([{ type: "text", text: `Here is the ${last.drawn} chart.` }], "end_turn");
+        if (last.passages) { const h = last.passages[0]; return h ? send([{ type: "text", text: `The report says the pilot cut water use, on page ${h.page} (p. ${h.page}).\n\n>> What were the costs? | Summarise the report` }], "end_turn") : send([{ type: "text", text: "The document does not say." }], "end_turn"); }
+        return send([{ type: "text", text: "I read it: " + JSON.stringify(last).slice(0, 120) }], "end_turn");
+      }
+      if (first.includes("by region")) return send([use("aggregate", { stat: "mean", measure: "sales", group_by: "region" })], "tool_use");
+      if (first.includes("related")) return send([use("run_test", { test: "relationship", y: "sales", x: "units" }), use("show_chart", { kind: "scatter", y: "sales", x: "units" })], "tool_use");
+      if (first.includes("nosuch")) return send([use("aggregate", { stat: "mean", measure: "nosuchcolumn" })], "tool_use");
+      if (first.includes("water")) return send([use("search_document", { query: "water use pilot" })], "tool_use");
+      return send([{ type: "text", text: "A general answer about the file." }], "end_turn");
+    }
     if (first.includes("boom")) { res.statusCode = 500; return res.end(JSON.stringify({ type: "error", error: { type: "api_error", message: "boom" } })); }
     if (first.includes("hamlet")) return send([{ type: "text", text: "From general knowledge, not this site's data: **William Shakespeare** wrote Hamlet, around 1600." }], "end_turn");
     if (first.includes("script")) return send([{ type: "text", text: "Here is markup that must stay text: <img src=x onerror=\"window.__pwned=1\"> and <script>window.__pwned=2</script>\n\n- first **point**\n- second point" }], "end_turn");

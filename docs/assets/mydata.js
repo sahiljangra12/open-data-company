@@ -1,4 +1,4 @@
-/* Your data: open a file in the browser, see what is in it, run analyses on it. Nothing is uploaded.
+/* Your data: open a file in the browser, see what is in it, run analyses on it, and chat with it (mydata-chat.js).
    Needs core.js (helpers, picker), readers.js (file formats), stats.js (validated statistics) and charts.js. */
 let T = null, tool = null, seq = 0;
 const sig = v => (v === null || v === undefined || !isFinite(v) ? "–" : Math.abs(v) >= 10000 ? Math.round(v).toLocaleString("en-US") : String(+(+v).toPrecision(4)));
@@ -93,9 +93,14 @@ const shown = (c, i) => (c.kind === "num" ? (isNaN(c.v[i]) ? "" : c.v[i]) : c.ki
 /* ---------- opening a file ---------- */
 function status(text, bad) { const s = $("#status"); s.hidden = !text; s.textContent = text || ""; s.classList.toggle("blocked", !!bad); }
 async function open(file, opt = {}) {
+  const chat = typeof FileChat !== "undefined" ? FileChat : null;
+  if (chat && !opt.table && !opt.sheet && chat.isDocument(file)) return chat.openDocument(file);        // a PDF, Word or text document: read for the chat
   status(`Reading ${file.name || "the table"}.`); await pause();
   try {
-    const t0 = performance.now(), raw = opt.table || await Readers.read(file, opt);
+    const t0 = performance.now();
+    let raw;
+    try { raw = opt.table || await Readers.read(file, opt); } catch (e) { if (chat && /\.(txt|text)$/i.test(file.name || "")) return chat.openDocument(file); throw e; }
+    if (chat && !opt.table && /\.(txt|text)$/i.test(file.name || "") && raw.columns.length < 2) return chat.openDocument(file);   // plain prose, not a table
     status(`Working out what each of the ${raw.columns.length} columns holds.`); await pause();
     const colsOut = raw.columns.map((name, j) => { const col = new Array(raw.rows.length); for (let i = 0; i < raw.rows.length; i++) col[i] = raw.rows[i][j]; const c = typeColumn(name, col, raw.labels && raw.labels[name]); profile(c); return c; });
     T = { name: raw.name || file.name || "pasted table", format: raw.format || "", bytes: file.size || 0, n: raw.rows.length, cols: colsOut, notes: raw.notes || [], sheets: raw.sheets, sheet: raw.sheet, file, ms: performance.now() - t0 };
@@ -104,7 +109,7 @@ async function open(file, opt = {}) {
   } catch (e) {
     const ours = e && e.message && /\.$/.test(e.message) && !/^(Unexpected|Cannot read|undefined|null)/.test(e.message);     // the readers end their own messages with a full stop
     if (!ours) console.error(e);
-    T = null; $("#work").hidden = true; status(ours ? e.message : "That file could not be read. If it is a spreadsheet or statistics file, try saving it again from its program, or export it as CSV.", true);
+    T = null; $("#work").hidden = true; if ($("#filechat")) $("#filechat").hidden = true; status(ours ? e.message : "That file could not be read. If it is a spreadsheet or statistics file, try saving it again from its program, or export it as CSV.", true);
   }
 }
 
@@ -163,6 +168,7 @@ function render() {
   for (let i = 0; i < Math.min(LIM, T.n); i++) { const tr = el("tr"); T.cols.forEach(c => { const v = shown(c, i); tr.append(el("td", c.kind === "num" ? "num" : "", typeof v === "number" ? sig(v) : String(v).length > 60 ? String(v).slice(0, 59) + "…" : v)); }); rb.append(tr); }
   rt.append(rh, rb); $("#rownote").textContent = T.n > LIM ? `The first ${LIM} of ${T.n.toLocaleString("en-US")} rows.` : `All ${plural(T.n, "row")}.`;
   $("#results").replaceChildren(); buildTools();
+  if (typeof FileChat !== "undefined") FileChat.onTable();
   $("#work").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
 }
 

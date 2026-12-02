@@ -10,7 +10,7 @@ const server = http.createServer((req, res) => {
   if (req.method === "GET" && req.url.startsWith("/datasets.json")) { res.setHeader("content-type", "application/json"); return res.end(fs.readFileSync(new URL("../docs/data/datasets.json", import.meta.url))); }   // the site's own list of datasets
   let body = ""; req.on("data", c => body += c); req.on("end", () => {
     const j = JSON.parse(body || "{}"), finish = m => (j.stream ? sse(res, m) : res.end(JSON.stringify(m)));
-    seen.push({ stream: !!j.stream, knowsRents: JSON.stringify(j.system || "").includes("us-states-rents"), asksFollowUps: JSON.stringify(j.system || "").includes(">>"), thinking: j.thinking, xkey: !!req.headers["x-api-key"], bearer: !!req.headers.authorization, url: req.url, key: (req.headers["x-api-key"] || req.headers.authorization ? "sent" : ""), model: j.model, max: j.max_tokens, tools: (j.tools || []).map(t => t.name), system: JSON.stringify(j.system).length, n: j.messages.length, last: j.messages[j.messages.length - 1] });
+    seen.push({ fileBrief: JSON.stringify(j.system || "").includes("The file, as the browser described it"), stream: !!j.stream, knowsRents: JSON.stringify(j.system || "").includes("us-states-rents"), asksFollowUps: JSON.stringify(j.system || "").includes(">>"), thinking: j.thinking, xkey: !!req.headers["x-api-key"], bearer: !!req.headers.authorization, url: req.url, key: (req.headers["x-api-key"] || req.headers.authorization ? "sent" : ""), model: j.model, max: j.max_tokens, tools: (j.tools || []).map(t => t.name), system: JSON.stringify(j.system).length, n: j.messages.length, last: j.messages[j.messages.length - 1] });
     res.setHeader("content-type", "application/json");
     if (mode === "fail") { res.statusCode = 500; return res.end(JSON.stringify({ type: "error", error: { type: "api_error", message: "boom" } })); }
     if (mode === "nothink" && j.thinking) { res.statusCode = 400; return res.end(JSON.stringify({ type: "error", error: { type: "invalid_request_error", message: '"thinking.type.disabled" is not supported for this model.' } })); }
@@ -83,6 +83,14 @@ let s1 = await sitePost({ mode: "site", site: "BillBack Baltimore", question: "H
 check("site search: one call, no tools, plain text back", s1.status === 200 && s1.json.ok && typeof s1.json.text === "string" && s1.json.text.length > 0 && seen.length === at + 1 && seen[at].url.includes("/messages"), JSON.stringify(s1.json).slice(0, 120));
 s1 = await sitePost({ mode: "site", site: "x", question: "   " });
 check("site search: an empty question is refused before any spending", s1.status === 400 && seen.length === at + 1);
+at = seen.length;
+const brief = "Table: 3 rows, 2 columns.\nColumns (name: type; profile):\n- region: category\n- sales: number";
+let f1 = await sitePost({ mode: "file", file: { name: "shops.csv", kind: "table", brief }, messages: [{ role: "user", content: "Average sales by region?" }] });
+check("your file: the model gets the brief and only the file tools", f1.status === 200 && f1.json.ok && seen.length === at + 1 && seen[at].fileBrief && seen[at].tools.includes("aggregate") && seen[at].tools.includes("search_document") && !seen[at].tools.includes("get_values"), JSON.stringify(seen[at] && seen[at].tools));
+f1 = await sitePost({ mode: "file", file: { name: "x.csv", kind: "table", brief: "  " }, messages: [{ role: "user", content: "hi" }] });
+check("your file: an empty brief is refused before any spending", f1.status === 400 && seen.length === at + 1);
+f1 = await sitePost({ mode: "file", file: { name: "x.csv", kind: "table", brief }, messages: [{ role: "user", content: "hi" }, { role: "assistant", content: [{ type: "tool_use", id: "t1", name: "get_values", input: {} }] }, { role: "user", content: [{ type: "tool_result", tool_use_id: "t1", content: "{}" }] }] });
+check("your file: a tool from the other chat is refused", f1.status === 400 && seen.length === at + 1);
 mode = "tool"; at = seen.length;
 const sm = (await import(new URL("../ai/netlify/functions/data-ai.mts", import.meta.url).href + "?stream")).default;
 const streamPost = async messages => { const r = await sm(new Request("https://x/api/data-ai", { method: "POST", headers: { origin: "https://sahiljangra12.github.io", "content-type": "application/json" }, body: JSON.stringify({ messages, stream: true }) }), ctx); const text = await r.text(); return { status: r.status, type: r.headers.get("content-type") || "", cors: r.headers.get("access-control-allow-origin"), lines: text.trim().split("\n").map(l => JSON.parse(l)) }; };

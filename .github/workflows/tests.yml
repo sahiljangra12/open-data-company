@@ -7,6 +7,7 @@ on:
     paths:
       - "docs/assets/**"
       - "docs/ask.html"
+      - "docs/mydata.html"
       - "ai/**"
       - "tests/**"
       - ".github/workflows/tests.yml"
@@ -37,6 +38,6 @@ jobs:
           python-version: "3.12"
       - name: Check the pages in a real browser
         run: |
-          pip install --quiet playwright pillow
+          pip install --quiet playwright pillow reportlab python-docx
           python -m playwright install --with-deps chromium > /dev/null
           bash tests/browser/run.sh

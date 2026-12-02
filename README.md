@@ -8,7 +8,7 @@ Five things a visitor can do:
 1. **Ask Data AI** in plain words, typed or spoken, and get the answer with its year and its source (`ask.html`).
 2. **Take a dataset**: choose variables, places and years, check the table, download CSV, Excel, JSON or TSV (`datasets.html`, `explore.html`).
 3. **Test an idea** in Researcher mode: a recommended test with reasons, then the result with charts (`research.html`).
-4. **Analyse their own file** in the browser, without uploading it (`mydata.html`).
+4. **Chat with and analyse their own file**, a table or a document (PDF, Word, text), in the browser, without uploading it (`mydata.html`).
 5. **See how fresh the data is** and what each daily check changed (`updates.html`).
 
 | Path | What it is |
@@ -18,7 +18,8 @@ Five things a visitor can do:
 | `docs/datasets.html` | Every dataset and every variable. Generated; readable without JavaScript; carries schema.org Dataset markup |
 | `docs/explore.html` | Explorer: chip pickers for variables and places, time presets, conditions, merging, table, chart, summary, download bar |
 | `docs/research.html` | Researcher mode: state a hypothesis, get a recommended test with reasons, run it, read results and charts |
-| `docs/mydata.html` | Your data: open a local file, see a profile of every column, run nine analysis tools |
+| `docs/mydata.html` | Your data: open a local table or document, chat with it ("Ask your file"), see a profile of every column, run nine analysis tools |
+| `docs/assets/mydata-chat.js` | "Ask your file": reads PDF, Word and text documents, the built-in answers, the file tools the AI asks for, and the chat window |
 | `docs/updates.html` | Last check, next check, and the log of what each check changed |
 | `docs/guide.html` | How to use each part, with pictures and common questions |
 | `docs/catalog.html` | Source catalog: every open source tracked, and where each stands on the site (loaded, included through another publisher, or not loaded and why) |
@@ -120,7 +121,7 @@ that change nothing in `ai/`, so the daily data refresh costs no deploys).
 | Check | What it covers |
 |---|---|
 | `tests/check_ai_service.mjs` | The real function and the real Anthropic SDK against a stand-in model server: request shape, input checks, streamed replies, budget guard. Spends nothing. |
-| `tests/browser/run.sh` | The pages in headless Chromium against the real function and a scripted stand-in model: the chat window, streaming, Stop, follow-up questions, tables, charts, voice, limits, failures (`test_ai.py`), and the wider data on the other pages (`test_data.py`). Spends nothing. Runs on GitHub from `.github/workflows/tests.yml` whenever the scripts, the function or the tests change. |
+| `tests/browser/run.sh` | The pages in headless Chromium against the real function and a scripted stand-in model: the chat window, streaming, Stop, follow-up questions, tables, charts, voice, limits, failures (`test_ai.py`), "Ask your file" with a CSV, a PDF, a Word file and a text file (`test_filechat.py`), and the wider data on the other pages (`test_data.py`). Spends nothing. Runs on GitHub from `.github/workflows/tests.yml` whenever the scripts, the function or the tests change. |
 | `tests/check_ai_live.py` | The real page in a headless browser against the live service: health, cross-site rules, and a set of questions answered end to end. Spends a fraction of a cent. |
 
 **Site search for the other sites.** The same function also serves the "Ask" box on Sahil's other websites
@@ -194,10 +195,37 @@ that speaks the OpenAI chat protocol, set in `AGENT_API_URL`), then `python agen
 
 ## Your data
 
-`mydata.html` reads a file in the visitor's browser. Nothing is sent anywhere. `readers.js` reads CSV and other
+`mydata.html` reads a file in the visitor's browser. The file itself is never uploaded; only the hosted AI chat (below) sends
+what it reads to answer, and the visitor can switch that off. `readers.js` reads CSV and other
 delimited text (delimiter, encoding and header row are worked out), JSON, JSON Lines, GeoJSON, SPSS `.sav`/`.zsav`
 and Stata `.dta` itself; Excel, OpenDocument, Numbers and dBase go through SheetJS and Parquet through hyparquet,
 both loaded only when needed (see `docs/vendor/README.md`). SAS and R files are not supported.
+
+### Ask your file
+
+As soon as a file is open, a chat window ("Ask your file") sits above everything else on the page. Questions are typed or
+spoken, and the answers come with charts, test results and, for documents, page numbers. `docs/assets/mydata-chat.js`.
+
+| Brain | What it is | What leaves the browser |
+|---|---|---|
+| Data AI (hosted, the default) | The same Claude model and Netlify function as Data AI, in `mode: "file"` with its own instructions and tools | A brief of the file (columns with their profile and four sample rows, or a document's opening and outline; a document under 7,000 characters is sent whole), then only what each tool returns |
+| This device only | The chat app's on-device model (`brain-local.js`, WebLLM), with the same figure check | Nothing |
+| Built-in, no AI | Rules over the file: counts, totals, averages, highest and lowest, figures by group, top rows, correlation, trend, missing values, charts; for documents, BM25 search over the passages with the matches highlighted | Nothing |
+
+The model never sees the file. It asks for tools and the browser runs them on the file: `describe_columns`, `aggregate`
+(count, sum, mean, median, min, max, sd or distinct, overall or by group or by period, with filters), `get_rows` (filtered
+and sorted), `run_test` (relationship, compare groups, trend, cross-table, regression, all from `stats.js`), `show_chart`
+(bar, line, scatter, histogram), and for documents `search_document` and `read_pages`. "What was read from your file" under
+each AI answer lists every tool call and what it returned. If the AI is resting or its allowance is used, the on-device
+model answers when it is on, otherwise the built-in reader, with a note saying so. The choice of brain is remembered in the
+browser.
+
+Documents: PDF through PDF.js (`docs/vendor`, loaded only for a PDF), Word `.docx` through SheetJS's zip reader, and text,
+Markdown, HTML and RTF directly. A scanned PDF has no text layer and is refused with a note to run it through OCR first.
+A `.txt` file is tried as a table first and opened as a document when it has a single column. A file chat costs from the
+same daily and monthly budget as Data AI. `bash tests/browser/run.sh file` checks all of it in headless Chromium.
+
+### The picture and the tools
 
 Each column is typed (number, date, category, text), profiled and drawn. Nine tools then run on any columns:
 summary table, one column, compare groups, relationship, correlations, over time, two categories, totals by group,
@@ -316,7 +344,7 @@ Error = (forecast - normalized actual) / normalized actual. Positive means the f
 ## Third-party code
 
 `docs/vendor/` holds SheetJS Community Edition 0.20.3 (Apache 2.0; reads and writes spreadsheets) and hyparquet
-(MIT; reads Parquet), and WebLLM 0.2.89 (Apache 2.0; runs the chat app's on-device model). Versions and where each file
+(MIT; reads Parquet), WebLLM 0.2.89 (Apache 2.0; runs the chat app's on-device model), and PDF.js 6.5.438 (Apache 2.0; reads PDFs for "Ask your file"). Versions and where each file
 came from are in `docs/vendor/README.md`.
 The Earth photographs in `docs/img/` (the globe textures and the night-lights band) are NASA
 Earth Observatory's Blue Marble and Black Marble imagery, which NASA releases without copyright; they were taken from the

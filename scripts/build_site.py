@@ -205,7 +205,7 @@ def llms(man):
             f"- [Datasets]({SITE}datasets.html): every dataset and variable",
             f"- [Explorer]({SITE}explore.html): choose variables, places and years, then download",
             f"- [Researcher mode]({SITE}research.html): test a hypothesis on the data",
-            f"- [Your data]({SITE}mydata.html): open your own file in the browser and analyse it",
+            f"- [Your data]({SITE}mydata.html): open your own table or document (PDF, Word) in the browser, chat with it and analyse it",
             f"- [Updates]({SITE}updates.html): refresh times and what changed",
             f"- [Daily brief]({SITE}brief.html): a short note on what changed, written each day by the site's Data Agent (JSON: {SITE}data/brief.json)", ""]
     return "\n".join(out)

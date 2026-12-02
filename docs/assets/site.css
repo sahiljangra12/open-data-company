@@ -985,3 +985,28 @@ main>.wrap>section:first-child{padding-top:clamp(24px,4vh,44px)}
 .lede{margin:16px 0 24px}
 @media(max-width:900px){.hero{--g:min(86vw,420px)}.hero-in{max-width:none;padding:22px 0 8px}}
 
+
+/* ---------- Your data: "Ask your file", a chat window over the opened table or document ---------- */
+.filechat{margin-top:34px}
+.filechat>h2{margin-bottom:14px}
+.filechat .chat{height:min(680px,calc(100dvh - var(--nav) - var(--tab) - 40px));min-height:440px;max-width:none;border-radius:var(--r-l);overflow:hidden}
+.filechat .chatbar{flex-wrap:wrap}
+.filechat .chatwho h3{font:600 20px/1.15 var(--display);letter-spacing:.04em;margin:0;overflow-wrap:anywhere}
+.fc-brain{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--ink3)}
+.fc-brain select{font-size:14px;padding:7px 10px;border-radius:var(--r-s)}
+.fc-device{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line2);background:var(--wash)}
+.fc-device .hint{flex:1 1 320px;margin:0}
+.fc-device .pick{align-items:center;font-size:13px;color:var(--ink3)}
+.fc-device .btn{padding:10px 14px;font-size:13px}
+.fc-device .bar{flex:1 1 200px;height:8px;width:auto;background:var(--line);border-radius:4px;overflow:hidden}
+.fc-device .bar i{top:0;left:0;height:8px;width:0;background:var(--accent);transition:width .3s}
+.passages{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.passages li{border-left:3px solid var(--accent);padding:2px 0 2px 14px}
+.passages .up{font-size:12px;color:var(--ink3)}
+.passages blockquote{margin:4px 0 0;font-size:15px;line-height:1.55;white-space:pre-wrap}
+.passages mark{background:var(--accent-soft);color:inherit;padding:0 2px;border-radius:3px}
+details.evidence code{display:block;font-size:12px;color:var(--ink2);white-space:pre-wrap;overflow-wrap:anywhere;margin-top:4px}
+.docview{margin-top:26px}
+.docview .pick{align-items:center;font-size:14px;color:var(--ink3);margin:12px 0}
+.doctext{white-space:pre-wrap;overflow-wrap:anywhere;max-height:520px;overflow:auto;padding:18px 20px;font:400 15px/1.6 var(--body);background:var(--panel);border:1px solid var(--line);border-radius:var(--r-m);margin:0}
+@media(max-width:700px){.filechat .chat{height:calc(100dvh - var(--nav) - var(--tab) - 20px)}.fc-brain{order:3;flex:1 1 100%}}
