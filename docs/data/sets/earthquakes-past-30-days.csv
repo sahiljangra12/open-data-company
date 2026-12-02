@@ -1,5 +1,4 @@
 id,time,magnitude,place,latitude,longitude,depth_km,magnitude_type,event_type,significance,tsunami_flag,felt_reports,url
-us7000tutv,2026-11-02T04:45:47Z,4.5,"195 km NE of Kuril’sk, Russia",46.5744,149.5039,10,mb,earthquake,312,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000tutv
 us7000tuty,2026-11-02T05:10:50Z,4.1,"110 km E of Levuka, Fiji",-17.9326,-179.6506,630.888,mb,earthquake,259,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000tuty
 us7000tuu0,2026-11-02T05:19:49Z,4.8,"178 km WNW of Panguna, Papua New Guinea",-5.4789,154.1077,78.602,mb,earthquake,355,0,1,https://earthquake.usgs.gov/earthquakes/eventpage/us7000tuu0
 us7000typl,2026-11-02T05:26:53Z,2.9,"74 km SSW of Nikolski, Alaska",52.3523,-169.3823,22.614,ml,earthquake,129,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000typl
@@ -666,7 +665,8 @@ us7000txqa,2026-11-12T01:18:44Z,4.8,"29 km SE of Severo-Kuril’sk, Russia",50.5
 us6000uca1,2026-11-12T03:38:51Z,4.2,"72 km S of Kokopo, Papua New Guinea",-4.9991,152.3353,50.418,mb,earthquake,271,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uca1
 aka2026wkcjcz,2026-11-12T03:43:51Z,3.1,"11 km SSE of Kasilof, Alaska",60.246,-151.171,61.2,ml,earthquake,148,0,1,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026wkcjcz
 us7000txqr,2026-11-12T03:45:53Z,5.4,South Sandwich Islands region,-59.0022,-25.8019,89.956,mb,earthquake,449,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000txqr
-us7000txqx,2026-11-12T04:07:32Z,4.8,"155 km E of Noda, Japan",40.3593,143.6115,33.039,mb,earthquake,354,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000txqx
+us6000ucas,2026-11-12T04:04:22Z,4.2,"106 km NE of Tatsugō, Japan",29.0728,130.4267,38.84,mb,earthquake,271,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ucas
+us7000txqx,2026-11-12T04:07:31Z,4.9,"159 km ENE of Noda, Japan",40.4135,143.6541,29.307,mb,earthquake,369,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000txqx
 aka2026wkdeju,2026-11-12T04:08:47Z,2.5,"51 km W of Akhiok, Alaska",56.952,-155.024,5,ml,earthquake,96,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026wkdeju
 us6000uca5,2026-11-12T05:06:35Z,4.3,"275 km E of Levuka, Fiji",-17.9916,-178.0792,612.36,mb,earthquake,284,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uca5
 us7000txus,2026-11-12T05:38:46Z,4,"121 km SE of Adak, Alaska",51.0953,-175.4137,18.742,mb,earthquake,246,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000txus
@@ -1900,7 +1900,7 @@ us6000ueye,2026-12-02T02:15:29Z,4.5,"285 km ESE of Attu Station, Alaska",51.4991
 aka2026xuxxmt,2026-12-02T02:17:10Z,3.5,"103 km SSE of Sand Point, Alaska",54.459,-159.984,20,ml,earthquake,188,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xuxxmt
 aka2026xuyxzh,2026-12-02T02:47:47Z,3.3,"Rat Islands, Aleutian Islands, Alaska",51.837,177.382,7.2,ml,earthquake,168,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xuyxzh
 aka2026xuzdxe,2026-12-02T02:54:45Z,3.5,"Rat Islands, Aleutian Islands, Alaska",51.824,177.26,12.5,ml,earthquake,188,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xuzdxe
-aka2026xuzgkh,2026-12-02T02:57:25Z,5.2,"33 km WSW of Nanwalek, Alaska",59.243,-152.47,69.7,ml,earthquake,824,1,851,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xuzgkh
+aka2026xuzgkh,2026-12-02T02:57:25Z,5.2,"33 km WSW of Nanwalek, Alaska",59.243,-152.47,69.7,ml,earthquake,828,1,858,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xuzgkh
 us6000ueys,2026-12-02T02:58:31Z,4.6,"150 km E of Kuril’sk, Russia",45.357,149.7926,79.83,mb,earthquake,326,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueys
 us6000ueyv,2026-12-02T03:18:47Z,4.6,"40 km WNW of Kirakira, Solomon Islands",-10.2983,161.5842,71.25,mb,earthquake,326,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueyv
 us6000uez8,2026-12-02T04:10:47Z,4.8,"156 km S of Severo-Kuril’sk, Russia",49.2675,156.032,40.353,mb,earthquake,354,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uez8
