@@ -11,7 +11,7 @@ When you answer a question with these numbers, give the value, its year and the 
 - Newest value of every variable for every country (JSON, country-and-year datasets): https://sahiljangra12.github.io/open-data-company/data/latest/<dataset id>.json
 - Country list with World Bank region and income group (JSON): https://sahiljangra12.github.io/open-data-company/data/countries.json
 - Country-and-year files have the columns `code` (ISO alpha-3, or a World Bank or Our World in Data code for a region), `country`, `year`, then one column per variable. Empty cells mean no data.
-- Last checked: 2026-11-30T18:12:40Z. Checked daily at about 05:23 UTC.
+- Last checked: 2026-12-02T00:35:36Z. Checked daily at about 05:23 UTC.
 
 ## Datasets
 
@@ -55,7 +55,7 @@ How much warmer or cooler the planet's surface was each month than a long-term a
 
 The concentration of carbon dioxide in the air, measured at Mauna Loa since 1958 and averaged across the globe since 1979.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/atmospheric-co2.csv (823 rows, 30 KB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/atmospheric-co2.csv (824 rows, 30 KB)
 - Keys: month. Covers 1958 to 2026.
 - Source: NOAA Global Monitoring Laboratory, via DataHub (https://github.com/datasets/co2-ppm). Licence: Public domain (US federal data; PDDL packaging).
 - Variables: `mauna_loa_ppm` CO2 at Mauna Loa (parts per million); `mauna_loa_trend_ppm` CO2 at Mauna Loa, seasonal cycle removed (parts per million); `global_ppm` CO2, global average (parts per million); `global_trend_ppm` CO2, global average, seasonal cycle removed (parts per million)
@@ -64,7 +64,7 @@ The concentration of carbon dioxide in the air, measured at Mauna Loa since 1958
 
 Every earthquake of magnitude 2.5 or greater recorded worldwide in the past 30 days, with location, depth and magnitude.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/earthquakes-past-30-days.csv (1,783 rows, 313 KB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/earthquakes-past-30-days.csv (1,903 rows, 334 KB)
 - Keys: id, time. Covers Rolling 30 days.
 - Source: US Geological Survey, Earthquake Hazards Program (https://earthquake.usgs.gov/earthquakes/feed/). Licence: Public domain (US federal data).
 - Variables: `magnitude` Magnitude; `place` Nearest place; `latitude` Latitude (degrees); `longitude` Longitude (degrees); `depth_km` Depth (km); `magnitude_type` Magnitude type; `event_type` Event type; `significance` Significance score (0-1000); `tsunami_flag` Tsunami flag; `felt_reports` Felt reports (reports); `url` USGS event page
@@ -337,7 +337,7 @@ How much research the world publishes: works indexed by OpenAlex, the share that
 - File: https://sahiljangra12.github.io/open-data-company/data/sets/research-papers-by-year.csv (76 rows, 3 KB)
 - Keys: date. Covers 1950 to 2025.
 - Source: OpenAlex, Crossref and arXiv (https://openalex.org). Licence: CC0.
-- Variables: `works` Research works published in the year (OpenAlex) (works); `open_access_share` Share of research works that are free to read (OpenAlex) (% of works); `crossref_records` Scholarly records registered with Crossref, by year published (records); `arxiv_papers` Papers submitted to arXiv in the year (papers)
+- Variables: `works` Research works published in the year (OpenAlex) (works); `open_access_share` Share of research works that are free to read (OpenAlex) (% of works); `crossref_records` Scholarly records registered with Crossref, by year published (records)
 
 ### Research papers by country and year
 
@@ -352,7 +352,7 @@ How many research works have at least one author working in each country, by yea
 
 How many pages people read on Wikipedia each month since July 2015, in total and for nine languages.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/wikipedia-pageviews.csv (136 rows, 16 KB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/wikipedia-pageviews.csv (137 rows, 16 KB)
 - Keys: date. Covers 2015 to 2026.
 - Source: Wikimedia Foundation, Pageviews API (https://wikitech.wikimedia.org/wiki/Analytics/AQS/Pageviews). Licence: CC0.
 - Variables: `all_wikipedias_and_sister_projects` Wikimedia page views, all projects, monthly (page views); `english_wikipedia` English Wikipedia page views, monthly (page views); `spanish_wikipedia` Spanish Wikipedia page views, monthly (page views); `german_wikipedia` German Wikipedia page views, monthly (page views); `japanese_wikipedia` Japanese Wikipedia page views, monthly (page views); `french_wikipedia` French Wikipedia page views, monthly (page views); `russian_wikipedia` Russian Wikipedia page views, monthly (page views); `chinese_wikipedia` Chinese Wikipedia page views, monthly (page views); `hindi_wikipedia` Hindi Wikipedia page views, monthly (page views); `portuguese_wikipedia` Portuguese Wikipedia page views, monthly (page views)
@@ -388,7 +388,7 @@ How many records of animals, plants and fungi GBIF holds for each country. More 
 
 How many birdwatching lists are sent in each day, and how many kinds of bird they report, for the United States, India and the United Kingdom.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/bird-observations-daily.csv (37 rows, 2 KB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/bird-observations-daily.csv (39 rows, 2 KB)
 - Keys: date. Covers 2026.
 - Source: eBird, Cornell Lab of Ornithology (https://ebird.org). Licence: eBird API terms: free for non-commercial use with the source named.
 - Variables: `checklists_us` Bird checklists sent in from the United States that day (checklists); `species_us` Bird species reported in the United States that day (species); `checklists_india` Bird checklists sent in from India that day (checklists); `species_india` Bird species reported in India that day (species); `checklists_uk` Bird checklists sent in from the United Kingdom that day (checklists); `species_uk` Bird species reported in the United Kingdom that day (species)
@@ -451,7 +451,7 @@ Daily spot prices for Brent, the international benchmark, and WTI, the US benchm
 
 Daily Henry Hub natural gas spot price, the US benchmark.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/natural-gas-prices.csv (5,737 rows, 97 KB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/natural-gas-prices.csv (7,505 rows, 127 KB)
 - Keys: date. Covers 1997 to 2026.
 - Source: US Energy Information Administration, via DataHub (https://github.com/datasets/natural-gas). Licence: Public domain (US federal data; PDDL packaging).
 - Variables: `henry_hub_usd_per_mmbtu` Henry Hub spot price (US$ per million Btu)
@@ -460,7 +460,7 @@ Daily Henry Hub natural gas spot price, the US benchmark.
 
 The headline monthly numbers for the United States: unemployment, payrolls, inflation, interest rates, retail sales, housing and trade.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-economy-monthly.csv (1,366 rows, 190 KB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-economy-monthly.csv (1,367 rows, 190 KB)
 - Keys: date. Covers 1913 to 2026.
 - Source: US Bureau of Labor Statistics, Bureau of Economic Analysis, Census Bureau, Federal Reserve and FHFA, via FRED (https://fred.stlouisfed.org). Licence: Public domain (US federal data), retrieved from FRED, Federal Reserve Bank of St. Louis.
 - Variables: `unemployment_rate` US unemployment rate (% of labor force); `labor_force_participation` US labor force participation rate (% of people 16 and over); `nonfarm_payrolls` US jobs (nonfarm payrolls) (jobs); `job_openings` US job openings (openings); `average_hourly_earnings` US average hourly earnings, production workers (US$ per hour); `wage_growth` US wage growth (average hourly earnings, change over a year) (% a year); `consumer_price_index` US consumer price index (index, 1982-84 = 100); `inflation` US inflation (consumer prices, change over a year) (% a year); `core_consumer_price_index` US consumer price index without food and energy (index, 1982-84 = 100); `core_inflation` US core inflation (without food and energy) (% a year); `producer_price_index` US producer price index, all commodities (index, 1982 = 100); `pce_price_index` US personal consumption price index (index, 2017 = 100); `pce_inflation` US inflation, personal consumption prices (% a year); `personal_saving_rate` US personal saving rate (% of disposable income); `real_disposable_income` US real disposable personal income (2017 US$ a year); `vehicle_sales` US vehicle sales (vehicles a year, annual rate); `federal_funds_rate` US federal funds rate (% a year); `treasury_10_year_yield` US 10-year Treasury yield, monthly (% a year); `treasury_2_year_yield` US 2-year Treasury yield, monthly (% a year); `industrial_production` US industrial production (index, 2017 = 100); `money_supply_m2` US money supply (M2) (current US$); `retail_sales` US retail and food services sales (current US$ a month); `housing_starts` US housing starts (homes a year, annual rate); `building_permits` US building permits for new homes (homes a year, annual rate); `trade_balance` US trade balance in goods and services (current US$ a month); `house_price_index` US house price index, purchases only (FHFA) (index, January 1991 = 100)
@@ -478,7 +478,7 @@ Quarterly figures for the United States: real GDP and its growth, GDP per person
 
 Daily Treasury yields, the federal funds rate, the yield curve, expected inflation, and the dollar against the euro, rupee, yuan and yen.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-rates-and-currencies-daily.csv (26,448 rows, 1.2 MB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-rates-and-currencies-daily.csv (26,451 rows, 1.2 MB)
 - Keys: date. Covers 1954 to 2026.
 - Source: US Bureau of Labor Statistics, Bureau of Economic Analysis, Census Bureau, Federal Reserve and FHFA, via FRED (https://fred.stlouisfed.org). Licence: Public domain (US federal data), retrieved from FRED, Federal Reserve Bank of St. Louis.
 - Variables: `federal_funds_rate_daily` US federal funds rate, daily (% a year); `treasury_2_year` US 2-year Treasury yield (% a year); `treasury_10_year` US 10-year Treasury yield (% a year); `treasury_30_year` US 30-year Treasury yield (% a year); `yield_curve_10_year_minus_2_year` US yield curve: 10-year minus 2-year Treasury yield (percentage points); `expected_inflation_10_year` US expected inflation over 10 years (breakeven rate) (% a year); `dollars_per_euro` US dollars per euro (US$ per euro); `rupees_per_dollar` Indian rupees per US dollar (rupees per US$); `yuan_per_dollar` Chinese yuan per US dollar (yuan per US$); `yen_per_dollar` Japanese yen per US dollar (yen per US$)
@@ -487,7 +487,7 @@ Daily Treasury yields, the federal funds rate, the yield curve, expected inflati
 
 What the US federal government owes, to the penny, for every business day since 1993.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-national-debt.csv (8,442 rows, 387 KB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-national-debt.csv (8,444 rows, 388 KB)
 - Keys: date. Covers 1993 to 2026.
 - Source: US Treasury, Fiscal Data: Debt to the Penny (https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/). Licence: Public domain (US federal data).
 - Variables: `total_public_debt` US national debt (current US$); `debt_held_by_the_public` US debt held by the public (current US$); `intragovernmental_holdings` US debt held by government accounts (current US$)
@@ -505,7 +505,7 @@ How many home loans US lenders made each year, how much they lent, and how many 
 
 How much electricity the main US power grids deliver each day, from the grid operators' own reports.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-grid-demand-daily.csv (2,890 rows, 210 KB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-grid-demand-daily.csv (2,891 rows, 210 KB)
 - Keys: date. Covers 2019 to 2026.
 - Source: US Energy Information Administration, Hourly Electric Grid Monitor (data from PJM, MISO, ERCOT, CAISO, SPP, NYISO and ISO New England) (https://www.eia.gov/electricity/gridmonitor/). Licence: Public domain (US federal data).
 - Variables: `demand_us48` Electricity demand in the lower 48 states, daily (megawatt-hours in the day); `demand_pjm` Electricity demand in PJM (mid-Atlantic and Midwest), daily (megawatt-hours in the day); `demand_miso` Electricity demand in MISO (Midwest and South), daily (megawatt-hours in the day); `demand_erco` Electricity demand in ERCOT (Texas), daily (megawatt-hours in the day); `demand_ciso` Electricity demand in California ISO, daily (megawatt-hours in the day); `demand_swpp` Electricity demand in Southwest Power Pool, daily (megawatt-hours in the day); `demand_nyis` Electricity demand in New York ISO, daily (megawatt-hours in the day); `demand_isne` Electricity demand in ISO New England, daily (megawatt-hours in the day)
@@ -541,7 +541,7 @@ How much corn, soybeans, wheat, cotton and rice US farms grow each year, and how
 
 How the public network for charging electric cars has grown in the United States.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-ev-charging-stations.csv (199 rows, 6 KB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-ev-charging-stations.csv (200 rows, 6 KB)
 - Keys: date. Covers 2010 to 2026.
 - Source: US Department of Energy and National Renewable Energy Laboratory, Alternative Fuels Data Center (https://afdc.energy.gov/stations). Licence: Public domain (US federal data).
 - Variables: `charging_stations` US public electric vehicle charging stations (stations); `charging_ports` US public electric vehicle charging ports (ports); `fast_charging_ports` US public fast-charging ports (ports)
@@ -613,16 +613,16 @@ How many research projects the US National Institutes of Health pays for in each
 
 How much water eight major US rivers carry, month by month, from stream gauges that have run for decades.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-river-flow-monthly.csv (922 rows, 51 KB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-river-flow-monthly.csv (923 rows, 56 KB)
 - Keys: date. Covers 1950 to 2026.
 - Source: US Geological Survey, National Water Information System (https://waterdata.usgs.gov). Licence: Public domain (US federal data).
-- Variables: `mississippi_at_st_louis` Flow of the Mississippi River at St. Louis, monthly average (cubic feet per second); `missouri_at_hermann` Flow of the Missouri River at Hermann, monthly average (cubic feet per second); `ohio_at_louisville` Flow of the Ohio River at Louisville, monthly average (cubic feet per second); `columbia_at_the_dalles` Flow of the Columbia River at The Dalles, monthly average (cubic feet per second); `colorado_at_lees_ferry` Flow of the Colorado River at Lees Ferry, monthly average (cubic feet per second); `potomac_near_washington` Flow of the Potomac River near Washington, DC, monthly average (cubic feet per second); `hudson_at_green_island` Flow of the Hudson River at Green Island, monthly average (cubic feet per second)
+- Variables: `mississippi_at_st_louis` Flow of the Mississippi River at St. Louis, monthly average (cubic feet per second); `missouri_at_hermann` Flow of the Missouri River at Hermann, monthly average (cubic feet per second); `ohio_at_louisville` Flow of the Ohio River at Louisville, monthly average (cubic feet per second); `columbia_at_the_dalles` Flow of the Columbia River at The Dalles, monthly average (cubic feet per second); `colorado_at_lees_ferry` Flow of the Colorado River at Lees Ferry, monthly average (cubic feet per second); `potomac_near_washington` Flow of the Potomac River near Washington, DC, monthly average (cubic feet per second); `hudson_at_green_island` Flow of the Hudson River at Green Island, monthly average (cubic feet per second); `sacramento_at_freeport` Flow of the Sacramento River at Freeport, monthly average (cubic feet per second)
 
 ### US drug and device safety reports and recalls, monthly
 
 Monthly counts of side-effect reports for drugs, problem reports for medical devices, and recalls of drugs, food and devices.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-fda-reports.csv (274 rows, 9 KB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-fda-reports.csv (275 rows, 9 KB)
 - Keys: date. Covers 2004 to 2026.
 - Source: US Food and Drug Administration, openFDA (https://open.fda.gov). Licence: CC0 (openFDA).
 - Variables: `drug_side_effect_reports` US reports of drug side effects received in the month (reports); `device_problem_reports` US reports of medical device problems received in the month (reports); `drug_recalls` US drug recalls reported in the month (recalls); `food_recalls` US food recalls reported in the month (recalls); `device_recalls` US medical device recalls reported in the month (recalls)
@@ -676,7 +676,7 @@ How many people register to run for president, the Senate and the House in each 
 
 Violent crime, property crime, homicides and vehicle thefts reported by US police agencies each month.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-crime-monthly.csv (139 rows, 5 KB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-crime-monthly.csv (140 rows, 5 KB)
 - Keys: date. Covers 2015 to 2026.
 - Source: US Federal Bureau of Investigation, Crime Data Explorer (https://cde.ucr.cjis.gov). Licence: Public domain (US federal data).
 - Variables: `violent_crimes` US violent crimes reported to police in the month (offences); `property_crimes` US property crimes reported to police in the month (offences); `homicides` US homicides reported to police in the month (offences); `motor_vehicle_thefts` US motor vehicle thefts reported to police in the month (offences)
@@ -721,7 +721,7 @@ One line for each failed bank: date, name, place, assets, deposits and the estim
 
 Crimes reported in Chicago each month since 2001, in total and for the ten most common types.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/chicago-crime-monthly.csv (310 rows, 20 KB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/chicago-crime-monthly.csv (311 rows, 20 KB)
 - Keys: date. Covers 2001 to 2026.
 - Source: City of Chicago Data Portal, Chicago Police Department (https://data.cityofchicago.org/Public-Safety/Crimes-2001-to-Present/ijzp-q8t2). Licence: Chicago Data Portal terms of use (free to use with attribution).
 - Variables: `all_reported_crimes` Chicago: all reported crimes in the month (incidents); `thefts` Chicago: thefts in the month (incidents); `batteries` Chicago: batteries in the month (incidents); `criminal_damage` Chicago: criminal damage in the month (incidents); `assaults` Chicago: assaults in the month (incidents); `vehicle_thefts` Chicago: vehicle thefts in the month (incidents); `burglaries` Chicago: burglaries in the month (incidents); `robberies` Chicago: robberies in the month (incidents); `narcotics_offences` Chicago: narcotics offences in the month (incidents); `homicides` Chicago: homicides in the month (incidents); `weapons_violations` Chicago: weapons violations in the month (incidents)
@@ -730,7 +730,7 @@ Crimes reported in Chicago each month since 2001, in total and for the ten most 
 
 Motor vehicle collisions reported by the NYPD each month since mid-2012, with the people injured and killed.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/nyc-traffic-crashes-monthly.csv (172 rows, 5 KB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/nyc-traffic-crashes-monthly.csv (173 rows, 5 KB)
 - Keys: date. Covers 2012 to 2026.
 - Source: NYC Open Data, New York Police Department (https://data.cityofnewyork.us/Public-Safety/Motor-Vehicle-Collisions-Crashes/h9gi-nx95). Licence: NYC Open Data terms of use (free to use).
 - Variables: `crashes` New York City: motor vehicle crashes in the month (crashes); `people_injured` New York City: people injured in crashes in the month (people); `people_killed` New York City: people killed in crashes in the month (people); `pedestrians_killed` New York City: pedestrians killed in crashes in the month (people); `cyclists_killed` New York City: cyclists killed in crashes in the month (people)
