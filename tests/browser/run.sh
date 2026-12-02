@@ -9,6 +9,6 @@ for i in $(seq 1 60); do curl -s -o /dev/null http://localhost:8767/api/data-ai 
 status=0
 if [ "${1:-ai}" = "chat" ]; then python3 tests/browser/test_chat.py || status=1; exit $status; fi
 if [ "${1:-ai}" = "file" ]; then python3 tests/browser/test_filechat.py || status=1; exit $status; fi
-if [ "${1:-ai}" != "data" ]; then python3 tests/browser/test_ai.py || status=1; python3 tests/browser/test_chat.py || status=1; python3 tests/browser/test_filechat.py || status=1; fi
+if [ "${1:-ai}" != "data" ]; then python3 tests/browser/test_ai.py || status=1; python3 tests/browser/test_chat.py || status=1; python3 tests/browser/test_filechat.py || status=1; python3 tests/browser/test_handy.py || status=1; fi
 if [ "${1:-data}" != "ai" ]; then python3 tests/browser/test_data.py || status=1; fi
 exit $status

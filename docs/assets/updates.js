@@ -14,7 +14,7 @@
   const body = $("#u-sets tbody");
   D.forEach(d => {
     const hits = runs.filter(r => r.changed.some(c => c.id === d.id)).length, seen = runs.filter(r => r.changed.some(c => c.id === d.id) || r.unchanged.includes(d.id)).length;
-    const tr = el("tr"), name = el("td"), a = el("a", "", d.title); a.href = `#${d.id}`; a.onclick = () => { setTimeout(draw, 0); }; name.append(a);
+    const tr = el("tr"), name = el("td"), a = el("a", "", d.title); a.href = `#${d.id}`; a.onclick = () => { limit = 6; setTimeout(() => { draw(); $("#u-log").scrollIntoView({ block: "start" }); }, 0); }; name.append(a);
     const hi = String(d.time.max);
     tr.append(name, el("td", "", hi.includes("T") ? local(hi) : hi), el("td", "", d.built), el("td", "", d.cadence || ""), el("td", "", seen ? `${hits} of the last ${seen} checks` : "Not checked yet"));
     body.append(tr);
@@ -22,12 +22,15 @@
 
   /* the log */
   const box = $("#u-log"), title = id => (D.find(d => d.id === id) || { title: id }).title;
+  let limit = 6;
   function draw() {
     const only = decodeURIComponent(location.hash.slice(1)), known = D.some(d => d.id === only); box.replaceChildren();
     $("#u-filter").hidden = !known; if (known) $("#u-filter-text").textContent = `Showing only ${title(only)}.`;
     let shown = 0;
+    let hidden = 0;
     runs.forEach(r => {
       const list = r.changed.filter(c => !known || c.id === only); if (known && !list.length) return; shown++;
+      if (shown > limit) { hidden++; return; }
       const card = el("article", "runcard"), h = el("h3", "", local(r.at)); h.append(el("small", "", timeAgo(Date.parse(r.at)))); card.append(h);
       if (!list.length) card.append(el("p", "same", "Every source was checked. Nothing had changed."));
       list.forEach(c => {
@@ -43,9 +46,13 @@
       if (r.failed && r.failed.length) card.append(el("p", "same", `${plural(r.failed.length, "source")} could not be reached in this check; the last good copy was kept.`));
       box.append(card);
     });
+    $("#u-more-p").hidden = !hidden; $("#u-more").textContent = `Show ${Math.min(hidden, 10)} older check${Math.min(hidden, 10) === 1 ? "" : "s"} (${hidden} more on record)`;
     if (!shown) box.append(el("p", "note", known ? `${title(only)} has not changed in the ${plural(runs.length, "check")} on record.` : "No checks are on record yet."));
   }
-  $("#u-clear").onclick = () => { history.replaceState(null, "", "updates.html"); draw(); };
+  $("#u-clear").onclick = () => { history.replaceState(null, "", "updates.html"); limit = 6; draw(); };
+  $("#u-more").onclick = () => { limit += 10; draw(); };
+  const uq = $("#u-q"), rowsT = $$("#u-sets tbody tr");
+  uq.addEventListener("input", () => { const w = uq.value.trim().toLowerCase(); let n = 0; rowsT.forEach(tr => { const ok = !w || tr.textContent.toLowerCase().includes(w); tr.hidden = !ok; if (ok) n++; }); $("#u-qn").textContent = w ? `${n} of ${rowsT.length}` : ""; });
   addEventListener("hashchange", draw); draw();
   $("#u-count").textContent = `${plural(runs.length, "check")} on record. The log keeps the most recent 120.`;
 })().catch(e => { console.error(e); $("#u-log").append(el("p", "note", "The update log could not be loaded. Reload to try again.")); });

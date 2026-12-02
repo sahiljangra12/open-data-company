@@ -47,7 +47,7 @@ Five things a visitor can do:
 ## It is an app
 
 The site is laid out as an app and can be installed as one. On a wide screen every page is in a side bar; on a phone there is a slim
-bar on top and four tabs plus More along the foot. The frame is written once, in `header()` in `scripts/build_site.py`, and stamped
+bar on top and four tabs plus More along the foot. The side bar groups the pages by what you came to do (Data, Analyse, Read) and has a **Search** box at the top: press `/` or Ctrl/Cmd + K on any page to search every dataset, variable and page at once, or to send the words straight to Data AI (the code is at the end of `docs/assets/core.js`). The Datasets page is a grid of cards with a search that also finds variables, topic chips, a World or United States switch and sorting, all kept in the page address; the Updates page opens on the latest six checks with older ones on request, and its table of datasets scrolls in place and can be filtered. The frame is written once, in `header()` in `scripts/build_site.py`, and stamped
 into every page. `docs/manifest.webmanifest` and the icons in `docs/img/` make it installable, and `docs/sw.js` lets the installed
 app open offline with the last figures it saw: it always asks the network first, so nothing is stale while you are online, and it
 never keeps whole datasets or AI answers. The helper runs only on the public site, never on a developer's machine or in the tests.
@@ -121,7 +121,7 @@ that change nothing in `ai/`, so the daily data refresh costs no deploys).
 | Check | What it covers |
 |---|---|
 | `tests/check_ai_service.mjs` | The real function and the real Anthropic SDK against a stand-in model server: request shape, input checks, streamed replies, budget guard. Spends nothing. |
-| `tests/browser/run.sh` | The pages in headless Chromium against the real function and a scripted stand-in model: the chat window, streaming, Stop, follow-up questions, tables, charts, voice, limits, failures (`test_ai.py`), "Ask your file" with a CSV, a PDF, a Word file and a text file (`test_filechat.py`), and the wider data on the other pages (`test_data.py`). Spends nothing. Runs on GitHub from `.github/workflows/tests.yml` whenever the scripts, the function or the tests change. |
+| `tests/browser/run.sh` | The pages in headless Chromium against the real function and a scripted stand-in model: the chat window, streaming, Stop, follow-up questions, tables, charts, voice, limits, failures (`test_ai.py`), "Ask your file" with a CSV, a PDF, a Word file and a text file (`test_filechat.py`), search everywhere and the Datasets and Updates pages on a computer and a phone (`test_handy.py`), and the wider data on the other pages (`test_data.py`). Spends nothing. Runs on GitHub from `.github/workflows/tests.yml` whenever the scripts, the function or the tests change. |
 | `tests/check_ai_live.py` | The real page in a headless browser against the live service: health, cross-site rules, and a set of questions answered end to end. Spends a fraction of a cent. |
 
 **Site search for the other sites.** The same function also serves the "Ask" box on Sahil's other websites

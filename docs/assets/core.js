@@ -168,3 +168,57 @@ function picker(root, o) {
   drawChips();
   return { redraw: () => { drawChips(); if (!menu.hidden) drawMenu(); } };
 }
+
+/* ---------- search everything: one box for pages, datasets, variables and questions ----------
+   Opened from the Search button in the side bar (the top bar on a phone), or with "/" or Ctrl/Cmd + K from any page.
+   It reads data/datasets.json once, when first opened, and searches it in the browser. */
+(function () {
+  const btn = $("#find"); if (!btn) return;
+  const PAGES = [["Data AI", "Ask anything about the data, by typing or voice", "ask.html", "ask ai chat question"], ["Datasets", "Every dataset, with search, topics and downloads", "datasets.html", "list catalog download"],
+    ["Explorer", "Pick variables, places and years; download the table", "explore.html", "filter shape merge download"], ["Researcher mode", "Test a hypothesis with the right method", "research.html", "test hypothesis regression"],
+    ["Your data", "Open your own table or PDF and chat with it", "mydata.html", "upload file pdf csv excel analyse chat"], ["Updates", "When each dataset last changed, and what changed", "updates.html", "fresh changed log"],
+    ["Daily brief", "What the data agent noticed today", "brief.html", "news brief today"], ["Guide", "How to use each part of the site", "guide.html", "help how"], ["Sources", "Every open source tracked", "catalog.html", "catalog sources"]];
+  let M = null, dlg = null, input, list, items = [], act = 0;
+  const norm = s => String(s).toLowerCase();
+  async function data() { if (M) return M; try { M = (await getJSON("data/datasets.json")).datasets || []; } catch (e) { M = []; } return M; }
+  function build() {
+    dlg = el("div", "palette"); dlg.hidden = true; dlg.setAttribute("role", "dialog"); dlg.setAttribute("aria-modal", "true"); dlg.setAttribute("aria-label", "Search the site");
+    const box = el("div", "pal-in"), bar = el("div", "pal-bar"); input = el("input"); input.type = "search"; input.placeholder = "Search datasets, variables and pages, or ask a question"; input.setAttribute("aria-label", "Search"); input.autocomplete = "off";
+    input.setAttribute("role", "combobox"); input.setAttribute("aria-controls", "pal-list"); input.setAttribute("aria-expanded", "true");
+    const close = el("button", "pal-x", "Esc"); close.type = "button"; close.onclick = hide; bar.append(input, close);
+    list = el("ul", "pal-list"); list.id = "pal-list"; list.setAttribute("role", "listbox");
+    box.append(bar, list, el("p", "pal-foot", "↑ ↓ to move, Enter to open, Esc to close")); dlg.append(box); document.body.append(dlg);
+    dlg.addEventListener("mousedown", e => { if (e.target === dlg) hide(); });
+    input.addEventListener("input", draw);
+    input.addEventListener("keydown", e => {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); act = (act + (e.key === "ArrowDown" ? 1 : -1) + items.length) % Math.max(1, items.length); mark(); }
+      else if (e.key === "Enter") { e.preventDefault(); const it = items[act]; if (it) location.href = it.href; }
+      else if (e.key === "Escape") hide();
+    });
+  }
+  function score(words, text) { let s = 0; for (const w of words) { const i = text.indexOf(w); if (i < 0) return 0; s += i === 0 || text[i - 1] === " " ? 3 : 1; } return s; }
+  function draw() {
+    const raw = input.value.trim(), words = norm(raw).split(/\s+/).filter(Boolean), out = [];
+    if (raw) out.push({ kind: "Ask", title: `Ask Data AI: “${raw}”`, sub: "Get the answer with its year and source", href: "ask.html?q=" + encodeURIComponent(raw), c: 1 });
+    const pages = PAGES.map(([t, s, h, k]) => ({ kind: "Page", title: t, sub: s, href: h, sc: words.length ? score(words, norm(t + " " + s + " " + k)) : 1 })).filter(x => x.sc);
+    const ds = (M || []).map(d => ({ kind: d.region === "US" ? "Dataset, US" : "Dataset", title: d.title, sub: `${d.domain}, ${d.columns.length} variables, ${String(d.time.min).slice(0, 4)}–${String(d.time.max).slice(0, 4)}`, href: `explore.html#d=${encodeURIComponent(d.id)}`, sc: words.length ? score(words, norm(d.title + " " + d.description + " " + d.domain + " " + d.source)) * 2 : 0 })).filter(x => x.sc).sort((a, b) => b.sc - a.sc);
+    const vars = []; if (words.length) for (const d of M || []) for (const c of d.columns) { const sc = score(words, norm(c.title + " " + c.name + " " + (c.unit || ""))); if (sc) vars.push({ kind: "Variable", title: c.title, sub: d.title + (c.unit ? `, ${c.unit}` : ""), href: `explore.html#d=${encodeURIComponent(d.id)}&v=${encodeURIComponent(c.name)}`, sc: sc + (norm(c.title).startsWith(words[0]) ? 2 : 0) }); }
+    vars.sort((a, b) => b.sc - a.sc);
+    if (!words.length) out.push(...pages.slice(0, 6));
+    else { out.push(...ds.slice(0, 5), ...vars.slice(0, 6), ...pages.slice(0, 3)); if (ds.length > 5 || vars.length > 6) out.push({ kind: "More", title: `See every match on the Datasets page`, sub: `${ds.length} datasets, ${vars.length} variables`, href: "datasets.html?q=" + encodeURIComponent(raw) }); }
+    items = out; act = raw && out.length > 1 && out[1].kind.startsWith("Dataset") ? 1 : 0;
+    list.replaceChildren(...out.map((it, i) => { const li = el("li"), a = el("a"); a.href = it.href; a.id = "pal-" + i; a.setAttribute("role", "option"); a.dataset.k = it.kind.split(",")[0].toLowerCase();
+      a.append(el("span", "pal-k", it.kind), el("b", "", it.title), el("small", "", it.sub)); li.append(a); a.onmousemove = () => { if (act !== i) { act = i; mark(); } }; return li; }));
+    if (words.length && out.length === 1) list.append(el("li", "pal-none", "No dataset or variable matches. Ask Data AI above, or try another word."));
+    mark();
+  }
+  function mark() { $$("a", list).forEach((a, i) => a.classList.toggle("act", i === act)); const a = $("#pal-" + act); if (a) { input.setAttribute("aria-activedescendant", a.id); a.scrollIntoView({ block: "nearest" }); } }
+  async function show() { if (!dlg) build(); dlg.hidden = false; document.documentElement.classList.add("pal-open"); input.value = ""; draw(); input.focus(); await data(); if (!dlg.hidden) draw(); }
+  function hide() { if (!dlg) return; dlg.hidden = true; document.documentElement.classList.remove("pal-open"); btn.focus({ preventScroll: true }); }
+  btn.onclick = show;
+  document.addEventListener("keydown", e => {
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
+    if ((e.key === "k" || e.key === "K") && (e.ctrlKey || e.metaKey)) { e.preventDefault(); dlg && !dlg.hidden ? hide() : show(); }
+    else if (e.key === "/" && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); show(); }
+  });
+})();

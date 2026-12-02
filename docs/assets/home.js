@@ -327,13 +327,14 @@ function rows(D, sparks) {
       a.href = href; h.append(a);
       const where = el("div", "where up", `${d.region === "US" ? "United States" : "World"}, ${d.domain}`);
       where.style.setProperty("--dc", DOMAIN[d.domain] || "var(--ink3)");
+      row.style.setProperty("--dc", DOMAIN[d.domain] || "var(--accent)");
       main.append(where, h, el("p", "", d.description));
       const dl = el("dl", "facts");
       [["Variables", d.columns.length], ["Rows", d.rows.toLocaleString("en-US")], ["Coverage", d.coverage || `${String(d.time.min).slice(0, 4)} to ${String(d.time.max).slice(0, 4)}`]]
         .forEach(([k, v]) => { const x = el("div"); x.append(el("dt", "", k), el("dd", "", v)); dl.append(x); });
-      const go = el("div", "go"), c = el("a", "btn solid", "Customize"), f = el("a", "btn get", "Download CSV");
+      const go = el("div", "go"), c = el("a", "btn solid", "Explore"), f = el("a", "btn get", "CSV");
       c.href = href; f.href = d.file; f.setAttribute("download", ""); f.append(el("small", "", d.bytes < 1e6 ? `${Math.max(1, Math.round(d.bytes / 1e3))} KB` : `${(d.bytes / 1e6).toFixed(1)} MB`));
-      c.setAttribute("aria-label", `Customize ${d.title}`); f.setAttribute("aria-label", `Download all of ${d.title} as CSV`);
+      c.setAttribute("aria-label", `Explore and customize ${d.title}`); f.setAttribute("aria-label", `Download all of ${d.title} as CSV`);
       go.append(c, f);
       row.append(main, dl, sparks[d.id] ? spark(sparks[d.id]) : el("div", "spark"), go);
       return row;

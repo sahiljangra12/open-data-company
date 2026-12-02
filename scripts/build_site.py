@@ -31,6 +31,7 @@ ICON = {  # line drawings on a 24 by 24 grid, one path each
     "guide": "M5 5.5A1.5 1.5 0 0 1 6.5 4H19v13.5H6.5A1.5 1.5 0 0 0 5 19zM5 19a1.5 1.5 0 0 0 1.5 1.5H19M9 8h6M9 11.5h4",
     "more": "M5.5 12h.01M12 12h.01M18.5 12h.01",
     "install": "M12 4v10M8 10.5l4 4 4-4M5 19h14",
+    "find": "M10.5 4.5a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM15 15l5 5",
 }
 THEME = '<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>'
 e = html.escape
@@ -40,15 +41,21 @@ def icon(name):
     return f'<svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="{ICON[name]}"/></svg>'
 
 
+GROUPS = {"index.html": "", "datasets.html": "Data", "research.html": "Analyse", "brief.html": "Read"}   # a heading in the side bar before these pages
+
+
 def header(page):
-    """The app's frame: a side bar on a wide screen; on a phone, a slim bar on top and tabs along the foot."""
+    """The app's frame: a side bar on a wide screen, grouped by what you came to do, with search at the top; on a phone, a slim
+    bar on top with search, and tabs along the foot."""
     def link(h, t, k, more=False):
         cls = " ".join(c for c in ("more" if more else "", "on" if k == page else "") if c)
         return f'<a href="{h}"' + (f' class="{cls}"' if cls else "") + (' aria-current="page"' if k == page else "") + f'>{icon(k)}<span>{t}</span></a>'
-    links = "".join(link(h, t, k, i >= TABS) for i, (h, t, k) in enumerate(NAV))
+    links = "".join((f'<span class="navgroup">{GROUPS[h]}</span>' if GROUPS.get(h) else "") + link(h, t, k, i >= TABS) for i, (h, t, k) in enumerate(NAV))
     sheet = "".join(link(h, t, k) for h, t, k in NAV[TABS:])
+    find = ('<button class="find" id="find" type="button" aria-label="Search datasets, variables and pages" aria-keyshortcuts="Control+K Meta+K /">' + icon("find")
+            + '<span>Search</span><kbd>/</kbd></button>')
     return ('<header class="top"><div class="wrap"><a class="brand" href="index.html">' + icon("mark") + '<span>Open Data<span class="wide"> Company</span></span></a>'
-            f'<nav id="nav" aria-label="Main">{links}<button class="menu-btn" id="menu" type="button" aria-expanded="false" aria-controls="more">{icon("more")}<span>More</span></button></nav>'
+            + find + f'<nav id="nav" aria-label="Main">{links}<button class="menu-btn" id="menu" type="button" aria-expanded="false" aria-controls="more">{icon("more")}<span>More</span></button></nav>'
             f'<div class="sheet" id="more" hidden><div class="sheet-in" role="group" aria-label="More pages">{sheet}</div></div>'
             '<div class="apptools"><button class="install" id="install" type="button" hidden>' + icon("install") + '<span>Install app</span></button>'
             '<button class="theme" id="theme" type="button">Dark</button></div></div></header>')
@@ -116,32 +123,36 @@ def span(d):
     return d.get("coverage") or (lo if lo == hi else f"{lo} to {hi}")
 
 
+DOMAIN_COLOUR = {"Economy and development": 1, "Energy": 4, "Climate and environment": 3, "Natural hazards": 8, "Health": 6,
+                 "People and society": 5, "Government and finance": 2, "Science and technology": 7}   # the same colour per topic as on the home page
+
+
 def datasets_page(man):
     D = man["datasets"]
     nv, nr = sum(len(d["columns"]) for d in D), sum(d["rows"] for d in D)
-    toc = "".join(f'<a href="#{d["id"]}">{e(d["title"])}</a>' for d in D)
+    domains = sorted({d["domain"] for d in D}, key=lambda x: -sum(1 for d in D if d["domain"] == x))
+    chips = "".join(f'<button type="button" data-t="{e(t)}" aria-pressed="false" style="--dc:var(--s{DOMAIN_COLOUR.get(t, 1)})"><i></i>{e(t)} <small>{sum(1 for d in D if d["domain"] == t)}</small></button>' for t in domains)
     parts = []
     for d in D:
-        where = ("United States" if d["region"] == "US" else "World") + ", " + d["domain"]
+        where = "United States" if d["region"] == "US" else "World"
         url = SITE + d["file"]
-        facts = [("Rows", f'{d["rows"]:,}'), ("Variables", str(len(d["columns"]))), ("Covers", span(d))]
-        if d.get("places"):
-            facts.append(("Countries and regions" if d["entity"]["col"] == "code" else d["entity"]["label"] + "s", str(len(d["places"]))))
-        facts += [("Last changed", d["built"]), ("File size", size(d["bytes"]))]
+        years = span(d) if d.get("coverage") else (str(d["time"]["min"])[:4] + "–" + str(d["time"]["max"])[:4] if str(d["time"]["min"])[:4] != str(d["time"]["max"])[:4] else str(d["time"]["min"])[:4])
         rows = "".join(
-            f'<tr data-q="{e((c["title"] + " " + c["name"] + " " + c.get("unit", "") + " " + c.get("description", "")).lower())}">'
+            f'<tr data-q="{e((c["title"] + " " + c["name"] + " " + c.get("unit", "") + " " + c.get("description", "")).lower())}" data-v="{e(c["name"])}">'
             f'<td><a href="explore.html#d={d["id"]}&amp;v={e(c["name"])}">{e(c["title"])}</a><small>{e(c.get("description", ""))}</small></td>'
             f'<td>{e(c.get("unit", ""))}</td><td><code>{e(c["name"])}</code></td><td class="num">{c["filled"]:,}</td></tr>' for c in d["columns"])
         key_cols = ", ".join(f"<code>{e(k)}</code>" for k in d["keys"])
-        parts.append(f'''<article class="dsx" id="{d["id"]}">
-<div class="where up">{e(where)}</div><h2>{e(d["title"])}</h2><p class="lead">{e(d["description"])}</p>
-<dl class="facts6">{"".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in facts)}</dl>
-<p class="meta"><span>Source: <a href="{e(d["source_url"])}">{e(d["source"])}</a></span><span>Licence: {e(d["licence"])}</span><span>How often it changes: {e(d.get("cadence", ""))}</span></p>
-<div class="acts"><a class="btn solid" href="explore.html#d={d["id"]}">Customize</a><a class="btn get" href="{d["file"]}" download>Download CSV <small>{size(d["bytes"])}</small></a><a class="link" href="updates.html#{d["id"]}">What changed lately</a></div>
-<details class="vars"><summary>All {len(d["columns"])} variables</summary>
-<div class="tablewrap"><table><thead><tr><th>Variable</th><th>Unit</th><th>Column name</th><th class="num">Rows with a value</th></tr></thead><tbody>{rows}</tbody></table></div></details>
-<details class="code"><summary>Use it in code</summary>
-<p>One row per {" and ".join(e(k) for k in d["keys"])}. Key columns: {key_cols}. The file is plain CSV with a header row, and the address stays the same after every refresh.</p>
+        places = (f'<li><b>{len(d["places"])}</b> {"places" if d["entity"]["col"] == "code" else e(d["entity"]["label"].lower()) + "s"}</li>' if d.get("places") else "")
+        parts.append(f'''<article class="dsx" id="{d["id"]}" data-t="{e(d["domain"])}" data-r="{d["region"]}" data-built="{d["built"]}" data-n="{len(d["columns"])}" data-rows="{d["rows"]}" data-q="{e((d["title"] + " " + d["description"] + " " + d["source"] + " " + d["domain"]).lower())}" style="--dc:var(--s{DOMAIN_COLOUR.get(d["domain"], 1)})">
+<div class="where"><span class="dtag">{e(d["domain"])}</span><span>{where}</span></div>
+<h2><a href="explore.html#d={d["id"]}">{e(d["title"])}</a></h2><p class="lead">{e(d["description"])}</p>
+<ul class="dfacts"><li><b>{e(years)}</b> covered</li><li><b>{len(d["columns"])}</b> variables</li><li><b>{d["rows"]:,}</b> rows</li>{places}</ul>
+<p class="hits" hidden></p>
+<div class="acts"><a class="btn solid" href="explore.html#d={d["id"]}">Explore</a><a class="btn get" href="{d["file"]}" download>CSV <small>{size(d["bytes"])}</small></a><a class="btn" href="ask.html?q={e(d["title"].split(":")[0].split(",")[0])}">Ask</a></div>
+<details class="more"><summary>Variables, source and code</summary>
+<p class="meta"><span>Source: <a href="{e(d["source_url"])}">{e(d["source"])}</a></span><span>Licence: {e(d["licence"])}</span><span>Changes: {e(d.get("cadence", ""))}</span><span>Last changed {d["built"]}</span><span><a href="updates.html#{d["id"]}">What changed lately</a></span></p>
+<div class="tablewrap vars"><table><thead><tr><th>Variable</th><th>Unit</th><th>Column name</th><th class="num">Rows with a value</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p class="hint">One row per {" and ".join(e(k) for k in d["keys"])}. Key columns: {key_cols}. Plain CSV with a header row; the address stays the same after every refresh.</p>
 <pre><code># Python
 import pandas as pd
 df = pd.read_csv("{url}")
@@ -167,11 +178,18 @@ df &lt;- read.csv("{url}")</code></pre></details>
     ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/") + "</script>"
     body = f'''<div class="wrap">
 <div class="xhead"><h1>Datasets</h1>
-<p>Everything included here: {len(D)} datasets, {nv} variables and {nr:,} rows. Each one is a single tidy table you can take whole, or shape first in the explorer. Checked every day; last check {man.get("checked", "")[:10]}.</p></div>
-<div class="filters"><input type="search" id="vq" placeholder="Filter the variables, for example solar, mortality or price" aria-label="Filter the variables"></div>
-<p class="count" id="vcount"></p>
-<nav class="toc" aria-label="Datasets on this page">{toc}</nav>
+<p>{len(D)} datasets, {nv:,} variables and {nr:,} rows, checked every day (last check {man.get("checked", "")[:10]}). Find one, then explore it, download it or ask about it.</p></div>
+<div class="dtools" role="search">
+<input type="search" id="vq" placeholder="Search {len(D)} datasets and {nv:,} variables: solar, mortality, rent ..." aria-label="Search datasets and variables" autocomplete="off">
+<div class="seg" id="dregion" role="group" aria-label="Where"><button type="button" data-r="" aria-pressed="true">All</button><button type="button" data-r="World" aria-pressed="false">World</button><button type="button" data-r="US" aria-pressed="false">United States</button></div>
+<label class="dsort">Sort <select id="dsort"><option value="">Topic</option><option value="az">A to Z</option><option value="new">Recently changed</option><option value="vars">Most variables</option><option value="rows">Most rows</option></select></label>
+</div>
+<div class="dtopics" id="dtopics" role="group" aria-label="Topics">{chips}</div>
+<p class="count" id="vcount" aria-live="polite">Showing all {len(D)} datasets.</p>
+<div class="dgrid" id="dgrid">
 {"".join(parts)}
+</div>
+<p class="empty" id="dnone" hidden>Nothing matches. Try one shorter word, clear the topic, or <a id="dask" href="ask.html">ask Data AI</a>.</p>
 <p class="note">Looking for something that is not here yet? <a href="catalog.html">See the open sources we are working through</a>, or <a href="mydata.html">open your own file</a> and analyse it with the same tools.</p>
 </div>'''
     return page("datasets.html", "Datasets: every dataset and variable | Open Data Company",
