@@ -1,13 +1,13 @@
 {
  "briefs": [
   {
-   "at": "2026-12-02T05:04:29Z",
+   "at": "2026-12-02T05:38:46Z",
    "model": "qwen3:4b-instruct",
    "tools": [
     "find_variables",
     "earthquakes_live"
    ],
-   "markdown": "**A 5.2-magnitude earthquake struck 33 km WSW of Nanwalek, Alaska, on 2026-12-02.**\n\n### What changed\n- 9,987,407 scholarly records were registered with Crossref in 2025, up from 9,987,222. Unit: records; date: 2025-01-01; source: research-papers-by-year.\n- 638 bird species were reported in the United States on 2026-11-29, up from 637. Unit: species; date: 2026-11-29; source: bird-observations-daily.\n- 2722 bird species were reported in India on 2026-11-29, up from 2696. Unit: species; date: 2026-11-29; source: bird-observations-daily.\n\n### Worth a look\n- **earthquakes-past-30-days**: Tracks real-time seismic events with magnitude and location. Ideal for understanding active tectonic zones.\n- **bird-observations-daily**: Shows daily bird sightings globally, useful for tracking biodiversity trends.\n\n[Dataset file: https://sahiljangra12.github.io/open-data-company/earthquakes-past-30-days.csv](https://sahiljangra12.github.io/open-data-company/earthquakes-past-30-days.csv)"
+   "markdown": "**Alaska earthquake of 5.2 magnitude recorded on 2026-12-02**\n\n### What changed\n- 5.2 magnitude earthquake recorded at 33 km WSW of Nanwalek, Alaska, on 2026-12-02 at 02:57 UTC. Unit: magnitude. Source: US Geological Survey, Earthquake Hazards Program.\n- 9,987,452 scholarly records registered with Crossref in 2025. Unit: records. Date: 2025-01-01. Source: research-papers-by-year.\n- 630 bird species reported in the United States on 2026-11-28. Unit: species. Date: 2026-11-28. Source: bird-observations-daily.\n\n### Worth a look\n- **bird-observations-daily**: Track daily bird sightings globally. See how species reports grow over time in real time.\n- **research-papers-by-year**: Explore trends in scholarly publications worldwide, from 1950 to 2025.  \n\n[Dataset file: https://sahiljangra12.github.io/open-data-company/datasets/bird-observations-daily.csv](https://sahiljangra12.github.io/open-data-company/datasets/bird-observations-daily.csv)"
   },
   {
    "at": "2026-11-30T18:18:12Z",
