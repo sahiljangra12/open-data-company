@@ -1,6 +1,15 @@
 {
  "briefs": [
   {
+   "at": "2026-12-04T06:45:32Z",
+   "model": "qwen3:4b-instruct",
+   "tools": [
+    "find_variables",
+    "earthquakes_live"
+   ],
+   "markdown": "**The strongest earthquake of the past day reached a magnitude of 5.7, near Adak, Alaska**\n\n### What changed\n- Earthquakes with magnitude 4.5 or higher occurred 12 times in the past day, including a 5.7 magnitude quake near Adak, Alaska on 2026-12-03 at 10:59 UTC. Source: US Geological Survey.\n- Research papers published worldwide increased to 14,631,130 in 2025, up from 14,628,520 in 2024. Unit: works; date: 2025-01-01; source: OpenAlex.\n- Animal biodiversity records globally rose to 282,552,900 in 2025, from 282,551,400 in 2024. Unit: records; date: 2025-01-01; source: GBIF.\n\n### Worth a look\n- Explore *biodiversity-records-by-year* for global animal and plant records over time.  \n- Explore *research-papers-by-year* to see trends in scientific publications annually.  \n\n[Dataset file](https://sahiljangra12.github.io/open-data-company/datasets/earthquakes-past-30-days.json)"
+  },
+  {
    "at": "2026-12-03T05:54:37Z",
    "model": null,
    "tools": [],

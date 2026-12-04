@@ -5,8 +5,26 @@
 <div class="wrap">
 <div class="xhead"><h1>Daily brief</h1>
 <p>Each day, after the data is refreshed, the Data Agent reads what changed, checks the newest figures in the datasets and writes this short note. It runs on GitHub, with tools written for this site.</p></div>
-<section><div class="card brief"><p class="hint">3 December 2026, 05:54 UTC</p>
-<p><strong>12 datasets changed in the latest check</strong></p>
+<section><div class="card brief"><p class="hint">4 December 2026, 06:45 UTC</p>
+<p><strong>The strongest earthquake of the past day reached a magnitude of 5.7, near Adak, Alaska</strong></p>
+<h3>What changed</h3>
+<ul>
+<li>Earthquakes with magnitude 4.5 or higher occurred 12 times in the past day, including a 5.7 magnitude quake near Adak, Alaska on 2026-12-03 at 10:59 UTC. Source: US Geological Survey.</li>
+<li>Research papers published worldwide increased to 14,631,130 in 2025, up from 14,628,520 in 2024. Unit: works; date: 2025-01-01; source: OpenAlex.</li>
+<li>Animal biodiversity records globally rose to 282,552,900 in 2025, from 282,551,400 in 2024. Unit: records; date: 2025-01-01; source: GBIF.</li>
+</ul>
+<h3>Worth a look</h3>
+<ul>
+<li>Explore <em>biodiversity-records-by-year</em> for global animal and plant records over time.</li>
+<li>Explore <em>research-papers-by-year</em> to see trends in scientific publications annually.</li>
+</ul>
+<p><a href="https://sahiljangra12.github.io/open-data-company/datasets/earthquakes-past-30-days.json">Dataset file</a></p>
+</div>
+<p class="hint">Written by qwen3:4b-instruct, an open model that runs on GitHub's own machines during the run (no outside AI service). Tools it called: <code>find_variables</code>, <code>earthquakes_live</code>. Before publishing, each figure in the note is matched against what the tools returned; a note that fails is replaced by a plain summary of the change log. A small model can still word things loosely, so check a figure in the <a href="datasets.html">datasets</a> or the <a href="updates.html">change log</a> before you cite it.</p></section>
+<section><h2>Ask the agent yourself</h2>
+<p>The same agent answers questions posted as GitHub issues, usually within about ten minutes, with the figures, their years and their sources. For instant answers in the browser, use <a href="ask.html">Data AI</a>.</p>
+<p><a class="btn solid" href="https://github.com/sahiljangra12/open-data-company/issues/new?template=ask-data-agent.yml">Ask on GitHub</a> <a class="btn" href="https://github.com/sahiljangra12/open-data-company/tree/main/agent">How the agent is built</a></p></section>
+<section><h2>Earlier briefs</h2><div class="faq" style="margin-top:18px"><details><summary>2026-12-03</summary><p><strong>12 datasets changed in the latest check</strong></p>
 <h3>What changed</h3>
 <ul>
 <li><strong>Earthquakes, past 30 days</strong>: 166 rows added, 85 values revised. For example, 0 km SSE of Honmachi, Japan, 2026-12-03 04:01 UTC: Magnitude 4.4.</li>
@@ -16,13 +34,7 @@
 <li><strong>Research papers by country and year</strong>: 1 rows added, 406 values revised. For example, Seychelles, 2023: Research works with an author in the country 59.</li>
 <li><strong>Biodiversity records by year observed (GBIF)</strong>: 458 values revised. For example, 2025-01-01: Records of living things, by year observed (GBIF) 307,504,700.</li>
 </ul>
-<p><em>Written from the change log alone; the model's draft did not pass the figure check.</em></p>
-</div>
-<p class="hint">Written by the change log alone (no model was reachable). Tools it called: none. Before publishing, each figure in the note is matched against what the tools returned; a note that fails is replaced by a plain summary of the change log. A small model can still word things loosely, so check a figure in the <a href="datasets.html">datasets</a> or the <a href="updates.html">change log</a> before you cite it.</p></section>
-<section><h2>Ask the agent yourself</h2>
-<p>The same agent answers questions posted as GitHub issues, usually within about ten minutes, with the figures, their years and their sources. For instant answers in the browser, use <a href="ask.html">Data AI</a>.</p>
-<p><a class="btn solid" href="https://github.com/sahiljangra12/open-data-company/issues/new?template=ask-data-agent.yml">Ask on GitHub</a> <a class="btn" href="https://github.com/sahiljangra12/open-data-company/tree/main/agent">How the agent is built</a></p></section>
-<section><h2>Earlier briefs</h2><div class="faq" style="margin-top:18px"><details><summary>2026-12-02</summary><p><strong>Alaska earthquake of 5.2 magnitude recorded on 2026-12-02</strong></p>
+<p><em>Written from the change log alone; the model's draft did not pass the figure check.</em></p></details><details><summary>2026-12-02</summary><p><strong>Alaska earthquake of 5.2 magnitude recorded on 2026-12-02</strong></p>
 <h3>What changed</h3>
 <ul>
 <li>5.2 magnitude earthquake recorded at 33 km WSW of Nanwalek, Alaska, on 2026-12-02 at 02:57 UTC. Unit: magnitude. Source: US Geological Survey, Earthquake Hazards Program.</li>
