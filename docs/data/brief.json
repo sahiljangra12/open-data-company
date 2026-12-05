@@ -1,6 +1,16 @@
 {
  "briefs": [
   {
+   "at": "2026-12-05T14:55:23Z",
+   "model": "qwen3:4b-instruct",
+   "tools": [
+    "find_variables",
+    "get_series",
+    "earthquakes_live"
+   ],
+   "markdown": "**282,612,200 animal records observed in 2025, a rise from 282,552,900 in 2024**\n\n### What changed\n- 282,612,200 animal records observed in 2025 (unit: records, date: 2025-01-01, source: GBIF)\n- 9,990,337 scholarly records registered with Crossref in 2025 (unit: records, date: 2025-01-01, source: OpenAlex, Crossref and arXiv)\n- A 6.4 magnitude earthquake occurred in the Fiji region on 2026-12-04 at 22:15 UTC (source: US Geological Survey)\n\n### Worth a look\n- **biodiversity-records-by-year**: Tracks animal and plant records by year observed (GBIF). Shows trends in species monitoring over time.\n- **research-papers-by-year**: Tracks scholarly records registered with Crossref by year. Reveals growth in global academic output."
+  },
+  {
    "at": "2026-12-04T06:45:32Z",
    "model": "qwen3:4b-instruct",
    "tools": [
