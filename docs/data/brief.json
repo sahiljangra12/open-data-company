@@ -1,6 +1,17 @@
 {
  "briefs": [
   {
+   "at": "2026-12-08T17:39:10Z",
+   "model": "qwen3:4b-instruct",
+   "tools": [
+    "find_variables",
+    "get_series",
+    "get_values",
+    "earthquakes_live"
+   ],
+   "markdown": "**5.0 magnitude earthquake recorded 120 km SSW of Kokopo, Papua New Guinea**\n\n### What changed\n- Research works published in 2025: 14,753,790 works (2025-01-01), source: OpenAlex, Crossref and arXiv  \n- Rule of law in Syrian Arab Republic: 1.20 (2025), source: World Bank, Worldwide Governance Indicators  \n- 9 earthquakes with magnitude 4.5 or higher in the past day, strongest at 5.0 magnitude near Papua New Guinea  \n\n### Worth a look\n- *research-papers-by-year*: Track yearly research output globally.  \n- *governance-indicators*: Explore rule of law and corruption across countries."
+  },
+  {
    "at": "2026-12-05T14:55:23Z",
    "model": "qwen3:4b-instruct",
    "tools": [
