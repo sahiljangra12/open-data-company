@@ -1,6 +1,17 @@
 {
  "briefs": [
   {
+   "at": "2026-12-09T20:12:00Z",
+   "model": "qwen3:4b-instruct",
+   "tools": [
+    "find_variables",
+    "get_series",
+    "get_values",
+    "earthquakes_live"
+   ],
+   "markdown": "**The Syrian Arab Republic’s corruption control score in 2025 is 15.4067**\n\n### What changed\n- Research works published in 2025: 14,760,800 works (2025-01-01)  \n- Syrian Arab Republic corruption control score: 15.4067 (2025)  \n- Biodiversity records in 2025: 307,629,200 (2025-01-01)  \n- Strongest earthquake of the past day: magnitude 5.9 at western Indian-Antarctic Ridge (2026-12-09 14:49 UTC)  \n\n### Worth a look\n- **research-papers-by-year**: See how global research output grows yearly.  \n- **governance-indicators**: Explore corruption and rule of law across countries.  \n\n[Full data file](https://sahiljangra12.github.io/open-data-company/data/sets/research-papers-by-year.csv)"
+  },
+  {
    "at": "2026-12-08T17:39:10Z",
    "model": "qwen3:4b-instruct",
    "tools": [
