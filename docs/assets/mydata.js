@@ -432,8 +432,6 @@ function runTool() {
 (function () {
   const drop = $("#drop"), input = $("#file");
   $("#pick").onclick = e => { e.stopPropagation(); input.click(); };
-  drop.addEventListener("click", e => { if (!e.target.closest("button, a, input, textarea")) input.click(); });
-  drop.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target === drop) { e.preventDefault(); input.click(); } });
   input.onchange = () => { if (input.files[0]) open(input.files[0]); input.value = ""; };
   ["dragenter", "dragover"].forEach(k => addEventListener(k, e => { e.preventDefault(); drop.classList.add("over"); }));
   ["dragleave", "drop"].forEach(k => addEventListener(k, e => { e.preventDefault(); if (k === "drop" || e.relatedTarget === null) drop.classList.remove("over"); }));

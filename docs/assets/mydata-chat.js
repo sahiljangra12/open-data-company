@@ -381,9 +381,9 @@ ${(S.brief || (S.brief = brief())).slice(0, 2600)}`;
     if (N[0] && D) out.push(`How has ${N[0].name} changed over ${D.name}?`); else if (N.length >= 2) out.push(`Is ${N[0].name} related to ${N[1].name}?`);
     out.push("Which columns have missing values?"); return out.slice(0, 5);
   }
-  const typing = () => { const p = el("p", "thinking"), d = el("span", "dots"); d.append(el("i"), el("i"), el("i")); p.append(d, el("span", "", "Reading your file")); return p; };
+  const typing = () => { const p = el("p", "thinking"), d = el("span", "dots"); d.append(el("i"), el("i"), el("i")); p.append(d, el("span", "shimmer", "Reading your file")); return p; };
 
-  function reset() { S.kind = null; S.doc = null; S.memory = []; S.brief = null; thread().replaceChildren(); $("#drop").classList.remove("small"); $("#fc-file").textContent = "No file yet"; $("#fc-q").placeholder = "Attach a file, then ask anything about it"; $("#filechat").classList.remove("has-file"); }
+  function reset() { S.kind = null; S.doc = null; S.memory = []; S.brief = null; thread().replaceChildren(); $("#drop").classList.remove("small"); $("#fc-file").textContent = "No file yet"; $("#fc-meta").textContent = ""; delete $("#fc-chip").dataset.kind; $("#fc-q").placeholder = "Attach a file, then ask anything about it"; $("#filechat").classList.remove("has-file"); }
   async function ask(question) {
     question = String(question || "").trim(); if (!question || S.busy) return;
     if (!S.kind) {                                                      // no file yet: say how, and offer the world's data instead
@@ -391,7 +391,7 @@ ${(S.brief || (S.brief = brief())).slice(0, 2600)}`;
       const ai = bubble("ai"); ai.b.append(mdLite("Attach a file first (the paperclip, or drop it anywhere on this page) and I will answer from it. No file to hand? Try one of the samples above."));
       const a = el("a", "btn", "Ask Data AI about the world's open data instead"); a.href = "ask.html?q=" + encodeURIComponent(question); ai.b.append(a); scrollDown(); return;
     }
-    S.busy = true; const go = $("#fc-go"); go.textContent = "Stop"; $("#fc-q").value = ""; S.turns++;
+    S.busy = true; const go = $("#fc-go"), state = v => { go.dataset.state = v; go.setAttribute("aria-label", v === "stop" ? "Stop" : "Send"); }; state("stop"); $("#fc-q").value = ""; S.turns++;
     const me = bubble("user"); me.b.append(el("p", "you", question)); scrollDown();
     const ai = bubble("ai"), wait = typing(), viz = el("div", "vizzes"), text = el("div", "aitext"); ai.b.classList.add("roomy"); ai.b.append(wait, viz, text); scrollDown();
     const used = { reads: [], usd: 0, box: viz }, say = s => { wait.lastChild.textContent = s; }, live = s => { text.replaceChildren(mdLite(s)); if (s) wait.hidden = true; scrollDown(); };
@@ -415,7 +415,7 @@ ${(S.brief || (S.brief = brief())).slice(0, 2600)}`;
       wait.remove();
       if (e.reason === "stopped") { if (!text.textContent) text.replaceChildren(el("p", "hint", "Stopped.")); else text.append(el("p", "hint", "Stopped.")); }
       else { console.warn(e); text.replaceChildren(el("p", "note blocked", e && e.message && /\.$/.test(e.message) ? e.message : "Something went wrong reading that. Try asking another way.")); }
-    } finally { S.busy = false; go.textContent = "Send"; AI.stop = null; scrollDown(); }
+    } finally { S.busy = false; state("send"); AI.stop = null; scrollDown(); }
   }
 
   function badge() {
@@ -443,6 +443,9 @@ ${(S.brief || (S.brief = brief())).slice(0, 2600)}`;
     const name = kind === "document" ? S.doc.name : T.name, w = bubble("ai");
     w.b.append(el("p", "", kind === "document" ? `I have read **${name}** (${plural(S.doc.pages.length, S.doc.label)}, ${S.doc.words.toLocaleString("en-US")} words). Ask me anything about it: a summary, what it says on a topic, the numbers it reports.` : `I have read **${name}**: ${T.n.toLocaleString("en-US")} rows and ${T.cols.length} columns. Ask me anything about it, in plain words or with the microphone: totals and averages, comparisons, the top rows, whether two things are related, or a chart.`));
     w.b.firstChild.replaceWith(mdLite(w.b.firstChild.textContent)); chips(w.b, suggestions());
+    $("#fc-meta").textContent = kind === "document" ? `${S.doc.format} · ${plural(S.doc.pages.length, S.doc.label)} · ${S.doc.words.toLocaleString("en-US")} words` : `${T.n.toLocaleString("en-US")} rows · ${plural(T.cols.length, "column")}`;
+    $("#fc-chip").dataset.kind = kind;
+    $("#fc-icon").innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="${kind === "document" ? "M7.5 3.5H14l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 19V5a1.5 1.5 0 0 1 1.5-1.5zM14 3.5V8h4M9 12h6M9 15.5h6" : "M4.5 5.5h15v13h-15zM4.5 10h15M4.5 14.5h15M10 5.5v13"}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
     $("#fc-file").textContent = name; $("#fc-q").placeholder = `Ask anything about ${name.length > 40 ? "your " + (kind === "document" ? "document" : "table") : name}`; badge(); deviceBox();
   }
   async function openDocument(file) {
