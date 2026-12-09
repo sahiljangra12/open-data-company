@@ -22,6 +22,17 @@ with sync_playwright() as pw:
     p.goto(BASE + "index.html"); p.click("#find"); p.keyboard.type("zzqqxx"); p.wait_for_timeout(500)
     check("no match still offers Data AI", "Ask Data AI" in p.locator(".pal-list").inner_text() and p.locator(".pal-none").count() == 1)
     p.keyboard.press("Enter"); p.wait_for_url("**/ask.html*"); p.wait_for_function("document.querySelector('#thread').textContent.includes('zzqqxx')", timeout=15000); check("and Enter asks it in Data AI", "ask.html" in p.url, p.url)
+    # ---- Data AI first: the home page, the menu, and the button on every page ----
+    p.goto(BASE + "index.html"); p.wait_for_timeout(800)
+    check("home opens on Data AI", "Ask the world" in p.inner_text("h1") and p.locator(".can a").count() == 6)
+    check("Data AI stands out in the menu", p.locator("header.top nav a.ai").count() == 1)
+    check("home: the corner button waits until the big box scrolls away", p.locator(".aidock-btn").is_hidden())
+    p.mouse.wheel(0, 2500); p.wait_for_timeout(600); check("home: then it shows", p.locator(".aidock-btn").is_visible())
+    p.goto(BASE + "explore.html#d=energy"); p.wait_for_timeout(800); p.click(".aidock-btn"); p.wait_for_function("document.querySelector('#aidock .ctx').textContent.includes('Energy')", timeout=10000)
+    check("dock: knows the dataset on screen", p.locator("#aidock .sugg a").count() >= 2 and "Energy" in p.inner_text("#aidock .sugg"))
+    p.fill("#aidock textarea", "solar share in Germany"); p.keyboard.press("Enter"); p.wait_for_url("**/ask.html*"); p.wait_for_function("document.querySelector('#thread').textContent.includes('solar share in Germany')", timeout=15000)
+    check("dock: the question opens in Data AI", True)
+    check("no dock on Data AI itself", p.locator(".aidock-btn").count() == 0)
     # ---- datasets page ----
     p.goto(BASE + "datasets.html"); n = p.locator(".dsx").count()
     p.fill("#vq", "mortality"); p.wait_for_timeout(200); shown = p.locator(".dsx:not([hidden])").count(); hits = p.locator(".dsx:not([hidden]) .hits a").count()

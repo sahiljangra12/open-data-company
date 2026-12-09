@@ -48,8 +48,8 @@ def header(page):
     """The app's frame: a side bar on a wide screen, grouped by what you came to do, with search at the top; on a phone, a slim
     bar on top with search, and tabs along the foot."""
     def link(h, t, k, more=False):
-        cls = " ".join(c for c in ("more" if more else "", "on" if k == page else "") if c)
-        return f'<a href="{h}"' + (f' class="{cls}"' if cls else "") + (' aria-current="page"' if k == page else "") + f'>{icon(k)}<span>{t}</span></a>'
+        cls = " ".join(c for c in ("more" if more else "", "ai" if k == "ask" else "", "on" if k == page else "") if c)
+        return f'<a href="{h}"' + (f' class="{cls}"' if cls else "") + (' aria-current="page"' if k == page else "") + f'>{icon(k)}<span>{t}</span>' + '</a>'
     links = "".join((f'<span class="navgroup">{GROUPS[h]}</span>' if GROUPS.get(h) else "") + link(h, t, k, i >= TABS) for i, (h, t, k) in enumerate(NAV))
     sheet = "".join(link(h, t, k) for h, t, k in NAV[TABS:])
     find = ('<button class="find" id="find" type="button" aria-label="Search datasets, variables and pages" aria-keyshortcuts="Control+K Meta+K /">' + icon("find")

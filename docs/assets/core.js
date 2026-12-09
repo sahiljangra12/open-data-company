@@ -222,3 +222,61 @@ function picker(root, o) {
     else if (e.key === "/" && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); show(); }
   });
 })();
+
+/* ---------- Ask Data AI, from any page ----------
+   A button in the corner of every page (not Data AI itself) opens a small composer. The question opens Data AI with it,
+   where the answer, its chart and the saved chat live. On a dataset or a variable the suggestions are about that data. */
+(function () {
+  const here = (location.pathname.split("/").pop() || "index.html");
+  if (here === "ask.html" || !document.querySelector("header.top")) return;
+  const ask = q => "ask.html?q=" + encodeURIComponent(q);
+  const btn = el("button", "aidock-btn"); btn.type = "button"; btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", "aidock");
+  btn.append(el("span", "ai-mark", "AI"), el("span", "lbl", "Ask Data AI")); btn.setAttribute("aria-label", "Ask Data AI");
+  let box = null, ta, sugg, ctx;
+  const PAGE = {
+    "index.html": ["Which countries emit the most CO2 per person?", "How has world life expectancy changed since 1960?", "Top 10 countries by solar power"],
+    "datasets.html": ["Which dataset has data on air pollution?", "What data is there about India?", "Which datasets changed this week?"],
+    "explore.html": ["Which country has the highest GDP per person?", "Chart world population since 1950"],
+    "research.html": ["Is GDP per person related to life expectancy?", "Did CO2 per person fall in Europe since 2000?"],
+    "updates.html": ["What changed in the data this week?", "How fresh is the earthquake data?"],
+    "brief.html": ["Explain today's biggest change in the data", "What is new in energy data?"],
+    "mydata.html": ["How do I analyse my own CSV?", "Which test compares two groups?"],
+  };
+  async function context() {                                         // what this page is showing, for better suggestions
+    const h = new URLSearchParams(location.hash.slice(1)), id = h.get("d") || (here === "datasets.html" && location.hash.length > 1 ? decodeURIComponent(location.hash.slice(1)) : "");
+    if (!id) return null;
+    try { const M = (await getJSON("data/datasets.json")).datasets || [], d = M.find(x => x.id === id); if (!d) return null;
+      const v = h.get("v"), plain = d.columns.filter(x => !/^(population|gdp)$/i.test(x.name)), c = (v && d.columns.find(x => x.name === v)) || plain[0] || d.columns[0], what = c ? c.title : d.title, where = d.region === "US" ? "which state" : "which country";
+      return { label: d.title, prompts: [`What does "${d.title}" show?`, c ? `${where[0].toUpperCase() + where.slice(1)} has the highest ${what.charAt(0).toLowerCase() + what.slice(1)}?` : null, c ? `How has ${what.charAt(0).toLowerCase() + what.slice(1)} changed over time?` : null].filter(Boolean) }; }
+    catch (e) { return null; }
+  }
+  function build() {
+    box = el("div", "aidock"); box.id = "aidock"; box.hidden = true; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Ask Data AI");
+    const head = el("div", "aidock-head"), x = el("button", "", "×"); x.type = "button"; x.setAttribute("aria-label", "Close"); x.onclick = hide;
+    head.append(el("span", "ai-mark", "AI"), el("b", "", "Ask Data AI"), x);
+    ctx = el("p", "ctx", "Answers with the number, its year, its source and a chart.");
+    const f = el("form"); ta = el("textarea"); ta.rows = 1; ta.maxLength = 1100; ta.placeholder = "Ask anything about the data"; ta.setAttribute("aria-label", "Your question");
+    const mic = el("button", "mic"); mic.type = "button"; mic.setAttribute("aria-label", "Ask by voice"); mic.setAttribute("aria-pressed", "false");
+    mic.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+    const go = el("button", "btn solid", "Ask"); go.type = "submit"; f.append(ta, mic, go);
+    const note = el("p", "voice-note"); note.hidden = true; note.setAttribute("role", "alert");
+    sugg = el("div", "sugg"); const foot = el("p", "foot"); foot.append("Opens in ", Object.assign(el("a", "", "Data AI"), { href: "ask.html" }), ", where your chats are kept on this device.");
+    box.append(head, ctx, f, note, sugg, foot); document.body.append(box);
+    f.onsubmit = e => { e.preventDefault(); const q = ta.value.trim(); if (q) location.href = ask(q); };
+    ta.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); f.requestSubmit(); } else if (e.key === "Escape") hide(); });
+    ta.addEventListener("input", () => { ta.style.height = "auto"; ta.style.height = Math.min(140, ta.scrollHeight + 2) + "px"; });
+    if (typeof voiceInput === "function") voiceInput(mic, ta, note, t => { location.href = ask(t); });
+    document.addEventListener("mousedown", e => { if (!box.hidden && !box.contains(e.target) && !btn.contains(e.target)) hide(); });
+  }
+  function fill(list) { sugg.replaceChildren(...list.slice(0, 3).map(q => { const a = el("a", "", q); a.href = ask(q); return a; })); }
+  async function show() {
+    if (!box) build(); box.hidden = false; btn.setAttribute("aria-expanded", "true"); ta.focus();
+    fill(PAGE[here] || PAGE["index.html"]);
+    const c = await context(); if (c && !box.hidden) { ctx.textContent = `About ${c.label}, or anything else.`; fill(c.prompts); }
+  }
+  function hide() { if (!box || box.hidden) return; box.hidden = true; btn.setAttribute("aria-expanded", "false"); btn.focus({ preventScroll: true }); }
+  btn.onclick = () => (box && !box.hidden ? hide() : show());
+  document.body.append(btn);
+  const hero = here === "index.html" && $("#askform");                 // on the home page the big box already asks: show the button once it scrolls away
+  if (hero && "IntersectionObserver" in window) { btn.hidden = true; new IntersectionObserver(([e]) => { btn.hidden = e.isIntersecting; if (e.isIntersecting) hide(); }).observe(hero); }
+})();
