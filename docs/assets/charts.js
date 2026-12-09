@@ -1,4 +1,4 @@
-/* A small chart kit shared by Ask, Your data and Updates. Needs core.js.
+/* A small chart kit shared by Ask, Researcher mode and Updates. Needs core.js.
    Every chart is drawn to the width of its host, takes its colours from the theme, and answers the pointer with a readout.
    Charts.line / bars / hist / scatter / strip / heat.  Hosts should be position:relative (class "fig"). */
 const Charts = (() => {

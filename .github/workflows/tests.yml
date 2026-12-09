@@ -7,7 +7,6 @@ on:
     paths:
       - "docs/assets/**"
       - "docs/ask.html"
-      - "docs/mydata.html"
       - "ai/**"
       - "tests/**"
       - ".github/workflows/tests.yml"

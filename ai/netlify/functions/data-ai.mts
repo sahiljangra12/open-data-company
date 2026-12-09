@@ -188,7 +188,7 @@ async function callModel(messages: Anthropic.MessageParam[], onText?: (piece: st
   }
 }
 
-/* ---------- your own file: the chat on the "Your data" page ----------
+/* ---------- your own file: Data AI Studio (docs/data-ai-studio in the sahiljangra12.github.io repository) ----------
    A visitor opens a table (CSV, Excel, Parquet ...) or a document (PDF, Word, text) in the browser and chats with it. The file
    stays in the browser. The page sends a short brief (the columns and their profile, or the document's outline) and the model
    asks for tools; the browser runs each one on the file and sends back only what it returned: a few rows, a grouped figure,
@@ -221,7 +221,7 @@ function fileRequest(body: any): FileReq | string {
   if (!f || typeof f !== "object") return "The file brief is missing.";
   const name = text(f.name, 160).replace(/[\r\n]+/g, " ") || "the file", kind = f.kind === "document" ? "document" : "table", brief = text(f.brief, MAX_BRIEF);
   if (!brief.trim()) return "The file brief is empty.";
-  const system = `You are Data AI on the "Your data" page of Open Data Company (https://sahiljangra12.github.io/open-data-company/). The visitor has opened their own ${kind === "table" ? "table" : "document"}, "${name}", in their browser and is chatting with it. Today is ${new Date().toISOString().slice(0, 10)}.
+  const system = `You are Data AI in Data AI Studio (https://sahiljangra12.github.io/data-ai-studio/), the sister site of Open Data Company. The visitor has opened their own ${kind === "table" ? "table" : "document"}, "${name}", in their browser and is chatting with it. Today is ${new Date().toISOString().slice(0, 10)}.
 
 How to answer
 - Answer every question directly and helpfully, like a sharp analyst speaking plainly. Lead with the answer. Under 130 words, or up to 300 when the person asks for detail, a summary or an explanation.

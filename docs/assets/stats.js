@@ -1,4 +1,4 @@
-/* Statistics for Researcher mode and the Your data page. Plain JavaScript, no dependencies.
+/* Statistics for Researcher mode (also used by Data AI Studio). Plain JavaScript, no dependencies.
    Every function here is checked against scipy / statsmodels / pymannkendall in tests/check_stats.py. */
 (function (root) {
   "use strict";

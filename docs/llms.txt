@@ -759,6 +759,6 @@ Summer peak demand for each PJM transmission zone: the forecasts published in Ja
 - [Datasets](https://sahiljangra12.github.io/open-data-company/datasets.html): every dataset and variable
 - [Explorer](https://sahiljangra12.github.io/open-data-company/explore.html): choose variables, places and years, then download
 - [Researcher mode](https://sahiljangra12.github.io/open-data-company/research.html): test a hypothesis on the data
-- [Your data](https://sahiljangra12.github.io/open-data-company/mydata.html): open your own table or document (PDF, Word) in the browser, chat with it and analyse it
+- [Data AI Studio](https://sahiljangra12.github.io/data-ai-studio/): the sister site for your own table or document (PDF, Word): chat with it and analyse it in the browser
 - [Updates](https://sahiljangra12.github.io/open-data-company/updates.html): refresh times and what changed
 - [Daily brief](https://sahiljangra12.github.io/open-data-company/brief.html): a short note on what changed, written each day by the site's Data Agent (JSON: https://sahiljangra12.github.io/open-data-company/data/brief.json)

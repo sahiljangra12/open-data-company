@@ -176,7 +176,7 @@ function picker(root, o) {
   const btn = $("#find"); if (!btn) return;
   const PAGES = [["Data AI", "Ask anything about the data, by typing or voice", "ask.html", "ask ai chat question"], ["Datasets", "Every dataset, with search, topics and downloads", "datasets.html", "list catalog download"],
     ["Explorer", "Pick variables, places and years; download the table", "explore.html", "filter shape merge download"], ["Researcher mode", "Test a hypothesis with the right method", "research.html", "test hypothesis regression"],
-    ["Your data", "Open your own table or PDF and chat with it", "mydata.html", "upload file pdf csv excel analyse chat"], ["Updates", "When each dataset last changed, and what changed", "updates.html", "fresh changed log"],
+    ["Data AI Studio", "Chat with your own table or PDF (a sister site)", "https://sahiljangra12.github.io/data-ai-studio/", "upload file pdf csv excel analyse chat your data"], ["Updates", "When each dataset last changed, and what changed", "updates.html", "fresh changed log"],
     ["Daily brief", "What the data agent noticed today", "brief.html", "news brief today"], ["Guide", "How to use each part of the site", "guide.html", "help how"], ["Sources", "Every open source tracked", "catalog.html", "catalog sources"]];
   let M = null, dlg = null, input, list, items = [], act = 0;
   const norm = s => String(s).toLowerCase();
@@ -228,7 +228,7 @@ function picker(root, o) {
    where the answer, its chart and the saved chat live. On a dataset or a variable the suggestions are about that data. */
 (function () {
   const here = (location.pathname.split("/").pop() || "index.html");
-  if (here === "ask.html" || here === "mydata.html" || !document.querySelector("header.top")) return;   // those pages are the chat already
+  if (here === "ask.html" || !document.querySelector("header.top")) return;   // those pages are the chat already
   const ask = q => "ask.html?q=" + encodeURIComponent(q);
   const btn = el("button", "aidock-btn"); btn.type = "button"; btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", "aidock");
   btn.append(el("span", "ai-mark", "AI"), el("span", "lbl", "Ask Data AI")); btn.setAttribute("aria-label", "Ask Data AI");
@@ -240,7 +240,6 @@ function picker(root, o) {
     "research.html": ["Is GDP per person related to life expectancy?", "Did CO2 per person fall in Europe since 2000?"],
     "updates.html": ["What changed in the data this week?", "How fresh is the earthquake data?"],
     "brief.html": ["Explain today's biggest change in the data", "What is new in energy data?"],
-    "mydata.html": ["How do I analyse my own CSV?", "Which test compares two groups?"],
   };
   async function context() {                                         // what this page is showing, for better suggestions
     const h = new URLSearchParams(location.hash.slice(1)), id = h.get("d") || (here === "datasets.html" && location.hash.length > 1 ? decodeURIComponent(location.hash.slice(1)) : "");
