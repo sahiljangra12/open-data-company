@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-09T20:03:05Z",
+ "checked": "2026-12-09T22:15:28Z",
  "cron": "23 5 * * *",
  "datasets": [
   {
@@ -5692,11 +5692,11 @@
    "time": {
     "col": "time",
     "type": "date",
-    "min": "2026-11-09T19:27:54Z",
-    "max": "2026-12-09T18:43:10Z"
+    "min": "2026-11-09T22:03:08Z",
+    "max": "2026-12-09T21:24:42Z"
    },
    "entity": null,
-   "rows": 2209,
+   "rows": 2227,
    "columns": [
     {
      "name": "magnitude",
@@ -5704,7 +5704,7 @@
      "unit": "",
      "description": "",
      "type": "num",
-     "filled": 2209
+     "filled": 2227
     },
     {
      "name": "place",
@@ -5712,7 +5712,7 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 2209
+     "filled": 2227
     },
     {
      "name": "latitude",
@@ -5720,7 +5720,7 @@
      "unit": "degrees",
      "description": "",
      "type": "num",
-     "filled": 2209
+     "filled": 2227
     },
     {
      "name": "longitude",
@@ -5728,7 +5728,7 @@
      "unit": "degrees",
      "description": "",
      "type": "num",
-     "filled": 2209
+     "filled": 2227
     },
     {
      "name": "depth_km",
@@ -5736,7 +5736,7 @@
      "unit": "km",
      "description": "",
      "type": "num",
-     "filled": 2209
+     "filled": 2227
     },
     {
      "name": "magnitude_type",
@@ -5744,7 +5744,7 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 2209
+     "filled": 2227
     },
     {
      "name": "event_type",
@@ -5752,7 +5752,7 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 2209
+     "filled": 2227
     },
     {
      "name": "significance",
@@ -5760,7 +5760,7 @@
      "unit": "0-1000",
      "description": "USGS score combining magnitude, felt reports and estimated impact.",
      "type": "num",
-     "filled": 2209
+     "filled": 2227
     },
     {
      "name": "tsunami_flag",
@@ -5768,7 +5768,7 @@
      "unit": "",
      "description": "1 if the event was in an oceanic region and may warrant tsunami information; not a warning.",
      "type": "num",
-     "filled": 2209
+     "filled": 2227
     },
     {
      "name": "felt_reports",
@@ -5784,10 +5784,10 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 2209
+     "filled": 2227
     }
    ],
-   "bytes": 388678,
+   "bytes": 391885,
    "built": "2026-12-09",
    "coverage": "Rolling 30 days",
    "default_vars": [
@@ -43003,10 +43003,10 @@
     "col": "date",
     "type": "date",
     "min": "1954-07-01",
-    "max": "2026-12-08"
+    "max": "2026-12-09"
    },
    "entity": null,
-   "rows": 26459,
+   "rows": 26460,
    "columns": [
     {
      "name": "federal_funds_rate_daily",
@@ -43014,7 +43014,7 @@
      "unit": "% a year",
      "description": "Published by Federal Reserve; FRED series DFF.",
      "type": "num",
-     "filled": 26458
+     "filled": 26459
     },
     {
      "name": "treasury_2_year",
@@ -43022,7 +43022,7 @@
      "unit": "% a year",
      "description": "Published by Federal Reserve; FRED series DGS2.",
      "type": "num",
-     "filled": 12625
+     "filled": 12626
     },
     {
      "name": "treasury_10_year",
@@ -43030,7 +43030,7 @@
      "unit": "% a year",
      "description": "Published by Federal Reserve; FRED series DGS10.",
      "type": "num",
-     "filled": 16217
+     "filled": 16218
     },
     {
      "name": "treasury_30_year",
@@ -43038,7 +43038,7 @@
      "unit": "% a year",
      "description": "Published by Federal Reserve; FRED series DGS30.",
      "type": "num",
-     "filled": 12447
+     "filled": 12448
     },
     {
      "name": "yield_curve_10_year_minus_2_year",
@@ -43054,7 +43054,7 @@
      "unit": "% a year",
      "description": "Published by Federal Reserve; FRED series T10YIE.",
      "type": "num",
-     "filled": 5987
+     "filled": 5988
     },
     {
      "name": "dollars_per_euro",
@@ -43089,7 +43089,7 @@
      "filled": 14017
     }
    ],
-   "bytes": 1167736,
+   "bytes": 1167778,
    "built": "2026-12-09",
    "coverage": "1954 to 2026",
    "step": "day",
@@ -43112,10 +43112,10 @@
     "col": "date",
     "type": "date",
     "min": "1993-04-01",
-    "max": "2026-12-07"
+    "max": "2026-12-08"
    },
    "entity": null,
-   "rows": 8449,
+   "rows": 8450,
    "columns": [
     {
      "name": "total_public_debt",
@@ -43123,7 +43123,7 @@
      "unit": "current US$",
      "description": "Total public debt outstanding: everything the federal government owes.",
      "type": "num",
-     "filled": 8449
+     "filled": 8450
     },
     {
      "name": "debt_held_by_the_public",
@@ -43131,7 +43131,7 @@
      "unit": "current US$",
      "description": "Federal debt held by investors outside the government.",
      "type": "num",
-     "filled": 5491
+     "filled": 5492
     },
     {
      "name": "intragovernmental_holdings",
@@ -43139,10 +43139,10 @@
      "unit": "current US$",
      "description": "Federal debt held by government trust funds such as Social Security.",
      "type": "num",
-     "filled": 5491
+     "filled": 5492
     }
    ],
-   "bytes": 387810,
+   "bytes": 387866,
    "built": "2026-12-09",
    "coverage": "1993 to 2026",
    "step": "day",
@@ -50952,14 +50952,6 @@
      "filled": 923
     },
     {
-     "name": "columbia_at_the_dalles",
-     "title": "Flow of the Columbia River at The Dalles, monthly average",
-     "unit": "cubic feet per second",
-     "description": "US Geological Survey stream gauge 14105700: the average of the daily mean flow in each month with at least 25 days recorded.",
-     "type": "num",
-     "filled": 923
-    },
-    {
      "name": "colorado_at_lees_ferry",
      "title": "Flow of the Colorado River at Lees Ferry, monthly average",
      "unit": "cubic feet per second",
@@ -50982,9 +50974,17 @@
      "description": "US Geological Survey stream gauge 01358000: the average of the daily mean flow in each month with at least 25 days recorded.",
      "type": "num",
      "filled": 888
+    },
+    {
+     "name": "sacramento_at_freeport",
+     "title": "Flow of the Sacramento River at Freeport, monthly average",
+     "unit": "cubic feet per second",
+     "description": "US Geological Survey stream gauge 11447650: the average of the daily mean flow in each month with at least 25 days recorded.",
+     "type": "num",
+     "filled": 789
     }
    ],
-   "bytes": 50976,
+   "bytes": 49355,
    "built": "2026-12-09",
    "coverage": "1950 to 2026",
    "step": "month",
