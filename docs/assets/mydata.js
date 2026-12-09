@@ -109,7 +109,7 @@ async function open(file, opt = {}) {
   } catch (e) {
     const ours = e && e.message && /\.$/.test(e.message) && !/^(Unexpected|Cannot read|undefined|null)/.test(e.message);     // the readers end their own messages with a full stop
     if (!ours) console.error(e);
-    T = null; $("#work").hidden = true; if ($("#filechat")) $("#filechat").hidden = true; status(ours ? e.message : "That file could not be read. If it is a spreadsheet or statistics file, try saving it again from its program, or export it as CSV.", true);
+    T = null; $("#work").hidden = true; if (typeof FileChat !== "undefined") FileChat.reset(); status(ours ? e.message : "That file could not be read. If it is a spreadsheet or statistics file, try saving it again from its program, or export it as CSV.", true);
   }
 }
 
@@ -169,7 +169,7 @@ function render() {
   rt.append(rh, rb); $("#rownote").textContent = T.n > LIM ? `The first ${LIM} of ${T.n.toLocaleString("en-US")} rows.` : `All ${plural(T.n, "row")}.`;
   $("#results").replaceChildren(); buildTools();
   if (typeof FileChat !== "undefined") FileChat.onTable();
-  $("#work").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  $("#filechat").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
 }
 
 function exportAs(kind) {

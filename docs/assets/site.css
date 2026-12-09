@@ -1196,3 +1196,29 @@ html.pal-open .aidock-btn{display:none}
 @media print{.aidock-btn,.aidock{display:none}}
 .aidock-btn[hidden]{display:none}
 @media(max-width:600px){.can{display:none}}
+
+/* ---- Your data as a Data AI chat: the window is the page; the drop zone is its empty state ---- */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.filechat{margin-top:8px}
+.filechat .chat{height:min(760px,calc(100dvh - var(--nav) - var(--tab) - 40px));min-height:520px}
+.filechat .drop{flex:1 1 auto;justify-content:center;margin:14px;border-radius:var(--r-l);overflow:auto;gap:14px;padding:clamp(20px,4vh,44px) 20px}
+.filechat .drop strong{font:600 clamp(22px,2.6vw,32px)/1.15 var(--body);letter-spacing:-.01em;text-transform:none}
+.filechat .drop .quick{justify-content:center;margin:0}
+.filechat .drop #pastebox{width:min(560px,100%);display:flex;flex-direction:column;gap:8px}
+.filechat .drop #pastebox[hidden]{display:none}
+.filechat .drop .hint{font-size:13.5px;max-width:64ch}
+.filechat .drop.small{display:none}
+.ai-mark.big{width:56px;height:56px;font-size:17px}
+.filechat:not(.has-file) .msgs:empty{display:none}
+.filechat:not(.has-file) .chatbar .fc-brain,.filechat:not(.has-file) #fc-clear{display:none}
+.filechat #status{margin:0 14px 10px}
+.filechat #status[hidden]{display:none}
+.composer .attach{flex:none;display:grid;place-items:center;width:46px;height:46px;border:1px solid var(--line2);border-radius:var(--r-m);background:var(--bg);color:var(--ink2);cursor:pointer}
+.composer .attach:hover{border-color:var(--accent);color:var(--accent-text)}
+.filechat:not(.has-file) .composer .attach{background:var(--accent);border-color:var(--accent);color:#fff}
+.deeper{margin-top:40px;padding-top:26px;border-top:1px solid var(--line)}
+.deeper h2{margin:0 0 6px}
+.deeper .lead{margin:0 0 16px;color:var(--ink2)}
+@media(max-width:700px){.filechat .chat{min-height:calc(100dvh - var(--nav) - var(--tab) - 24px)}.filechat .drop .hint{display:none}}
+.ai-mark{flex:none;aspect-ratio:1}
+@media(max-width:700px){.filechat .chatbar>.avatar{display:none}.filechat .drop{margin:10px;padding:22px 14px}}

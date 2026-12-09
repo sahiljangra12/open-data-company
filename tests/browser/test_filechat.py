@@ -32,7 +32,7 @@ TXT = os.path.join(tmp, "essay.txt"); open(TXT, "w").write("Rivers and towns.\n\
 
 def opn(p, path):
     p.set_input_files("#file", path)
-    p.wait_for_function("n => !document.querySelector('#filechat').hidden && document.querySelector('#fc-file').textContent === n && document.querySelectorAll('#fc-thread .msg').length === 1", arg=os.path.basename(path), timeout=30000)
+    p.wait_for_function("n => !document.querySelector('#filechat').hidden && document.querySelector('#fc-file').textContent === n && document.querySelectorAll('#fc-thread .msg').length === 1 && document.querySelector('#filechat').classList.contains('has-file')", arg=os.path.basename(path), timeout=30000)
 def turns(p): return p.locator("#fc-thread .msg.ai").count()
 def fask(p, q):
     n = turns(p); p.fill("#fc-q", q); p.click("#fc-go")
@@ -43,8 +43,14 @@ def brain(p, b): p.select_option("#fc-brain", b)
 with sync_playwright() as pw:
     b = pw.chromium.launch()
     c, p, errs = make(b); p.goto(BASE + "mydata.html")
+    # ---- the page is a Data AI chat before any file ----
+    check("before a file: the chat and its drop zone are the page", p.locator("#filechat").is_visible() and p.locator("#drop").is_visible() and p.locator("#fc-attach").is_visible() and p.locator("#work").is_hidden())
+    p.fill("#fc-q", "what is the average?"); p.click("#fc-go"); p.wait_for_timeout(300)
+    check("a question with no file says how to attach one and offers Data AI", "Attach a file first" in p.locator("#fc-thread .msg.ai").last.inner_text() and p.locator("#fc-thread a[href^='ask.html?q=']").count() == 1)
+    check("no corner button here: the page is the chat", p.locator(".aidock-btn").count() == 0)
     # ---- a table, built-in answers ----
     opn(p, CSV)
+    check("with a file: the drop zone gives way to the chat, deeper analysis below", p.locator("#drop").is_hidden() and p.locator(".deeper").is_visible() and "shops.csv" in p.get_attribute("#fc-q", "placeholder"))
     check("table: the chat opens with the file's name and suggestions", "shops.csv" in p.inner_text("#fc-file") and p.locator("#fc-thread .quick button").count() >= 3)
     check("table: the analysis tools still show", not p.locator("#work").is_hidden() and p.locator("#tooltabs button").count() > 3)
     brain(p, "builtin")

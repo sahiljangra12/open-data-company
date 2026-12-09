@@ -203,7 +203,7 @@ both loaded only when needed (see `docs/vendor/README.md`). SAS and R files are 
 
 ### Ask your file
 
-As soon as a file is open, a chat window ("Ask your file") sits above everything else on the page. Questions are typed or
+The page is a Data AI chat from the start ("Chat with your data"): the drop zone, the samples and Paste a table are the chat's empty state, the composer has a paperclip to attach a file, and a question asked before any file explains how to attach one and offers Data AI for the world's open data. Once a file is open the chat takes the whole window, and the column profile and nine tools follow below as "Deeper analysis". The corner Ask Data AI button is left off this page, since the page is the chat. Questions are typed or
 spoken, and the answers come with charts, test results and, for documents, page numbers. `docs/assets/mydata-chat.js`.
 
 | Brain | What it is | What leaves the browser |

@@ -228,7 +228,7 @@ function picker(root, o) {
    where the answer, its chart and the saved chat live. On a dataset or a variable the suggestions are about that data. */
 (function () {
   const here = (location.pathname.split("/").pop() || "index.html");
-  if (here === "ask.html" || !document.querySelector("header.top")) return;
+  if (here === "ask.html" || here === "mydata.html" || !document.querySelector("header.top")) return;   // those pages are the chat already
   const ask = q => "ask.html?q=" + encodeURIComponent(q);
   const btn = el("button", "aidock-btn"); btn.type = "button"; btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", "aidock");
   btn.append(el("span", "ai-mark", "AI"), el("span", "lbl", "Ask Data AI")); btn.setAttribute("aria-label", "Ask Data AI");

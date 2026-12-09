@@ -383,8 +383,14 @@ ${(S.brief || (S.brief = brief())).slice(0, 2600)}`;
   }
   const typing = () => { const p = el("p", "thinking"), d = el("span", "dots"); d.append(el("i"), el("i"), el("i")); p.append(d, el("span", "", "Reading your file")); return p; };
 
+  function reset() { S.kind = null; S.doc = null; S.memory = []; S.brief = null; thread().replaceChildren(); $("#drop").classList.remove("small"); $("#fc-file").textContent = "No file yet"; $("#fc-q").placeholder = "Attach a file, then ask anything about it"; $("#filechat").classList.remove("has-file"); }
   async function ask(question) {
-    question = String(question || "").trim(); if (!question || S.busy || !S.kind) return;
+    question = String(question || "").trim(); if (!question || S.busy) return;
+    if (!S.kind) {                                                      // no file yet: say how, and offer the world's data instead
+      $("#fc-q").value = ""; const me = bubble("user"); me.b.append(el("p", "you", question));
+      const ai = bubble("ai"); ai.b.append(mdLite("Attach a file first (the paperclip, or drop it anywhere on this page) and I will answer from it. No file to hand? Try one of the samples above."));
+      const a = el("a", "btn", "Ask Data AI about the world's open data instead"); a.href = "ask.html?q=" + encodeURIComponent(question); ai.b.append(a); scrollDown(); return;
+    }
     S.busy = true; const go = $("#fc-go"); go.textContent = "Stop"; $("#fc-q").value = ""; S.turns++;
     const me = bubble("user"); me.b.append(el("p", "you", question)); scrollDown();
     const ai = bubble("ai"), wait = typing(), viz = el("div", "vizzes"), text = el("div", "aitext"); ai.b.classList.add("roomy"); ai.b.append(wait, viz, text); scrollDown();
@@ -433,11 +439,11 @@ ${(S.brief || (S.brief = brief())).slice(0, 2600)}`;
   /* ================= opening ================= */
   function start(kind) {
     S.kind = kind; S.memory = []; S.brief = null; S.turns = 0; AI.memory = [];
-    const sec = $("#filechat"); sec.hidden = false; thread().replaceChildren();
+    const sec = $("#filechat"); sec.hidden = false; sec.classList.add("has-file"); thread().replaceChildren(); $("#drop").classList.add("small");
     const name = kind === "document" ? S.doc.name : T.name, w = bubble("ai");
     w.b.append(el("p", "", kind === "document" ? `I have read **${name}** (${plural(S.doc.pages.length, S.doc.label)}, ${S.doc.words.toLocaleString("en-US")} words). Ask me anything about it: a summary, what it says on a topic, the numbers it reports.` : `I have read **${name}**: ${T.n.toLocaleString("en-US")} rows and ${T.cols.length} columns. Ask me anything about it, in plain words or with the microphone: totals and averages, comparisons, the top rows, whether two things are related, or a chart.`));
     w.b.firstChild.replaceWith(mdLite(w.b.firstChild.textContent)); chips(w.b, suggestions());
-    $("#fc-file").textContent = name; badge(); deviceBox();
+    $("#fc-file").textContent = name; $("#fc-q").placeholder = `Ask anything about ${name.length > 40 ? "your " + (kind === "document" ? "document" : "table") : name}`; badge(); deviceBox();
   }
   async function openDocument(file) {
     const st = (t, bad) => { const s = $("#status"); s.hidden = !t; s.textContent = t || ""; s.classList.toggle("blocked", !!bad); };
@@ -450,7 +456,7 @@ ${(S.brief || (S.brief = brief())).slice(0, 2600)}`;
       const pick = $("#docpage"); pick.replaceChildren(); doc.pages.forEach((_, i) => pick.append(new Option(`${doc.label[0].toUpperCase() + doc.label.slice(1)} ${i + 1}`, i)));
       const showPage = () => { $("#doctext").textContent = doc.pages[+pick.value] || "(no text on this page)"; }; pick.onchange = showPage; showPage();
       start("document"); $("#filechat").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-    } catch (e) { console.warn("document not read", e && e.message, e && e.stack); S.kind = null; $("#filechat").hidden = true; $("#docwork").hidden = true; st(e && e.message && /\.$/.test(e.message) ? e.message : "That document could not be read. If it is a PDF, it may be protected with a password; save an unprotected copy and try again.", true); }
+    } catch (e) { console.warn("document not read", e && e.message, e && e.stack); reset(); $("#docwork").hidden = true; st(e && e.message && /\.$/.test(e.message) ? e.message : "That document could not be read. If it is a PDF, it may be protected with a password; save an unprotected copy and try again.", true); }
   }
   function onTable() { $("#docwork").hidden = true; S.doc = null; start("table"); }
 
@@ -462,7 +468,9 @@ ${(S.brief || (S.brief = brief())).slice(0, 2600)}`;
     if (typeof voiceInput === "function") voiceInput($("#fc-mic"), q, $("#fc-voice"), t => ask(t));
     const sel = $("#fc-brain"); sel.value = S.brain; sel.onchange = () => { S.brain = sel.value; try { localStorage.setItem("filechat-brain", S.brain); } catch (e) { /* not kept */ } badge(); deviceBox(); };
     $("#fc-clear").onclick = () => { if (S.kind) start(S.kind); };
+    $("#fc-attach").onclick = () => $("#file").click();
+    badge();
   })();
 
-  return { isDocument, openDocument, onTable, search, readDocument, builtinTable, TOOLS, brief, S, ask };
+  return { isDocument, openDocument, onTable, reset, search, readDocument, builtinTable, TOOLS, brief, S, ask };
 })();
