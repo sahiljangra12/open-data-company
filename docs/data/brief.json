@@ -1,13 +1,13 @@
 {
  "briefs": [
   {
-   "at": "2026-12-09T22:22:58Z",
+   "at": "2026-12-09T23:00:58Z",
    "model": "qwen3:4b-instruct",
    "tools": [
     "find_variables",
     "earthquakes_live"
    ],
-   "markdown": "**A 5.9-magnitude earthquake struck the western Indian-Antarctic Ridge on 2026-12-09.**\n\n### What changed\n- The strongest earthquake of the past day was magnitude 5.9, at the western Indian-Antarctic Ridge on 2026-12-09. Source: US Geological Survey.\n- Iceland’s real GDP growth rose to 1.7% in 2025 from 1.1%. Source: Eurostat.\n- Animal records in Colombia increased to 26,623,330 in 2026 from 26,622,600. Source: GBIF.\n\n### Worth a look\n- **biodiversity-records-by-country**: Shows how many animal and plant species are recorded in each country. Useful for understanding global species distribution.  \n- **earthquakes-past-30-days**: Tracks all earthquakes with magnitude 2.5+ over the past 30 days, including location and time.  \n\n[Full dataset: https://sahiljangra12.github.io/open-data-company/](https://sahiljangra12.github.io/open-data-company/)"
+   "markdown": "**A 5.9-magnitude earthquake struck the western Indian-Antarctic Ridge on 2026-12-09.**\n\n### What changed\n- Earthquakes: 15 events recorded in the past day, including a 5.9-magnitude quake at the western Indian-Antarctic Ridge at 14:49 UTC. Unit: magnitude. Period: past day. Source: US Geological Survey.\n- Research papers: 9,054,281 scholarly records registered with Crossref in 2024. Unit: records. Date: 2024-01-01. Source: OpenAlex, Crossref and arXiv.\n- Bird observations: 18,369 checklists sent from the United States on 2026-12-06. Unit: checklists. Date: 2026-12-06. Source: eBird, Cornell Lab of Ornithology.\n\n### Worth a look\n- **earthquakes-past-30-days**: Track daily seismic activity with real-time data.  \n- **bird-observations-daily**: Explore daily bird sightings globally, including India’s 2,997 species reported on 2026-12-06.  \n\n[Dataset file: https://sahiljangra12.github.io/open-data-company/earthquakes-past-30-days.csv](https://sahiljangra12.github.io/open-data-company/earthquakes-past-30-days.csv)"
   },
   {
    "at": "2026-12-08T17:39:10Z",
