@@ -279,7 +279,7 @@ async function callSite(r: { system: string; messages: Anthropic.MessageParam[] 
 const answers = new Map<string, string>();
 const answerStore = () => env("DATA_AI_STORE") === "memory"
   ? { get: async (k: string) => answers.get(k) ?? null, set: async (k: string, v: string) => { answers.set(k, v); } }
-  : getStore({ name: "data-ai-answers" });
+  : getStore({ name: "data-ai-answers", consistency: "strong" });
 async function answerKey(messages: Anthropic.MessageParam[], file?: FileReq): Promise<string | null> {
   if (file) return null;
   const asked = messages.filter(m => m.role === "user" && typeof m.content === "string");
@@ -288,7 +288,7 @@ async function answerKey(messages: Anthropic.MessageParam[], file?: FileReq): Pr
   const h = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(raw)));
   return "a/" + new Date().toISOString().slice(0, 10) + "/" + [...h].map(b => b.toString(16).padStart(2, "0")).join("");
 }
-async function answerGet(k: string | null) { if (!k) return null; try { const v = await answerStore().get(k); return v ? JSON.parse(v) : null; } catch { return null; } }
+async function answerGet(k: string | null) { if (!k) return null; try { const v = await answerStore().get(k); return v ? JSON.parse(v) : null; } catch (e) { console.warn("answer store unavailable", e); return null; } }
 const answerPut = (k: string | null, reply: any) => (k && reply && reply.ok ? answerStore().set(k, JSON.stringify(reply)).catch(() => {}) : Promise.resolve());
 
 /* ---------- capacity: a free backup model for when the Claude allowance is used up ----------
