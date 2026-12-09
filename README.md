@@ -127,6 +127,27 @@ best one. When this service reports allowance left (`"site_search": true` and `"
 `{mode: "site", site, question, passages}` and shows the model's short answer instead. One answer is one small call with no
 tools, paid from the same daily and monthly budget; when the budget is used the box keeps answering from the passages.
 
+### Answers like a chat assistant, and how it stays cheap
+
+Data AI is told to behave as a full general assistant, as ChatGPT or Claude would: it answers anything (explanations,
+maths, coding, writing, planning) at the length the question needs, with no disclaimers, and reaches for the site's data
+tools whenever a question is about a statistic the datasets hold. Answers are written in Markdown and drawn by
+`docs/assets/markdown.js`: headings, nested lists, tables, quotes, links, code blocks with a language label, a Copy
+button and light highlighting, and maths typeset with KaTeX (`docs/vendor/katex`, loaded only when an answer has maths).
+Data AI Studio uses the same renderer and the same kind of instructions for its file chats.
+
+Two things keep it efficient:
+
+- **Answers kept for the day.** A single question (with its tool rounds) and its answer are kept in Netlify Blobs
+  (`data-ai-answers`) until the end of the day, keyed by a hash of the model, the date and the conversation. The example
+  questions are asked over and over; a repeat now costs nothing and arrives at once. Conversations with history, and
+  anything from Data AI Studio (which carries parts of a visitor's own file), are never kept.
+- **A free backup model (optional).** With `FREE_AI_KEY` set on the Netlify project, questions keep being answered
+  after the day's Claude allowance is used, or when Claude fails before writing anything, by a free open model on any
+  service that speaks the OpenAI chat format (`FREE_AI_URL`, default Groq; `FREE_AI_MODEL`, default
+  `llama-3.3-70b-versatile`). The function translates the conversation, the tools and the reply both ways, so the pages
+  work unchanged; the health check then reports AI as on and names the backup.
+
 ## The chat app: one window, two brains
 
 Data AI (`docs/ask.html`) is a full-window chat product, built from the same parts as the large assistants: a

@@ -36,6 +36,7 @@ const model = http.createServer((req, res) => {
       if (first.includes("water")) return send([use("search_document", { query: "water use pilot" })], "tool_use");
       return send([{ type: "text", text: "A general answer about the file." }], "end_turn");
     }
+    if (first.includes("palindrome")) return send([{ type: "text", text: "Here is a function:\n\n```python\nimport re\n\ndef is_palindrome(text):\n    # keep letters and digits only\n    cleaned = re.sub(r\"[^a-z0-9]\", \"\", text.lower())\n    return cleaned == cleaned[::-1]\n```\n\n### How it works\n\n1. Lower-case the text\n2. Compare it with its reverse\n\n>> How do I test it? | Make it faster" }], "end_turn");
     if (first.includes("boom")) { res.statusCode = 500; return res.end(JSON.stringify({ type: "error", error: { type: "api_error", message: "boom" } })); }
     if (first.includes("hamlet")) return send([{ type: "text", text: "From general knowledge, not this site's data: **William Shakespeare** wrote Hamlet, around 1600." }], "end_turn");
     if (first.includes("script")) return send([{ type: "text", text: "Here is markup that must stay text: <img src=x onerror=\"window.__pwned=1\"> and <script>window.__pwned=2</script>\n\n- first **point**\n- second point" }], "end_turn");

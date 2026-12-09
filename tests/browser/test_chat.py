@@ -146,7 +146,7 @@ with sync_playwright() as pw:
     # ---------------- both brains ----------------
     c,p,errs=app(b); turn_on(p)
     check("with both on, the top line says the on-device model is standing by", "standing by" in p.inner_text("#ai-state"))
-    n0=len(mlog()); l0=p.evaluate("WEBLLM_STAND_IN.log.length"); t=ask(p,"Who wrote Hamlet?")
+    n0=len(mlog()); l0=p.evaluate("WEBLLM_STAND_IN.log.length"); t=ask(p,"Who wrote the play Hamlet?")
     check("Automatic: the hosted model answers", len(mlog())==n0+1 and p.evaluate("WEBLLM_STAND_IN.log.length")==l0 and t.get_attribute("data-brain")=="hosted")
     n0=len(mlog()); t=ask(p,"boom: which countries emit the most CO2 per person, and why?")
     check("Automatic: when the hosted model fails, the on-device model takes over and says so", t.get_attribute("data-brain")=="local" and "hosted AI could not answer" in t.locator(".ainote").inner_text() and lead["place"] in t.locator(".aitext").inner_text(), t.locator(".ainote").inner_text())

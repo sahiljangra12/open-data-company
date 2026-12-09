@@ -474,25 +474,11 @@ async function brainTurn(question, say, box, live) {
   }
 }
 /* the model writes plain text with **bold** and "-" lists: turn that into elements, never into raw HTML */
-function mdLite(text) {
-  const out = document.createDocumentFragment(), inline = (node, s) => { String(s).split(/(\*\*[^*]+\*\*)/g).forEach(part => { if (/^\*\*[^*]+\*\*$/.test(part)) node.append(el("strong", "", part.slice(2, -2))); else if (part) node.append(document.createTextNode(part.replace(/(^|\s)[*_]([^*_\s][^*_]*)[*_](?=\s|[.,;:!?]|$)/g, "$1$2"))); }); return node; };
-  String(text).replace(/\r/g, "").split(/\n{2,}/).forEach(block => {
-    const lines = block.split("\n").filter(l => l.trim() !== ""); if (!lines.length) return;
-    let list = null, table = null;
-    lines.forEach(line => { const b = /^\s*(?:[-*•]|\d+[.)])\s+(.*)$/.exec(line), h = /^\s*#{1,6}\s+(.*)$/.exec(line), row = /^\s*\|(.+)\|\s*$/.exec(line);
-      if (row) { list = null; if (/^[\s:|-]+$/.test(row[1])) return;                                                    // the line of dashes under a table's heading
-        if (!table) { const wrap = el("div", "anstable"), t = el("table"); t.append(el("thead"), el("tbody")); wrap.append(t); out.append(wrap); table = t; }
-        const first = !table.tHead.rows.length, tr = el("tr"); row[1].split("|").forEach(c => inline(tr.appendChild(el(first ? "th" : "td")), c.trim())); (first ? table.tHead : table.tBodies[0]).append(tr); return; }
-      table = null;
-      if (b) { if (!list) { list = el(/^\s*\d/.test(line) ? "ol" : "ul"); out.append(list); } list.append(inline(el("li"), b[1])); }
-      else { list = null; out.append(inline(el("p", h ? "lead-line" : ""), h ? h[1] : line)); } });
-  });
-  return out;
-}
+function mdLite(text) { return Markdown.render(text); }                 // full Markdown: markdown.js
 function speak(btn, text) {
   if (!("speechSynthesis" in window)) return; const s = speechSynthesis;
   if (s.speaking) { s.cancel(); btn.textContent = "Read it aloud"; return; }
-  const u = new SpeechSynthesisUtterance(text.replace(/\*\*/g, "")); u.lang = document.documentElement.lang || "en"; u.onend = u.onerror = () => { btn.textContent = "Read it aloud"; }; btn.textContent = "Stop reading"; s.speak(u);
+  const u = new SpeechSynthesisUtterance(Markdown.plain(text)); u.lang = document.documentElement.lang || "en"; u.onend = u.onerror = () => { btn.textContent = "Read it aloud"; }; btn.textContent = "Stop reading"; s.speak(u);
 }
 
 /* ---------- visuals: one function draws for the AI's show_chart tool and for plain "chart ..." requests ---------- */

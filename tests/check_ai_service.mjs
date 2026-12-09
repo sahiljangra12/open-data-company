@@ -4,11 +4,21 @@
 import http from "node:http";
 import fs from "node:fs";
 import { sse } from "./sse.mjs";
-const seen = [];
+const seen = [], freeSeen = [];
 let mode = "tool";
 const server = http.createServer((req, res) => {
   if (req.method === "GET" && req.url.startsWith("/datasets.json")) { res.setHeader("content-type", "application/json"); return res.end(fs.readFileSync(new URL("../docs/data/datasets.json", import.meta.url))); }   // the site's own list of datasets
   let body = ""; req.on("data", c => body += c); req.on("end", () => {
+    if (req.url.startsWith("/openai")) {                       // a stand-in for the free backup model (OpenAI chat format)
+      const j = JSON.parse(body || "{}"); freeSeen.push({ auth: req.headers.authorization, model: j.model, tools: (j.tools || []).map(t => t.function.name), roles: j.messages.map(m => m.role), stream: !!j.stream });
+      const answered = j.messages.some(m => m.role === "tool"), msg = answered ? { role: "assistant", content: "India's life expectancy was **72.2 years** in 2024 (World Bank)." }
+        : { role: "assistant", content: null, tool_calls: [{ id: "call_abc", type: "function", function: { name: "get_values", arguments: JSON.stringify({ variable: "world-bank-development::life_expectancy", places: ["India"] }) } }] };
+      if (!j.stream) { res.setHeader("content-type", "application/json"); return res.end(JSON.stringify({ choices: [{ message: msg, finish_reason: answered ? "stop" : "tool_calls" }], usage: { prompt_tokens: 900, completion_tokens: 30 } })); }
+      res.setHeader("content-type", "text/event-stream"); const chunk = d => res.write("data: " + JSON.stringify({ choices: [d] }) + "\n\n");
+      if (answered) { for (const w of msg.content.match(/.{1,12}/g)) chunk({ delta: { content: w } }); chunk({ delta: {}, finish_reason: "stop" }); }
+      else { chunk({ delta: { tool_calls: [{ index: 0, id: "call_abc", function: { name: "get_values", arguments: "" } }] } }); const a = msg.tool_calls[0].function.arguments; chunk({ delta: { tool_calls: [{ index: 0, function: { arguments: a.slice(0, 20) } }] } }); chunk({ delta: { tool_calls: [{ index: 0, function: { arguments: a.slice(20) } }] } }); chunk({ delta: {}, finish_reason: "tool_calls" }); }
+      res.write("data: [DONE]\n\n"); return res.end();
+    }
     const j = JSON.parse(body || "{}"), finish = m => (j.stream ? sse(res, m) : res.end(JSON.stringify(m)));
     seen.push({ fileBrief: JSON.stringify(j.system || "").includes("The file, as the browser described it"), stream: !!j.stream, knowsRents: JSON.stringify(j.system || "").includes("us-states-rents"), asksFollowUps: JSON.stringify(j.system || "").includes(">>"), thinking: j.thinking, xkey: !!req.headers["x-api-key"], bearer: !!req.headers.authorization, url: req.url, key: (req.headers["x-api-key"] || req.headers.authorization ? "sent" : ""), model: j.model, max: j.max_tokens, tools: (j.tools || []).map(t => t.name), system: JSON.stringify(j.system).length, n: j.messages.length, last: j.messages[j.messages.length - 1] });
     res.setHeader("content-type", "application/json");
@@ -36,7 +46,7 @@ r = await call("POST", { messages: [{ role: "user", content: "What is India's li
 r = await call("POST", { messages: [{ role: "user", content: "What is India's life expectancy?" }] });
 check("first round asks for a tool", r.json.ok && r.json.stop_reason === "tool_use" && r.json.content[1].name === "get_values", JSON.stringify(r.json.content[1]));
 check("thinking is switched off to keep replies cheap and within the limit", seen[0].thinking && seen[0].thinking.type === "disabled");
-check("request to the model is well formed", seen[0].url === "/v1/messages" && seen[0].model === "claude-haiku-5-5" && seen[0].max === 800 && seen[0].tools.length === 7 && seen[0].tools.includes("show_chart") && seen[0].tools.includes("get_rows") && seen[0].key === "sent", `system prompt ${seen[0].system} chars, tools ${seen[0].tools.join(",")}`);
+check("request to the model is well formed", seen[0].url === "/v1/messages" && seen[0].model === "claude-haiku-5-5" && seen[0].max === 1800 && seen[0].tools.length === 7 && seen[0].tools.includes("show_chart") && seen[0].tools.includes("get_rows") && seen[0].key === "sent", `system prompt ${seen[0].system} chars, tools ${seen[0].tools.join(",")}`);
 const convo = [{ role: "user", content: "What is India's life expectancy?" }, { role: "assistant", content: r.json.content }, { role: "user", content: [{ type: "tool_result", tool_use_id: "toolu_1", content: JSON.stringify({ values: [{ place: "India", year: 2024, value: 72.23, unit: "years" }], source: "World Bank" }) }] }];
 r = await call("POST", { messages: convo }); check("second round gives the answer", r.json.ok && r.json.stop_reason === "end_turn" && /72\.2 years/.test(r.json.content[0].text), r.json.content[0].text);
 check("tool result reached the model", seen[1].n === 3 && seen[1].last.content[0].type === "tool_result");
@@ -57,7 +67,7 @@ await Promise.all(waits); const h = await (await fresh(new Request("https://x/ap
 check("a failed call is not charged", h.ai === true && h.left.day === 1 && h.left.month === 1, JSON.stringify(h.left));
 vars.DATA_AI_PER_MINUTE = "2"; mode = "tool";
 const pm = (await import(new URL("../ai/netlify/functions/data-ai.mts", import.meta.url).href + "?minute")).default;
-const hit = async () => { const r = await pm(new Request("https://x/api/data-ai", { method: "POST", headers: { origin: "https://sahiljangra12.github.io" }, body: JSON.stringify({ messages: [{ role: "user", content: "hi" }] }) }), ctx); await Promise.all(waits); return [r.status, (await r.json()).reason]; };
+let hits = 0; const hit = async () => { const r = await pm(new Request("https://x/api/data-ai", { method: "POST", headers: { origin: "https://sahiljangra12.github.io" }, body: JSON.stringify({ messages: [{ role: "user", content: "hi " + ++hits }] }) }), ctx); await Promise.all(waits); return [r.status, (await r.json()).reason]; };
 const burst = [await hit(), await hit(), await hit()];
 check("a cap on calls a minute holds across visitors", burst[0][0] === 200 && burst[1][0] === 200 && burst[2][0] === 429 && burst[2][1] === "busy", JSON.stringify(burst));
 vars.DATA_AI_PER_MINUTE = "3"; const before2 = seen.length;
@@ -111,4 +121,40 @@ vars.ANTHROPIC_BASE_URL = ""; vars.ANTHROPIC_API_KEY = "";
 const off = (await import(new URL("../ai/netlify/functions/data-ai.mts", import.meta.url).href + "?off")).default;
 const r3 = await off(new Request("https://x/api/data-ai", { method: "POST", headers: { origin: "https://sahiljangra12.github.io" }, body: JSON.stringify({ messages: [{ role: "user", content: "hello" }] }) }), ctx);
 check("says so when the gateway is not active", r3.status === 503 && (await r3.json()).reason === "off");
+
+/* ---------- efficiency: a repeated question is answered from the day's store, free; Data AI Studio is never kept ---------- */
+vars.ANTHROPIC_BASE_URL = `http://127.0.0.1:${port}`; vars.ANTHROPIC_API_KEY = "test-key"; vars.DATA_AI_DAILY_USD = "1"; vars.DATA_AI_PER_MINUTE = "40"; mode = "tool";
+const cm = (await import(new URL("../ai/netlify/functions/data-ai.mts", import.meta.url).href + "?cache")).default;
+const cpost = async (body) => { const r = await cm(new Request("https://x/api/data-ai", { method: "POST", headers: { origin: "https://sahiljangra12.github.io", "content-type": "application/json" }, body: JSON.stringify(body) }), ctx); await Promise.all(waits); const t = await r.text(); return { status: r.status, text: t, json: (() => { try { return JSON.parse(t); } catch { return null; } })() }; };
+let c0 = seen.length; const q1 = [{ role: "user", content: "What is Kenya's life expectancy?" }];
+const a1 = await cpost({ messages: q1 }), a2 = await cpost({ messages: q1 });
+check("a repeated question is answered from the store, with no model call and no cost", a1.json.ok && !a1.json.cached && a2.json.cached && a2.json.usage.usd === 0 && seen.length === c0 + 1 && JSON.stringify(a2.json.content) === JSON.stringify(a1.json.content), `model calls ${seen.length - c0}`);
+const a3 = await cpost({ messages: q1, stream: true }), l3 = a3.text.trim().split("\n").map(l => JSON.parse(l));
+check("a kept answer also streams, at once", seen.length === c0 + 1 && l3[l3.length - 1].t === "done" && l3[l3.length - 1].cached);
+const convo2 = [{ role: "user", content: "hi" }, { role: "assistant", content: "Hello!" }, { role: "user", content: "What is Kenya's life expectancy?" }];
+await cpost({ messages: convo2 }); await cpost({ messages: convo2 });
+check("a conversation with history is never kept", seen.length === c0 + 3);
+const fb = { mode: "file", file: { name: "s.csv", kind: "table", brief: "Table: 3 rows" }, messages: [{ role: "user", content: "Average sales?" }] };
+await cpost(fb); await cpost(fb);
+check("nothing from Data AI Studio is kept", seen.length === c0 + 5);
+
+/* ---------- capacity: the free backup model ---------- */
+vars.FREE_AI_KEY = "free-key"; vars.FREE_AI_URL = `http://127.0.0.1:${port}/openai`; vars.FREE_AI_MODEL = "open-model"; vars.DATA_AI_DAILY_USD = "0";
+const bm = (await import(new URL("../ai/netlify/functions/data-ai.mts", import.meta.url).href + "?backup")).default;
+const bget = await (await bm(new Request("https://x/api/data-ai", { method: "GET", headers: { origin: "https://sahiljangra12.github.io" } }), ctx)).json();
+check("with a backup key, AI stays on after the allowance is used", bget.ai === true && bget.backup === "open-model" && bget.model === "open-model", JSON.stringify(bget));
+const bpost = async (body) => { const r = await bm(new Request("https://x/api/data-ai", { method: "POST", headers: { origin: "https://sahiljangra12.github.io", "content-type": "application/json" }, body: JSON.stringify(body) }), ctx); await Promise.all(waits); const t = await r.text(); return { status: r.status, text: t, json: (() => { try { return JSON.parse(t); } catch { return null; } })() }; };
+c0 = seen.length; let f0 = freeSeen.length;
+const b1 = await bpost({ messages: [{ role: "user", content: "What is India's life expectancy, please?" }] }), tu = b1.json && b1.json.content.find(b => b.type === "tool_use");
+check("the backup answers in the same shape, tool calls included", b1.status === 200 && b1.json.stop_reason === "tool_use" && tu && tu.name === "get_values" && tu.input.places[0] === "India" && b1.json.usage.usd === 0 && b1.json.diag.backup && seen.length === c0, JSON.stringify(b1.json && b1.json.content));
+check("the backup gets the instructions, the tools and the key", freeSeen.length === f0 + 1 && freeSeen[f0].auth === "Bearer free-key" && freeSeen[f0].model === "open-model" && freeSeen[f0].tools.includes("show_chart") && freeSeen[f0].roles[0] === "system", JSON.stringify(freeSeen[f0]));
+const b2 = await bpost({ stream: true, messages: [{ role: "user", content: "What is India's life expectancy, please?" }, { role: "assistant", content: b1.json.content }, { role: "user", content: [{ type: "tool_result", tool_use_id: tu.id, content: "{\"India\":{\"value\":72.2,\"year\":2024}}" }] }] });
+const l2 = b2.text.trim().split("\n").map(l => JSON.parse(l)), d2 = l2[l2.length - 1];
+check("the backup streams its answer and reads the tool result", l2.filter(l => l.t === "text").length >= 3 && d2.t === "done" && d2.stop_reason === "end_turn" && /72\.2 years/.test(d2.content[0].text) && freeSeen[freeSeen.length - 1].roles.includes("tool"), JSON.stringify(d2));
+vars.DATA_AI_DAILY_USD = "1"; mode = "fail";
+const fm = (await import(new URL("../ai/netlify/functions/data-ai.mts", import.meta.url).href + "?failover")).default;
+const r9 = await fm(new Request("https://x/api/data-ai", { method: "POST", headers: { origin: "https://sahiljangra12.github.io", "content-type": "application/json" }, body: JSON.stringify({ messages: [{ role: "user", content: "Tell me about India" }] }) }), ctx); await Promise.all(waits);
+const j9 = await r9.json();
+check("when Claude fails, the backup answers instead", r9.status === 200 && j9.ok && j9.diag.backup, JSON.stringify(j9).slice(0, 200));
+mode = "tool"; vars.FREE_AI_KEY = "";
 server.close(); console.log(out.every(Boolean) ? `all ${out.length} checks passed` : "SOME CHECKS FAILED"); process.exit(out.every(Boolean) ? 0 : 1);

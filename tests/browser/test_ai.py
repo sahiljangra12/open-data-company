@@ -182,6 +182,8 @@ with sync_playwright() as pw:
     t=ask(p,"Explain in a small table how India and China differ"); s=t.inner_text()
     g=p.evaluate("(()=>{const t=[...document.querySelectorAll('.turn')].pop().querySelector('.anstable table');return t?{head:[...t.tHead.rows[0].cells].map(c=>c.textContent),rows:t.tBodies[0].rows.length,bold:t.querySelectorAll('strong').length,first:t.tBodies[0].rows[0].cells[0].textContent,pipes:t.closest('.aitext').textContent.includes('|')}:null})()")
     check("a small table in an answer is drawn as a table", g and g["head"]==["Country","Life expectancy","Income"] and g["rows"]==2 and g["bold"]==1 and g["first"]=="India" and not g["pipes"] and "China is ahead" in s, g)
+    t=ask(p,"Write a Python function that checks for a palindrome"); s=t.inner_text()
+    check("code comes as a code block with a Copy button, comments stay comments", t.locator(".md-code .md-copy").count()==1 and t.locator(".md-code .tk-c").count()==1 and t.locator(".md-h").count()==1 and t.locator(".aitext ol li").count()==2 and "```" not in s and "# keep" not in t.locator(".md-h").inner_text(), s[:200])
     check("and it has its follow-up questions", t.locator(".nextq button").count()==2)
     # the table tool, against the real files
     n0=len(mlog()); t=ask(p,"What is the rent in Texas?"); s=t.inner_text(); r=json.loads(mlog()[-1]["lastResult"]) if mlog()[-1]["lastResult"].startswith("{") else {}

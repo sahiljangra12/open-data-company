@@ -1173,3 +1173,34 @@ html.pal-open .aidock-btn{display:none}
 @media(max-width:600px){.can{display:none}}
 .ai-mark{flex:none;aspect-ratio:1}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Markdown in chat answers (markdown.js): code, headings, lists, tables, quotes, maths ---------- */
+.aitext .md-h,.bubble .md-h{font:650 1.12em/1.3 var(--body);letter-spacing:-.01em;text-transform:none;margin:18px 0 8px}
+.aitext h3.md-h{font-size:1.2em}.aitext h5.md-h,.aitext h6.md-h{font-size:1em}
+.aitext>.md-h:first-child{margin-top:0}
+.aitext p{margin:0 0 12px}
+.aitext ul,.aitext ol{margin:0 0 12px;padding-left:24px}
+.aitext li{margin:5px 0}
+.aitext li>ul,.aitext li>ol{margin:4px 0 2px}
+.aitext li input[type=checkbox]{margin-right:6px;vertical-align:-1px}
+.aitext em{font-style:italic}
+.aitext a{color:var(--accent-text);text-decoration:underline;text-underline-offset:2px}
+.aitext hr{border:0;border-top:1px solid var(--line2);margin:16px 0}
+.aitext blockquote{margin:0 0 12px;padding:4px 0 4px 16px;border-left:3px solid var(--accent);color:var(--ink2)}
+.aitext blockquote>:last-child{margin-bottom:0}
+.md-ic{font:500 .88em/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:2px 6px;border-radius:6px;background:color-mix(in srgb,var(--ink) 8%,transparent);overflow-wrap:anywhere}
+.md-code{margin:4px 0 14px;border-radius:14px;overflow:hidden;background:#0f1320;border:1px solid #232a3d;color:#e6e9f2}
+.md-code-bar{display:flex;align-items:center;justify-content:space-between;padding:7px 10px 7px 14px;background:#171c2c;border-bottom:1px solid #232a3d;font:500 12px/1 var(--body);color:#9aa3b8}
+.md-copy{border:1px solid #333c55;background:transparent;color:#cfd5e3;border-radius:8px;padding:5px 10px;font:500 12px/1 var(--body);cursor:pointer}
+.md-copy:hover{background:#252c40;color:#fff}
+.md-code pre{margin:0;padding:14px 16px;overflow-x:auto;font:400 13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:none;border:0;border-radius:0;white-space:pre;tab-size:4}
+.md-code code{font:inherit;background:none;padding:0;color:inherit}
+.tk-k{color:#c792ea}.tk-s{color:#c3e88d}.tk-c{color:#6b7591;font-style:italic}.tk-n{color:#f78c6c}.tk-f{color:#82aaff}
+.md-table{overflow-x:auto;margin:4px 0 14px;border:1px solid var(--line2);border-radius:12px}
+.md-table table{border-collapse:collapse;width:100%;font-size:14.5px}
+.md-table th,.md-table td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.md-table th{background:var(--panel);font-weight:600}
+.md-table tr:last-child td{border-bottom:0}
+.md-math-block{margin:6px 0 14px;overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.md-math-raw{font-family:ui-monospace,Menlo,monospace}
+.md-table th{text-transform:none;letter-spacing:0;font:600 14px/1.3 var(--body);color:var(--ink)}
