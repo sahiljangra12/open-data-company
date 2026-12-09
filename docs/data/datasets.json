@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-08T17:32:12Z",
+ "checked": "2026-12-09T20:03:05Z",
  "cron": "23 5 * * *",
  "datasets": [
   {
@@ -5692,11 +5692,11 @@
    "time": {
     "col": "time",
     "type": "date",
-    "min": "2026-11-08T17:13:53Z",
-    "max": "2026-12-08T15:56:58Z"
+    "min": "2026-11-09T19:27:54Z",
+    "max": "2026-12-09T18:43:10Z"
    },
    "entity": null,
-   "rows": 2166,
+   "rows": 2209,
    "columns": [
     {
      "name": "magnitude",
@@ -5704,7 +5704,7 @@
      "unit": "",
      "description": "",
      "type": "num",
-     "filled": 2166
+     "filled": 2209
     },
     {
      "name": "place",
@@ -5712,7 +5712,7 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 2166
+     "filled": 2209
     },
     {
      "name": "latitude",
@@ -5720,7 +5720,7 @@
      "unit": "degrees",
      "description": "",
      "type": "num",
-     "filled": 2166
+     "filled": 2209
     },
     {
      "name": "longitude",
@@ -5728,7 +5728,7 @@
      "unit": "degrees",
      "description": "",
      "type": "num",
-     "filled": 2166
+     "filled": 2209
     },
     {
      "name": "depth_km",
@@ -5736,7 +5736,7 @@
      "unit": "km",
      "description": "",
      "type": "num",
-     "filled": 2166
+     "filled": 2209
     },
     {
      "name": "magnitude_type",
@@ -5744,7 +5744,7 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 2166
+     "filled": 2209
     },
     {
      "name": "event_type",
@@ -5752,7 +5752,7 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 2166
+     "filled": 2209
     },
     {
      "name": "significance",
@@ -5760,7 +5760,7 @@
      "unit": "0-1000",
      "description": "USGS score combining magnitude, felt reports and estimated impact.",
      "type": "num",
-     "filled": 2166
+     "filled": 2209
     },
     {
      "name": "tsunami_flag",
@@ -5768,7 +5768,7 @@
      "unit": "",
      "description": "1 if the event was in an oceanic region and may warrant tsunami information; not a warning.",
      "type": "num",
-     "filled": 2166
+     "filled": 2209
     },
     {
      "name": "felt_reports",
@@ -5776,7 +5776,7 @@
      "unit": "reports",
      "description": "",
      "type": "num",
-     "filled": 317
+     "filled": 309
     },
     {
      "name": "url",
@@ -5784,11 +5784,11 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 2166
+     "filled": 2209
     }
    ],
-   "bytes": 381073,
-   "built": "2026-12-08",
+   "bytes": 388678,
+   "built": "2026-12-09",
    "coverage": "Rolling 30 days",
    "default_vars": [
     "magnitude",
@@ -12745,7 +12745,7 @@
      "unit": "estimate, about -2.5 (weak) to 2.5 (strong)",
      "description": "World Bank indicator RL.EST: Rule of Law - Governance estimate (approx. -2.5 to +2.5).",
      "type": "num",
-     "filled": 208
+     "filled": 5503
     },
     {
      "name": "rule_of_law_score_out_of_100",
@@ -12772,8 +12772,8 @@
      "filled": 5488
     }
    ],
-   "bytes": 683838,
-   "built": "2026-12-08",
+   "bytes": 731949,
+   "built": "2026-12-09",
    "coverage": "1996 to 2025",
    "entities": 207,
    "chart_entities": [
@@ -36843,8 +36843,8 @@
      "filled": 35
     }
    ],
-   "bytes": 3060,
-   "built": "2026-12-08",
+   "bytes": 3070,
+   "built": "2026-12-09",
    "coverage": "1950 to 2025",
    "step": "year",
    "cadence": "Counts grow every day as papers are indexed"
@@ -36874,7 +36874,7 @@
     "label_col": "country",
     "label": "Country or region"
    },
-   "rows": 5206,
+   "rows": 5207,
    "columns": [
     {
      "name": "works",
@@ -36882,13 +36882,13 @@
      "unit": "works",
      "description": "OpenAlex works with at least one author affiliated with an institution in the country. A work with authors in several countries counts once for each.",
      "type": "num",
-     "filled": 5206
+     "filled": 5207
     }
    ],
-   "bytes": 124321,
-   "built": "2026-12-08",
+   "bytes": 124359,
+   "built": "2026-12-09",
    "coverage": "2000 to 2025",
-   "entities": 220,
+   "entities": 221,
    "chart_entities": [
     "WLD",
     "CHN",
@@ -37642,6 +37642,10 @@
     [
      "LCA",
      "St. Lucia"
+    ],
+    [
+     "VCT",
+     "St. Vincent & Grenadines"
     ],
     [
      "SDN",
@@ -40060,10 +40064,10 @@
     "col": "date",
     "type": "date",
     "min": "2026-10-22",
-    "max": "2026-12-05"
+    "max": "2026-12-06"
    },
    "entity": null,
-   "rows": 45,
+   "rows": 46,
    "columns": [
     {
      "name": "checklists_us",
@@ -40071,7 +40075,7 @@
      "unit": "checklists",
      "description": "eBird, Cornell Lab of Ornithology: lists of birds seen, sent in by birdwatchers. The newest three days are left out because lists are still arriving.",
      "type": "num",
-     "filled": 45
+     "filled": 46
     },
     {
      "name": "species_us",
@@ -40079,7 +40083,7 @@
      "unit": "species",
      "description": "eBird, Cornell Lab of Ornithology.",
      "type": "num",
-     "filled": 45
+     "filled": 46
     },
     {
      "name": "checklists_india",
@@ -40087,7 +40091,7 @@
      "unit": "checklists",
      "description": "eBird, Cornell Lab of Ornithology: lists of birds seen, sent in by birdwatchers. The newest three days are left out because lists are still arriving.",
      "type": "num",
-     "filled": 45
+     "filled": 46
     },
     {
      "name": "species_india",
@@ -40095,7 +40099,7 @@
      "unit": "species",
      "description": "eBird, Cornell Lab of Ornithology.",
      "type": "num",
-     "filled": 45
+     "filled": 46
     },
     {
      "name": "checklists_uk",
@@ -40103,7 +40107,7 @@
      "unit": "checklists",
      "description": "eBird, Cornell Lab of Ornithology: lists of birds seen, sent in by birdwatchers. The newest three days are left out because lists are still arriving.",
      "type": "num",
-     "filled": 45
+     "filled": 46
     },
     {
      "name": "species_uk",
@@ -40111,11 +40115,11 @@
      "unit": "species",
      "description": "eBird, Cornell Lab of Ornithology.",
      "type": "num",
-     "filled": 45
+     "filled": 46
     }
    ],
-   "bytes": 1867,
-   "built": "2026-12-08",
+   "bytes": 1907,
+   "built": "2026-12-09",
    "coverage": "2026",
    "step": "day",
    "cadence": "Every day"
@@ -42999,10 +43003,10 @@
     "col": "date",
     "type": "date",
     "min": "1954-07-01",
-    "max": "2026-12-07"
+    "max": "2026-12-08"
    },
    "entity": null,
-   "rows": 26456,
+   "rows": 26459,
    "columns": [
     {
      "name": "federal_funds_rate_daily",
@@ -43010,7 +43014,7 @@
      "unit": "% a year",
      "description": "Published by Federal Reserve; FRED series DFF.",
      "type": "num",
-     "filled": 26455
+     "filled": 26458
     },
     {
      "name": "treasury_2_year",
@@ -43018,7 +43022,7 @@
      "unit": "% a year",
      "description": "Published by Federal Reserve; FRED series DGS2.",
      "type": "num",
-     "filled": 12624
+     "filled": 12625
     },
     {
      "name": "treasury_10_year",
@@ -43026,7 +43030,7 @@
      "unit": "% a year",
      "description": "Published by Federal Reserve; FRED series DGS10.",
      "type": "num",
-     "filled": 16216
+     "filled": 16217
     },
     {
      "name": "treasury_30_year",
@@ -43034,7 +43038,7 @@
      "unit": "% a year",
      "description": "Published by Federal Reserve; FRED series DGS30.",
      "type": "num",
-     "filled": 12446
+     "filled": 12447
     },
     {
      "name": "yield_curve_10_year_minus_2_year",
@@ -43042,7 +43046,7 @@
      "unit": "percentage points",
      "description": "Published by Federal Reserve; FRED series T10Y2Y.",
      "type": "num",
-     "filled": 12625
+     "filled": 12626
     },
     {
      "name": "expected_inflation_10_year",
@@ -43050,7 +43054,7 @@
      "unit": "% a year",
      "description": "Published by Federal Reserve; FRED series T10YIE.",
      "type": "num",
-     "filled": 5986
+     "filled": 5987
     },
     {
      "name": "dollars_per_euro",
@@ -43058,7 +43062,7 @@
      "unit": "US$ per euro",
      "description": "Published by Federal Reserve; FRED series DEXUSEU.",
      "type": "num",
-     "filled": 6994
+     "filled": 7002
     },
     {
      "name": "rupees_per_dollar",
@@ -43066,7 +43070,7 @@
      "unit": "rupees per US$",
      "description": "Published by Federal Reserve; FRED series DEXINUS.",
      "type": "num",
-     "filled": 13507
+     "filled": 13515
     },
     {
      "name": "yuan_per_dollar",
@@ -43074,7 +43078,7 @@
      "unit": "yuan per US$",
      "description": "Published by Federal Reserve; FRED series DEXCHUS.",
      "type": "num",
-     "filled": 11455
+     "filled": 11463
     },
     {
      "name": "yen_per_dollar",
@@ -43082,11 +43086,11 @@
      "unit": "yen per US$",
      "description": "Published by Federal Reserve; FRED series DEXJPUS.",
      "type": "num",
-     "filled": 14009
+     "filled": 14017
     }
    ],
-   "bytes": 1167459,
-   "built": "2026-12-08",
+   "bytes": 1167736,
+   "built": "2026-12-09",
    "coverage": "1954 to 2026",
    "step": "day",
    "cadence": "Every business day"
@@ -43108,10 +43112,10 @@
     "col": "date",
     "type": "date",
     "min": "1993-04-01",
-    "max": "2026-12-04"
+    "max": "2026-12-07"
    },
    "entity": null,
-   "rows": 8448,
+   "rows": 8449,
    "columns": [
     {
      "name": "total_public_debt",
@@ -43119,7 +43123,7 @@
      "unit": "current US$",
      "description": "Total public debt outstanding: everything the federal government owes.",
      "type": "num",
-     "filled": 8448
+     "filled": 8449
     },
     {
      "name": "debt_held_by_the_public",
@@ -43127,7 +43131,7 @@
      "unit": "current US$",
      "description": "Federal debt held by investors outside the government.",
      "type": "num",
-     "filled": 5490
+     "filled": 5491
     },
     {
      "name": "intragovernmental_holdings",
@@ -43135,11 +43139,11 @@
      "unit": "current US$",
      "description": "Federal debt held by government trust funds such as Social Security.",
      "type": "num",
-     "filled": 5490
+     "filled": 5491
     }
    ],
-   "bytes": 387754,
-   "built": "2026-12-08",
+   "bytes": 387810,
+   "built": "2026-12-09",
    "coverage": "1993 to 2026",
    "step": "day",
    "cadence": "Every business day"
@@ -43214,10 +43218,10 @@
     "col": "date",
     "type": "date",
     "min": "2019-01-01",
-    "max": "2026-12-07"
+    "max": "2026-12-08"
    },
    "entity": null,
-   "rows": 2898,
+   "rows": 2899,
    "columns": [
     {
      "name": "demand_us48",
@@ -43225,7 +43229,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority US48.",
      "type": "num",
-     "filled": 2898
+     "filled": 2899
     },
     {
      "name": "demand_pjm",
@@ -43233,7 +43237,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority PJM.",
      "type": "num",
-     "filled": 2897
+     "filled": 2898
     },
     {
      "name": "demand_miso",
@@ -43241,7 +43245,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority MISO.",
      "type": "num",
-     "filled": 2898
+     "filled": 2899
     },
     {
      "name": "demand_erco",
@@ -43249,7 +43253,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority ERCO.",
      "type": "num",
-     "filled": 2898
+     "filled": 2899
     },
     {
      "name": "demand_ciso",
@@ -43257,7 +43261,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority CISO.",
      "type": "num",
-     "filled": 2898
+     "filled": 2899
     },
     {
      "name": "demand_swpp",
@@ -43265,7 +43269,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority SWPP.",
      "type": "num",
-     "filled": 2898
+     "filled": 2899
     },
     {
      "name": "demand_nyis",
@@ -43273,7 +43277,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority NYIS.",
      "type": "num",
-     "filled": 2898
+     "filled": 2899
     },
     {
      "name": "demand_isne",
@@ -43281,11 +43285,11 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority ISNE.",
      "type": "num",
-     "filled": 2898
+     "filled": 2899
     }
    ],
-   "bytes": 210627,
-   "built": "2026-12-08",
+   "bytes": 210700,
+   "built": "2026-12-09",
    "coverage": "2019 to 2026",
    "step": "day",
    "cadence": "Every day"
@@ -50022,10 +50026,10 @@
     "col": "date",
     "type": "date",
     "min": "2022-02-05",
-    "max": "2026-11-28"
+    "max": "2026-12-05"
    },
    "entity": null,
-   "rows": 252,
+   "rows": 253,
    "columns": [
     {
      "name": "united_states",
@@ -50033,7 +50037,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "alabama",
@@ -50041,7 +50045,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "alaska",
@@ -50049,7 +50053,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "arizona",
@@ -50057,7 +50061,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "arkansas",
@@ -50065,7 +50069,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "california",
@@ -50073,7 +50077,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "colorado",
@@ -50081,7 +50085,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "connecticut",
@@ -50089,7 +50093,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "delaware",
@@ -50097,7 +50101,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "district_of_columbia",
@@ -50105,7 +50109,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "florida",
@@ -50113,7 +50117,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "georgia",
@@ -50121,7 +50125,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "hawaii",
@@ -50129,7 +50133,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "idaho",
@@ -50137,7 +50141,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "illinois",
@@ -50145,7 +50149,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "indiana",
@@ -50153,7 +50157,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "iowa",
@@ -50161,7 +50165,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "kansas",
@@ -50169,7 +50173,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "kentucky",
@@ -50177,7 +50181,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "louisiana",
@@ -50185,7 +50189,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "maine",
@@ -50193,7 +50197,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "maryland",
@@ -50201,7 +50205,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "massachusetts",
@@ -50209,7 +50213,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 235
+     "filled": 236
     },
     {
      "name": "michigan",
@@ -50217,7 +50221,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "minnesota",
@@ -50225,7 +50229,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 238
+     "filled": 239
     },
     {
      "name": "mississippi",
@@ -50233,7 +50237,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "missouri",
@@ -50241,7 +50245,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "montana",
@@ -50249,7 +50253,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "nebraska",
@@ -50257,7 +50261,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "nevada",
@@ -50265,7 +50269,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "new_hampshire",
@@ -50273,7 +50277,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "new_jersey",
@@ -50281,7 +50285,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "new_mexico",
@@ -50289,7 +50293,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "new_york",
@@ -50297,7 +50301,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "north_carolina",
@@ -50305,7 +50309,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "north_dakota",
@@ -50313,7 +50317,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "ohio",
@@ -50321,7 +50325,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "oklahoma",
@@ -50329,7 +50333,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "oregon",
@@ -50337,7 +50341,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "pennsylvania",
@@ -50345,7 +50349,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "puerto_rico",
@@ -50353,7 +50357,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "rhode_island",
@@ -50361,7 +50365,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "south_carolina",
@@ -50369,7 +50373,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "south_dakota",
@@ -50377,7 +50381,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "tennessee",
@@ -50385,7 +50389,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "texas",
@@ -50393,7 +50397,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "utah",
@@ -50401,7 +50405,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "vermont",
@@ -50409,7 +50413,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "virginia",
@@ -50417,7 +50421,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "washington",
@@ -50425,7 +50429,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "west_virginia",
@@ -50433,7 +50437,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 247
+     "filled": 248
     },
     {
      "name": "wisconsin",
@@ -50441,7 +50445,7 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     },
     {
      "name": "wyoming",
@@ -50449,11 +50453,11 @@
      "unit": "people admitted",
      "description": "People newly admitted to hospital with confirmed influenza in the week ending on the date, as reported by hospitals to CDC.",
      "type": "num",
-     "filled": 252
+     "filled": 253
     }
    ],
-   "bytes": 42601,
-   "built": "2026-12-03",
+   "bytes": 42815,
+   "built": "2026-12-09",
    "coverage": "2022 to 2026",
    "step": "week",
    "cadence": "A new week every week"
@@ -50978,18 +50982,10 @@
      "description": "US Geological Survey stream gauge 01358000: the average of the daily mean flow in each month with at least 25 days recorded.",
      "type": "num",
      "filled": 888
-    },
-    {
-     "name": "sacramento_at_freeport",
-     "title": "Flow of the Sacramento River at Freeport, monthly average",
-     "unit": "cubic feet per second",
-     "description": "US Geological Survey stream gauge 11447650: the average of the daily mean flow in each month with at least 25 days recorded.",
-     "type": "num",
-     "filled": 789
     }
    ],
-   "bytes": 55763,
-   "built": "2026-12-08",
+   "bytes": 50976,
+   "built": "2026-12-09",
    "coverage": "1950 to 2026",
    "step": "month",
    "cadence": "A new month every month"
