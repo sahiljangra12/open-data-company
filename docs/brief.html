@@ -5,8 +5,26 @@
 <div class="wrap">
 <div class="xhead"><h1>Daily brief</h1>
 <p>Each day, after the data is refreshed, the Data Agent reads what changed, checks the newest figures in the datasets and writes this short note. It runs on GitHub, with tools written for this site.</p></div>
-<section><div class="card brief"><p class="hint">9 December 2026, 23:00 UTC</p>
-<p><strong>A 5.9-magnitude earthquake struck the western Indian-Antarctic Ridge on 2026-12-09.</strong></p>
+<section><div class="card brief"><p class="hint">10 December 2026, 21:53 UTC</p>
+<p><strong>Global temperature anomaly was 1.09°C in June 2023 and 1.08°C in July 2026</strong></p>
+<h3>What changed</h3>
+<ul>
+<li>Global temperature anomaly (NASA): 1.08°C (July 2026), unit: °C, source: NASA GISTEMP and NOAA Climate at a Glance</li>
+<li>Research papers published in 2025: 14,824,280, unit: publications, date: 2025-01-01, source: OpenAlex</li>
+<li>Biodiversity records in 2025: 307,632,700, unit: records, date: 2025-01-01, source: GBIF</li>
+</ul>
+<h3>Worth a look</h3>
+<ul>
+<li><strong>research-papers-by-year</strong>: Shows yearly trends in global research output, useful for understanding scientific progress.</li>
+<li><strong>biodiversity-records-by-year</strong>: Tracks living species observations over time, key for environmental monitoring.</li>
+</ul>
+<p><em>Source: https://sahiljangra12.github.io/open-data-company/data/sets/global-temperature.csv</em></p>
+</div>
+<p class="hint">Written by qwen3:4b-instruct, an open model that runs on GitHub's own machines during the run (no outside AI service). Tools it called: <code>find_variables</code>, <code>get_values</code>, <code>get_series</code>, <code>earthquakes_live</code>. Before publishing, each figure in the note is matched against what the tools returned; a note that fails is replaced by a plain summary of the change log. A small model can still word things loosely, so check a figure in the <a href="datasets.html">datasets</a> or the <a href="updates.html">change log</a> before you cite it.</p></section>
+<section><h2>Ask the agent yourself</h2>
+<p>The same agent answers questions posted as GitHub issues, usually within about ten minutes, with the figures, their years and their sources. For instant answers in the browser, use <a href="ask.html">Data AI</a>.</p>
+<p><a class="btn solid" href="https://github.com/sahiljangra12/open-data-company/issues/new?template=ask-data-agent.yml">Ask on GitHub</a> <a class="btn" href="https://github.com/sahiljangra12/open-data-company/tree/main/agent">How the agent is built</a></p></section>
+<section><h2>Earlier briefs</h2><div class="faq" style="margin-top:18px"><details><summary>2026-12-09</summary><p><strong>A 5.9-magnitude earthquake struck the western Indian-Antarctic Ridge on 2026-12-09.</strong></p>
 <h3>What changed</h3>
 <ul>
 <li>Earthquakes: 15 events recorded in the past day, including a 5.9-magnitude quake at the western Indian-Antarctic Ridge at 14:49 UTC. Unit: magnitude. Period: past day. Source: US Geological Survey.</li>
@@ -18,13 +36,7 @@
 <li><strong>earthquakes-past-30-days</strong>: Track daily seismic activity with real-time data.</li>
 <li><strong>bird-observations-daily</strong>: Explore daily bird sightings globally, including India’s 2,997 species reported on 2026-12-06.</li>
 </ul>
-<p><a href="https://sahiljangra12.github.io/open-data-company/earthquakes-past-30-days.csv">Dataset file: https://sahiljangra12.github.io/open-data-company/earthquakes-past-30-days.csv</a></p>
-</div>
-<p class="hint">Written by qwen3:4b-instruct, an open model that runs on GitHub's own machines during the run (no outside AI service). Tools it called: <code>find_variables</code>, <code>earthquakes_live</code>. Before publishing, each figure in the note is matched against what the tools returned; a note that fails is replaced by a plain summary of the change log. A small model can still word things loosely, so check a figure in the <a href="datasets.html">datasets</a> or the <a href="updates.html">change log</a> before you cite it.</p></section>
-<section><h2>Ask the agent yourself</h2>
-<p>The same agent answers questions posted as GitHub issues, usually within about ten minutes, with the figures, their years and their sources. For instant answers in the browser, use <a href="ask.html">Data AI</a>.</p>
-<p><a class="btn solid" href="https://github.com/sahiljangra12/open-data-company/issues/new?template=ask-data-agent.yml">Ask on GitHub</a> <a class="btn" href="https://github.com/sahiljangra12/open-data-company/tree/main/agent">How the agent is built</a></p></section>
-<section><h2>Earlier briefs</h2><div class="faq" style="margin-top:18px"><details><summary>2026-12-08</summary><p><strong>5.0 magnitude earthquake recorded 120 km SSW of Kokopo, Papua New Guinea</strong></p>
+<p><a href="https://sahiljangra12.github.io/open-data-company/earthquakes-past-30-days.csv">Dataset file: https://sahiljangra12.github.io/open-data-company/earthquakes-past-30-days.csv</a></p></details><details><summary>2026-12-08</summary><p><strong>5.0 magnitude earthquake recorded 120 km SSW of Kokopo, Papua New Guinea</strong></p>
 <h3>What changed</h3>
 <ul>
 <li>Research works published in 2025: 14,753,790 works (2025-01-01), source: OpenAlex, Crossref and arXiv</li>

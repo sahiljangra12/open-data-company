@@ -1,6 +1,17 @@
 {
  "briefs": [
   {
+   "at": "2026-12-10T21:53:24Z",
+   "model": "qwen3:4b-instruct",
+   "tools": [
+    "find_variables",
+    "get_values",
+    "get_series",
+    "earthquakes_live"
+   ],
+   "markdown": "**Global temperature anomaly was 1.09°C in June 2023 and 1.08°C in July 2026**  \n\n### What changed\n- Global temperature anomaly (NASA): 1.08°C (July 2026), unit: °C, source: NASA GISTEMP and NOAA Climate at a Glance  \n- Research papers published in 2025: 14,824,280, unit: publications, date: 2025-01-01, source: OpenAlex  \n- Biodiversity records in 2025: 307,632,700, unit: records, date: 2025-01-01, source: GBIF  \n\n### Worth a look\n- **research-papers-by-year**: Shows yearly trends in global research output, useful for understanding scientific progress.  \n- **biodiversity-records-by-year**: Tracks living species observations over time, key for environmental monitoring.  \n\n*Source: https://sahiljangra12.github.io/open-data-company/data/sets/global-temperature.csv*"
+  },
+  {
    "at": "2026-12-09T23:00:58Z",
    "model": "qwen3:4b-instruct",
    "tools": [
