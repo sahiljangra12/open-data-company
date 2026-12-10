@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-09T22:54:37Z",
+ "checked": "2026-12-10T21:45:42Z",
  "cron": "23 5 * * *",
  "datasets": [
   {
@@ -5610,8 +5610,8 @@
      "filled": 2100
     }
    ],
-   "bytes": 65020,
-   "built": "2026-12-02",
+   "bytes": 65019,
+   "built": "2026-12-10",
    "coverage": "1850 to 2026",
    "cadence": "A new month about once a month"
   },
@@ -5692,11 +5692,11 @@
    "time": {
     "col": "time",
     "type": "date",
-    "min": "2026-11-09T22:56:58Z",
-    "max": "2026-12-09T21:41:45Z"
+    "min": "2026-11-10T21:07:49Z",
+    "max": "2026-12-10T20:27:57Z"
    },
    "entity": null,
-   "rows": 2230,
+   "rows": 2266,
    "columns": [
     {
      "name": "magnitude",
@@ -5704,7 +5704,7 @@
      "unit": "",
      "description": "",
      "type": "num",
-     "filled": 2230
+     "filled": 2266
     },
     {
      "name": "place",
@@ -5712,7 +5712,7 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 2230
+     "filled": 2266
     },
     {
      "name": "latitude",
@@ -5720,7 +5720,7 @@
      "unit": "degrees",
      "description": "",
      "type": "num",
-     "filled": 2230
+     "filled": 2266
     },
     {
      "name": "longitude",
@@ -5728,7 +5728,7 @@
      "unit": "degrees",
      "description": "",
      "type": "num",
-     "filled": 2230
+     "filled": 2266
     },
     {
      "name": "depth_km",
@@ -5736,7 +5736,7 @@
      "unit": "km",
      "description": "",
      "type": "num",
-     "filled": 2230
+     "filled": 2266
     },
     {
      "name": "magnitude_type",
@@ -5744,7 +5744,7 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 2230
+     "filled": 2266
     },
     {
      "name": "event_type",
@@ -5752,7 +5752,7 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 2230
+     "filled": 2266
     },
     {
      "name": "significance",
@@ -5760,7 +5760,7 @@
      "unit": "0-1000",
      "description": "USGS score combining magnitude, felt reports and estimated impact.",
      "type": "num",
-     "filled": 2230
+     "filled": 2266
     },
     {
      "name": "tsunami_flag",
@@ -5768,7 +5768,7 @@
      "unit": "",
      "description": "1 if the event was in an oceanic region and may warrant tsunami information; not a warning.",
      "type": "num",
-     "filled": 2230
+     "filled": 2266
     },
     {
      "name": "felt_reports",
@@ -5776,7 +5776,7 @@
      "unit": "reports",
      "description": "",
      "type": "num",
-     "filled": 310
+     "filled": 306
     },
     {
      "name": "url",
@@ -5784,11 +5784,11 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 2230
+     "filled": 2266
     }
    ],
-   "bytes": 392425,
-   "built": "2026-12-09",
+   "bytes": 398514,
+   "built": "2026-12-10",
    "coverage": "Rolling 30 days",
    "default_vars": [
     "magnitude",
@@ -36843,8 +36843,8 @@
      "filled": 35
     }
    ],
-   "bytes": 3070,
-   "built": "2026-12-09",
+   "bytes": 3069,
+   "built": "2026-12-10",
    "coverage": "1950 to 2025",
    "step": "year",
    "cadence": "Counts grow every day as papers are indexed"
@@ -36874,7 +36874,7 @@
     "label_col": "country",
     "label": "Country or region"
    },
-   "rows": 5207,
+   "rows": 5214,
    "columns": [
     {
      "name": "works",
@@ -36882,13 +36882,13 @@
      "unit": "works",
      "description": "OpenAlex works with at least one author affiliated with an institution in the country. A work with authors in several countries counts once for each.",
      "type": "num",
-     "filled": 5207
+     "filled": 5214
     }
    ],
-   "bytes": 124359,
-   "built": "2026-12-09",
+   "bytes": 124556,
+   "built": "2026-12-10",
    "coverage": "2000 to 2025",
-   "entities": 221,
+   "entities": 222,
    "chart_entities": [
     "WLD",
     "CHN",
@@ -36914,6 +36914,10 @@
     [
      "ASM",
      "American Samoa"
+    ],
+    [
+     "AND",
+     "Andorra"
     ],
     [
      "AGO",
@@ -40064,10 +40068,10 @@
     "col": "date",
     "type": "date",
     "min": "2026-10-22",
-    "max": "2026-12-06"
+    "max": "2026-12-07"
    },
    "entity": null,
-   "rows": 46,
+   "rows": 47,
    "columns": [
     {
      "name": "checklists_us",
@@ -40075,7 +40079,7 @@
      "unit": "checklists",
      "description": "eBird, Cornell Lab of Ornithology: lists of birds seen, sent in by birdwatchers. The newest three days are left out because lists are still arriving.",
      "type": "num",
-     "filled": 46
+     "filled": 47
     },
     {
      "name": "species_us",
@@ -40083,7 +40087,7 @@
      "unit": "species",
      "description": "eBird, Cornell Lab of Ornithology.",
      "type": "num",
-     "filled": 46
+     "filled": 47
     },
     {
      "name": "checklists_india",
@@ -40091,7 +40095,7 @@
      "unit": "checklists",
      "description": "eBird, Cornell Lab of Ornithology: lists of birds seen, sent in by birdwatchers. The newest three days are left out because lists are still arriving.",
      "type": "num",
-     "filled": 46
+     "filled": 47
     },
     {
      "name": "species_india",
@@ -40099,7 +40103,7 @@
      "unit": "species",
      "description": "eBird, Cornell Lab of Ornithology.",
      "type": "num",
-     "filled": 46
+     "filled": 47
     },
     {
      "name": "checklists_uk",
@@ -40107,7 +40111,7 @@
      "unit": "checklists",
      "description": "eBird, Cornell Lab of Ornithology: lists of birds seen, sent in by birdwatchers. The newest three days are left out because lists are still arriving.",
      "type": "num",
-     "filled": 46
+     "filled": 47
     },
     {
      "name": "species_uk",
@@ -40115,11 +40119,11 @@
      "unit": "species",
      "description": "eBird, Cornell Lab of Ornithology.",
      "type": "num",
-     "filled": 46
+     "filled": 47
     }
    ],
-   "bytes": 1907,
-   "built": "2026-12-09",
+   "bytes": 1946,
+   "built": "2026-12-10",
    "coverage": "2026",
    "step": "day",
    "cadence": "Every day"
@@ -42593,10 +42597,10 @@
     "col": "date",
     "type": "date",
     "min": "1986-01-02",
-    "max": "2026-12-01"
+    "max": "2026-12-08"
    },
    "entity": null,
-   "rows": 10249,
+   "rows": 10254,
    "columns": [
     {
      "name": "brent_usd_per_barrel",
@@ -42604,7 +42608,7 @@
      "unit": "US$ per barrel",
      "description": "",
      "type": "num",
-     "filled": 9142
+     "filled": 9147
     },
     {
      "name": "wti_usd_per_barrel",
@@ -42612,11 +42616,11 @@
      "unit": "US$ per barrel",
      "description": "",
      "type": "num",
-     "filled": 9556
+     "filled": 9561
     }
    ],
-   "bytes": 236079,
-   "built": "2026-12-03",
+   "bytes": 236201,
+   "built": "2026-12-10",
    "coverage": "1986 to 2026",
    "cadence": "New trading days about once a week"
   },
@@ -42637,10 +42641,10 @@
     "col": "date",
     "type": "date",
     "min": "1997-01-07",
-    "max": "2026-12-01"
+    "max": "2026-12-08"
    },
    "entity": null,
-   "rows": 7509,
+   "rows": 7514,
    "columns": [
     {
      "name": "henry_hub_usd_per_mmbtu",
@@ -42648,11 +42652,11 @@
      "unit": "US$ per million Btu",
      "description": "",
      "type": "num",
-     "filled": 7509
+     "filled": 7514
     }
    ],
-   "bytes": 126980,
-   "built": "2026-12-08",
+   "bytes": 127064,
+   "built": "2026-12-10",
    "coverage": "1997 to 2026",
    "cadence": "New trading days about once a week"
   },
@@ -42732,7 +42736,7 @@
      "unit": "index, 1982-84 = 100",
      "description": "Published by BLS; FRED series CPIAUCSL.",
      "type": "num",
-     "filled": 957
+     "filled": 958
     },
     {
      "name": "inflation",
@@ -42740,7 +42744,7 @@
      "unit": "% a year",
      "description": "Change in FRED series CPIAUCSL from the same month a year earlier, worked out here.",
      "type": "num",
-     "filled": 944
+     "filled": 945
     },
     {
      "name": "core_consumer_price_index",
@@ -42748,7 +42752,7 @@
      "unit": "index, 1982-84 = 100",
      "description": "Published by BLS; FRED series CPILFESL.",
      "type": "num",
-     "filled": 837
+     "filled": 838
     },
     {
      "name": "core_inflation",
@@ -42756,7 +42760,7 @@
      "unit": "% a year",
      "description": "Change in FRED series CPILFESL from the same month a year earlier, worked out here.",
      "type": "num",
-     "filled": 824
+     "filled": 825
     },
     {
      "name": "producer_price_index",
@@ -42887,8 +42891,8 @@
      "filled": 429
     }
    ],
-   "bytes": 189847,
-   "built": "2026-12-08",
+   "bytes": 189876,
+   "built": "2026-12-10",
    "coverage": "1913 to 2026",
    "step": "month",
    "cadence": "New months through the month, as each agency reports"
@@ -43014,7 +43018,7 @@
      "unit": "% a year",
      "description": "Published by Federal Reserve; FRED series DFF.",
      "type": "num",
-     "filled": 26459
+     "filled": 26460
     },
     {
      "name": "treasury_2_year",
@@ -43022,7 +43026,7 @@
      "unit": "% a year",
      "description": "Published by Federal Reserve; FRED series DGS2.",
      "type": "num",
-     "filled": 12626
+     "filled": 12627
     },
     {
      "name": "treasury_10_year",
@@ -43030,7 +43034,7 @@
      "unit": "% a year",
      "description": "Published by Federal Reserve; FRED series DGS10.",
      "type": "num",
-     "filled": 16218
+     "filled": 16219
     },
     {
      "name": "treasury_30_year",
@@ -43038,7 +43042,7 @@
      "unit": "% a year",
      "description": "Published by Federal Reserve; FRED series DGS30.",
      "type": "num",
-     "filled": 12448
+     "filled": 12449
     },
     {
      "name": "yield_curve_10_year_minus_2_year",
@@ -43089,8 +43093,8 @@
      "filled": 14017
     }
    ],
-   "bytes": 1167782,
-   "built": "2026-12-09",
+   "bytes": 1167798,
+   "built": "2026-12-10",
    "coverage": "1954 to 2026",
    "step": "day",
    "cadence": "Every business day"
@@ -43112,10 +43116,10 @@
     "col": "date",
     "type": "date",
     "min": "1993-04-01",
-    "max": "2026-12-08"
+    "max": "2026-12-09"
    },
    "entity": null,
-   "rows": 8450,
+   "rows": 8451,
    "columns": [
     {
      "name": "total_public_debt",
@@ -43123,7 +43127,7 @@
      "unit": "current US$",
      "description": "Total public debt outstanding: everything the federal government owes.",
      "type": "num",
-     "filled": 8450
+     "filled": 8451
     },
     {
      "name": "debt_held_by_the_public",
@@ -43131,7 +43135,7 @@
      "unit": "current US$",
      "description": "Federal debt held by investors outside the government.",
      "type": "num",
-     "filled": 5492
+     "filled": 5493
     },
     {
      "name": "intragovernmental_holdings",
@@ -43139,11 +43143,11 @@
      "unit": "current US$",
      "description": "Federal debt held by government trust funds such as Social Security.",
      "type": "num",
-     "filled": 5492
+     "filled": 5493
     }
    ],
-   "bytes": 387866,
-   "built": "2026-12-09",
+   "bytes": 387922,
+   "built": "2026-12-10",
    "coverage": "1993 to 2026",
    "step": "day",
    "cadence": "Every business day"
@@ -43218,10 +43222,10 @@
     "col": "date",
     "type": "date",
     "min": "2019-01-01",
-    "max": "2026-12-08"
+    "max": "2026-12-09"
    },
    "entity": null,
-   "rows": 2899,
+   "rows": 2900,
    "columns": [
     {
      "name": "demand_us48",
@@ -43229,7 +43233,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority US48.",
      "type": "num",
-     "filled": 2899
+     "filled": 2900
     },
     {
      "name": "demand_pjm",
@@ -43237,7 +43241,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority PJM.",
      "type": "num",
-     "filled": 2898
+     "filled": 2899
     },
     {
      "name": "demand_miso",
@@ -43245,7 +43249,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority MISO.",
      "type": "num",
-     "filled": 2899
+     "filled": 2900
     },
     {
      "name": "demand_erco",
@@ -43253,7 +43257,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority ERCO.",
      "type": "num",
-     "filled": 2899
+     "filled": 2900
     },
     {
      "name": "demand_ciso",
@@ -43261,7 +43265,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority CISO.",
      "type": "num",
-     "filled": 2899
+     "filled": 2900
     },
     {
      "name": "demand_swpp",
@@ -43269,7 +43273,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority SWPP.",
      "type": "num",
-     "filled": 2899
+     "filled": 2900
     },
     {
      "name": "demand_nyis",
@@ -43277,7 +43281,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority NYIS.",
      "type": "num",
-     "filled": 2899
+     "filled": 2900
     },
     {
      "name": "demand_isne",
@@ -43285,11 +43289,11 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority ISNE.",
      "type": "num",
-     "filled": 2899
+     "filled": 2900
     }
    ],
-   "bytes": 210700,
-   "built": "2026-12-09",
+   "bytes": 210773,
+   "built": "2026-12-10",
    "coverage": "2019 to 2026",
    "step": "day",
    "cadence": "Every day"
@@ -50982,10 +50986,18 @@
      "description": "US Geological Survey stream gauge 01358000: the average of the daily mean flow in each month with at least 25 days recorded.",
      "type": "num",
      "filled": 888
+    },
+    {
+     "name": "sacramento_at_freeport",
+     "title": "Flow of the Sacramento River at Freeport, monthly average",
+     "unit": "cubic feet per second",
+     "description": "US Geological Survey stream gauge 11447650: the average of the daily mean flow in each month with at least 25 days recorded.",
+     "type": "num",
+     "filled": 789
     }
    ],
-   "bytes": 50976,
-   "built": "2026-12-09",
+   "bytes": 55763,
+   "built": "2026-12-10",
    "coverage": "1950 to 2026",
    "step": "month",
    "cadence": "A new month every month"
@@ -51478,14 +51490,6 @@
    "rows": 140,
    "columns": [
     {
-     "name": "violent_crimes",
-     "title": "US violent crimes reported to police in the month",
-     "unit": "offences",
-     "description": "FBI Crime Data Explorer, from the police agencies that report. The three newest months are left out, because agencies are still sending their reports for them.",
-     "type": "num",
-     "filled": 140
-    },
-    {
      "name": "property_crimes",
      "title": "US property crimes reported to police in the month",
      "unit": "offences",
@@ -51500,18 +51504,10 @@
      "description": "FBI Crime Data Explorer, from the police agencies that report. The three newest months are left out, because agencies are still sending their reports for them.",
      "type": "num",
      "filled": 140
-    },
-    {
-     "name": "motor_vehicle_thefts",
-     "title": "US motor vehicle thefts reported to police in the month",
-     "unit": "offences",
-     "description": "FBI Crime Data Explorer, from the police agencies that report. The three newest months are left out, because agencies are still sending their reports for them.",
-     "type": "num",
-     "filled": 140
     }
    ],
-   "bytes": 5170,
-   "built": "2026-12-05",
+   "bytes": 3388,
+   "built": "2026-12-10",
    "coverage": "2015 to 2026",
    "step": "month",
    "cadence": "A new month every month"

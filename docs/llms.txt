@@ -11,7 +11,7 @@ When you answer a question with these numbers, give the value, its year and the 
 - Newest value of every variable for every country (JSON, country-and-year datasets): https://sahiljangra12.github.io/open-data-company/data/latest/<dataset id>.json
 - Country list with World Bank region and income group (JSON): https://sahiljangra12.github.io/open-data-company/data/countries.json
 - Country-and-year files have the columns `code` (ISO alpha-3, or a World Bank or Our World in Data code for a region), `country`, `year`, then one column per variable. Empty cells mean no data.
-- Last checked: 2026-12-09T22:54:37Z. Checked daily at about 05:23 UTC.
+- Last checked: 2026-12-10T21:45:42Z. Checked daily at about 05:23 UTC.
 
 ## Datasets
 
@@ -64,7 +64,7 @@ The concentration of carbon dioxide in the air, measured at Mauna Loa since 1958
 
 Every earthquake of magnitude 2.5 or greater recorded worldwide in the past 30 days, with location, depth and magnitude.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/earthquakes-past-30-days.csv (2,230 rows, 392 KB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/earthquakes-past-30-days.csv (2,266 rows, 399 KB)
 - Keys: id, time. Covers Rolling 30 days.
 - Source: US Geological Survey, Earthquake Hazards Program (https://earthquake.usgs.gov/earthquakes/feed/). Licence: Public domain (US federal data).
 - Variables: `magnitude` Magnitude; `place` Nearest place; `latitude` Latitude (degrees); `longitude` Longitude (degrees); `depth_km` Depth (km); `magnitude_type` Magnitude type; `event_type` Event type; `significance` Significance score (0-1000); `tsunami_flag` Tsunami flag; `felt_reports` Felt reports (reports); `url` USGS event page
@@ -343,7 +343,7 @@ How much research the world publishes: works indexed by OpenAlex, the share that
 
 How many research works have at least one author working in each country, by year of publication.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/research-papers-by-country.csv (5,207 rows, 124 KB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/research-papers-by-country.csv (5,214 rows, 125 KB)
 - Keys: code, year. Covers 2000 to 2025.
 - Source: OpenAlex (https://openalex.org). Licence: CC0.
 - Variables: `works` Research works with an author in the country (works)
@@ -388,7 +388,7 @@ How many records of animals, plants and fungi GBIF holds for each country. More 
 
 How many birdwatching lists are sent in each day, and how many kinds of bird they report, for the United States, India and the United Kingdom.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/bird-observations-daily.csv (46 rows, 2 KB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/bird-observations-daily.csv (47 rows, 2 KB)
 - Keys: date. Covers 2026.
 - Source: eBird, Cornell Lab of Ornithology (https://ebird.org). Licence: eBird API terms: free for non-commercial use with the source named.
 - Variables: `checklists_us` Bird checklists sent in from the United States that day (checklists); `species_us` Bird species reported in the United States that day (species); `checklists_india` Bird checklists sent in from India that day (checklists); `species_india` Bird species reported in India that day (species); `checklists_uk` Bird checklists sent in from the United Kingdom that day (checklists); `species_uk` Bird species reported in the United Kingdom that day (species)
@@ -442,7 +442,7 @@ Where the United Nations expects each country's population, ageing, births and l
 
 Daily spot prices for Brent, the international benchmark, and WTI, the US benchmark.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/crude-oil-prices.csv (10,249 rows, 236 KB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/crude-oil-prices.csv (10,254 rows, 236 KB)
 - Keys: date. Covers 1986 to 2026.
 - Source: US Energy Information Administration, via DataHub (https://github.com/datasets/oil-prices). Licence: Public domain (US federal data; PDDL packaging).
 - Variables: `brent_usd_per_barrel` Brent spot price (US$ per barrel); `wti_usd_per_barrel` WTI spot price (US$ per barrel)
@@ -451,7 +451,7 @@ Daily spot prices for Brent, the international benchmark, and WTI, the US benchm
 
 Daily Henry Hub natural gas spot price, the US benchmark.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/natural-gas-prices.csv (7,509 rows, 127 KB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/natural-gas-prices.csv (7,514 rows, 127 KB)
 - Keys: date. Covers 1997 to 2026.
 - Source: US Energy Information Administration, via DataHub (https://github.com/datasets/natural-gas). Licence: Public domain (US federal data; PDDL packaging).
 - Variables: `henry_hub_usd_per_mmbtu` Henry Hub spot price (US$ per million Btu)
@@ -487,7 +487,7 @@ Daily Treasury yields, the federal funds rate, the yield curve, expected inflati
 
 What the US federal government owes, to the penny, for every business day since 1993.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-national-debt.csv (8,450 rows, 388 KB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-national-debt.csv (8,451 rows, 388 KB)
 - Keys: date. Covers 1993 to 2026.
 - Source: US Treasury, Fiscal Data: Debt to the Penny (https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/). Licence: Public domain (US federal data).
 - Variables: `total_public_debt` US national debt (current US$); `debt_held_by_the_public` US debt held by the public (current US$); `intragovernmental_holdings` US debt held by government accounts (current US$)
@@ -505,7 +505,7 @@ How many home loans US lenders made each year, how much they lent, and how many 
 
 How much electricity the main US power grids deliver each day, from the grid operators' own reports.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-grid-demand-daily.csv (2,899 rows, 211 KB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-grid-demand-daily.csv (2,900 rows, 211 KB)
 - Keys: date. Covers 2019 to 2026.
 - Source: US Energy Information Administration, Hourly Electric Grid Monitor (data from PJM, MISO, ERCOT, CAISO, SPP, NYISO and ISO New England) (https://www.eia.gov/electricity/gridmonitor/). Licence: Public domain (US federal data).
 - Variables: `demand_us48` Electricity demand in the lower 48 states, daily (megawatt-hours in the day); `demand_pjm` Electricity demand in PJM (mid-Atlantic and Midwest), daily (megawatt-hours in the day); `demand_miso` Electricity demand in MISO (Midwest and South), daily (megawatt-hours in the day); `demand_erco` Electricity demand in ERCOT (Texas), daily (megawatt-hours in the day); `demand_ciso` Electricity demand in California ISO, daily (megawatt-hours in the day); `demand_swpp` Electricity demand in Southwest Power Pool, daily (megawatt-hours in the day); `demand_nyis` Electricity demand in New York ISO, daily (megawatt-hours in the day); `demand_isne` Electricity demand in ISO New England, daily (megawatt-hours in the day)
@@ -613,10 +613,10 @@ How many research projects the US National Institutes of Health pays for in each
 
 How much water eight major US rivers carry, month by month, from stream gauges that have run for decades.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-river-flow-monthly.csv (923 rows, 51 KB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-river-flow-monthly.csv (923 rows, 56 KB)
 - Keys: date. Covers 1950 to 2026.
 - Source: US Geological Survey, National Water Information System (https://waterdata.usgs.gov). Licence: Public domain (US federal data).
-- Variables: `mississippi_at_st_louis` Flow of the Mississippi River at St. Louis, monthly average (cubic feet per second); `missouri_at_hermann` Flow of the Missouri River at Hermann, monthly average (cubic feet per second); `ohio_at_louisville` Flow of the Ohio River at Louisville, monthly average (cubic feet per second); `columbia_at_the_dalles` Flow of the Columbia River at The Dalles, monthly average (cubic feet per second); `colorado_at_lees_ferry` Flow of the Colorado River at Lees Ferry, monthly average (cubic feet per second); `potomac_near_washington` Flow of the Potomac River near Washington, DC, monthly average (cubic feet per second); `hudson_at_green_island` Flow of the Hudson River at Green Island, monthly average (cubic feet per second)
+- Variables: `mississippi_at_st_louis` Flow of the Mississippi River at St. Louis, monthly average (cubic feet per second); `missouri_at_hermann` Flow of the Missouri River at Hermann, monthly average (cubic feet per second); `ohio_at_louisville` Flow of the Ohio River at Louisville, monthly average (cubic feet per second); `columbia_at_the_dalles` Flow of the Columbia River at The Dalles, monthly average (cubic feet per second); `colorado_at_lees_ferry` Flow of the Colorado River at Lees Ferry, monthly average (cubic feet per second); `potomac_near_washington` Flow of the Potomac River near Washington, DC, monthly average (cubic feet per second); `hudson_at_green_island` Flow of the Hudson River at Green Island, monthly average (cubic feet per second); `sacramento_at_freeport` Flow of the Sacramento River at Freeport, monthly average (cubic feet per second)
 
 ### US drug and device safety reports and recalls, monthly
 
@@ -676,10 +676,10 @@ How many people register to run for president, the Senate and the House in each 
 
 Violent crime, property crime, homicides and vehicle thefts reported by US police agencies each month.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-crime-monthly.csv (140 rows, 5 KB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-crime-monthly.csv (140 rows, 3 KB)
 - Keys: date. Covers 2015 to 2026.
 - Source: US Federal Bureau of Investigation, Crime Data Explorer (https://cde.ucr.cjis.gov). Licence: Public domain (US federal data).
-- Variables: `violent_crimes` US violent crimes reported to police in the month (offences); `property_crimes` US property crimes reported to police in the month (offences); `homicides` US homicides reported to police in the month (offences); `motor_vehicle_thefts` US motor vehicle thefts reported to police in the month (offences)
+- Variables: `property_crimes` US property crimes reported to police in the month (offences); `homicides` US homicides reported to police in the month (offences)
 
 ### US court opinions, year by year
 
