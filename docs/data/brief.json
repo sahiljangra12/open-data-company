@@ -1,6 +1,12 @@
 {
  "briefs": [
   {
+   "at": "2026-12-12T22:03:33Z",
+   "model": null,
+   "tools": [],
+   "markdown": "**12 datasets changed in the latest check**\n\n### What changed\n- **Earthquakes, past 30 days**: 234 rows added, 104 values revised. For example, 41 km WSW of Panguna, Papua New Guinea, 2026-12-12 20:37 UTC: Magnitude 4.9.\n- **Europe: jobs, prices, income, energy and population**: 82 values revised. For example, Iceland, 2025: Unemployment rate (Eurostat) 4.\n- **World trade in goods: exports and imports by country**: 3 values revised. For example, Benin, 2024: Goods exported (UN Comtrade) 1,130,001,000.\n- **Research papers published each year, worldwide**: 213 values revised. For example, 2025-01-01: Research works published in the year (OpenAlex) 14,737,470.\n- **Research papers by country and year**: 557 values revised. For example, Afghanistan, 2025: Research works with an author in the country 3560.\n- **Biodiversity records by year observed (GBIF)**: 478 values revised. For example, 2025-01-01: Records of living things, by year observed (GBIF) 307,720,100.\n\n_Written from the change log alone; the model's draft did not pass the figure check._"
+  },
+  {
    "at": "2026-12-10T21:53:24Z",
    "model": "qwen3:4b-instruct",
    "tools": [
