@@ -1,6 +1,12 @@
 {
  "briefs": [
   {
+   "at": "2026-12-13T20:57:28Z",
+   "model": null,
+   "tools": [],
+   "markdown": "**12 datasets changed in the latest check**\n\n### What changed\n- **Global temperature, monthly**: 4 rows added, 7 values revised. For example, 2026-11-01: Global temperature against the 1951-1980 average (NASA) 1.72.\n- **Earthquakes, past 30 days**: 75 rows added, 67 values revised. For example, 266 km ESE of Attu Station, Alaska, 2026-12-13 19:45 UTC: Magnitude 5.4.\n- **Research papers published each year, worldwide**: 199 values revised. For example, 2025-01-01: Research works published in the year (OpenAlex) 14,603,860.\n- **Research papers by country and year**: 490 values revised. For example, Afghanistan, 2025: Research works with an author in the country 3556.\n- **Biodiversity records by year observed (GBIF)**: 431 values revised. For example, 2025-01-01: Records of living things, by year observed (GBIF) 307,720,800.\n- **Biodiversity records by country (GBIF)**: 317 values revised. For example, Afghanistan, 2026: Records of living things located in the country (GBIF) 760,613.\n\n_Written from the change log alone; the model's draft did not pass the figure check._"
+  },
+  {
    "at": "2026-12-12T22:03:33Z",
    "model": null,
    "tools": [],
