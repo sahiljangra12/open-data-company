@@ -216,7 +216,9 @@ Chatting with your own table or PDF moved to its own site, inside Sahil's main w
 [Data AI Studio](https://sahiljangra12.github.io/data-ai-studio/) (part of the main site, `docs/data-ai-studio/` in [sahiljangra12.github.io](https://github.com/sahiljangra12/sahiljangra12.github.io/tree/main/docs/data-ai-studio)). The menu links
 there, and `docs/mydata.html` forwards old links. The studio still uses this repository's Data AI service: the function in
 `ai/` answers its requests in `mode: "file"` (its own instructions and tools, the same budget), and `tests/check_ai_service.mjs`
-keeps checking that mode.
+keeps checking that mode. Since December 2026 that mode also offers `run_python` (the model writes pandas code, which the
+visitor's browser runs on their table) and reads pictures: an image is the one kind of file sent to the model, with the
+first question, and `make_table` turns a table in it into data.
 
 ## Updates and the change log
 
