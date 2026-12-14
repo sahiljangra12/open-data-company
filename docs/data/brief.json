@@ -1,6 +1,15 @@
 {
  "briefs": [
   {
+   "at": "2026-12-14T23:50:56Z",
+   "model": "qwen3:4b-instruct",
+   "tools": [
+    "find_variables",
+    "earthquakes_live"
+   ],
+   "markdown": "**A 5.7-magnitude earthquake struck 46 km ENE of Ossora, Russia, on 2026-12-14**\n\n### What changed\n- Animal records observed in 2025: 282,725,800 (GBIF, 2025-01-01)  \n- Goods trade balance for Mexico in 2025: −461,225,200 USD (UN Comtrade, 2025)  \n- Total biodiversity records observed in 2025: 307,744,100 (GBIF, 2025-01-01)  \n\n### Worth a look\n- **biodiversity-records-by-year**: Tracks global animal and plant records over time, showing trends in species observation.  \n- **world-trade-in-goods**: Details exports and imports by country, useful for understanding global trade flows.  \n\n[Full dataset: https://sahiljangra12.github.io/open-data-company/dataset/world-trade-in-goods](https://sahiljangra12.github.io/open-data-company/dataset/world-trade-in-goods)"
+  },
+  {
    "at": "2026-12-13T20:57:28Z",
    "model": null,
    "tools": [],

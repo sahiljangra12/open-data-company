@@ -5,8 +5,26 @@
 <div class="wrap">
 <div class="xhead"><h1>Daily brief</h1>
 <p>Each day, after the data is refreshed, the Data Agent reads what changed, checks the newest figures in the datasets and writes this short note. It runs on GitHub, with tools written for this site.</p></div>
-<section><div class="card brief"><p class="hint">13 December 2026, 20:57 UTC</p>
-<p><strong>12 datasets changed in the latest check</strong></p>
+<section><div class="card brief"><p class="hint">14 December 2026, 23:50 UTC</p>
+<p><strong>A 5.7-magnitude earthquake struck 46 km ENE of Ossora, Russia, on 2026-12-14</strong></p>
+<h3>What changed</h3>
+<ul>
+<li>Animal records observed in 2025: 282,725,800 (GBIF, 2025-01-01)</li>
+<li>Goods trade balance for Mexico in 2025: −461,225,200 USD (UN Comtrade, 2025)</li>
+<li>Total biodiversity records observed in 2025: 307,744,100 (GBIF, 2025-01-01)</li>
+</ul>
+<h3>Worth a look</h3>
+<ul>
+<li><strong>biodiversity-records-by-year</strong>: Tracks global animal and plant records over time, showing trends in species observation.</li>
+<li><strong>world-trade-in-goods</strong>: Details exports and imports by country, useful for understanding global trade flows.</li>
+</ul>
+<p><a href="https://sahiljangra12.github.io/open-data-company/dataset/world-trade-in-goods">Full dataset: https://sahiljangra12.github.io/open-data-company/dataset/world-trade-in-goods</a></p>
+</div>
+<p class="hint">Written by qwen3:4b-instruct, an open model that runs on GitHub's own machines during the run (no outside AI service). Tools it called: <code>find_variables</code>, <code>earthquakes_live</code>. Before publishing, each figure in the note is matched against what the tools returned; a note that fails is replaced by a plain summary of the change log. A small model can still word things loosely, so check a figure in the <a href="datasets.html">datasets</a> or the <a href="updates.html">change log</a> before you cite it.</p></section>
+<section><h2>Ask the agent yourself</h2>
+<p>The same agent answers questions posted as GitHub issues, usually within about ten minutes, with the figures, their years and their sources. For instant answers in the browser, use <a href="ask.html">Data AI</a>.</p>
+<p><a class="btn solid" href="https://github.com/sahiljangra12/open-data-company/issues/new?template=ask-data-agent.yml">Ask on GitHub</a> <a class="btn" href="https://github.com/sahiljangra12/open-data-company/tree/main/agent">How the agent is built</a></p></section>
+<section><h2>Earlier briefs</h2><div class="faq" style="margin-top:18px"><details><summary>2026-12-13</summary><p><strong>12 datasets changed in the latest check</strong></p>
 <h3>What changed</h3>
 <ul>
 <li><strong>Global temperature, monthly</strong>: 4 rows added, 7 values revised. For example, 2026-11-01: Global temperature against the 1951-1980 average (NASA) 1.72.</li>
@@ -16,13 +34,7 @@
 <li><strong>Biodiversity records by year observed (GBIF)</strong>: 431 values revised. For example, 2025-01-01: Records of living things, by year observed (GBIF) 307,720,800.</li>
 <li><strong>Biodiversity records by country (GBIF)</strong>: 317 values revised. For example, Afghanistan, 2026: Records of living things located in the country (GBIF) 760,613.</li>
 </ul>
-<p><em>Written from the change log alone; the model's draft did not pass the figure check.</em></p>
-</div>
-<p class="hint">Written by the change log alone (no model was reachable). Tools it called: none. Before publishing, each figure in the note is matched against what the tools returned; a note that fails is replaced by a plain summary of the change log. A small model can still word things loosely, so check a figure in the <a href="datasets.html">datasets</a> or the <a href="updates.html">change log</a> before you cite it.</p></section>
-<section><h2>Ask the agent yourself</h2>
-<p>The same agent answers questions posted as GitHub issues, usually within about ten minutes, with the figures, their years and their sources. For instant answers in the browser, use <a href="ask.html">Data AI</a>.</p>
-<p><a class="btn solid" href="https://github.com/sahiljangra12/open-data-company/issues/new?template=ask-data-agent.yml">Ask on GitHub</a> <a class="btn" href="https://github.com/sahiljangra12/open-data-company/tree/main/agent">How the agent is built</a></p></section>
-<section><h2>Earlier briefs</h2><div class="faq" style="margin-top:18px"><details><summary>2026-12-12</summary><p><strong>12 datasets changed in the latest check</strong></p>
+<p><em>Written from the change log alone; the model's draft did not pass the figure check.</em></p></details><details><summary>2026-12-12</summary><p><strong>12 datasets changed in the latest check</strong></p>
 <h3>What changed</h3>
 <ul>
 <li><strong>Earthquakes, past 30 days</strong>: 234 rows added, 104 values revised. For example, 41 km WSW of Panguna, Papua New Guinea, 2026-12-12 20:37 UTC: Magnitude 4.9.</li>
