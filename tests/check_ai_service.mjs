@@ -10,7 +10,7 @@ const server = http.createServer((req, res) => {
   if (req.method === "GET" && req.url.startsWith("/datasets.json")) { res.setHeader("content-type", "application/json"); return res.end(fs.readFileSync(new URL("../docs/data/datasets.json", import.meta.url))); }   // the site's own list of datasets
   let body = ""; req.on("data", c => body += c); req.on("end", () => {
     if (req.url.startsWith("/openai")) {                       // a stand-in for the free backup model (OpenAI chat format)
-      const j = JSON.parse(body || "{}"); freeSeen.push({ auth: req.headers.authorization, model: j.model, tools: (j.tools || []).map(t => t.function.name), roles: j.messages.map(m => m.role), stream: !!j.stream });
+      const j = JSON.parse(body || "{}"); freeSeen.push({ size: body.length, max: j.max_tokens, toolText: JSON.stringify(j.messages.filter(m => m.role === "tool")).length, auth: req.headers.authorization, model: j.model, tools: (j.tools || []).map(t => t.function.name), roles: j.messages.map(m => m.role), stream: !!j.stream });
       const answered = j.messages.some(m => m.role === "tool"), msg = answered ? { role: "assistant", content: "India's life expectancy was **72.2 years** in 2024 (World Bank)." }
         : { role: "assistant", content: null, tool_calls: [{ id: "call_abc", type: "function", function: { name: "get_values", arguments: JSON.stringify({ variable: "world-bank-development::life_expectancy", places: ["India"] }) } }] };
       if (!j.stream) { res.setHeader("content-type", "application/json"); return res.end(JSON.stringify({ choices: [{ message: msg, finish_reason: answered ? "stop" : "tool_calls" }], usage: { prompt_tokens: 900, completion_tokens: 30 } })); }
@@ -181,6 +181,10 @@ check("the backup gets the instructions, the tools and the key", freeSeen.length
 const b2 = await bpost({ stream: true, messages: [{ role: "user", content: "What is India's life expectancy, please?" }, { role: "assistant", content: b1.json.content }, { role: "user", content: [{ type: "tool_result", tool_use_id: tu.id, content: "{\"India\":{\"value\":72.2,\"year\":2024}}" }] }] });
 const l2 = b2.text.trim().split("\n").map(l => JSON.parse(l)), d2 = l2[l2.length - 1];
 check("the backup streams its answer and reads the tool result", l2.filter(l => l.t === "text").length >= 3 && d2.t === "done" && d2.stop_reason === "end_turn" && /72\.2 years/.test(d2.content[0].text) && freeSeen[freeSeen.length - 1].roles.includes("tool"), JSON.stringify(d2));
+{ const big = "x".repeat(30000), f3 = freeSeen.length;
+  await bpost({ mode: "file", file: { name: "", kind: "none" }, messages: [{ role: "user", content: "Let's work on India sustainability data" }, { role: "assistant", content: [{ type: "tool_use", id: "toolu_big", name: "search_database", input: { query: "sustainability" } }] }, { role: "user", content: [{ type: "tool_result", tool_use_id: "toolu_big", content: big }] }] });
+  const q = freeSeen[f3] || {};
+  check("free backup: a big request is trimmed to fit its per-minute limit (only the chat's tools, long results shortened, a reply budget that fits)", q.tools && q.tools.length === 7 && q.tools.includes("open_dataset") && !q.tools.includes("run_python") && q.toolText < 6000 && q.size / 3.3 + q.max <= 8000, JSON.stringify({ size: q.size, max: q.max, tools: q.tools })); }
 vars.DATA_AI_DAILY_USD = "1"; mode = "fail";
 const fm = (await import(new URL("../ai/netlify/functions/data-ai.mts", import.meta.url).href + "?failover")).default;
 const r9 = await fm(new Request("https://x/api/data-ai", { method: "POST", headers: { origin: "https://sahiljangra12.github.io", "content-type": "application/json" }, body: JSON.stringify({ messages: [{ role: "user", content: "Tell me about India" }] }) }), ctx); await Promise.all(waits);

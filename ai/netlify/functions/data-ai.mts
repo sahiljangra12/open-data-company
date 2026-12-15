@@ -197,7 +197,7 @@ async function callModel(messages: Anthropic.MessageParam[], onText?: (piece: st
    stays in the browser. The page sends a short brief (the columns and their profile, or the document's outline) and the model
    asks for tools; the browser runs each one on the file and sends back only what it returned: a few rows, a grouped figure,
    a test result, or the passages that match. Paid from the same daily and monthly budget as Data AI. */
-type FileReq = { system: string; brief: number; image?: { media_type: string; data: string }; deep?: boolean };
+type FileReq = { system: string; brief: number; image?: { media_type: string; data: string }; deep?: boolean; kind?: string };
 const MAX_NOTES = 30, MAX_NOTE = 200;
 const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"], MAX_IMAGE = 1_600_000;   // base64 characters: about 1.2 MB of picture
 const MAX_BRIEF = 9000;
@@ -288,7 +288,7 @@ ${notes.map((n: string) => "- " + n).join("\n")}
 ` : ""}
 ${kind === "none" ? "" : `The file, as the browser described it
 ${brief}`}`;
-  return { system, brief: brief.length, image, deep };
+  return { system, brief: brief.length, image, deep, kind };
 }
 
 /* ---------- site search: the "Ask" box on Sahil's other sites ----------
@@ -365,10 +365,37 @@ function toOpenAI(sys: string, messages: Anthropic.MessageParam[]) {
   }
   return out;
 }
+/* The free backup allows only about 8,000 tokens a minute, prompt and reply together, so each request to it is kept lean:
+   only the tools that fit the chat, short tool descriptions, long tool results shortened, the oldest turns dropped if
+   needed, and a reply budget that fits what is left. A "slow down" answer is waited out once. */
+const FREE_TPM = Number(env("FREE_AI_TPM") || 8000);
+const FREE_TOOLS: Record<string, string[]> = {
+  none: ["search_database", "open_dataset", "search_papers", "look_up", "open_link", "save_file", "remember"],
+  table: ["describe_columns", "aggregate", "get_rows", "run_test", "show_chart", "run_python", "save_file", "search_database", "open_dataset", "search_papers", "remember"],
+  document: ["search_document", "read_pages", "search_papers", "look_up", "save_file", "remember"],
+};
+const est = (x: unknown) => Math.ceil((typeof x === "string" ? x : JSON.stringify(x)).length / 3.3);
+function leanForFree(sys: string, messages: Anthropic.MessageParam[], file?: FileReq) {
+  const names = file ? FREE_TOOLS[file.kind || "table"] || FREE_TOOLS.table : null;
+  const short = (d: string) => { const one = d.split(/(?<=\.)\s/)[0]; return (one.length > 260 ? one.slice(0, 257) + "…" : one); };
+  let tools = (file ? FILE_TOOLS.filter(t => names!.includes(t.name)) : TOOLS).map(t => ({ type: "function", function: { name: t.name, description: file ? short(t.description || "") : t.description, parameters: t.input_schema } }));
+  const cut = (n: number) => messages.map(m => (Array.isArray(m.content) ? { ...m, content: (m.content as any[]).map(b => (b.type === "tool_result" && typeof b.content === "string" && b.content.length > n ? { ...b, content: b.content.slice(0, n) + " …(shortened)" } : b)) } : m)) as Anthropic.MessageParam[];
+  let msgs = cut(4000), s = sys;
+  const room = () => FREE_TPM - 250 - est(s) - est(msgs) - est(tools);
+  if (room() < 900) msgs = cut(1600);
+  while (room() < 900 && msgs.length > 3) { msgs = msgs.slice(2); while (msgs.length && (msgs[0].role !== "user" || (Array.isArray(msgs[0].content) && (msgs[0].content as any[]).some(b => b.type === "tool_result")))) msgs = msgs.slice(1); }
+  if (room() < 900) s = s.slice(0, Math.max(3000, s.length - (900 - room()) * 3.3));
+  return { sys: s, msgs, tools, max: Math.max(350, Math.min(1400, room())) };
+}
 async function callFree(messages: Anthropic.MessageParam[], onText?: (piece: string) => void, signal?: AbortSignal, file?: FileReq): Promise<any> {
-  const sys = file ? file.system : system(await datasetsText()), tools = (file ? FILE_TOOLS : TOOLS).map(t => ({ type: "function", function: { name: t.name, description: t.description, parameters: t.input_schema } }));
-  const r = await fetch(FREE_URL, { method: "POST", signal, headers: { "content-type": "application/json", authorization: `Bearer ${FREE_KEY}` },
-    body: JSON.stringify({ model: FREE_MODEL, messages: toOpenAI(sys, messages), tools, tool_choice: "auto", max_tokens: MAX_TOKENS, temperature: 0.3, stream: !!onText }) });
+  const lean = leanForFree(file ? file.system : system(await datasetsText()), messages, file);
+  const ask = () => fetch(FREE_URL, { method: "POST", signal, headers: { "content-type": "application/json", authorization: `Bearer ${FREE_KEY}` },
+    body: JSON.stringify({ model: FREE_MODEL, messages: toOpenAI(lean.sys, lean.msgs), tools: lean.tools, tool_choice: "auto", max_tokens: lean.max, temperature: 0.3, stream: !!onText }) });
+  let r = await ask();
+  if (r.status === 429) {                                      // over the minute's allowance: wait it out once, if the wait is short
+    const wait = Math.min(12, parseFloat(r.headers.get("retry-after") || "") || parseFloat(r.headers.get("x-ratelimit-reset-tokens") || "") || 6);
+    await r.text().catch(() => ""); await new Promise(ok => setTimeout(ok, wait * 1000 + 300)); r = await ask();
+  }
   if (!r.ok) { const e: any = new Error(`backup model ${r.status}: ${(await r.text()).slice(0, 200)}`); e.status = r.status; throw e; }
   let text = "", finish = "", usage: any = {}; const calls: any[] = [];
   if (onText && r.body) {
