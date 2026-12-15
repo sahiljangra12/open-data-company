@@ -379,6 +379,13 @@ export default async (req: Request, context: Context) => {
   const ready = !!env("ANTHROPIC_BASE_URL") || !!env("ANTHROPIC_API_KEY");
 
   if (req.method === "GET") {                                  // a free check the page makes before offering AI answers
+    if (new URL(req.url).searchParams.get("probe") === "free") {   // checks the free backup key with a one-word call; costs nothing
+      if (!freeReady) return reply({ ok: false, backup: null, message: "No free backup key is set." });
+      try {
+        const r = await fetch(FREE_URL, { method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${FREE_KEY}` }, body: JSON.stringify({ model: FREE_MODEL, messages: [{ role: "user", content: "Say OK." }], max_tokens: 3 }) });
+        return reply({ ok: r.ok, backup: FREE_MODEL, status: r.status });
+      } catch (e) { return reply({ ok: false, backup: FREE_MODEL, message: "The free backup could not be reached." }); }
+    }
     let open = ready, left: { day: number; month: number } | undefined;
     try { const s = await spent(20000); if (s.month >= MONTH_USD || s.day >= DAY_USD) open = false; const f = (used: number, cap: number) => (cap > 0 ? Math.max(0, Math.round((1 - used / cap) * 100) / 100) : 0); left = { day: f(s.day, DAY_USD), month: f(s.month, MONTH_USD) }; }
     catch (e) { open = false; }
