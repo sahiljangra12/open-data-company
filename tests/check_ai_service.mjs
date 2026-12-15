@@ -127,7 +127,7 @@ check("normal mode: neither instruction, the usual reply length", f1.status === 
 at = seen.length;
 f1 = await sitePost({ mode: "file", file: { name: "x.csv", kind: "table", brief, memory: ["I work in Baltimore schools", 42, "  Prefer charts in black and white  "] }, messages: [{ role: "user", content: "Save this as Excel" }] });
 check("memory: the person's saved notes reach the prompt, cleaned, as information", f1.status === 200 && /What the person asked you to remember/.test(seen[at].sys) && /I work in Baltimore schools/.test(seen[at].sys) && /- Prefer charts in black and white/.test(seen[at].sys) && !/- 42/.test(seen[at].sys));
-check("abilities: the four new tools are offered, and the prompt describes files, links, look-ups, memory and the figure check", ["save_file", "open_link", "look_up", "remember"].every(t => seen[at].tools.includes(t)) && /never claim a limit you do not have/.test(seen[at].sys) && /save_file makes downloadable files/.test(seen[at].sys));
+check("abilities: the four new tools are offered, and the prompt describes files, links, look-ups, memory and the figure check", ["save_file", "open_link", "look_up", "remember", "search_database", "open_dataset"].every(t => seen[at].tools.includes(t)) && /never claim a limit you do not have/.test(seen[at].sys) && /save_file makes downloadable files/.test(seen[at].sys) && /Never say you have no data before searching it/.test(seen[at].sys));
 at = seen.length;
 f1 = await sitePost({ mode: "file", file: { name: "x.csv", kind: "table", brief }, messages: [{ role: "user", content: "hello" }] });
 check("memory: no notes, no memory section", f1.status === 200 && !/What the person asked you to remember/.test(seen[at].sys));
