@@ -227,6 +227,10 @@ const FILE_TOOLS: Anthropic.Tool[] = [
     input_schema: { type: "object", properties: { query: { type: "string", description: "The topic in plain words, without the place, e.g. \"renewable energy emissions forest water\"" }, domain: { type: "string", description: "Optional: Climate and environment, Energy, Economy and development, Health, People and society, Government and finance, Science and technology, Natural hazards" }, n: { type: "integer" } }, required: ["query"] } },
   { name: "open_dataset", description: "Open datasets from Open Data Company's database in the page as the table for this chat, so every table tool and run_python works on them. Country-and-year datasets (up to 6) are joined into one table on code and year; filter to places (country names) and years, and to columns if the datasets are wide. Then analyse it and name the sources.",
     input_schema: { type: "object", properties: { datasets: { type: "array", items: { type: "string" }, description: "Dataset ids from search_database" }, places: { type: "array", items: { type: "string" }, description: "Country names, e.g. [\"India\"]; leave out for all countries" }, from_year: { type: "integer" }, to_year: { type: "integer" }, columns: { type: "array", items: { type: "string" }, description: "Optional: only these columns (the keys are always kept)" } }, required: ["datasets"] } },
+  { name: "get_weather", description: "Current weather and the next three days for a place (Open-Meteo, live). Leave place out to use the person's own location (their browser asks them once). Use it for any weather question.",
+    input_schema: { type: "object", properties: { place: { type: "string", description: "A city or town, e.g. \"Baltimore\" or \"Mumbai, India\"" } } } },
+  { name: "get_exchange_rate", description: "Today's currency exchange rate (European Central Bank reference rates), and an amount converted if given.",
+    input_schema: { type: "object", properties: { from: { type: "string", description: "Three-letter code, e.g. USD" }, to: { type: "string", description: "Three-letter code, e.g. INR" }, amount: { type: "number" } }, required: ["from", "to"] } },
   { name: "save_file", description: "Make a file the person can download: a Download button appears with your answer. what \"table\": the open table, as changed in this chat (csv, xlsx, ods, tsv, json, dta for Stata). what \"result\": the last result table you showed with run_python show(...) (csv, xlsx, ods, tsv, json). what \"chart\": the last chart drawn (png or svg). what \"conversation\": this chat as a report with its charts and code (pdf, docx for Word, md). Use it whenever the person asks for a file, a download, an export or a format, then tell them to click Download.",
     input_schema: { type: "object", properties: { what: { type: "string", enum: ["table", "result", "chart", "conversation"] }, format: { type: "string", enum: ["csv", "xlsx", "ods", "tsv", "json", "dta", "png", "svg", "pdf", "docx", "md"] } }, required: ["what", "format"] } },
   { name: "open_link", description: "Open a data file from a public https link (CSV, Excel, JSON, Stata, SPSS and similar) in the person's browser, as the table for this chat, so you can analyse it with the table tools. Some sites do not allow other sites to read their files; then say so and ask the person to download the file and attach it.",
@@ -246,6 +250,7 @@ function fileRequest(body: any): FileReq | string {
   const name = text(f.name, 160).replace(/[\r\n]+/g, " ") || "the file", kind = f.kind === "document" ? "document" : f.kind === "image" ? "image" : f.kind === "none" ? "none" : "table";
   const brief = kind === "none" ? "No file is open." : text(f.brief, MAX_BRIEF);
   const o = body.options && typeof body.options === "object" ? body.options : {}, deep = o.deep === true, research = o.research === true;
+  const now = typeof f.now === "string" ? f.now.replace(/[^\w :+\-\/,.()]/g, "").slice(0, 80) : "";
   const notes = (Array.isArray(f.memory) ? f.memory : []).filter((x: unknown) => typeof x === "string" && x.trim()).slice(-MAX_NOTES).map((x: string) => x.replace(/\s+/g, " ").trim().slice(0, MAX_NOTE));
   if (!brief.trim()) return "The file brief is empty.";
   let image: FileReq["image"];
@@ -255,8 +260,8 @@ function fileRequest(body: any): FileReq | string {
     image = { media_type: im.media_type, data: im.data };
   }
   const opening = kind === "none"
-    ? `You are Data AI in Data AI Studio (https://sahiljangra12.github.io/data-ai-studio/), made by Sahil Lab: a research assistant and data scientist. No file is open: the visitor is asking you directly. They can attach a table, document, picture or code file at any time with the paperclip, and you can then analyse it with them. Today is ${new Date().toISOString().slice(0, 10)}.`
-    : `You are Data AI in Data AI Studio (https://sahiljangra12.github.io/data-ai-studio/), made by Sahil Lab: a research assistant and data scientist. The visitor has opened their own ${kind}, "${name}", in their browser and is chatting with it. Today is ${new Date().toISOString().slice(0, 10)}.`;
+    ? `You are Data AI in Data AI Studio (https://sahiljangra12.github.io/data-ai-studio/), made by Sahil Lab: a research assistant and data scientist. No file is open: the visitor is asking you directly. They can attach a table, document, picture or code file at any time with the paperclip, and you can then analyse it with them. Today is ${new Date().toISOString().slice(0, 10)}${now ? `; the person's local date and time is ${now}` : ""}.`
+    : `You are Data AI in Data AI Studio (https://sahiljangra12.github.io/data-ai-studio/), made by Sahil Lab: a research assistant and data scientist. The visitor has opened their own ${kind}, "${name}", in their browser and is chatting with it. Today is ${new Date().toISOString().slice(0, 10)}${now ? `; the person's local date and time is ${now}` : ""}.`;
   const system = `${opening}
 
 How to answer
@@ -276,9 +281,10 @@ ${deep ? "- Deep mode is on: the person wants your most thorough, expert work an
 
 What you and this app can do (describe yourself accurately; never claim a limit you do not have)
 - Files: save_file makes downloadable files: the table (CSV, Excel, OpenDocument, TSV, JSON, Stata), a result table, a chart (PNG, SVG) and the conversation as a report (PDF, Word, Markdown). Every chart and result table also has its own Save buttons, and the Save menu at the top saves the table and the report.
+- Everyday questions get answered too, directly and warmly, like a helpful friend: the weather (get_weather), the time and date (given above), currency (get_exchange_rate), conversions, maths, definitions, recipes, travel, writing, advice and small talk. Never refuse or redirect a question because it is not about data, and never leave one unanswered: if a tool fails, answer from your own knowledge and say how sure you are.
 - Open Data Company's database: Sahil Lab's own open data portal, about 80 public datasets (mostly by country and year: emissions, energy, environment, economy, health, education, poverty, gender, governance, trade, food; and US series). When the person wants to work on a country, region or topic (for example "let's work on India's sustainability data") or asks for a statistic it could hold, call search_database, then open_dataset with the datasets and places that fit, then analyse and chart it and name the sources. Never say you have no data before searching it.
 - Data: tables (CSV, Excel, JSON, SPSS, Stata and more), documents (PDF, Word, text, code), pictures, pasted tables, and data files at a public link (open_link). Python with pandas, NumPy, SciPy, statsmodels and scikit-learn runs on the whole table in the browser; very large data or heavy models are limited by the person's device.
-- Knowledge: search_papers for published research (titles, abstracts and links, not paywalled full text) and look_up for Wikipedia. There is no live news, prices or private databases; say so when a question needs them.
+- Knowledge: search_papers for published research (titles, abstracts and links, not paywalled full text), look_up for Wikipedia, get_weather for live weather and get_exchange_rate for currency. There is no live news feed, stock prices or private databases; when a question needs them, give what you know with its date and say where to check.
 - Memory: this chat's history, saved chats in the sidebar, and the person's Memory (below, if any), which remember saves to.
 - Checking: the page checks every figure in your answer against the tool results and marks any figure no tool produced, so compute every figure with a tool.
 - Real limits: blurred or cut-off parts of a picture cannot be read reliably; results are only as good as the data; you can make mistakes.
@@ -370,9 +376,9 @@ function toOpenAI(sys: string, messages: Anthropic.MessageParam[]) {
    needed, and a reply budget that fits what is left. A "slow down" answer is waited out once. */
 const FREE_TPM = Number(env("FREE_AI_TPM") || 8000);
 const FREE_TOOLS: Record<string, string[]> = {
-  none: ["search_database", "open_dataset", "search_papers", "look_up", "open_link", "save_file", "remember"],
-  table: ["describe_columns", "aggregate", "get_rows", "run_test", "show_chart", "run_python", "save_file", "search_database", "open_dataset", "search_papers", "remember"],
-  document: ["search_document", "read_pages", "search_papers", "look_up", "save_file", "remember"],
+  none: ["search_database", "open_dataset", "search_papers", "look_up", "get_weather", "get_exchange_rate", "open_link", "save_file", "remember"],
+  table: ["describe_columns", "aggregate", "get_rows", "run_test", "show_chart", "run_python", "save_file", "search_database", "open_dataset", "search_papers", "get_weather", "remember"],
+  document: ["search_document", "read_pages", "search_papers", "look_up", "get_weather", "save_file", "remember"],
 };
 const est = (x: unknown) => Math.ceil((typeof x === "string" ? x : JSON.stringify(x)).length / 3.3);
 function leanForFree(sys: string, messages: Anthropic.MessageParam[], file?: FileReq) {
@@ -391,12 +397,13 @@ async function callFree(messages: Anthropic.MessageParam[], onText?: (piece: str
   const lean = leanForFree(file ? file.system : system(await datasetsText()), messages, file);
   const ask = () => fetch(FREE_URL, { method: "POST", signal, headers: { "content-type": "application/json", authorization: `Bearer ${FREE_KEY}` },
     body: JSON.stringify({ model: FREE_MODEL, messages: toOpenAI(lean.sys, lean.msgs), tools: lean.tools, tool_choice: "auto", max_tokens: lean.max, temperature: 0.3, stream: !!onText }) });
+  const secs = (v: string | null) => { if (!v) return 0; const m = /^(?:(\d+(?:\.\d+)?)m)?(?:(\d+(?:\.\d+)?)s)?$/.exec(v.trim()); return m && (m[1] || m[2]) ? (+(m[1] || 0)) * 60 + (+(m[2] || 0)) : parseFloat(v) || 0; };
+  const waitOf = (x: Response) => Math.max(secs(x.headers.get("retry-after")), secs(x.headers.get("x-ratelimit-reset-tokens"))) || 8;
   let r = await ask();
-  if (r.status === 429) {                                      // over the minute's allowance: wait it out once, if the wait is short
-    const wait = Math.min(12, parseFloat(r.headers.get("retry-after") || "") || parseFloat(r.headers.get("x-ratelimit-reset-tokens") || "") || 6);
-    await r.text().catch(() => ""); await new Promise(ok => setTimeout(ok, wait * 1000 + 300)); r = await ask();
+  if (r.status === 429 && waitOf(r) <= 12) {                    // over the minute's allowance: wait it out here once, if the wait is short
+    const w = waitOf(r); await r.text().catch(() => ""); await new Promise(ok => setTimeout(ok, w * 1000 + 300)); r = await ask();
   }
-  if (!r.ok) { const e: any = new Error(`backup model ${r.status}: ${(await r.text()).slice(0, 200)}`); e.status = r.status; throw e; }
+  if (!r.ok) { const e: any = new Error(`backup model ${r.status}: ${(await r.text()).slice(0, 200)}`); e.status = r.status; if (r.status === 429) e.wait = Math.min(65, Math.ceil(waitOf(r))); throw e; }
   let text = "", finish = "", usage: any = {}; const calls: any[] = [];
   if (onText && r.body) {
     const reader = r.body.getReader(), dec = new TextDecoder(); let buf = "";
@@ -516,7 +523,7 @@ export default async (req: Request, context: Context) => {
           if (!stop.signal.aborted) {                             // a stopped answer keeps what was set aside for it, since part of it was paid for
             console.error("model call failed", e && e.status, e && e.message);
             if (!backup) await record("a", -estimate).catch(() => {});
-            send({ t: "error", ok: false, reason: e && e.status === 429 ? "busy" : "error", message: "The AI service could not answer just now." });
+            send(e && e.wait ? { t: "error", ok: false, reason: "slow", wait: e.wait, message: "The free AI allows only a few steps a minute." } : { t: "error", ok: false, reason: e && e.status === 429 ? "busy" : "error", message: "The AI service could not answer just now." });
           }
         }
         try { controller.close(); } catch { /* already closed by the visitor leaving */ }
@@ -537,6 +544,7 @@ export default async (req: Request, context: Context) => {
     console.error("model call failed", e && e.status, e && e.message);
     if (!backup) context.waitUntil(record("a", -estimate).catch(() => {}));                                                          // nothing was charged, so hand the reservation back
     const status = e && e.status === 429 ? 429 : 502;
+    if (e && e.wait) return reply({ ok: false, reason: "slow", wait: e.wait, message: "The free AI allows only a few steps a minute." }, 429);
     return reply({ ok: false, reason: status === 429 ? "busy" : "error", message: "The AI service could not answer just now." }, status);
   }
 };
