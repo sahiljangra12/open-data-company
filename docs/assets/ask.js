@@ -389,7 +389,10 @@ const TOOLS = {
 /* everyday live answers, read in the visitor's browser: weather (Open-Meteo) and exchange rates (ECB rates via Frankfurter) */
 const WX = { 0: "clear sky", 1: "mainly clear", 2: "partly cloudy", 3: "overcast", 45: "fog", 48: "freezing fog", 51: "light drizzle", 53: "drizzle", 55: "heavy drizzle", 56: "freezing drizzle", 57: "heavy freezing drizzle", 61: "light rain", 63: "rain", 65: "heavy rain", 66: "freezing rain", 67: "heavy freezing rain", 71: "light snow", 73: "snow", 75: "heavy snow", 77: "snow grains", 80: "light showers", 81: "showers", 82: "heavy showers", 85: "snow showers", 86: "heavy snow showers", 95: "thunderstorm", 96: "thunderstorm with hail", 99: "thunderstorm with heavy hail" };
 const wxNorm = t => String(t || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
-const wxHere = () => new Promise((ok, no) => { if (!navigator.geolocation) return no(new Error("none")); navigator.geolocation.getCurrentPosition(p => ok({ latitude: +p.coords.latitude.toFixed(3), longitude: +p.coords.longitude.toFixed(3), name: "the visitor's location" }), () => no(new Error("none")), { timeout: 9000, maximumAge: 600000 }); });
+const wxGps = () => new Promise((ok, no) => { if (!navigator.geolocation) return no(new Error("none")); navigator.geolocation.getCurrentPosition(p => ok({ latitude: +p.coords.latitude.toFixed(3), longitude: +p.coords.longitude.toFixed(3), name: "the visitor's location" }), () => no(new Error("none")), { timeout: 9000, maximumAge: 600000 }); });
+const wxHere = async () => { try { return await wxGps(); } catch (e) {                 // location blocked: the approximate city of the visitor's internet connection instead
+  const g = await getJSON("https://get.geojs.io/v1/ip/geo.json"); if (!g || !g.latitude) throw new Error("none");
+  return { latitude: +(+g.latitude).toFixed(2), longitude: +(+g.longitude).toFixed(2), name: `${[g.city, g.region, g.country].filter(Boolean).join(", ")} (approximate, from the internet connection)` }; } };
 TOOLS.get_weather = async input => {
   let at; const place = String((input && input.place) || "").trim().slice(0, 100);
   if (place) {
