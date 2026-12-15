@@ -2,6 +2,7 @@
 # Runs the browser checks: serves the site and the Data AI function locally, with a scripted stand-in for the model.
 # Needs: node 22+, "npm ci" done in ai/, python with playwright (and its chromium) and pillow.  Use:  bash tests/browser/run.sh [ai|chat|data]
 cd "$(dirname "$0")/../.." || exit 1
+python3 tools/stamp_assets.py --check docs/*.html || exit 1
 (cd docs && exec python3 -m http.server 8766 >/dev/null 2>&1) & site=$!
 node tests/browser/serve.mjs > /tmp/data-ai-serve.log 2>&1 & fn=$!
 trap 'kill $site $fn 2>/dev/null' EXIT

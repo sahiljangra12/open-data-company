@@ -32,7 +32,7 @@ def make(browser, ai=True, sr=SR, vp=(1280,900), dark=False):
     target = FN+"/api/data-ai" if ai else "http://localhost:8799/api/data-ai"
     def core(route):
         r=route.fetch(); body=r.text().replace('https://open-data-ai.netlify.app/api/data-ai', target); route.fulfill(response=r, body=body)
-    c.route("**/assets/core.js", core)
+    c.route("**/assets/core.js*", core)
     c.route("https://earthquake.usgs.gov/**", lambda r: r.abort())
     p=c.new_page(); errs=[]
     p.on("console", lambda m: errs.append(m.text) if m.type=="error" and "ERR_CONNECTION_REFUSED" not in m.text and "Failed to load resource" not in m.text else None)
