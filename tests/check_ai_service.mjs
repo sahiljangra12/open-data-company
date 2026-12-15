@@ -10,7 +10,7 @@ const server = http.createServer((req, res) => {
   if (req.method === "GET" && req.url.startsWith("/datasets.json")) { res.setHeader("content-type", "application/json"); return res.end(fs.readFileSync(new URL("../docs/data/datasets.json", import.meta.url))); }   // the site's own list of datasets
   let body = ""; req.on("data", c => body += c); req.on("end", () => {
     if (req.url.startsWith("/openai")) {                       // a stand-in for the free backup model (OpenAI chat format)
-      const j = JSON.parse(body || "{}"); freeSeen.push({ size: body.length, max: j.max_tokens, toolText: JSON.stringify(j.messages.filter(m => m.role === "tool")).length, auth: req.headers.authorization, model: j.model, tools: (j.tools || []).map(t => t.function.name), roles: j.messages.map(m => m.role), stream: !!j.stream });
+      const j = JSON.parse(body || "{}"); freeSeen.push({ pic: JSON.stringify(j.messages).includes('"image_url"'), size: body.length, max: j.max_tokens, toolText: JSON.stringify(j.messages.filter(m => m.role === "tool")).length, auth: req.headers.authorization, model: j.model, tools: (j.tools || []).map(t => t.function.name), roles: j.messages.map(m => m.role), stream: !!j.stream });
       const answered = j.messages.some(m => m.role === "tool"), msg = answered ? { role: "assistant", content: "India's life expectancy was **72.2 years** in 2024 (World Bank)." }
         : { role: "assistant", content: null, tool_calls: [{ id: "call_abc", type: "function", function: { name: "get_values", arguments: JSON.stringify({ variable: "world-bank-development::life_expectancy", places: ["India"] }) } }] };
       if (!j.stream) { res.setHeader("content-type", "application/json"); return res.end(JSON.stringify({ choices: [{ message: msg, finish_reason: answered ? "stop" : "tool_calls" }], usage: { prompt_tokens: 900, completion_tokens: 30 } })); }
@@ -184,6 +184,10 @@ check("the backup gets the instructions, the tools and the key", freeSeen.length
 const b2 = await bpost({ stream: true, messages: [{ role: "user", content: "What is India's life expectancy, please?" }, { role: "assistant", content: b1.json.content }, { role: "user", content: [{ type: "tool_result", tool_use_id: tu.id, content: "{\"India\":{\"value\":72.2,\"year\":2024}}" }] }] });
 const l2 = b2.text.trim().split("\n").map(l => JSON.parse(l)), d2 = l2[l2.length - 1];
 check("the backup streams its answer and reads the tool result", l2.filter(l => l.t === "text").length >= 3 && d2.t === "done" && d2.stop_reason === "end_turn" && /72\.2 years/.test(d2.content[0].text) && freeSeen[freeSeen.length - 1].roles.includes("tool"), JSON.stringify(d2));
+{ const f4 = freeSeen.length, png = "iVBORw0KGgo" + "A".repeat(4000);
+  const pr = await bpost({ mode: "file", file: { name: "photo.png", kind: "image", brief: "A photo.", image: { media_type: "image/png", data: png } }, messages: [{ role: "user", content: "What is in this picture?" }] });
+  const q4 = freeSeen[f4] || {};
+  check("free backup: with the allowance used, a picture goes to the free vision model with the picture attached, and its size is not counted as text", q4.pic === true && q4.model === "qwen/qwen3.8-27b" && q4.max >= 350 && q4.tools && q4.tools.includes("make_table"), JSON.stringify({ pic: q4.pic, model: q4.model, max: q4.max, tools: q4.tools })); }
 { const big = "x".repeat(30000), f3 = freeSeen.length;
   await bpost({ mode: "file", file: { name: "", kind: "none" }, messages: [{ role: "user", content: "Let's work on India sustainability data" }, { role: "assistant", content: [{ type: "tool_use", id: "toolu_big", name: "search_database", input: { query: "sustainability" } }] }, { role: "user", content: [{ type: "tool_result", tool_use_id: "toolu_big", content: big }] }] });
   const q = freeSeen[f3] || {};

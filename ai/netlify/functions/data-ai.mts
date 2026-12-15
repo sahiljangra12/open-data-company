@@ -361,7 +361,7 @@ const answerPut = (k: string | null, reply: any) => (k && reply && reply.ok ? an
    open model on that service at no cost. The conversation, the tools and the reply are translated between the two
    formats here, so the pages notice nothing except the model's name. */
 const FREE_KEY = env("FREE_AI_KEY") || "", FREE_URL = env("FREE_AI_URL") || "https://api.groq.com/openai/v1/chat/completions", FREE_MODEL = env("FREE_AI_MODEL") || "openai/gpt-oss-120b";
-const freeReady = !!FREE_KEY;
+const freeReady = !!FREE_KEY, FREE_VISION = env("FREE_AI_VISION_MODEL") || "qwen/qwen3.8-27b";   // the free model that can read pictures
 function toOpenAI(sys: string, messages: Anthropic.MessageParam[]) {
   const out: any[] = [{ role: "system", content: sys }];
   for (const m of messages) {
@@ -372,7 +372,9 @@ function toOpenAI(sys: string, messages: Anthropic.MessageParam[]) {
       out.push({ role: "assistant", content: text || null, ...(calls.length ? { tool_calls: calls.map(b => ({ id: b.id, type: "function", function: { name: b.name, arguments: JSON.stringify(b.input || {}) } })) } : {}) });
     } else {
       for (const b of blocks) if (b.type === "tool_result") out.push({ role: "tool", tool_call_id: b.tool_use_id, content: typeof b.content === "string" ? b.content : JSON.stringify(b.content) });
-      const text = blocks.filter(b => b.type === "text").map(b => b.text).join("\n"); if (text) out.push({ role: "user", content: text });
+      const text = blocks.filter(b => b.type === "text").map(b => b.text).join("\n"), pics = blocks.filter(b => b.type === "image" && b.source && b.source.data);
+      if (pics.length) out.push({ role: "user", content: [...(text ? [{ type: "text", text }] : []), ...pics.map(b => ({ type: "image_url", image_url: { url: `data:${b.source.media_type};base64,${b.source.data}` } }))] });
+      else if (text) out.push({ role: "user", content: text });
     }
   }
   return out;
@@ -385,8 +387,10 @@ const FREE_TOOLS: Record<string, string[]> = {
   none: ["search_database", "open_dataset", "search_papers", "look_up", "get_weather", "get_exchange_rate", "open_link", "save_file", "remember"],
   table: ["describe_columns", "aggregate", "get_rows", "run_test", "show_chart", "run_python", "save_file", "search_database", "open_dataset", "search_papers", "get_weather", "remember"],
   document: ["search_document", "read_pages", "search_papers", "look_up", "get_weather", "save_file", "remember"],
+  image: ["make_table", "save_file", "look_up", "remember"],
 };
-const est = (x: unknown) => Math.ceil((typeof x === "string" ? x : JSON.stringify(x)).length / 3.3);
+const est = (x: unknown) => { const t = typeof x === "string" ? x : JSON.stringify(x), pics = (t.match(/"data":"[A-Za-z0-9+\/=]{400,}"/g) || []).length;   // a picture counts as about 2,048 tokens, not its size
+  return Math.ceil(t.replace(/"data":"[A-Za-z0-9+\/=]{400,}"/g, '"data":""').length / 3.3) + pics * 2100; };
 function leanForFree(sys: string, messages: Anthropic.MessageParam[], file?: FileReq) {
   const names = file ? FREE_TOOLS[file.kind || "table"] || FREE_TOOLS.table : null;
   const short = (d: string) => { const one = d.split(/(?<=\.)\s/)[0]; return (one.length > 260 ? one.slice(0, 257) + "…" : one); };
@@ -402,7 +406,7 @@ function leanForFree(sys: string, messages: Anthropic.MessageParam[], file?: Fil
 async function callFree(messages: Anthropic.MessageParam[], onText?: (piece: string) => void, signal?: AbortSignal, file?: FileReq): Promise<any> {
   const lean = leanForFree(file ? file.system : system(await datasetsText()), messages, file);
   const ask = () => fetch(FREE_URL, { method: "POST", signal, headers: { "content-type": "application/json", authorization: `Bearer ${FREE_KEY}` },
-    body: JSON.stringify({ model: FREE_MODEL, messages: toOpenAI(lean.sys, lean.msgs), tools: lean.tools, tool_choice: "auto", max_tokens: lean.max, temperature: 0.3, stream: !!onText }) });
+    body: JSON.stringify({ model: file && file.image ? FREE_VISION : FREE_MODEL, messages: toOpenAI(lean.sys, lean.msgs), tools: lean.tools, tool_choice: "auto", max_tokens: lean.max, temperature: 0.3, stream: !!onText }) });
   const secs = (v: string | null) => { if (!v) return 0; const m = /^(?:(\d+(?:\.\d+)?)m)?(?:(\d+(?:\.\d+)?)s)?$/.exec(v.trim()); return m && (m[1] || m[2]) ? (+(m[1] || 0)) * 60 + (+(m[2] || 0)) : parseFloat(v) || 0; };
   const waitOf = (x: Response) => Math.max(secs(x.headers.get("retry-after")), secs(x.headers.get("x-ratelimit-reset-tokens"))) || 8;
   let r = await ask();
@@ -445,17 +449,19 @@ export default async (req: Request, context: Context) => {
   const ready = !!env("ANTHROPIC_BASE_URL") || !!env("ANTHROPIC_API_KEY");
 
   if (req.method === "GET") {                                  // a free check the page makes before offering AI answers
-    if (new URL(req.url).searchParams.get("probe") === "free") {   // checks the free backup key with a one-word call; costs nothing
+    const probe = new URL(req.url).searchParams.get("probe");
+    if (probe === "free" || probe === "vision") {                 // checks the free backup key (or its picture model) with a one-word call; costs nothing
+      const model = probe === "vision" ? FREE_VISION : FREE_MODEL;
       if (!freeReady) return reply({ ok: false, backup: null, message: "No free backup key is set." });
       try {
-        const r = await fetch(FREE_URL, { method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${FREE_KEY}` }, body: JSON.stringify({ model: FREE_MODEL, messages: [{ role: "user", content: "Say OK." }], max_tokens: 3 }) });
-        return reply({ ok: r.ok, backup: FREE_MODEL, status: r.status });
-      } catch (e) { return reply({ ok: false, backup: FREE_MODEL, message: "The free backup could not be reached." }); }
+        const r = await fetch(FREE_URL, { method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${FREE_KEY}` }, body: JSON.stringify({ model, messages: [{ role: "user", content: "Say OK." }], max_tokens: 3 }) });
+        return reply({ ok: r.ok, backup: model, status: r.status, ...(r.ok ? {} : { detail: (await r.text()).slice(0, 200) }) });
+      } catch (e) { return reply({ ok: false, backup: model, message: "The free backup could not be reached." }); }
     }
     let open = ready, left: { day: number; month: number } | undefined;
     try { const s = await spent(20000); if (s.month >= MONTH_USD || s.day >= DAY_USD) open = false; const f = (used: number, cap: number) => (cap > 0 ? Math.max(0, Math.round((1 - used / cap) * 100) / 100) : 0); left = { day: f(s.day, DAY_USD), month: f(s.month, MONTH_USD) }; }
     catch (e) { open = false; }
-    return reply({ ok: true, ai: open || freeReady, site_search: true, file_chat: true, python: true, images: open, deep: true, research: true, deep_model: DEEP_MODEL || null, stream: true, tools: TOOLS.map(t => t.name), model: open ? MODEL : freeReady ? FREE_MODEL : MODEL, backup: freeReady ? FREE_MODEL : null, left });                                                           // "left" is the share of today's and this month's allowance still unused
+    return reply({ ok: true, ai: open || freeReady, site_search: true, file_chat: true, python: true, images: open || (freeReady && !!FREE_VISION), deep: true, research: true, deep_model: DEEP_MODEL || null, stream: true, tools: TOOLS.map(t => t.name), model: open ? MODEL : freeReady ? FREE_MODEL : MODEL, backup: freeReady ? FREE_MODEL : null, left });                                                           // "left" is the share of today's and this month's allowance still unused
   }
   if (req.method !== "POST") return reply({ ok: false, reason: "method" }, 405);
   if (origin && !allowed) return reply({ ok: false, reason: "origin" }, 403);
@@ -474,7 +480,7 @@ export default async (req: Request, context: Context) => {
     const first = messages[0] as any;
     first.content = [{ type: "image", source: { type: "base64", media_type: image.media_type, data: image.data } }, ...(typeof first.content === "string" ? [{ type: "text", text: first.content }] : first.content)];
   }
-  const textOnly = image ? JSON.stringify(messages).length - image.data.length : JSON.stringify(messages).length, canBackup = freeReady && !siteReq && !image;   // the backup model cannot see pictures
+  const textOnly = image ? JSON.stringify(messages).length - image.data.length : JSON.stringify(messages).length, canBackup = freeReady && !siteReq && (!image || !!FREE_VISION);   // pictures go to the free vision model
   if (!ready && !canBackup) return reply({ ok: false, reason: "off", message: "The AI service is not switched on for this project yet." }, 503);
 
   /* set the worst likely cost of this call aside before making it; if that cannot be written down, nothing is spent */
