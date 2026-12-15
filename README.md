@@ -145,7 +145,7 @@ Two things keep it efficient:
 - **A free backup model (optional).** With `FREE_AI_KEY` set on the Netlify project, questions keep being answered
   after the day's Claude allowance is used, or when Claude fails before writing anything, by a free open model on any
   service that speaks the OpenAI chat format (`FREE_AI_URL`, default Groq; `FREE_AI_MODEL`, default
-  `llama-3.3-70b-versatile`). The function translates the conversation, the tools and the reply both ways, so the pages
+  `openai/gpt-oss-120b`). The function translates the conversation, the tools and the reply both ways, so the pages
   work unchanged; the health check then reports AI as on and names the backup.
 
 ## The chat app: one window, two brains

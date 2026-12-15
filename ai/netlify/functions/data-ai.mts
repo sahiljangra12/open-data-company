@@ -322,7 +322,7 @@ const answerPut = (k: string | null, reply: any) => (k && reply && reply.ok ? an
    and FREE_AI_MODEL), questions keep being answered after the day's Claude allowance runs out, or when Claude fails, by an
    open model on that service at no cost. The conversation, the tools and the reply are translated between the two
    formats here, so the pages notice nothing except the model's name. */
-const FREE_KEY = env("FREE_AI_KEY") || "", FREE_URL = env("FREE_AI_URL") || "https://api.groq.com/openai/v1/chat/completions", FREE_MODEL = env("FREE_AI_MODEL") || "llama-3.3-70b-versatile";
+const FREE_KEY = env("FREE_AI_KEY") || "", FREE_URL = env("FREE_AI_URL") || "https://api.groq.com/openai/v1/chat/completions", FREE_MODEL = env("FREE_AI_MODEL") || "openai/gpt-oss-120b";
 const freeReady = !!FREE_KEY;
 function toOpenAI(sys: string, messages: Anthropic.MessageParam[]) {
   const out: any[] = [{ role: "system", content: sys }];
