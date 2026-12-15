@@ -393,7 +393,8 @@ const wxGps = () => new Promise((ok, no) => { if (!navigator.geolocation) return
 const wxHere = async () => { try { return await wxGps(); } catch (e) {                 // location blocked: the approximate city of the visitor's internet connection instead
   const g = await getJSON("https://get.geojs.io/v1/ip/geo.json"); if (!g || !g.latitude) throw new Error("none");
   return { latitude: +(+g.latitude).toFixed(2), longitude: +(+g.longitude).toFixed(2), name: `${[g.city, g.region, g.country].filter(Boolean).join(", ")} (approximate, from the internet connection)` }; } };
-TOOLS.get_weather = async input => {
+TOOLS.get_weather = async (input, used) => {
+  if (used) used.push({ kind: "live", source: "Open-Meteo's live forecast" });
   let at; const place = String((input && input.place) || "").trim().slice(0, 100);
   if (place) {
     const name = place.split(",")[0].trim(), rest = wxNorm(place.split(",").slice(1).join(" "));
@@ -408,7 +409,8 @@ TOOLS.get_weather = async input => {
     days: (d.time || []).map((t, i) => ({ date: t, conditions: WX[d.weather_code[i]] || "unknown", high_c: d.temperature_2m_max[i], low_c: d.temperature_2m_min[i], high_f: f(d.temperature_2m_max[i]), low_f: f(d.temperature_2m_min[i]), chance_of_rain_pct: d.precipitation_probability_max[i] })),
     source: "Open-Meteo (live forecast)", note: "Give °F first for places in the United States, °C first elsewhere, with the other in brackets." };
 };
-TOOLS.get_exchange_rate = async input => {
+TOOLS.get_exchange_rate = async (input, used) => {
+  if (used) used.push({ kind: "live", source: "the European Central Bank's reference rates" });
   const from = String((input && input.from) || "").toUpperCase().slice(0, 3), to = String((input && input.to) || "").toUpperCase().slice(0, 3);
   if (!/^[A-Z]{3}$/.test(from) || !/^[A-Z]{3}$/.test(to)) return { error: "Give three-letter currency codes, like USD and INR." };
   const j = await getJSON(`https://api.frankfurter.dev/v1/latest?base=${from}&symbols=${to}`), rate = j.rates && j.rates[to]; if (!rate) return { error: `No rate from ${from} to ${to}.` };
@@ -794,12 +796,14 @@ async function respond(text, opt = {}) {
         ans.replaceChildren(mdLite(a.text)); box.append(ans);
         const seen = new Set(), drawn = new Set(a.used.filter(u => u.kind === "viz" && u.v).map(u => u.v.id)); let shown = 0;
         for (const u of a.used) {
+          if (u.kind === "live") continue;                                        // weather and rates: named in the note below, no data panel
           if (u.v) { last.v = u.v.id; if (u.places && u.places.length) last.places = u.places; }
           const key = u.kind + (u.v ? u.v.id : u.d ? u.d.id : "") + (u.places || []).join() + (u.order || ""); if (u.kind === "viz" || seen.has(key) || shown >= 3 || (u.v && drawn.has(u.v.id))) continue; seen.add(key); shown++;
           evidence(u, q, box);
         }
         if (onDevice) box.append(el("p", "ainote", (a.why === "budget" ? "The hosted AI's allowance for now is used up, so a small open model on this device wrote this. " : a.why ? "The hosted AI could not answer just now, so a small open model on this device wrote this. " : "Written by a small open model running on this device. ")
           + (a.used.length ? "Each figure was matched against the data it read before being shown; the wording around the figures can still be loose." : "It answered from general knowledge, not from this site's data, and a small model is often wrong there, so check anything that matters.")));
+        else if (a.used.length && a.used.every(u => u.kind === "live")) box.append(el("p", "ainote", `Written by an AI model from ${[...new Set(a.used.map(u => u.source))].join(" and ")}, read just now. Check anything that matters.`));
         else box.append(el("p", "ainote", a.used.length ? "Written by an AI model. The figures were read from the datasets named here; any explanation around them is general knowledge and can be wrong." : "Written by an AI model from general knowledge, not from this site's data. It can be wrong or out of date, so check anything that matters."));
         const tools = el("div", "acts small"), cp = el("button", "link", "Copy the answer"), rd = el("button", "link", "Read it aloud"); cp.type = rd.type = "button";
         cp.onclick = () => copy(cp, `${a.text.replace(/\*\*/g, "")}\n\nFrom Data AI, Open Data Company: ${SITE}ask.html?q=${encodeURIComponent(q).replace(/%20/g, "+")}`); rd.onclick = () => speak(rd, a.text);
