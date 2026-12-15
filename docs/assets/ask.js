@@ -484,7 +484,7 @@ async function aiTurn(question, say, box, live) {
     cost.rounds++; if (j.usage) { cost.usd += j.usage.usd || 0; cost.cached += j.usage.cache_read || 0; }
     const calls = j.content.filter(b => b.type === "tool_use");
     if (j.stop_reason !== "tool_use" || !calls.length) {
-      let text = j.content.filter(b => b.type === "text").map(b => b.text).join("\n\n").trim(); if (!text) throw Object.assign(new Error("Empty answer"), { reason: "error" });
+      let text = j.content.filter(b => b.type === "text").map(b => b.text).join("\n\n").replace(/\s?【[^】]{0,80}】/g, "").trim();   // stray source markers some free models add if (!text) throw Object.assign(new Error("Empty answer"), { reason: "error" });
       const nm = NEXT.exec(text), next = nm ? nm[1].split("|").map(x => x.trim().replace(/^["“]|["”]$/g, "")).filter(x => x.length > 5 && x.length < 90).slice(0, 3) : [];
       if (nm) text = text.slice(0, nm.index).trim() || text;
       if (j.stop_reason === "max_tokens") text += " …";                                                                // the reply reached its length limit
