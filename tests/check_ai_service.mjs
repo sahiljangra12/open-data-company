@@ -111,6 +111,13 @@ check("your file: a picture rides with the first question, and the prompt covers
 f1 = await sitePost({ mode: "file", file: { name: "a.png", kind: "image", brief: "Image", image: { media_type: "image/svg+xml", data: pic } }, messages: [{ role: "user", content: "hi" }] });
 const f2 = await sitePost({ mode: "file", file: { name: "a.png", kind: "image", brief: "Image", image: { media_type: "image/png", data: "A".repeat(1_700_000) } }, messages: [{ role: "user", content: "hi" }] }), f3 = await sitePost({ mode: "file", file: { name: "a.png", kind: "image", brief: "Image" }, messages: [{ role: "user", content: "hi" }] });
 check("your file: a picture of the wrong type, too large or missing is refused before any spending", f1.status === 400 && f2.status === 400 && f3.status === 400 && seen.length === at + 1, [f1.status, f2.status, f3.status].join());
+at = seen.length;
+f1 = await sitePost({ mode: "file", file: { name: "", kind: "none" }, messages: [{ role: "user", content: "What does research say about street trees and summer heat?" }] });
+check("no file: a research conversation is accepted, with the paper search and no file brief in the prompt", f1.status === 200 && f1.json.ok && seen.length === at + 1 && seen[at].tools.includes("search_papers") && /No file is open/.test(seen[at].sys) && !/as the browser described it/.test(seen[at].sys), JSON.stringify(f1.json).slice(0, 200));
+check("research: the prompt says to cite only papers the search returned", /Cite only works search_papers returned/.test(seen[at].sys) && /never invent a paper/.test(seen[at].sys));
+at = seen.length;
+f1 = await sitePost({ mode: "file", file: { name: "x.csv", kind: "table", brief }, messages: [{ role: "user", content: "Run a full analysis of this data" }] });
+check("tables: the prompt carries the full-analysis recipe and the paper search", f1.status === 200 && /When asked for a full analysis/.test(seen[at].sys) && seen[at].tools.includes("search_papers") && seen[at].tools.includes("run_python"));
 mode = "tool"; at = seen.length;
 const sm = (await import(new URL("../ai/netlify/functions/data-ai.mts", import.meta.url).href + "?stream")).default;
 const streamPost = async messages => { const r = await sm(new Request("https://x/api/data-ai", { method: "POST", headers: { origin: "https://sahiljangra12.github.io", "content-type": "application/json" }, body: JSON.stringify({ messages, stream: true }) }), ctx); const text = await r.text(); return { status: r.status, type: r.headers.get("content-type") || "", cors: r.headers.get("access-control-allow-origin"), lines: text.trim().split("\n").map(l => JSON.parse(l)) }; };
