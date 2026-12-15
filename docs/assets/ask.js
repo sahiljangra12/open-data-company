@@ -386,6 +386,32 @@ const TOOLS = {
   },
 };
 
+/* everyday live answers, read in the visitor's browser: weather (Open-Meteo) and exchange rates (ECB rates via Frankfurter) */
+const WX = { 0: "clear sky", 1: "mainly clear", 2: "partly cloudy", 3: "overcast", 45: "fog", 48: "freezing fog", 51: "light drizzle", 53: "drizzle", 55: "heavy drizzle", 56: "freezing drizzle", 57: "heavy freezing drizzle", 61: "light rain", 63: "rain", 65: "heavy rain", 66: "freezing rain", 67: "heavy freezing rain", 71: "light snow", 73: "snow", 75: "heavy snow", 77: "snow grains", 80: "light showers", 81: "showers", 82: "heavy showers", 85: "snow showers", 86: "heavy snow showers", 95: "thunderstorm", 96: "thunderstorm with hail", 99: "thunderstorm with heavy hail" };
+const wxNorm = t => String(t || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+const wxHere = () => new Promise((ok, no) => { if (!navigator.geolocation) return no(new Error("none")); navigator.geolocation.getCurrentPosition(p => ok({ latitude: +p.coords.latitude.toFixed(3), longitude: +p.coords.longitude.toFixed(3), name: "the visitor's location" }), () => no(new Error("none")), { timeout: 9000, maximumAge: 600000 }); });
+TOOLS.get_weather = async input => {
+  let at; const place = String((input && input.place) || "").trim().slice(0, 100);
+  if (place) {
+    const name = place.split(",")[0].trim(), rest = wxNorm(place.split(",").slice(1).join(" "));
+    const g = await getJSON(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(name)}&count=8&language=en&format=json`), list = g.results || [];
+    const hit = (rest && list.find(r => wxNorm([r.country, r.admin1, r.country_code].join(" ")).includes(rest))) || list[0];
+    if (!hit) return { error: `No place called ${place} was found. Ask the visitor which town they mean.` };
+    at = { latitude: hit.latitude, longitude: hit.longitude, name: [hit.name, hit.admin1, hit.country].filter(Boolean).join(", ") };
+  } else { try { at = await wxHere(); } catch (e) { return { error: "The visitor's location is not available (no permission). Ask which city they are in." }; } }
+  const w = await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${at.latitude}&longitude=${at.longitude}&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum&timezone=auto&forecast_days=3`);
+  const c = w.current || {}, d = w.daily || {}, f = x => (x === null || x === undefined ? null : Math.round((x * 9 / 5 + 32) * 10) / 10);
+  return { place: at.name, local_time: c.time, now: { conditions: WX[c.weather_code] || "unknown", temperature_c: c.temperature_2m, temperature_f: f(c.temperature_2m), feels_like_c: c.apparent_temperature, feels_like_f: f(c.apparent_temperature), humidity_pct: c.relative_humidity_2m, wind_kmh: c.wind_speed_10m, precipitation_mm: c.precipitation },
+    days: (d.time || []).map((t, i) => ({ date: t, conditions: WX[d.weather_code[i]] || "unknown", high_c: d.temperature_2m_max[i], low_c: d.temperature_2m_min[i], high_f: f(d.temperature_2m_max[i]), low_f: f(d.temperature_2m_min[i]), chance_of_rain_pct: d.precipitation_probability_max[i] })),
+    source: "Open-Meteo (live forecast)", note: "Give °F first for places in the United States, °C first elsewhere, with the other in brackets." };
+};
+TOOLS.get_exchange_rate = async input => {
+  const from = String((input && input.from) || "").toUpperCase().slice(0, 3), to = String((input && input.to) || "").toUpperCase().slice(0, 3);
+  if (!/^[A-Z]{3}$/.test(from) || !/^[A-Z]{3}$/.test(to)) return { error: "Give three-letter currency codes, like USD and INR." };
+  const j = await getJSON(`https://api.frankfurter.dev/v1/latest?base=${from}&symbols=${to}`), rate = j.rates && j.rates[to]; if (!rate) return { error: `No rate from ${from} to ${to}.` };
+  const amt = +input.amount; return { from, to, rate, date: j.date, ...(amt ? { amount: amt, converted: Math.round(amt * rate * 100) / 100 } : {}), source: "European Central Bank reference rate, via Frankfurter" };
+};
+
 TOOLS.show_chart = async (input, used) => {                            // draws straight into the reply that is being written
   if (!used.box) return { error: "A chart cannot be drawn here." };
   const out = await visual(input || {}, used.box);
@@ -404,7 +430,7 @@ function aiReady() {
   return AI.state || (AI.state = (async () => { try { const c = new AbortController(), t = setTimeout(() => c.abort(), 5000), r = await fetch(AI.url, { signal: c.signal }); clearTimeout(t); const j = await r.json(); AI.can = j || {}; return !!(j && j.ok && j.ai); } catch (e) { return false; } })());
 }
 const TOOL_SAYS = { get_rows: i => `Reading the table ${((M.find(x => x.id === i.dataset) || {}).title || "").toLowerCase() || "asked for"}${i.find ? " for " + i.find : ""}`, find_variables: i => `Searching the variables for "${i.query || ""}"`, get_values: i => `Reading ${(V.get(i.variable) || { c: { title: "the data" } }).c.title.toLowerCase()} for ${[].concat(i.places || []).join(", ")}`, rank: i => `Ranking countries by ${(V.get(i.variable) || { c: { title: "that measure" } }).c.title.toLowerCase()}`,
-  get_series: i => `Reading the history of ${(V.get(i.variable) || { c: { title: "that measure" } }).c.title.toLowerCase()}${i.place ? " for " + i.place : ""}`, recent_earthquakes: () => "Reading the latest earthquakes",
+  get_series: i => `Reading the history of ${(V.get(i.variable) || { c: { title: "that measure" } }).c.title.toLowerCase()}${i.place ? " for " + i.place : ""}`, recent_earthquakes: () => "Reading the latest earthquakes", get_weather: i => `Checking the weather${i && i.place ? " in " + i.place : " where you are"}`, get_exchange_rate: i => `Checking the ${String((i && i.from) || "").toUpperCase()} to ${String((i && i.to) || "").toUpperCase()} rate`,
   show_chart: i => `Drawing a ${i.kind === "map" ? "world map" : i.kind === "scatter" ? "scatter chart" : i.kind === "bar" ? "bar chart" : "line chart"} of ${(V.get(i.variable) || { c: { title: "the data" } }).c.title.toLowerCase()}` };
 /* The service's standing instructions name only the first datasets. Each question therefore carries a short note with the
    variables on this page that fit its words, so the model reaches every dataset. The note is not kept in the conversation. */
@@ -436,8 +462,9 @@ async function aiTurn(question, say, box, live) {
   for (let round = 0; round < 4; round++) {                             // 4 rounds is 13 messages at most, inside the service's limit
     if (stop.signal.aborted) throw stopped();
     const c = new AbortController(), t = setTimeout(() => c.abort(), 60000), end = () => c.abort(); stop.signal.addEventListener("abort", end);
-    let body = JSON.stringify({ messages, stream: true });
-    for (let i = 0; body.length > 52000 && i < messages.length - 1; i++) { const m = messages[i]; if (m.role === "user" && Array.isArray(m.content)) { m.content = m.content.map(b => ({ ...b, content: '{"note":"left out to save space; ask again if needed"}' })); body = JSON.stringify({ messages, stream: true }); } }
+    let now = ""; try { const d = new Date(); now = `${d.toLocaleString("en-US", { weekday: "short", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false })} (${Intl.DateTimeFormat().resolvedOptions().timeZone})`; } catch (e) { /* the date alone is still known */ }
+    let body = JSON.stringify({ messages, stream: true, now });
+    for (let i = 0; body.length > 52000 && i < messages.length - 1; i++) { const m = messages[i]; if (m.role === "user" && Array.isArray(m.content)) { m.content = m.content.map(b => ({ ...b, content: '{"note":"left out to save space; ask again if needed"}' })); body = JSON.stringify({ messages, stream: true, now }); } }
     let r, j, shown = ""; try { r = await fetch(AI.url, { method: "POST", headers: { "content-type": "application/json" }, body, signal: c.signal });
       j = r.ok && r.body && (r.headers.get("content-type") || "").includes("ndjson") ? await readLines(r, piece => { shown += piece; if (live) live(shown); }) : await r.json(); }
     catch (e) { if (stop.signal.aborted) throw stopped(); throw e; } finally { clearTimeout(t); stop.signal.removeEventListener("abort", end); }

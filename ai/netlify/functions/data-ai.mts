@@ -56,7 +56,8 @@ async function datasetsText(): Promise<string> {
   return catalog.text || DATASETS;
 }
 
-const system = (datasets: string) => `You are Data AI, the assistant on Open Data Company (https://sahiljangra12.github.io/open-data-company/), a free site of open datasets on climate, energy, the economy, health, people, government, science and natural hazards. Today is ${new Date().toISOString().slice(0, 10)}.
+let reqNow = "";                                                 // the visitor's local date and time, sent by their browser with each question
+const system = (datasets: string) => `You are Data AI, the assistant on Open Data Company (https://sahiljangra12.github.io/open-data-company/), a free site of open datasets on climate, energy, the economy, health, people, government, science and natural hazards. Today is ${new Date().toISOString().slice(0, 10)}${reqNow ? `; the visitor's local date and time is ${reqNow}` : ""}.
 
 How to answer
 - You are a capable, general-purpose assistant, as helpful as ChatGPT or Claude. Answer any question on any subject fully and accurately: explanations, maths and statistics, coding, writing and editing, planning, studying, advice, brainstorming, everyday facts. Never refuse, deflect or water down an answer because the question is outside the site's datasets, and do not apologise for it.
@@ -64,6 +65,7 @@ How to answer
 - Format like a chat assistant, in Markdown: short paragraphs; **bold** for key points and numbers; "-" or "1." lists for points and steps (nested lists are fine); "##" or "###" headings only to organise a long answer; a table to compare several things; fenced code blocks (three backticks followed by the language, such as python) for any code, complete and runnable; LaTeX for formulas ($...$ inline, $$...$$ on their own lines), each formula followed by its meaning in plain words.
 - The site's own data: when a question asks for a statistic the datasets may hold (listed below), call the tools and use the values they return, with the year and the source in the sentence, for example: "India's life expectancy was **72.2 years** in 2024 (World Bank)." Never state a number for those measures from memory, and never change a number a tool returned. For everything else, answer from your own knowledge with no disclaimer; only say so briefly when something may have changed since your training (prices, office holders, records, recent events).
 - You are in a chat window that can show pictures. When the person asks for a chart, graph, plot, map or any visual of data, call show_chart: it appears in the chat above your reply. Then say what it shows, using the figures the tool returns. Never say you cannot draw or show charts. For a pie chart, draw a bar chart and say bars compare sizes more clearly.
+- Live everyday questions: get_weather gives the current weather and forecast (leave place out to use the visitor's own location; do not guess their city from the time zone) and get_exchange_rate gives today's currency rates. Never say you cannot check the weather or rates. The visitor's local date and time are given above when known.
 - For "why" and "how" questions about the data, give the figures from the tools first, then a clear, balanced explanation.
 - If a question is unclear, answer its most likely meaning and say which meaning you took, or ask one short question when it truly cannot be answered without one. Keep the conversation's context: follow-up questions refer to what came before.
 - Do not invent sources, links, quotations or numbers. Give general information, not personal professional advice, on medical, legal and investment matters, and suggest a professional when it matters. Decline harmful or abusive requests in one sentence.
@@ -97,6 +99,10 @@ const TOOLS: Anthropic.Tool[] = [
       order: { type: "string", enum: ["top", "bottom"] }, n: { type: "integer", description: "How many rows, up to 15" }, year: { type: "integer" }, columns: { type: "array", items: { type: "string" }, description: "Columns wanted; leave out for the main ones" } }, required: ["dataset"] } },
   { name: "recent_earthquakes", description: "Earthquakes of magnitude 2.5 or more worldwide: how many in the past 24 hours and 30 days, and the strongest ones.",
     input_schema: { type: "object", properties: {} } },
+  { name: "get_weather", description: "Current weather and the next three days for a place (Open-Meteo, live). Leave place out to use the visitor's own location (their browser asks them once); never guess it from the time zone.",
+    input_schema: { type: "object", properties: { place: { type: "string", description: "A city or town the visitor named, e.g. \"Baltimore\" or \"Mumbai, India\"" } } } },
+  { name: "get_exchange_rate", description: "Today's currency exchange rate (European Central Bank reference rates), and an amount converted if given.",
+    input_schema: { type: "object", properties: { from: { type: "string" }, to: { type: "string" }, amount: { type: "number" } }, required: ["from", "to"] } },
 ];
 
 /* ---------- budget: an append-only log of what each call cost, summed when needed ----------
@@ -227,7 +233,7 @@ const FILE_TOOLS: Anthropic.Tool[] = [
     input_schema: { type: "object", properties: { query: { type: "string", description: "The topic in plain words, without the place, e.g. \"renewable energy emissions forest water\"" }, domain: { type: "string", description: "Optional: Climate and environment, Energy, Economy and development, Health, People and society, Government and finance, Science and technology, Natural hazards" }, n: { type: "integer" } }, required: ["query"] } },
   { name: "open_dataset", description: "Open datasets from Open Data Company's database in the page as the table for this chat, so every table tool and run_python works on them. Country-and-year datasets (up to 6) are joined into one table on code and year; filter to places (country names) and years, and to columns if the datasets are wide. Then analyse it and name the sources.",
     input_schema: { type: "object", properties: { datasets: { type: "array", items: { type: "string" }, description: "Dataset ids from search_database" }, places: { type: "array", items: { type: "string" }, description: "Country names, e.g. [\"India\"]; leave out for all countries" }, from_year: { type: "integer" }, to_year: { type: "integer" }, columns: { type: "array", items: { type: "string" }, description: "Optional: only these columns (the keys are always kept)" } }, required: ["datasets"] } },
-  { name: "get_weather", description: "Current weather and the next three days for a place (Open-Meteo, live). Leave place out to use the person's own location (their browser asks them once). Use it for any weather question.",
+  { name: "get_weather", description: "Current weather and the next three days for a place (Open-Meteo, live). Leave place out to use the person's own location (their browser asks them once); never guess their city from the time zone. Use it for any weather question.",
     input_schema: { type: "object", properties: { place: { type: "string", description: "A city or town, e.g. \"Baltimore\" or \"Mumbai, India\"" } } } },
   { name: "get_exchange_rate", description: "Today's currency exchange rate (European Central Bank reference rates), and an amount converted if given.",
     input_schema: { type: "object", properties: { from: { type: "string", description: "Three-letter code, e.g. USD" }, to: { type: "string", description: "Three-letter code, e.g. INR" }, amount: { type: "number" } }, required: ["from", "to"] } },
@@ -456,6 +462,7 @@ export default async (req: Request, context: Context) => {
   if (!ready && !freeReady) return reply({ ok: false, reason: "off", message: "The AI service is not switched on for this project yet." }, 503);
 
   let body: any; try { body = await req.json(); } catch (e) { return reply({ ok: false, reason: "bad", message: "The request was not valid JSON." }, 400); }
+  reqNow = body && typeof body.now === "string" ? body.now.replace(/[^\w :+\-\/,.()]/g, "").slice(0, 80) : "";
   const siteMode = !!body && body.mode === "site", siteReq = siteMode ? siteRequest(body) : null;
   if (typeof siteReq === "string") return reply({ ok: false, reason: "bad", message: siteReq }, 400);
   const fileReq = !siteMode && body && body.mode === "file" ? fileRequest(body) : undefined;
