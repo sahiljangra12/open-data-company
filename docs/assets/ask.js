@@ -459,6 +459,7 @@ const NEXT = /(?:^|\n)[ \t]*>>[ \t]*([^\n]+)\s*$/;                     // the mo
 async function aiTurn(question, say, box, live) {
   const messages = [...AI.memory, { role: "user", content: question + hintFor(question) }], used = [], cost = { usd: 0, rounds: 0, cached: 0 }; used.box = box;
   const stop = AI.stop = new AbortController(), stopped = () => Object.assign(new Error("Stopped by the visitor"), { reason: "stopped" });
+  let slowTries = 0;
   for (let round = 0; round < 4; round++) {                             // 4 rounds is 13 messages at most, inside the service's limit
     if (stop.signal.aborted) throw stopped();
     const c = new AbortController(), t = setTimeout(() => c.abort(), 60000), end = () => c.abort(); stop.signal.addEventListener("abort", end);
@@ -468,6 +469,11 @@ async function aiTurn(question, say, box, live) {
     let r, j, shown = ""; try { r = await fetch(AI.url, { method: "POST", headers: { "content-type": "application/json" }, body, signal: c.signal });
       j = r.ok && r.body && (r.headers.get("content-type") || "").includes("ndjson") ? await readLines(r, piece => { shown += piece; if (live) live(shown); }) : await r.json(); }
     catch (e) { if (stop.signal.aborted) throw stopped(); throw e; } finally { clearTimeout(t); stop.signal.removeEventListener("abort", end); }
+    if (j && j.reason === "slow" && ++slowTries <= 6) {                // the free model's per-minute limit: wait it out, then take the same step again
+      const secs = Math.max(5, Math.min(65, +j.wait || 20));
+      for (let k = secs; k > 0; k--) { if (stop.signal.aborted) throw stopped(); if (live) live(`*The free AI allows only a few steps a minute, so it is pausing. Carrying on in ${k}s…*`); await new Promise(ok => setTimeout(ok, 1000)); }
+      if (live) live(""); round--; continue;
+    }
     if (!r.ok || !j || !j.ok) throw Object.assign(new Error("The AI service did not answer"), { reason: (j && j.reason) || "error" });
     messages.push({ role: "assistant", content: j.content });
     cost.rounds++; if (j.usage) { cost.usd += j.usage.usd || 0; cost.cached += j.usage.cache_read || 0; }
