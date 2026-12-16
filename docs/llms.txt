@@ -11,7 +11,7 @@ When you answer a question with these numbers, give the value, its year and the 
 - Newest value of every variable for every country (JSON, country-and-year datasets): https://sahiljangra12.github.io/open-data-company/data/latest/<dataset id>.json
 - Country list with World Bank region and income group (JSON): https://sahiljangra12.github.io/open-data-company/data/countries.json
 - Country-and-year files have the columns `code` (ISO alpha-3, or a World Bank or Our World in Data code for a region), `country`, `year`, then one column per variable. Empty cells mean no data.
-- Last checked: 2026-12-14T23:47:15Z. Checked daily at about 05:23 UTC.
+- Last checked: 2026-12-16T02:46:50Z. Checked daily at about 05:23 UTC.
 
 ## Datasets
 
@@ -64,7 +64,7 @@ The concentration of carbon dioxide in the air, measured at Mauna Loa since 1958
 
 Every earthquake of magnitude 2.5 or greater recorded worldwide in the past 30 days, with location, depth and magnitude.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/earthquakes-past-30-days.csv (2,325 rows, 409 KB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/earthquakes-past-30-days.csv (2,352 rows, 413 KB)
 - Keys: id, time. Covers Rolling 30 days.
 - Source: US Geological Survey, Earthquake Hazards Program (https://earthquake.usgs.gov/earthquakes/feed/). Licence: Public domain (US federal data).
 - Variables: `magnitude` Magnitude; `place` Nearest place; `latitude` Latitude (degrees); `longitude` Longitude (degrees); `depth_km` Depth (km); `magnitude_type` Magnitude type; `event_type` Event type; `significance` Significance score (0-1000); `tsunami_flag` Tsunami flag; `felt_reports` Felt reports (reports); `url` USGS event page
@@ -172,10 +172,10 @@ How women's lives compare with men's by country and year: work, legal rights, le
 
 Jobs by country and year: who works, in which sector and on what terms, from International Labour Organization estimates compiled by the World Bank.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/labour-indicators.csv (8,477 rows, 1.1 MB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/labour-indicators.csv (8,265 rows, 623 KB)
 - Keys: code, year. Covers 1970 to 2025.
 - Source: World Bank, World Development Indicators (International Labour Organization, ILOSTAT) (https://data.worldbank.org). Licence: CC BY 4.0.
-- Variables: `employment_to_population_ratio_15_total_pct` Employment to population ratio, 15+, total (%) (modeled ILO estimate); `labor_force_participation_rate_total_pct_of_total` Labor force participation rate, total (% of total population ages 15+) (modeled ILO estimate); `unemployment_youth_total_pct_of_total_labor_force` Unemployment, youth total (% of total labor force ages 15-24) (modeled ILO estimate); `share_of_youth_not_in_education_employment_or` Share of youth not in education, employment or training, total (% of youth population); `employment_in_agriculture_pct_of_total_employment` Employment in agriculture (% of total employment) (modeled ILO estimate); `employment_in_industry_pct_of_total_employment` Employment in industry (% of total employment) (modeled ILO estimate); `employment_in_services_pct_of_total_employment` Employment in services (% of total employment) (modeled ILO estimate); `self_employed_total_pct_of_total_employment` Self-employed, total (% of total employment) (modeled ILO estimate); `wage_and_salaried_workers_total_pct_of_total` Wage and salaried workers, total (% of total employment) (modeled ILO estimate); `vulnerable_employment_total_pct_of_total_employment` Vulnerable employment, total (% of total employment) (modeled ILO estimate); `labor_force_total` Labor force, total; `gdp_per_person_employed` GDP per person employed (constant 2021 PPP $); `children_in_employment_total` Children in employment, total (% of children ages 7-14); `unemployment_with_advanced_education` Unemployment with advanced education (% of total labor force with advanced education); `part_time_employment_total` Part time employment, total (% of total employment); `employers_total_pct_of_total_employment` Employers, total (% of total employment) (modeled ILO estimate)
+- Variables: `employment_to_population_ratio_15_total_pct` Employment to population ratio, 15+, total (%) (modeled ILO estimate); `share_of_youth_not_in_education_employment_or` Share of youth not in education, employment or training, total (% of youth population); `employment_in_agriculture_pct_of_total_employment` Employment in agriculture (% of total employment) (modeled ILO estimate); `employment_in_services_pct_of_total_employment` Employment in services (% of total employment) (modeled ILO estimate); `vulnerable_employment_total_pct_of_total_employment` Vulnerable employment, total (% of total employment) (modeled ILO estimate); `gdp_per_person_employed` GDP per person employed (constant 2021 PPP $); `children_in_employment_total` Children in employment, total (% of children ages 7-14); `unemployment_with_advanced_education` Unemployment with advanced education (% of total labor force with advanced education); `part_time_employment_total` Part time employment, total (% of total employment)
 
 ### Happiness, working hours and years of schooling
 
@@ -217,10 +217,10 @@ What each country sold to and bought from the rest of the world in goods each ye
 
 Farming and food by country and year, compiled by the World Bank from the Food and Agriculture Organization (FAOSTAT).
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/food-and-agriculture.csv (17,226 rows, 2.0 MB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/food-and-agriculture.csv (17,226 rows, 1.2 MB)
 - Keys: code, year. Covers 1960 to 2025.
 - Source: World Bank, World Development Indicators (Food and Agriculture Organization, FAOSTAT) (https://data.worldbank.org). Licence: CC BY 4.0.
-- Variables: `cereal_yield` Cereal yield (kg per hectare); `cereal_production` Cereal production (metric tons); `food_production_index` Food production index (2014-2016 = 100); `crop_production_index` Crop production index (2014-2016 = 100); `livestock_production_index` Livestock production index (2014-2016 = 100); `fertilizer_consumption` Fertilizer consumption (kilograms per hectare of arable land); `total_fisheries_production` Total fisheries production (metric tons); `aquaculture_production` Aquaculture production (metric tons); `capture_fisheries_production` Capture fisheries production (metric tons); `agricultural_irrigated_land` Agricultural irrigated land (% of total agricultural land); `land_under_cereal_production` Land under cereal production (hectares); `prevalence_of_severe_food_insecurity_in_the` Prevalence of severe food insecurity in the population (%); `prevalence_of_moderate_or_severe_food_insecurity_in` Prevalence of moderate or severe food insecurity in the population (%); `agriculture_forestry_and_fishing_value_added_per` Agriculture, forestry, and fishing, value added per worker (constant 2015 US$); `food_imports` Food imports (% of merchandise imports); `food_exports` Food exports (% of merchandise exports); `rural_population` Rural population (% of total population); `rural_population_totl` Rural population
+- Variables: `cereal_yield` Cereal yield (kg per hectare); `food_production_index` Food production index (2014-2016 = 100); `total_fisheries_production` Total fisheries production (metric tons); `aquaculture_production` Aquaculture production (metric tons); `agricultural_irrigated_land` Agricultural irrigated land (% of total agricultural land); `prevalence_of_moderate_or_severe_food_insecurity_in` Prevalence of moderate or severe food insecurity in the population (%); `agriculture_forestry_and_fishing_value_added_per` Agriculture, forestry, and fishing, value added per worker (constant 2015 US$); `food_imports` Food imports (% of merchandise imports); `rural_population` Rural population (% of total population)
 
 ### Food supply: calories and meat per person
 
@@ -247,7 +247,7 @@ How connected and inventive countries are, by year: internet and phones, patents
 - File: https://sahiljangra12.github.io/open-data-company/data/sets/technology-and-transport.csv (15,138 rows, 1.3 MB)
 - Keys: code, year. Covers 1960 to 2025.
 - Source: World Bank, World Development Indicators (ITU, WIPO, UNESCO, ICAO and UN sources) (https://data.worldbank.org). Licence: CC BY 4.0.
-- Variables: `fixed_broadband_subscriptions` Fixed broadband subscriptions (per 100 people); `secure_internet_servers` Secure Internet servers (per 1 million people); `fixed_telephone_subscriptions` Fixed telephone subscriptions (per 100 people); `patent_applications_residents` Patent applications, residents; `patent_applications_nonresidents` Patent applications, nonresidents; `scientific_and_technical_journal_articles` Scientific and technical journal articles; `researchers_in_r_d` Researchers in R&D (per million people); `high_technology_exports` High-technology exports (current US$); `ict_goods_exports` ICT goods exports (% of total goods exports); `ict_service_exports` ICT service exports (% of service exports, BoP); `air_transport_passengers_carried` Air transport, passengers carried; `air_transport_registered_carrier_departures` Air transport, registered carrier departures worldwide; `air_transport_freight` Air transport, freight (million ton-km); `container_port_traffic` Container port traffic (TEU: 20 foot equivalent units); `rail_lines` Rail lines (total route-km); `railways_passengers_carried` Railways, passengers carried (million passenger-km); `international_tourism_receipts` International tourism, receipts (current US$); `international_tourism_number_of_departures` International tourism, number of departures
+- Variables: `fixed_broadband_subscriptions` Fixed broadband subscriptions (per 100 people); `secure_internet_servers` Secure Internet servers (per 1 million people); `fixed_telephone_subscriptions` Fixed telephone subscriptions (per 100 people); `patent_applications_residents` Patent applications, residents; `patent_applications_nonresidents` Patent applications, nonresidents; `scientific_and_technical_journal_articles` Scientific and technical journal articles; `researchers_in_r_d` Researchers in R&D (per million people); `high_technology_exports` High-technology exports (current US$); `ict_goods_exports` ICT goods exports (% of total goods exports); `ict_service_exports` ICT service exports (% of service exports, BoP); `air_transport_passengers_carried` Air transport, passengers carried; `air_transport_registered_carrier_departures` Air transport, registered carrier departures worldwide; `air_transport_freight` Air transport, freight (million ton-km); `container_port_traffic` Container port traffic (TEU: 20 foot equivalent units); `rail_lines` Rail lines (total route-km); `railways_passengers_carried` Railways, passengers carried (million passenger-km); `international_tourism_receipts` International tourism, receipts (current US$)
 
 ### Environment: protected land and sea, water, threatened species, land
 
@@ -388,7 +388,7 @@ How many records of animals, plants and fungi GBIF holds for each country. More 
 
 How many birdwatching lists are sent in each day, and how many kinds of bird they report, for the United States, India and the United Kingdom.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/bird-observations-daily.csv (51 rows, 2 KB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/bird-observations-daily.csv (53 rows, 2 KB)
 - Keys: date. Covers 2026.
 - Source: eBird, Cornell Lab of Ornithology (https://ebird.org). Licence: eBird API terms: free for non-commercial use with the source named.
 - Variables: `checklists_us` Bird checklists sent in from the United States that day (checklists); `species_us` Bird species reported in the United States that day (species); `checklists_india` Bird checklists sent in from India that day (checklists); `species_india` Bird species reported in India that day (species); `checklists_uk` Bird checklists sent in from the United Kingdom that day (checklists); `species_uk` Bird species reported in the United Kingdom that day (species)
@@ -478,7 +478,7 @@ Quarterly figures for the United States: real GDP and its growth, GDP per person
 
 Daily Treasury yields, the federal funds rate, the yield curve, expected inflation, and the dollar against the euro, rupee, yuan and yen.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-rates-and-currencies-daily.csv (26,463 rows, 1.2 MB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-rates-and-currencies-daily.csv (26,466 rows, 1.2 MB)
 - Keys: date. Covers 1954 to 2026.
 - Source: US Bureau of Labor Statistics, Bureau of Economic Analysis, Census Bureau, Federal Reserve and FHFA, via FRED (https://fred.stlouisfed.org). Licence: Public domain (US federal data), retrieved from FRED, Federal Reserve Bank of St. Louis.
 - Variables: `federal_funds_rate_daily` US federal funds rate, daily (% a year); `treasury_2_year` US 2-year Treasury yield (% a year); `treasury_10_year` US 10-year Treasury yield (% a year); `treasury_30_year` US 30-year Treasury yield (% a year); `yield_curve_10_year_minus_2_year` US yield curve: 10-year minus 2-year Treasury yield (percentage points); `expected_inflation_10_year` US expected inflation over 10 years (breakeven rate) (% a year); `dollars_per_euro` US dollars per euro (US$ per euro); `rupees_per_dollar` Indian rupees per US dollar (rupees per US$); `yuan_per_dollar` Chinese yuan per US dollar (yuan per US$); `yen_per_dollar` Japanese yen per US dollar (yen per US$)
@@ -487,7 +487,7 @@ Daily Treasury yields, the federal funds rate, the yield curve, expected inflati
 
 What the US federal government owes, to the penny, for every business day since 1993.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-national-debt.csv (8,453 rows, 388 KB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-national-debt.csv (8,454 rows, 388 KB)
 - Keys: date. Covers 1993 to 2026.
 - Source: US Treasury, Fiscal Data: Debt to the Penny (https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/). Licence: Public domain (US federal data).
 - Variables: `total_public_debt` US national debt (current US$); `debt_held_by_the_public` US debt held by the public (current US$); `intragovernmental_holdings` US debt held by government accounts (current US$)
@@ -505,7 +505,7 @@ How many home loans US lenders made each year, how much they lent, and how many 
 
 How much electricity the main US power grids deliver each day, from the grid operators' own reports.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-grid-demand-daily.csv (2,904 rows, 211 KB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-grid-demand-daily.csv (2,905 rows, 211 KB)
 - Keys: date. Covers 2019 to 2026.
 - Source: US Energy Information Administration, Hourly Electric Grid Monitor (data from PJM, MISO, ERCOT, CAISO, SPP, NYISO and ISO New England) (https://www.eia.gov/electricity/gridmonitor/). Licence: Public domain (US federal data).
 - Variables: `demand_us48` Electricity demand in the lower 48 states, daily (megawatt-hours in the day); `demand_pjm` Electricity demand in PJM (mid-Atlantic and Midwest), daily (megawatt-hours in the day); `demand_miso` Electricity demand in MISO (Midwest and South), daily (megawatt-hours in the day); `demand_erco` Electricity demand in ERCOT (Texas), daily (megawatt-hours in the day); `demand_ciso` Electricity demand in California ISO, daily (megawatt-hours in the day); `demand_swpp` Electricity demand in Southwest Power Pool, daily (megawatt-hours in the day); `demand_nyis` Electricity demand in New York ISO, daily (megawatt-hours in the day); `demand_isne` Electricity demand in ISO New England, daily (megawatt-hours in the day)
@@ -613,10 +613,10 @@ How many research projects the US National Institutes of Health pays for in each
 
 How much water eight major US rivers carry, month by month, from stream gauges that have run for decades.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-river-flow-monthly.csv (923 rows, 51 KB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-river-flow-monthly.csv (923 rows, 56 KB)
 - Keys: date. Covers 1950 to 2026.
 - Source: US Geological Survey, National Water Information System (https://waterdata.usgs.gov). Licence: Public domain (US federal data).
-- Variables: `mississippi_at_st_louis` Flow of the Mississippi River at St. Louis, monthly average (cubic feet per second); `missouri_at_hermann` Flow of the Missouri River at Hermann, monthly average (cubic feet per second); `ohio_at_louisville` Flow of the Ohio River at Louisville, monthly average (cubic feet per second); `columbia_at_the_dalles` Flow of the Columbia River at The Dalles, monthly average (cubic feet per second); `colorado_at_lees_ferry` Flow of the Colorado River at Lees Ferry, monthly average (cubic feet per second); `potomac_near_washington` Flow of the Potomac River near Washington, DC, monthly average (cubic feet per second); `hudson_at_green_island` Flow of the Hudson River at Green Island, monthly average (cubic feet per second)
+- Variables: `mississippi_at_st_louis` Flow of the Mississippi River at St. Louis, monthly average (cubic feet per second); `missouri_at_hermann` Flow of the Missouri River at Hermann, monthly average (cubic feet per second); `ohio_at_louisville` Flow of the Ohio River at Louisville, monthly average (cubic feet per second); `columbia_at_the_dalles` Flow of the Columbia River at The Dalles, monthly average (cubic feet per second); `colorado_at_lees_ferry` Flow of the Colorado River at Lees Ferry, monthly average (cubic feet per second); `potomac_near_washington` Flow of the Potomac River near Washington, DC, monthly average (cubic feet per second); `hudson_at_green_island` Flow of the Hudson River at Green Island, monthly average (cubic feet per second); `sacramento_at_freeport` Flow of the Sacramento River at Freeport, monthly average (cubic feet per second)
 
 ### US drug and device safety reports and recalls, monthly
 
