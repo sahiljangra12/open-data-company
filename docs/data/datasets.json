@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-16T02:46:50Z",
+ "checked": "2026-12-16T16:43:34Z",
  "cron": "23 5 * * *",
  "datasets": [
   {
@@ -5692,11 +5692,11 @@
    "time": {
     "col": "time",
     "type": "date",
-    "min": "2026-11-16T02:57:04Z",
-    "max": "2026-12-16T01:00:47Z"
+    "min": "2026-11-16T16:16:45Z",
+    "max": "2026-12-16T13:24:26Z"
    },
    "entity": null,
-   "rows": 2352,
+   "rows": 2372,
    "columns": [
     {
      "name": "magnitude",
@@ -5704,7 +5704,7 @@
      "unit": "",
      "description": "",
      "type": "num",
-     "filled": 2352
+     "filled": 2372
     },
     {
      "name": "place",
@@ -5712,7 +5712,7 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 2352
+     "filled": 2372
     },
     {
      "name": "latitude",
@@ -5720,7 +5720,7 @@
      "unit": "degrees",
      "description": "",
      "type": "num",
-     "filled": 2352
+     "filled": 2372
     },
     {
      "name": "longitude",
@@ -5728,7 +5728,7 @@
      "unit": "degrees",
      "description": "",
      "type": "num",
-     "filled": 2352
+     "filled": 2372
     },
     {
      "name": "depth_km",
@@ -5736,7 +5736,7 @@
      "unit": "km",
      "description": "",
      "type": "num",
-     "filled": 2352
+     "filled": 2372
     },
     {
      "name": "magnitude_type",
@@ -5744,7 +5744,7 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 2352
+     "filled": 2372
     },
     {
      "name": "event_type",
@@ -5752,7 +5752,7 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 2352
+     "filled": 2372
     },
     {
      "name": "significance",
@@ -5760,7 +5760,7 @@
      "unit": "0-1000",
      "description": "USGS score combining magnitude, felt reports and estimated impact.",
      "type": "num",
-     "filled": 2352
+     "filled": 2372
     },
     {
      "name": "tsunami_flag",
@@ -5768,7 +5768,7 @@
      "unit": "",
      "description": "1 if the event was in an oceanic region and may warrant tsunami information; not a warning.",
      "type": "num",
-     "filled": 2352
+     "filled": 2372
     },
     {
      "name": "felt_reports",
@@ -5784,10 +5784,10 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 2352
+     "filled": 2372
     }
    ],
-   "bytes": 413275,
+   "bytes": 416818,
    "built": "2026-12-16",
    "coverage": "Rolling 30 days",
    "default_vars": [
@@ -17274,9 +17274,17 @@
      "description": "World Bank indicator SL.TLF.PART.ZS: Part time employment, total (% of total employment).",
      "type": "num",
      "filled": 2761
+    },
+    {
+     "name": "employers_total_pct_of_total_employment",
+     "title": "Employers, total (% of total employment)",
+     "unit": "modeled ILO estimate",
+     "description": "World Bank indicator SL.EMP.MPYR.ZS: Employers, total (% of total employment) (modeled ILO estimate).",
+     "type": "num",
+     "filled": 8071
     }
    ],
-   "bytes": 623144,
+   "bytes": 696001,
    "built": "2026-12-16",
    "coverage": "1970 to 2025",
    "entities": 248,
@@ -22176,12 +22184,44 @@
      "filled": 13231
     },
     {
+     "name": "cereal_production",
+     "title": "Cereal production",
+     "unit": "metric tons",
+     "description": "World Bank indicator AG.PRD.CREL.MT: Cereal production (metric tons).",
+     "type": "num",
+     "filled": 13311
+    },
+    {
      "name": "food_production_index",
      "title": "Food production index",
      "unit": "2014-2016 = 100",
      "description": "World Bank indicator AG.PRD.FOOD.XD: Food production index (2014-2016 = 100).",
      "type": "num",
      "filled": 14088
+    },
+    {
+     "name": "crop_production_index",
+     "title": "Crop production index",
+     "unit": "2014-2016 = 100",
+     "description": "World Bank indicator AG.PRD.CROP.XD: Crop production index (2014-2016 = 100).",
+     "type": "num",
+     "filled": 14118
+    },
+    {
+     "name": "livestock_production_index",
+     "title": "Livestock production index",
+     "unit": "2014-2016 = 100",
+     "description": "World Bank indicator AG.PRD.LVSK.XD: Livestock production index (2014-2016 = 100).",
+     "type": "num",
+     "filled": 14049
+    },
+    {
+     "name": "fertilizer_consumption",
+     "title": "Fertilizer consumption",
+     "unit": "kilograms per hectare of arable land",
+     "description": "World Bank indicator AG.CON.FERT.ZS: Fertilizer consumption (kilograms per hectare of arable land).",
+     "type": "num",
+     "filled": 12730
     },
     {
      "name": "total_fisheries_production",
@@ -22200,12 +22240,36 @@
      "filled": 15772
     },
     {
+     "name": "capture_fisheries_production",
+     "title": "Capture fisheries production",
+     "unit": "metric tons",
+     "description": "World Bank indicator ER.FSH.CAPT.MT: Capture fisheries production (metric tons).",
+     "type": "num",
+     "filled": 15772
+    },
+    {
      "name": "agricultural_irrigated_land",
      "title": "Agricultural irrigated land",
      "unit": "% of total agricultural land",
      "description": "World Bank indicator AG.LND.IRIG.AG.ZS: Agricultural irrigated land (% of total agricultural land).",
      "type": "num",
      "filled": 1352
+    },
+    {
+     "name": "land_under_cereal_production",
+     "title": "Land under cereal production",
+     "unit": "hectares",
+     "description": "World Bank indicator AG.LND.CREL.HA: Land under cereal production (hectares).",
+     "type": "num",
+     "filled": 13311
+    },
+    {
+     "name": "prevalence_of_severe_food_insecurity_in_the",
+     "title": "Prevalence of severe food insecurity in the population",
+     "unit": "%",
+     "description": "World Bank indicator SN.ITK.SVFI.ZS: Prevalence of severe food insecurity in the population (%).",
+     "type": "num",
+     "filled": 1469
     },
     {
      "name": "prevalence_of_moderate_or_severe_food_insecurity_in",
@@ -22232,15 +22296,31 @@
      "filled": 9987
     },
     {
+     "name": "food_exports",
+     "title": "Food exports",
+     "unit": "% of merchandise exports",
+     "description": "World Bank indicator TX.VAL.FOOD.ZS.UN: Food exports (% of merchandise exports).",
+     "type": "num",
+     "filled": 9970
+    },
+    {
      "name": "rural_population",
      "title": "Rural population",
      "unit": "% of total population",
      "description": "World Bank indicator SP.RUR.TOTL.ZS: Rural population (% of total population).",
      "type": "num",
      "filled": 17226
+    },
+    {
+     "name": "rural_population_totl",
+     "title": "Rural population",
+     "unit": "",
+     "description": "World Bank indicator SP.RUR.TOTL: Rural population.",
+     "type": "num",
+     "filled": 17196
     }
    ],
-   "bytes": 1154798,
+   "bytes": 2031921,
    "built": "2026-12-16",
    "coverage": "1960 to 2025",
    "entities": 261,
@@ -36707,7 +36787,7 @@
      "filled": 35
     }
    ],
-   "bytes": 3064,
+   "bytes": 3066,
    "built": "2026-12-16",
    "coverage": "1950 to 2025",
    "step": "year",
@@ -36749,7 +36829,7 @@
      "filled": 5214
     }
    ],
-   "bytes": 124553,
+   "bytes": 124555,
    "built": "2026-12-16",
    "coverage": "2000 to 2025",
    "entities": 222,
@@ -40220,10 +40300,10 @@
     "col": "date",
     "type": "date",
     "min": "1971-02-01",
-    "max": "2026-10-01"
+    "max": "2026-11-01"
    },
    "entity": null,
-   "rows": 669,
+   "rows": 670,
    "columns": [
     {
      "name": "inflation",
@@ -40231,7 +40311,7 @@
      "unit": "% a year",
      "description": "UK Office for National Statistics series D7G7.",
      "type": "num",
-     "filled": 454
+     "filled": 455
     },
     {
      "name": "inflation_with_housing",
@@ -40239,7 +40319,7 @@
      "unit": "% a year",
      "description": "UK Office for National Statistics series L55O.",
      "type": "num",
-     "filled": 454
+     "filled": 455
     },
     {
      "name": "unemployment_rate",
@@ -40266,7 +40346,7 @@
      "filled": 358
     }
    ],
-   "bytes": 19885,
+   "bytes": 19908,
    "built": "2026-12-16",
    "coverage": "1971 to 2026",
    "step": "month",
@@ -42704,7 +42784,7 @@
      "unit": "index, 2017 = 100",
      "description": "Published by Federal Reserve; FRED series INDPRO.",
      "type": "num",
-     "filled": 1294
+     "filled": 1295
     },
     {
      "name": "money_supply_m2",
@@ -42720,7 +42800,7 @@
      "unit": "current US$ a month",
      "description": "Published by Census Bureau; FRED series RSAFS.",
      "type": "num",
-     "filled": 418
+     "filled": 419
     },
     {
      "name": "housing_starts",
@@ -42755,7 +42835,7 @@
      "filled": 429
     }
    ],
-   "bytes": 189883,
+   "bytes": 189902,
    "built": "2026-12-16",
    "coverage": "1913 to 2026",
    "step": "month",
@@ -43086,10 +43166,10 @@
     "col": "date",
     "type": "date",
     "min": "2019-01-01",
-    "max": "2026-12-14"
+    "max": "2026-12-15"
    },
    "entity": null,
-   "rows": 2905,
+   "rows": 2906,
    "columns": [
     {
      "name": "demand_us48",
@@ -43097,7 +43177,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority US48.",
      "type": "num",
-     "filled": 2905
+     "filled": 2906
     },
     {
      "name": "demand_pjm",
@@ -43105,7 +43185,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority PJM.",
      "type": "num",
-     "filled": 2904
+     "filled": 2903
     },
     {
      "name": "demand_miso",
@@ -43113,7 +43193,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority MISO.",
      "type": "num",
-     "filled": 2905
+     "filled": 2904
     },
     {
      "name": "demand_erco",
@@ -43121,7 +43201,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority ERCO.",
      "type": "num",
-     "filled": 2905
+     "filled": 2906
     },
     {
      "name": "demand_ciso",
@@ -43129,7 +43209,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority CISO.",
      "type": "num",
-     "filled": 2905
+     "filled": 2906
     },
     {
      "name": "demand_swpp",
@@ -43137,7 +43217,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority SWPP.",
      "type": "num",
-     "filled": 2905
+     "filled": 2906
     },
     {
      "name": "demand_nyis",
@@ -43145,7 +43225,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority NYIS.",
      "type": "num",
-     "filled": 2905
+     "filled": 2906
     },
     {
      "name": "demand_isne",
@@ -43153,10 +43233,10 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority ISNE.",
      "type": "num",
-     "filled": 2905
+     "filled": 2906
     }
    ],
-   "bytes": 211138,
+   "bytes": 211183,
    "built": "2026-12-16",
    "coverage": "2019 to 2026",
    "step": "day",
@@ -45251,11 +45331,11 @@
      "Germanna Community College"
     ],
     [
-     "115001",
+     "104708",
      "Glendale Community College"
     ],
     [
-     "104708",
+     "115001",
      "Glendale Community College"
     ],
     [
@@ -50347,10 +50427,10 @@
     "col": "date",
     "type": "date",
     "min": "2015-01-01",
-    "max": "2026-06-01"
+    "max": "2026-07-01"
    },
    "entity": null,
-   "rows": 138,
+   "rows": 139,
    "columns": [
     {
      "name": "all_drug_overdose_deaths",
@@ -50358,7 +50438,7 @@
      "unit": "deaths in the 12 months ending that month",
      "description": "Provisional counts from death certificates, CDC National Center for Health Statistics. A death can involve more than one drug, so the drug columns overlap. This column uses CDC's figure adjusted for reports still to arrive.",
      "type": "num",
-     "filled": 138
+     "filled": 139
     },
     {
      "name": "opioid_deaths",
@@ -50366,7 +50446,7 @@
      "unit": "deaths in the 12 months ending that month",
      "description": "Provisional counts from death certificates, CDC National Center for Health Statistics. A death can involve more than one drug, so the drug columns overlap. Recent months are incomplete.",
      "type": "num",
-     "filled": 138
+     "filled": 139
     },
     {
      "name": "synthetic_opioid_deaths",
@@ -50374,7 +50454,7 @@
      "unit": "deaths in the 12 months ending that month",
      "description": "Provisional counts from death certificates, CDC National Center for Health Statistics. A death can involve more than one drug, so the drug columns overlap. Recent months are incomplete.",
      "type": "num",
-     "filled": 138
+     "filled": 139
     },
     {
      "name": "heroin_deaths",
@@ -50382,7 +50462,7 @@
      "unit": "deaths in the 12 months ending that month",
      "description": "Provisional counts from death certificates, CDC National Center for Health Statistics. A death can involve more than one drug, so the drug columns overlap. Recent months are incomplete.",
      "type": "num",
-     "filled": 138
+     "filled": 139
     },
     {
      "name": "cocaine_deaths",
@@ -50390,7 +50470,7 @@
      "unit": "deaths in the 12 months ending that month",
      "description": "Provisional counts from death certificates, CDC National Center for Health Statistics. A death can involve more than one drug, so the drug columns overlap. Recent months are incomplete.",
      "type": "num",
-     "filled": 138
+     "filled": 139
     },
     {
      "name": "stimulant_deaths",
@@ -50398,11 +50478,11 @@
      "unit": "deaths in the 12 months ending that month",
      "description": "Provisional counts from death certificates, CDC National Center for Health Statistics. A death can involve more than one drug, so the drug columns overlap. Recent months are incomplete.",
      "type": "num",
-     "filled": 138
+     "filled": 139
     }
    ],
-   "bytes": 6651,
-   "built": "2026-11-24",
+   "bytes": 6698,
+   "built": "2026-12-16",
    "coverage": "2015 to 2026",
    "step": "month",
    "cadence": "A new month every month, about four months behind"
@@ -50850,17 +50930,9 @@
      "description": "US Geological Survey stream gauge 01358000: the average of the daily mean flow in each month with at least 25 days recorded.",
      "type": "num",
      "filled": 888
-    },
-    {
-     "name": "sacramento_at_freeport",
-     "title": "Flow of the Sacramento River at Freeport, monthly average",
-     "unit": "cubic feet per second",
-     "description": "US Geological Survey stream gauge 11447650: the average of the daily mean flow in each month with at least 25 days recorded.",
-     "type": "num",
-     "filled": 789
     }
    ],
-   "bytes": 55763,
+   "bytes": 50976,
    "built": "2026-12-16",
    "coverage": "1950 to 2026",
    "step": "month",

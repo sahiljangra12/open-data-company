@@ -11,7 +11,7 @@ When you answer a question with these numbers, give the value, its year and the 
 - Newest value of every variable for every country (JSON, country-and-year datasets): https://sahiljangra12.github.io/open-data-company/data/latest/<dataset id>.json
 - Country list with World Bank region and income group (JSON): https://sahiljangra12.github.io/open-data-company/data/countries.json
 - Country-and-year files have the columns `code` (ISO alpha-3, or a World Bank or Our World in Data code for a region), `country`, `year`, then one column per variable. Empty cells mean no data.
-- Last checked: 2026-12-16T02:46:50Z. Checked daily at about 05:23 UTC.
+- Last checked: 2026-12-16T16:43:34Z. Checked daily at about 05:23 UTC.
 
 ## Datasets
 
@@ -64,7 +64,7 @@ The concentration of carbon dioxide in the air, measured at Mauna Loa since 1958
 
 Every earthquake of magnitude 2.5 or greater recorded worldwide in the past 30 days, with location, depth and magnitude.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/earthquakes-past-30-days.csv (2,352 rows, 413 KB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/earthquakes-past-30-days.csv (2,372 rows, 417 KB)
 - Keys: id, time. Covers Rolling 30 days.
 - Source: US Geological Survey, Earthquake Hazards Program (https://earthquake.usgs.gov/earthquakes/feed/). Licence: Public domain (US federal data).
 - Variables: `magnitude` Magnitude; `place` Nearest place; `latitude` Latitude (degrees); `longitude` Longitude (degrees); `depth_km` Depth (km); `magnitude_type` Magnitude type; `event_type` Event type; `significance` Significance score (0-1000); `tsunami_flag` Tsunami flag; `felt_reports` Felt reports (reports); `url` USGS event page
@@ -172,10 +172,10 @@ How women's lives compare with men's by country and year: work, legal rights, le
 
 Jobs by country and year: who works, in which sector and on what terms, from International Labour Organization estimates compiled by the World Bank.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/labour-indicators.csv (8,265 rows, 623 KB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/labour-indicators.csv (8,265 rows, 696 KB)
 - Keys: code, year. Covers 1970 to 2025.
 - Source: World Bank, World Development Indicators (International Labour Organization, ILOSTAT) (https://data.worldbank.org). Licence: CC BY 4.0.
-- Variables: `employment_to_population_ratio_15_total_pct` Employment to population ratio, 15+, total (%) (modeled ILO estimate); `share_of_youth_not_in_education_employment_or` Share of youth not in education, employment or training, total (% of youth population); `employment_in_agriculture_pct_of_total_employment` Employment in agriculture (% of total employment) (modeled ILO estimate); `employment_in_services_pct_of_total_employment` Employment in services (% of total employment) (modeled ILO estimate); `vulnerable_employment_total_pct_of_total_employment` Vulnerable employment, total (% of total employment) (modeled ILO estimate); `gdp_per_person_employed` GDP per person employed (constant 2021 PPP $); `children_in_employment_total` Children in employment, total (% of children ages 7-14); `unemployment_with_advanced_education` Unemployment with advanced education (% of total labor force with advanced education); `part_time_employment_total` Part time employment, total (% of total employment)
+- Variables: `employment_to_population_ratio_15_total_pct` Employment to population ratio, 15+, total (%) (modeled ILO estimate); `share_of_youth_not_in_education_employment_or` Share of youth not in education, employment or training, total (% of youth population); `employment_in_agriculture_pct_of_total_employment` Employment in agriculture (% of total employment) (modeled ILO estimate); `employment_in_services_pct_of_total_employment` Employment in services (% of total employment) (modeled ILO estimate); `vulnerable_employment_total_pct_of_total_employment` Vulnerable employment, total (% of total employment) (modeled ILO estimate); `gdp_per_person_employed` GDP per person employed (constant 2021 PPP $); `children_in_employment_total` Children in employment, total (% of children ages 7-14); `unemployment_with_advanced_education` Unemployment with advanced education (% of total labor force with advanced education); `part_time_employment_total` Part time employment, total (% of total employment); `employers_total_pct_of_total_employment` Employers, total (% of total employment) (modeled ILO estimate)
 
 ### Happiness, working hours and years of schooling
 
@@ -217,10 +217,10 @@ What each country sold to and bought from the rest of the world in goods each ye
 
 Farming and food by country and year, compiled by the World Bank from the Food and Agriculture Organization (FAOSTAT).
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/food-and-agriculture.csv (17,226 rows, 1.2 MB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/food-and-agriculture.csv (17,226 rows, 2.0 MB)
 - Keys: code, year. Covers 1960 to 2025.
 - Source: World Bank, World Development Indicators (Food and Agriculture Organization, FAOSTAT) (https://data.worldbank.org). Licence: CC BY 4.0.
-- Variables: `cereal_yield` Cereal yield (kg per hectare); `food_production_index` Food production index (2014-2016 = 100); `total_fisheries_production` Total fisheries production (metric tons); `aquaculture_production` Aquaculture production (metric tons); `agricultural_irrigated_land` Agricultural irrigated land (% of total agricultural land); `prevalence_of_moderate_or_severe_food_insecurity_in` Prevalence of moderate or severe food insecurity in the population (%); `agriculture_forestry_and_fishing_value_added_per` Agriculture, forestry, and fishing, value added per worker (constant 2015 US$); `food_imports` Food imports (% of merchandise imports); `rural_population` Rural population (% of total population)
+- Variables: `cereal_yield` Cereal yield (kg per hectare); `cereal_production` Cereal production (metric tons); `food_production_index` Food production index (2014-2016 = 100); `crop_production_index` Crop production index (2014-2016 = 100); `livestock_production_index` Livestock production index (2014-2016 = 100); `fertilizer_consumption` Fertilizer consumption (kilograms per hectare of arable land); `total_fisheries_production` Total fisheries production (metric tons); `aquaculture_production` Aquaculture production (metric tons); `capture_fisheries_production` Capture fisheries production (metric tons); `agricultural_irrigated_land` Agricultural irrigated land (% of total agricultural land); `land_under_cereal_production` Land under cereal production (hectares); `prevalence_of_severe_food_insecurity_in_the` Prevalence of severe food insecurity in the population (%); `prevalence_of_moderate_or_severe_food_insecurity_in` Prevalence of moderate or severe food insecurity in the population (%); `agriculture_forestry_and_fishing_value_added_per` Agriculture, forestry, and fishing, value added per worker (constant 2015 US$); `food_imports` Food imports (% of merchandise imports); `food_exports` Food exports (% of merchandise exports); `rural_population` Rural population (% of total population); `rural_population_totl` Rural population
 
 ### Food supply: calories and meat per person
 
@@ -415,7 +415,7 @@ The OECD's early signals of turning points in eight large economies, and how str
 
 Prices, jobs and output in the United Kingdom, month by month, from its national statistics office.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/uk-economy-monthly.csv (669 rows, 20 KB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/uk-economy-monthly.csv (670 rows, 20 KB)
 - Keys: date. Covers 1971 to 2026.
 - Source: UK Office for National Statistics (https://www.ons.gov.uk). Licence: Open Government Licence v3.0.
 - Variables: `inflation` UK inflation (consumer prices, change over a year) (% a year); `inflation_with_housing` UK inflation including owner-occupiers' housing costs (% a year); `unemployment_rate` UK unemployment rate (% of people 16 and over in the labour force); `employment_rate` UK employment rate, ages 16 to 64 (% of people aged 16 to 64); `monthly_gdp_index` UK monthly GDP (index)
@@ -505,7 +505,7 @@ How many home loans US lenders made each year, how much they lent, and how many 
 
 How much electricity the main US power grids deliver each day, from the grid operators' own reports.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-grid-demand-daily.csv (2,905 rows, 211 KB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-grid-demand-daily.csv (2,906 rows, 211 KB)
 - Keys: date. Covers 2019 to 2026.
 - Source: US Energy Information Administration, Hourly Electric Grid Monitor (data from PJM, MISO, ERCOT, CAISO, SPP, NYISO and ISO New England) (https://www.eia.gov/electricity/gridmonitor/). Licence: Public domain (US federal data).
 - Variables: `demand_us48` Electricity demand in the lower 48 states, daily (megawatt-hours in the day); `demand_pjm` Electricity demand in PJM (mid-Atlantic and Midwest), daily (megawatt-hours in the day); `demand_miso` Electricity demand in MISO (Midwest and South), daily (megawatt-hours in the day); `demand_erco` Electricity demand in ERCOT (Texas), daily (megawatt-hours in the day); `demand_ciso` Electricity demand in California ISO, daily (megawatt-hours in the day); `demand_swpp` Electricity demand in Southwest Power Pool, daily (megawatt-hours in the day); `demand_nyis` Electricity demand in New York ISO, daily (megawatt-hours in the day); `demand_isne` Electricity demand in ISO New England, daily (megawatt-hours in the day)
@@ -586,7 +586,7 @@ How many people were admitted to hospital with confirmed flu each week, for the 
 
 How many people in the United States died of a drug overdose in the 12 months ending each month, in total and for the main drugs involved.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-drug-overdose-deaths.csv (138 rows, 7 KB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-drug-overdose-deaths.csv (139 rows, 7 KB)
 - Keys: date. Covers 2015 to 2026.
 - Source: US Centers for Disease Control and Prevention, National Center for Health Statistics (https://www.cdc.gov/nchs/nvss/vsrr/drug-overdose-data.htm). Licence: Public domain (US federal data).
 - Variables: `all_drug_overdose_deaths` US deaths from drug overdoses, past 12 months (deaths in the 12 months ending that month); `opioid_deaths` US overdose deaths involving opioids, past 12 months (deaths in the 12 months ending that month); `synthetic_opioid_deaths` US overdose deaths involving synthetic opioids such as fentanyl, past 12 months (deaths in the 12 months ending that month); `heroin_deaths` US overdose deaths involving heroin, past 12 months (deaths in the 12 months ending that month); `cocaine_deaths` US overdose deaths involving cocaine, past 12 months (deaths in the 12 months ending that month); `stimulant_deaths` US overdose deaths involving methamphetamine and similar stimulants, past 12 months (deaths in the 12 months ending that month)
@@ -613,10 +613,10 @@ How many research projects the US National Institutes of Health pays for in each
 
 How much water eight major US rivers carry, month by month, from stream gauges that have run for decades.
 
-- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-river-flow-monthly.csv (923 rows, 56 KB)
+- File: https://sahiljangra12.github.io/open-data-company/data/sets/us-river-flow-monthly.csv (923 rows, 51 KB)
 - Keys: date. Covers 1950 to 2026.
 - Source: US Geological Survey, National Water Information System (https://waterdata.usgs.gov). Licence: Public domain (US federal data).
-- Variables: `mississippi_at_st_louis` Flow of the Mississippi River at St. Louis, monthly average (cubic feet per second); `missouri_at_hermann` Flow of the Missouri River at Hermann, monthly average (cubic feet per second); `ohio_at_louisville` Flow of the Ohio River at Louisville, monthly average (cubic feet per second); `columbia_at_the_dalles` Flow of the Columbia River at The Dalles, monthly average (cubic feet per second); `colorado_at_lees_ferry` Flow of the Colorado River at Lees Ferry, monthly average (cubic feet per second); `potomac_near_washington` Flow of the Potomac River near Washington, DC, monthly average (cubic feet per second); `hudson_at_green_island` Flow of the Hudson River at Green Island, monthly average (cubic feet per second); `sacramento_at_freeport` Flow of the Sacramento River at Freeport, monthly average (cubic feet per second)
+- Variables: `mississippi_at_st_louis` Flow of the Mississippi River at St. Louis, monthly average (cubic feet per second); `missouri_at_hermann` Flow of the Missouri River at Hermann, monthly average (cubic feet per second); `ohio_at_louisville` Flow of the Ohio River at Louisville, monthly average (cubic feet per second); `columbia_at_the_dalles` Flow of the Columbia River at The Dalles, monthly average (cubic feet per second); `colorado_at_lees_ferry` Flow of the Colorado River at Lees Ferry, monthly average (cubic feet per second); `potomac_near_washington` Flow of the Potomac River near Washington, DC, monthly average (cubic feet per second); `hudson_at_green_island` Flow of the Hudson River at Green Island, monthly average (cubic feet per second)
 
 ### US drug and device safety reports and recalls, monthly
 
