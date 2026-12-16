@@ -1,6 +1,17 @@
 {
  "briefs": [
   {
+   "at": "2026-12-16T02:58:36Z",
+   "model": "qwen3:4b-instruct",
+   "tools": [
+    "find_variables",
+    "get_series",
+    "get_values",
+    "earthquakes_live"
+   ],
+   "markdown": "**A 5.7-magnitude earthquake struck the Bonin Islands, Japan region, on 2026-12-16**\n\n### What changed\n- The strongest earthquake of the past day was 5.7, near Bonin Islands, Japan region, at 01:00 UTC on 2026-12-16. This was part of a sequence of 18 quakes with magnitude 4.5 or higher.\n- Belgium’s GDP per person in 2025 was 53,810 euros (current prices), according to Eurostat.\n- In 2025, 14,614,560 research works were published worldwide, as recorded by OpenAlex.\n- In 2025, 307,759,200 biodiversity records were observed globally, according to GBIF.\n\n### Worth a look\n- Explore *earthquakes-past-30-days* for real-time seismic activity and historical patterns.\n- Dive into *research-papers-by-year* to see how scientific output grows over time."
+  },
+  {
    "at": "2026-12-14T23:50:56Z",
    "model": "qwen3:4b-instruct",
    "tools": [
