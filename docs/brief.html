@@ -5,22 +5,21 @@
 <div class="wrap">
 <div class="xhead"><h1>Daily brief</h1>
 <p>Each day, after the data is refreshed, the Data Agent reads what changed, checks the newest figures in the datasets and writes this short note. It runs on GitHub, with tools written for this site.</p></div>
-<section><div class="card brief"><p class="hint">16 December 2026, 02:58 UTC</p>
+<section><div class="card brief"><p class="hint">16 December 2026, 16:49 UTC</p>
 <p><strong>A 5.7-magnitude earthquake struck the Bonin Islands, Japan region, on 2026-12-16</strong></p>
 <h3>What changed</h3>
 <ul>
-<li>The strongest earthquake of the past day was 5.7, near Bonin Islands, Japan region, at 01:00 UTC on 2026-12-16. This was part of a sequence of 18 quakes with magnitude 4.5 or higher.</li>
-<li>Belgium’s GDP per person in 2025 was 53,810 euros (current prices), according to Eurostat.</li>
-<li>In 2025, 14,614,560 research works were published worldwide, as recorded by OpenAlex.</li>
-<li>In 2025, 307,759,200 biodiversity records were observed globally, according to GBIF.</li>
+<li>5.7-magnitude earthquake in Bonin Islands, Japan region, at 01:00 UTC on 2026-12-16. Source: US Geological Survey.</li>
+<li>307,870,500 animal records observed in 2025. Unit: records. Date: 2025-01-01. Source: GBIF.</li>
+<li>9,997,154 scholarly records registered with Crossref in 2025. Unit: records. Date: 2025-01-01. Source: OpenAlex, Crossref.</li>
 </ul>
 <h3>Worth a look</h3>
 <ul>
-<li>Explore <em>earthquakes-past-30-days</em> for real-time seismic activity and historical patterns.</li>
-<li>Dive into <em>research-papers-by-year</em> to see how scientific output grows over time.</li>
+<li>research-papers-by-year: Track global scholarly output over time.</li>
+<li>biodiversity-records-by-year: Explore how animal and plant species are being recorded globally.</li>
 </ul>
 </div>
-<p class="hint">Written by qwen3:4b-instruct, an open model that runs on GitHub's own machines during the run (no outside AI service). Tools it called: <code>find_variables</code>, <code>get_series</code>, <code>get_values</code>, <code>earthquakes_live</code>. Before publishing, each figure in the note is matched against what the tools returned; a note that fails is replaced by a plain summary of the change log. A small model can still word things loosely, so check a figure in the <a href="datasets.html">datasets</a> or the <a href="updates.html">change log</a> before you cite it.</p></section>
+<p class="hint">Written by qwen3:4b-instruct, an open model that runs on GitHub's own machines during the run (no outside AI service). Tools it called: <code>find_variables</code>, <code>earthquakes_live</code>. Before publishing, each figure in the note is matched against what the tools returned; a note that fails is replaced by a plain summary of the change log. A small model can still word things loosely, so check a figure in the <a href="datasets.html">datasets</a> or the <a href="updates.html">change log</a> before you cite it.</p></section>
 <section><h2>Ask the agent yourself</h2>
 <p>The same agent answers questions posted as GitHub issues, usually within about ten minutes, with the figures, their years and their sources. For instant answers in the browser, use <a href="ask.html">Data AI</a>.</p>
 <p><a class="btn solid" href="https://github.com/sahiljangra12/open-data-company/issues/new?template=ask-data-agent.yml">Ask on GitHub</a> <a class="btn" href="https://github.com/sahiljangra12/open-data-company/tree/main/agent">How the agent is built</a></p></section>
