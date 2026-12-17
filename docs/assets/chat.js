@@ -117,6 +117,7 @@
   AI.badge = (on, b) => {                                              // the line under "Data AI" at the top of the chat
     hostedOn = on; const loc = LOCAL.ready(), only = AI.prefer === "local";
     b.textContent = LOCAL.S.loading ? "Getting the on-device model ready." : only && loc ? "The on-device model answers. Questions for the AI stay on this device." : only ? "Answering straight from the datasets. Turn on the on-device model for AI answers."
+      : on === null ? "Direct lookups run in your browser. Other questions can use hosted AI."
       : on ? "AI answers are on. Figures come from the datasets." + (loc ? " The on-device model is standing by." : "") : loc ? "The hosted AI is resting, so the on-device model answers." : "Answering straight from the datasets. The AI part is resting.";
     b.classList.toggle("on", only ? loc : on || loc);
   };

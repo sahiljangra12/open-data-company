@@ -784,10 +784,14 @@ async function respond(text, opt = {}) {
     if (P.vars.length && !P.places.length && !P.rank && last.places.length && follow && isCountry(V.get(P.vars[0]))) P.places = last.places;   // "and its population?" keeps the places
     const small = count <= 6 && !P.vars.length && !P.places.length && !P.quake && SMALL.find(([re]) => re.test(q));
     if (small && !opt.force) { turn.done(); box.append(el("p", "aitext", small[1])); return; }                       // a greeting needs no model
-    const general = GENERAL.test(q), plan = wantsVis && !general ? visualPlan(q, P) : null, ai = AI.prefer === "local" ? localOn() : (await aiReady()) || localOn();
+    const general = GENERAL.test(q), plan = wantsVis && !general ? visualPlan(q, P) : null;
     const drawable = plan && !WHY.test(q) && !P.weak && P.left.every(w => VISFILL.has(w));                                  // the words name data we hold and nothing more: draw it without the AI
     const simple = drawable || (!wantsVis && (P.quake || P.vars.length > 0) && !EXPLAIN.test(q) && !general && !P.weak && P.left.length === 0 && !(follow && last.ai));   // a follow-up to an AI answer stays with the AI
-    if (ai && (opt.force || !simple)) {
+    // Direct lookups do not depend on a hosted availability check.
+    const needsModel = opt.force || !simple;
+    const ai = AI.prefer === "local" ? localOn() : !needsModel ? !!AI.url || localOn() : (await aiReady()) || localOn();
+    if (needsModel && AI.prefer !== "local") aiBadge();
+    if (ai && needsModel) {
       const ans = el("div", "aitext"), go = $("#ask-go"); go.disabled = false; go.textContent = "Stop"; go.setAttribute("aria-label", "Stop this answer");
       const live = t => { if (!t) { ans.remove(); return; } ans.replaceChildren(mdLite(t.replace(/(?:^|\n)[ \t]*>[^\n]*$/, ""))); if (!ans.isConnected) { turn.quiet(); box.append(ans); } toEnd(); };   // a half-written line of follow-up questions is not shown
       try {
@@ -843,7 +847,15 @@ async function respond(text, opt = {}) {
   } catch (e) { console.error(e); turn.done(); box.append(note("Something went wrong while answering. Please ask again.")); }
   finally { busy = false; AI.stop = null; const go = $("#ask-go"); go.disabled = false; go.textContent = "Send"; go.removeAttribute("aria-label"); turn.settle(); document.dispatchEvent(new CustomEvent("dataai:turn", { detail: { q, root: turn.root } })); if (matchMedia("(pointer:fine)").matches) input.focus({ preventScroll: true }); }
 }
-async function aiBadge() { const on = await aiReady(), b = $("#ai-state"); if (AI.badge) return AI.badge(on, b); b.textContent = on ? "AI answers are on. Figures come from the datasets." : "Answering straight from the datasets. The AI part is resting."; b.classList.toggle("on", on); }
+async function aiBadge() {
+  const b = $("#ai-state");
+  if (AI.state === null || AI.prefer === "local") {
+    if (AI.badge) return AI.badge(null, b);
+    b.textContent = "Ready to look up data in your browser.";
+    return;
+  }
+  const on = await AI.state;
+   if (AI.badge) return AI.badge(on, b); b.textContent = on ? "AI answers are on. Figures come from the datasets." : "Answering straight from the datasets. The AI part is resting."; b.classList.toggle("on", on); }
 
 (async () => {
   const [man, countries, pulse] = await Promise.all([getJSON("data/datasets.json"), getJSON("data/countries.json").catch(() => ({ countries: {} })), getJSON("data/pulse.json").catch(() => ({}))]);
