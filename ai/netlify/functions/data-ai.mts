@@ -132,10 +132,10 @@ async function record(kind: "r" | "a", usd: number) {
 }
 /* check the limits and set a call's cost aside, one request at a time, so requests that arrive together cannot all slip through */
 let gate: Promise<unknown> = Promise.resolve();
-function reserve(estimate: number): Promise<"ok" | "budget" | "busy"> {
+function reserve(estimate: number, strict = false): Promise<"ok" | "budget" | "busy"> {
   const run = gate.then(async () => {
     const s = await spent();
-    if (s.month >= MONTH_USD || s.day >= DAY_USD) return "budget" as const;
+    if (s.month >= MONTH_USD || s.day >= DAY_USD || (strict && (s.day + estimate > DAY_USD || s.month + estimate > MONTH_USD))) return "budget" as const;
     if (s.minute >= PER_MINUTE) return "busy" as const;
     await record("r", estimate); return "ok" as const;
   });
@@ -403,16 +403,33 @@ function leanForFree(sys: string, messages: Anthropic.MessageParam[], file?: Fil
   if (room() < 900) s = s.slice(0, Math.max(3000, s.length - (900 - room()) * 3.3));
   return { sys: s, msgs, tools, max: Math.max(350, Math.min(1400, room())) };
 }
-async function callFree(messages: Anthropic.MessageParam[], onText?: (piece: string) => void, signal?: AbortSignal, file?: FileReq): Promise<any> {
-  const lean = leanForFree(file ? file.system : system(await datasetsText()), messages, file);
-  const ask = () => fetch(FREE_URL, { method: "POST", signal, headers: { "content-type": "application/json", authorization: `Bearer ${FREE_KEY}` },
-    body: JSON.stringify({ model: file && file.image ? FREE_VISION : FREE_MODEL, messages: toOpenAI(lean.sys, lean.msgs), tools: lean.tools, tool_choice: "auto", max_tokens: lean.max, temperature: 0.3, stream: !!onText }) });
+// Optional paid route for Studio only. Never send the paid key to a configurable backup URL.
+const GPT_KEY = env("STUDIO_OPENAI_KEY"), GPT_MODEL = env("STUDIO_OPENAI_MODEL");
+const GPT_IN = Number(env("STUDIO_OPENAI_PRICE_IN")), GPT_OUT = Number(env("STUDIO_OPENAI_PRICE_OUT"));
+const gptReady = !!GPT_KEY && !!GPT_MODEL && [GPT_IN, GPT_OUT, DAY_USD, MONTH_USD].every(n => Number.isFinite(n) && n > 0);
+function studioRequest(file: FileReq, messages: Anthropic.MessageParam[]) {
+  return { model: GPT_MODEL, store: false, messages: toOpenAI(file.system, messages),
+    tools: FILE_TOOLS.map(t => ({ type: "function", function: { name: t.name, description: t.description, parameters: t.input_schema } })),
+    tool_choice: "auto", max_completion_tokens: MAX_TOKENS };
+}
+async function callChat(messages: Anthropic.MessageParam[], onText?: (piece: string) => void, signal?: AbortSignal, file?: FileReq, paid?: ReturnType<typeof studioRequest>): Promise<any> {
+  const ask = async () => {
+    if (paid) return fetch("https://api.openai.com/v1/chat/completions", {
+      method: "POST", signal: AbortSignal.any([AbortSignal.timeout(45000), ...(signal ? [signal] : [])]),
+      headers: { "content-type": "application/json", authorization: `Bearer ${GPT_KEY}` },
+      body: JSON.stringify({ ...paid, ...(onText ? { stream: true, stream_options: { include_usage: true } } : {}) })
+    });
+    const lean = leanForFree(file ? file.system : system(await datasetsText()), messages, file);
+    return fetch(FREE_URL, { method: "POST", signal, headers: { "content-type": "application/json", authorization: `Bearer ${FREE_KEY}` },
+      body: JSON.stringify({ model: file && file.image ? FREE_VISION : FREE_MODEL, messages: toOpenAI(lean.sys, lean.msgs), tools: lean.tools, tool_choice: "auto", max_tokens: lean.max, temperature: 0.3, stream: !!onText }) });
+  };
   const secs = (v: string | null) => { if (!v) return 0; const m = /^(?:(\d+(?:\.\d+)?)m)?(?:(\d+(?:\.\d+)?)s)?$/.exec(v.trim()); return m && (m[1] || m[2]) ? (+(m[1] || 0)) * 60 + (+(m[2] || 0)) : parseFloat(v) || 0; };
   const waitOf = (x: Response) => Math.max(secs(x.headers.get("retry-after")), secs(x.headers.get("x-ratelimit-reset-tokens"))) || 8;
   let r = await ask();
-  if (r.status === 429 && waitOf(r) <= 12) {                    // over the minute's allowance: wait it out here once, if the wait is short
+  if (!paid && r.status === 429 && waitOf(r) <= 12) {                    // over the minute's allowance: wait it out here once, if the wait is short
     const w = waitOf(r); await r.text().catch(() => ""); await new Promise(ok => setTimeout(ok, w * 1000 + 300)); r = await ask();
   }
+  if (paid && !r.ok) throw Object.assign(new Error("Studio provider unavailable"), { status: r.status });
   if (!r.ok) { const e: any = new Error(`backup model ${r.status}: ${(await r.text()).slice(0, 200)}`); e.status = r.status; if (r.status === 429) e.wait = Math.min(65, Math.ceil(waitOf(r))); throw e; }
   let text = "", finish = "", usage: any = {}; const calls: any[] = [];
   if (onText && r.body) {
@@ -434,9 +451,10 @@ async function callFree(messages: Anthropic.MessageParam[], onText?: (piece: str
     text = (c && c.message && c.message.content) || ""; finish = (c && c.finish_reason) || "";
     for (const t of (c && c.message && c.message.tool_calls) || []) calls.push({ id: t.id, name: t.function.name, args: t.function.arguments });
   }
+  if (paid && (!finish || (!text.trim() && !calls.length))) throw new Error("Incomplete response");
   const content: any[] = []; if (text.trim()) content.push({ type: "text", text });
   for (const c of calls.filter(Boolean)) { let input = {}; try { input = JSON.parse(c.args || "{}"); } catch { /* a malformed call becomes an empty one */ } content.push({ type: "tool_use", id: String(c.id || "call_" + Math.random().toString(36).slice(2, 10)).replace(/[^a-zA-Z0-9_-]/g, "_"), name: c.name, input }); }
-  return { content, stop_reason: calls.length ? "tool_use" : finish === "length" ? "max_tokens" : "end_turn", model: FREE_MODEL, usage: { input_tokens: usage.prompt_tokens || 0, output_tokens: usage.completion_tokens || 0 }, free: true };
+  return { content, stop_reason: calls.length ? "tool_use" : finish === "length" ? "max_tokens" : "end_turn", model: paid ? GPT_MODEL : FREE_MODEL, paid: !!paid, usage: { input_tokens: usage.prompt_tokens || 0, output_tokens: usage.completion_tokens || 0 }, free: !paid };
 }
 
 export default async (req: Request, context: Context) => {
@@ -484,7 +502,7 @@ export default async (req: Request, context: Context) => {
   if (!ready && !canBackup) return reply({ ok: false, reason: "off", message: "The AI service is not switched on for this project yet." }, 503);
 
   /* set the worst likely cost of this call aside before making it; if that cannot be written down, nothing is spent */
-  const estimate = siteReq ? ((JSON.stringify(messages).length / 3 + 400) * PRICE_IN + SITE_MAX_TOKENS * PRICE_OUT) / 1e6
+  const claudeEstimate = siteReq ? ((JSON.stringify(messages).length / 3 + 400) * PRICE_IN + SITE_MAX_TOKENS * PRICE_OUT) / 1e6
     : fileReq && fileReq.deep ? ((textOnly / 3 + 3600 + fileReq.brief / 3 + (image ? 1700 : 0)) * (DEEP_MODEL ? DEEP_IN : PRICE_IN) + DEEP_TOKENS * (DEEP_MODEL ? DEEP_OUT : PRICE_OUT)) / 1e6
     : ((textOnly / 3 + (fileReq ? 3200 + fileReq.brief / 3 : 6500) + (image ? 1700 : 0)) * PRICE_IN + MAX_TOKENS * PRICE_OUT) / 1e6;
   const key = siteReq ? null : await answerKey(messages as Anthropic.MessageParam[], fileReq), kept = await answerGet(key);
@@ -494,31 +512,58 @@ export default async (req: Request, context: Context) => {
     const text = (hit.content || []).filter((b: any) => b.type === "text").map((b: any) => b.text).join("");
     return new Response((text ? JSON.stringify({ t: "text", d: text }) + "\n" : "") + JSON.stringify({ t: "done", ...hit }) + "\n", { status: 200, headers: { ...headers, "content-type": "application/x-ndjson; charset=utf-8" } });
   }
+  // Use GPT for standard analysis. Keep deep reasoning, papers and vision with Claude.
+  let gpt = ready && gptReady && fileReq && body.options?.studio === true && !fileReq.deep && !fileReq.image && !body.options.research
+    ? studioRequest(fileReq, messages as Anthropic.MessageParam[]) : undefined;
+  const gptReserve = gpt ? ((new TextEncoder().encode(JSON.stringify(gpt)).length + 2048) * GPT_IN + MAX_TOKENS * GPT_OUT) / 1e6 : 0;
+  let estimate = gptReserve || claudeEstimate;
   let backup = !ready && canBackup;                                           // true: answer with the free backup model, and set nothing aside
   if (!backup) try {
-    const verdict = await reserve(estimate);
+    let verdict = await reserve(estimate, !!gpt);
+    if (gpt && verdict === "budget") {
+      gpt = undefined;
+      estimate = claudeEstimate;
+      verdict = await reserve(estimate, true);
+    }
     if (verdict === "budget" && canBackup) backup = true;
     else if (verdict === "budget") return reply({ ok: false, reason: "budget", message: "The AI allowance for now is used up." }, 429);
     else if (verdict === "busy") return reply({ ok: false, reason: "busy", message: "The AI is getting a lot of questions right now." }, 429);
   } catch (e) { console.error("budget store unavailable", e); if (canBackup) backup = true; else return reply({ ok: false, reason: "busy", message: "The AI service is busy." }, 503); }
-  /* Claude first; the backup when the allowance is used, or when Claude fails before a word reached the visitor */
+
   const answer = async (onText?: (p: string) => void, signal?: AbortSignal): Promise<any> => {
-    if (backup) return callFree(messages as Anthropic.MessageParam[], onText, signal, fileReq);
+    if (backup) return callChat(messages as Anthropic.MessageParam[], onText, signal, fileReq);
     let wrote = false;
+    if (gpt) {
+      try {
+        return await callChat(messages as Anthropic.MessageParam[], onText && (p => { wrote = true; onText(p); }), signal, fileReq, gpt);
+      } catch (e: any) {
+        // Retain the reservation on ambiguous failures. Never double-stream a partial answer.
+        const rejected = [400, 401, 403, 404, 429].includes(e?.status);
+        if (rejected) await record("a", -estimate).catch(() => {});
+        estimate = 0;
+        if (wrote || signal?.aborted || await reserve(claudeEstimate, true) !== "ok") throw e;
+        estimate = claudeEstimate;
+      }
+    }
     try { return await callModel(messages as Anthropic.MessageParam[], onText && (p => { wrote = true; onText(p); }), signal, fileReq); }
     catch (e: any) {
       if (!canBackup || wrote || (signal && signal.aborted)) throw e;
       console.warn("Claude failed, answering with the backup model", e && e.status);
       await record("a", -estimate).catch(() => {}); backup = true;
-      return callFree(messages as Anthropic.MessageParam[], onText, signal, fileReq);
+      return callChat(messages as Anthropic.MessageParam[], onText, signal, fileReq);
     }
   };
 
-  const cost = (res: any) => { if (res.free) return { u: res.usage || {}, usd: 0 }; const u: any = res.usage || {}, dm = !!(fileReq && fileReq.deep && DEEP_MODEL), pin = dm ? DEEP_IN : PRICE_IN, pout = dm ? DEEP_OUT : PRICE_OUT, tin = (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) * 1.25 + (u.cache_read_input_tokens || 0) * 0.1; return { u, usd: (tin * pin + (u.output_tokens || 0) * pout) / 1e6 }; };
+  const cost = (res: any) => { if (res.paid) {
+      const u = res.usage;
+      const usd = u.input_tokens && u.output_tokens ? (u.input_tokens * GPT_IN + u.output_tokens * GPT_OUT) / 1e6 : gptReserve;
+      return { u, usd };
+    }
+    if (res.free) return { u: res.usage || {}, usd: 0 }; const u: any = res.usage || {}, dm = !!(fileReq && fileReq.deep && DEEP_MODEL), pin = dm ? DEEP_IN : PRICE_IN, pout = dm ? DEEP_OUT : PRICE_OUT, tin = (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) * 1.25 + (u.cache_read_input_tokens || 0) * 0.1; return { u, usd: (tin * pin + (u.output_tokens || 0) * pout) / 1e6 }; };
   const shaped = (res: Anthropic.Message, u: any, usd: number) => ({ ok: true,
     content: res.content.map((b: any) => b.type === "text" ? { type: "text", text: b.text } : b.type === "tool_use" ? { type: "tool_use", id: b.id, name: b.name, input: b.input }
       : b.type === "thinking" ? { type: "thinking", thinking: b.thinking, signature: b.signature } : b.type === "redacted_thinking" ? { type: "redacted_thinking", data: b.data } : null).filter(Boolean),
-    stop_reason: res.stop_reason, model: res.model,
+    stop_reason: res.stop_reason, model: res.model, provider: (res as any).paid ? "OpenAI" : (res as any).free ? "Backup" : "Claude",
     usage: { input: u.input_tokens || 0, output: u.output_tokens || 0, cache_read: u.cache_read_input_tokens || 0, cache_write: u.cache_creation_input_tokens || 0, usd: Math.round(usd * 1e6) / 1e6 },
     diag: { thinking: thinkingOff ? "off" : "on", key: keyHeader ? "x-api-key" : "bearer", datasets: catalog.n, backup: !!res.free } });
 
