@@ -1,6 +1,17 @@
 {
  "briefs": [
   {
+   "at": "2026-12-17T12:52:10Z",
+   "model": "qwen3:4b-instruct",
+   "tools": [
+    "find_variables",
+    "get_values",
+    "get_series",
+    "earthquakes_live"
+   ],
+   "markdown": "**Faroe Islands now require 9 years of compulsory education**\n\n### What changed\n- In Faroe Islands, compulsory education duration is 9 years (2024–2025). Source: education-indicators, World Bank.\n- In Mozambique, primary pupil-teacher ratio is 68.8884 (2025). Source: education-indicators, World Bank.\n- The strongest earthquake of the past day was magnitude 5.7, near Rat Islands, Aleutian Islands, Alaska (2026-12-16 21:13 UTC). Source: USGS.\n\n### Worth a look\n- Explore *education-indicators* for global trends in education duration and teacher ratios.  \n- Check *earthquakes-past-30-days* for real-time seismic activity and regional risks.  \n\n[Full dataset: https://sahiljangra12.github.io/open-data-company/data/sets/education-indicators.csv](https://sahiljangra12.github.io/open-data-company/data/sets/education-indicators.csv)"
+  },
+  {
    "at": "2026-12-16T16:49:24Z",
    "model": "qwen3:4b-instruct",
    "tools": [
