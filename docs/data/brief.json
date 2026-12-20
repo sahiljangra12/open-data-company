@@ -1,6 +1,16 @@
 {
  "briefs": [
   {
+   "at": "2026-12-20T12:25:55Z",
+   "model": "qwen3:4b-instruct",
+   "tools": [
+    "find_variables",
+    "get_values",
+    "earthquakes_live"
+   ],
+   "markdown": "**HIV prevalence in Africa’s Eastern and Southern regions is 3.98% in 2025**\n\n### What changed\n- HIV prevalence in Africa Eastern and Southern region: 3.97664% (2025), source: health-indicators\n- HIV prevalence in Afghanistan: 0.1% (2025), source: health-indicators\n- HIV prevalence in Africa Western and Central region: 1.18159% (2025), source: health-indicators\n- Strongest earthquake of past day: magnitude 5.8, South Sandwich Islands region, 2026-12-20 01:00 UTC, source: earthquakes_live\n\n### Worth a look\n- health-indicators: Explore HIV prevalence by region for deeper insights into global health trends.\n- earthquakes_live: Track real-time seismic activity and monitor regional risks."
+  },
+  {
    "at": "2026-12-17T12:52:10Z",
    "model": "qwen3:4b-instruct",
    "tools": [
