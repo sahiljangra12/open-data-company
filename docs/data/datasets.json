@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-17T12:44:40Z",
+ "checked": "2026-12-20T12:18:19Z",
  "cron": "23 5 * * *",
  "datasets": [
   {
@@ -4063,7 +4063,7 @@
      "unit": "current US$",
      "description": "World Bank indicator NY.GDP.MKTP.CD.",
      "type": "num",
-     "filled": 14547
+     "filled": 14522
     },
     {
      "name": "gdp_growth",
@@ -4071,7 +4071,7 @@
      "unit": "% per year",
      "description": "World Bank indicator NY.GDP.MKTP.KD.ZG.",
      "type": "num",
-     "filled": 14135
+     "filled": 14147
     },
     {
      "name": "gdp_per_capita",
@@ -4079,7 +4079,7 @@
      "unit": "current US$",
      "description": "World Bank indicator NY.GDP.PCAP.CD.",
      "type": "num",
-     "filled": 14547
+     "filled": 14552
     },
     {
      "name": "gdp_per_capita_ppp",
@@ -4087,7 +4087,7 @@
      "unit": "current international $",
      "description": "World Bank indicator NY.GDP.PCAP.PP.CD.",
      "type": "num",
-     "filled": 8604
+     "filled": 8615
     },
     {
      "name": "inflation",
@@ -4095,7 +4095,7 @@
      "unit": "% per year",
      "description": "World Bank indicator FP.CPI.TOTL.ZG.",
      "type": "num",
-     "filled": 11364
+     "filled": 11362
     },
     {
      "name": "unemployment",
@@ -4119,7 +4119,7 @@
      "unit": "% of GDP",
      "description": "World Bank indicator NE.EXP.GNFS.ZS.",
      "type": "num",
-     "filled": 11207
+     "filled": 11253
     },
     {
      "name": "imports_share_gdp",
@@ -4127,7 +4127,7 @@
      "unit": "% of GDP",
      "description": "World Bank indicator NE.IMP.GNFS.ZS.",
      "type": "num",
-     "filled": 11259
+     "filled": 11324
     },
     {
      "name": "fdi_inflows_share_gdp",
@@ -4135,7 +4135,7 @@
      "unit": "% of GDP",
      "description": "World Bank indicator BX.KLT.DINV.WD.GD.ZS.",
      "type": "num",
-     "filled": 11836
+     "filled": 11826
     },
     {
      "name": "agriculture_share_gdp",
@@ -4143,7 +4143,7 @@
      "unit": "% of GDP",
      "description": "World Bank indicator NV.AGR.TOTL.ZS.",
      "type": "num",
-     "filled": 11205
+     "filled": 11241
     },
     {
      "name": "industry_share_gdp",
@@ -4151,7 +4151,7 @@
      "unit": "% of GDP",
      "description": "World Bank indicator NV.IND.TOTL.ZS.",
      "type": "num",
-     "filled": 11196
+     "filled": 11237
     },
     {
      "name": "services_share_gdp",
@@ -4159,7 +4159,7 @@
      "unit": "% of GDP",
      "description": "World Bank indicator NV.SRV.TOTL.ZS.",
      "type": "num",
-     "filled": 10622
+     "filled": 10649
     },
     {
      "name": "life_expectancy",
@@ -4207,7 +4207,7 @@
      "unit": "% of GDP",
      "description": "World Bank indicator SE.XPD.TOTL.GD.ZS.",
      "type": "num",
-     "filled": 6265
+     "filled": 6418
     },
     {
      "name": "adult_literacy",
@@ -4215,7 +4215,7 @@
      "unit": "% of people 15+",
      "description": "World Bank indicator SE.ADT.LITR.ZS.",
      "type": "num",
-     "filled": 2665
+     "filled": 2876
     },
     {
      "name": "gini_index",
@@ -4255,7 +4255,7 @@
      "unit": "% of population",
      "description": "World Bank indicator IT.NET.USER.ZS.",
      "type": "num",
-     "filled": 6812
+     "filled": 7179
     },
     {
      "name": "basic_water_access",
@@ -4290,6 +4290,14 @@
      "filled": 17226
     },
     {
+     "name": "population_density",
+     "title": "Population density",
+     "unit": "people per sq. km",
+     "description": "World Bank indicator EN.POP.DNST.",
+     "type": "num",
+     "filled": 15306
+    },
+    {
      "name": "net_migration",
      "title": "Net migration",
      "unit": "people",
@@ -4303,7 +4311,7 @@
      "unit": "current US$",
      "description": "World Bank indicator NY.GNP.PCAP.CD.",
      "type": "num",
-     "filled": 12997
+     "filled": 12976
     },
     {
      "name": "investment_share_gdp",
@@ -4311,7 +4319,7 @@
      "unit": "% of GDP",
      "description": "World Bank indicator NE.GDI.TOTL.ZS.",
      "type": "num",
-     "filled": 10717
+     "filled": 10672
     },
     {
      "name": "savings_share_gdp",
@@ -4319,7 +4327,7 @@
      "unit": "% of GDP",
      "description": "World Bank indicator NY.GNS.ICTR.ZS.",
      "type": "num",
-     "filled": 7909
+     "filled": 7929
     },
     {
      "name": "tax_revenue_share_gdp",
@@ -4327,7 +4335,7 @@
      "unit": "% of GDP",
      "description": "World Bank indicator GC.TAX.TOTL.GD.ZS.",
      "type": "num",
-     "filled": 5601
+     "filled": 5623
     },
     {
      "name": "military_spending_share_gdp",
@@ -4335,7 +4343,7 @@
      "unit": "% of GDP",
      "description": "World Bank indicator MS.MIL.XPND.GD.ZS.",
      "type": "num",
-     "filled": 10679
+     "filled": 10687
     },
     {
      "name": "current_account_share_gdp",
@@ -4343,7 +4351,7 @@
      "unit": "% of GDP",
      "description": "World Bank indicator BN.CAB.XOKA.GD.ZS.",
      "type": "num",
-     "filled": 7773
+     "filled": 7797
     },
     {
      "name": "exchange_rate",
@@ -4351,7 +4359,7 @@
      "unit": "local currency per US$",
      "description": "World Bank indicator PA.NUS.FCRF.",
      "type": "num",
-     "filled": 12640
+     "filled": 12641
     },
     {
      "name": "research_spending_share_gdp",
@@ -4359,7 +4367,7 @@
      "unit": "% of GDP",
      "description": "World Bank indicator GB.XPD.RSDV.GD.ZS.",
      "type": "num",
-     "filled": 3140
+     "filled": 3162
     },
     {
      "name": "high_tech_exports_share",
@@ -4367,7 +4375,7 @@
      "unit": "% of manufactured exports",
      "description": "World Bank indicator TX.VAL.TECH.MF.ZS.",
      "type": "num",
-     "filled": 3300
+     "filled": 3523
     },
     {
      "name": "tourist_arrivals",
@@ -4383,7 +4391,7 @@
      "unit": "% gross",
      "description": "World Bank indicator SE.PRM.ENRR.",
      "type": "num",
-     "filled": 9351
+     "filled": 10919
     },
     {
      "name": "secondary_enrollment",
@@ -4391,7 +4399,7 @@
      "unit": "% gross",
      "description": "World Bank indicator SE.SEC.ENRR.",
      "type": "num",
-     "filled": 8120
+     "filled": 9538
     },
     {
      "name": "tertiary_enrollment",
@@ -4399,7 +4407,7 @@
      "unit": "% gross",
      "description": "World Bank indicator SE.TER.ENRR.",
      "type": "num",
-     "filled": 7167
+     "filled": 8709
     },
     {
      "name": "under_5_mortality",
@@ -4479,7 +4487,7 @@
      "unit": "per 100 people",
      "description": "World Bank indicator IT.CEL.SETS.P2.",
      "type": "num",
-     "filled": 12912
+     "filled": 13119
     },
     {
      "name": "women_in_parliament",
@@ -4490,8 +4498,8 @@
      "filled": 6485
     }
    ],
-   "bytes": 8197437,
-   "built": "2026-12-17",
+   "bytes": 8427466,
+   "built": "2026-12-20",
    "coverage": "1960 to 2025",
    "entities": 261,
    "default_vars": [
@@ -5684,11 +5692,11 @@
    "time": {
     "col": "time",
     "type": "date",
-    "min": "2026-11-17T12:06:26Z",
-    "max": "2026-12-17T11:39:22Z"
+    "min": "2026-11-20T10:57:55Z",
+    "max": "2026-12-20T10:52:23Z"
    },
    "entity": null,
-   "rows": 2430,
+   "rows": 2436,
    "columns": [
     {
      "name": "magnitude",
@@ -5696,7 +5704,7 @@
      "unit": "",
      "description": "",
      "type": "num",
-     "filled": 2430
+     "filled": 2436
     },
     {
      "name": "place",
@@ -5704,7 +5712,7 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 2430
+     "filled": 2436
     },
     {
      "name": "latitude",
@@ -5712,7 +5720,7 @@
      "unit": "degrees",
      "description": "",
      "type": "num",
-     "filled": 2430
+     "filled": 2436
     },
     {
      "name": "longitude",
@@ -5720,7 +5728,7 @@
      "unit": "degrees",
      "description": "",
      "type": "num",
-     "filled": 2430
+     "filled": 2436
     },
     {
      "name": "depth_km",
@@ -5728,7 +5736,7 @@
      "unit": "km",
      "description": "",
      "type": "num",
-     "filled": 2430
+     "filled": 2436
     },
     {
      "name": "magnitude_type",
@@ -5736,7 +5744,7 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 2430
+     "filled": 2436
     },
     {
      "name": "event_type",
@@ -5744,7 +5752,7 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 2430
+     "filled": 2436
     },
     {
      "name": "significance",
@@ -5752,7 +5760,7 @@
      "unit": "0-1000",
      "description": "USGS score combining magnitude, felt reports and estimated impact.",
      "type": "num",
-     "filled": 2430
+     "filled": 2436
     },
     {
      "name": "tsunami_flag",
@@ -5760,7 +5768,7 @@
      "unit": "",
      "description": "1 if the event was in an oceanic region and may warrant tsunami information; not a warning.",
      "type": "num",
-     "filled": 2430
+     "filled": 2436
     },
     {
      "name": "felt_reports",
@@ -5768,7 +5776,7 @@
      "unit": "reports",
      "description": "",
      "type": "num",
-     "filled": 270
+     "filled": 246
     },
     {
      "name": "url",
@@ -5776,11 +5784,11 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 2430
+     "filled": 2436
     }
    ],
-   "bytes": 427150,
-   "built": "2026-12-17",
+   "bytes": 428489,
+   "built": "2026-12-20",
    "coverage": "Rolling 30 days",
    "default_vars": [
     "magnitude",
@@ -8350,14 +8358,14 @@
     "col": "year",
     "type": "year",
     "min": "1960",
-    "max": "2024"
+    "max": "2025"
    },
    "entity": {
     "col": "code",
     "label_col": "country",
     "label": "Country or region"
    },
-   "rows": 16965,
+   "rows": 17132,
    "columns": [
     {
      "name": "current_health_expenditure_per_capita",
@@ -8421,7 +8429,7 @@
      "unit": "% of population ages 15-49",
      "description": "World Bank indicator SH.DYN.AIDS.ZS: Prevalence of HIV, total (% of population ages 15-49).",
      "type": "num",
-     "filled": 6134
+     "filled": 6014
     },
     {
      "name": "incidence_of_malaria",
@@ -8509,7 +8517,7 @@
      "unit": "% of total",
      "description": "World Bank indicator SH.DTH.COMM.ZS: Cause of death, by communicable diseases and maternal, prenatal and nutrition conditions (% of total).",
      "type": "num",
-     "filled": 1374
+     "filled": 1832
     },
     {
      "name": "cause_of_death_by_non_communicable_diseases",
@@ -8517,7 +8525,7 @@
      "unit": "% of total",
      "description": "World Bank indicator SH.DTH.NCOM.ZS: Cause of death, by non-communicable diseases (% of total).",
      "type": "num",
-     "filled": 1374
+     "filled": 1832
     },
     {
      "name": "cause_of_death_by_injury",
@@ -8525,7 +8533,7 @@
      "unit": "% of total",
      "description": "World Bank indicator SH.DTH.INJR.ZS: Cause of death, by injury (% of total).",
      "type": "num",
-     "filled": 1374
+     "filled": 1832
     },
     {
      "name": "suicide_mortality_rate",
@@ -8632,9 +8640,9 @@
      "filled": 1356
     }
    ],
-   "bytes": 2084646,
-   "built": "2026-11-24",
-   "coverage": "1960 to 2024",
+   "bytes": 2104806,
+   "built": "2026-12-20",
+   "coverage": "1960 to 2025",
    "entities": 261,
    "chart_entities": [
     "WLD",
@@ -12754,10 +12762,18 @@
      "description": "World Bank indicator VA.EST: Voice and Accountability - Governance estimate (approx. -2.5 to +2.5).",
      "type": "num",
      "filled": 5488
+    },
+    {
+     "name": "voice_and_accountability_score_out_of_100",
+     "title": "Voice and accountability, score out of 100",
+     "unit": "score, 0 (weakest) to 100 (strongest)",
+     "description": "World Bank indicator VA.SC: Voice and Accountability - Governance score (0-100).",
+     "type": "num",
+     "filled": 5488
     }
    ],
-   "bytes": 683120,
-   "built": "2026-12-17",
+   "bytes": 731949,
+   "built": "2026-12-20",
    "coverage": "1996 to 2025",
    "entities": 207,
    "chart_entities": [
@@ -13625,7 +13641,7 @@
     "label_col": "country",
     "label": "Country or region"
    },
-   "rows": 12657,
+   "rows": 12654,
    "columns": [
     {
      "name": "school_enrollment_preprimary",
@@ -13785,7 +13801,7 @@
      "unit": "cumulative",
      "description": "World Bank indicator SE.SEC.CUAT.UP.ZS: Educational attainment, at least completed upper secondary, population 25+, total (%) (cumulative).",
      "type": "num",
-     "filled": 2464
+     "filled": 2251
     },
     {
      "name": "human_capital_index_hci",
@@ -13801,11 +13817,11 @@
      "unit": "% gross",
      "description": "World Bank indicator SE.TER.ENRR.FE: School enrollment, tertiary, female (% gross).",
      "type": "num",
-     "filled": 6403
+     "filled": 7845
     }
    ],
-   "bytes": 1348249,
-   "built": "2026-12-17",
+   "bytes": 1357334,
+   "built": "2026-12-20",
    "coverage": "1970 to 2025",
    "entities": 257,
    "chart_entities": [
@@ -14964,8 +14980,8 @@
      "filled": 2409
     }
    ],
-   "bytes": 247200,
-   "built": "2026-11-24",
+   "bytes": 247202,
+   "built": "2026-12-20",
    "coverage": "1963 to 2025",
    "entities": 245,
    "chart_entities": [
@@ -16004,12 +16020,28 @@
      "filled": 8302
     },
     {
+     "name": "female_share_of_employment_in_senior_and_middle",
+     "title": "Female share of employment in senior and middle management",
+     "unit": "%",
+     "description": "World Bank indicator SL.EMP.SMGT.FE.ZS: Female share of employment in senior and middle management (%).",
+     "type": "num",
+     "filled": 1812
+    },
+    {
      "name": "women_who_were_first_married_by_age_18",
      "title": "Women who were first married by age 18",
      "unit": "% of women ages 20-24",
      "description": "World Bank indicator SP.M18.2024.FE.ZS: Women who were first married by age 18 (% of women ages 20-24).",
      "type": "num",
      "filled": 462
+    },
+    {
+     "name": "proportion_of_women_subjected_to_physical_and_or",
+     "title": "Proportion of women subjected to physical and/or sexual violence in the last 12 months",
+     "unit": "% of ever-partnered women ages 15-49",
+     "description": "World Bank indicator SG.VAW.1549.ZS: Proportion of women subjected to physical and/or sexual violence in the last 12 months (% of ever-partnered women ages 15-49).",
+     "type": "num",
+     "filled": 106
     },
     {
      "name": "firms_with_female_participation_in_ownership",
@@ -16041,7 +16073,7 @@
      "unit": "% of population ages 15+",
      "description": "World Bank indicator FX.OWN.TOTL.FE.ZS: Account ownership at a financial institution or with a mobile-money-service provider, female (% of population ages 15+).",
      "type": "num",
-     "filled": 758
+     "filled": 893
     },
     {
      "name": "account_ownership_at_a_financial_zs",
@@ -16049,7 +16081,7 @@
      "unit": "% of population ages 15+",
      "description": "World Bank indicator FX.OWN.TOTL.MA.ZS: Account ownership at a financial institution or with a mobile-money-service provider, male (% of population ages 15+).",
      "type": "num",
-     "filled": 758
+     "filled": 893
     },
     {
      "name": "population_female",
@@ -16081,7 +16113,7 @@
      "unit": "% gross",
      "description": "World Bank indicator SE.SEC.ENRR.FE: School enrollment, secondary, female (% gross).",
      "type": "num",
-     "filled": 7522
+     "filled": 8864
     },
     {
      "name": "proportion_of_women_in_ministerial_level_positions",
@@ -16092,8 +16124,8 @@
      "filled": 3229
     }
    ],
-   "bytes": 1198022,
-   "built": "2026-12-17",
+   "bytes": 1256436,
+   "built": "2026-12-20",
    "coverage": "1960 to 2025",
    "entities": 261,
    "chart_entities": [
@@ -17177,13 +17209,29 @@
     "label_col": "country",
     "label": "Country or region"
    },
-   "rows": 8265,
+   "rows": 8477,
    "columns": [
     {
      "name": "employment_to_population_ratio_15_total_pct",
      "title": "Employment to population ratio, 15+, total (%)",
      "unit": "modeled ILO estimate",
      "description": "World Bank indicator SL.EMP.TOTL.SP.ZS: Employment to population ratio, 15+, total (%) (modeled ILO estimate).",
+     "type": "num",
+     "filled": 8071
+    },
+    {
+     "name": "labor_force_participation_rate_total_pct_of_total",
+     "title": "Labor force participation rate, total (% of total population ages 15+)",
+     "unit": "modeled ILO estimate",
+     "description": "World Bank indicator SL.TLF.CACT.ZS: Labor force participation rate, total (% of total population ages 15+) (modeled ILO estimate).",
+     "type": "num",
+     "filled": 8302
+    },
+    {
+     "name": "unemployment_youth_total_pct_of_total_labor_force",
+     "title": "Unemployment, youth total (% of total labor force ages 15-24)",
+     "unit": "modeled ILO estimate",
+     "description": "World Bank indicator SL.UEM.1524.ZS: Unemployment, youth total (% of total labor force ages 15-24) (modeled ILO estimate).",
      "type": "num",
      "filled": 8071
     },
@@ -17204,10 +17252,34 @@
      "filled": 8071
     },
     {
+     "name": "employment_in_industry_pct_of_total_employment",
+     "title": "Employment in industry (% of total employment)",
+     "unit": "modeled ILO estimate",
+     "description": "World Bank indicator SL.IND.EMPL.ZS: Employment in industry (% of total employment) (modeled ILO estimate).",
+     "type": "num",
+     "filled": 8071
+    },
+    {
      "name": "employment_in_services_pct_of_total_employment",
      "title": "Employment in services (% of total employment)",
      "unit": "modeled ILO estimate",
      "description": "World Bank indicator SL.SRV.EMPL.ZS: Employment in services (% of total employment) (modeled ILO estimate).",
+     "type": "num",
+     "filled": 8071
+    },
+    {
+     "name": "self_employed_total_pct_of_total_employment",
+     "title": "Self-employed, total (% of total employment)",
+     "unit": "modeled ILO estimate",
+     "description": "World Bank indicator SL.EMP.SELF.ZS: Self-employed, total (% of total employment) (modeled ILO estimate).",
+     "type": "num",
+     "filled": 8071
+    },
+    {
+     "name": "wage_and_salaried_workers_total_pct_of_total",
+     "title": "Wage and salaried workers, total (% of total employment)",
+     "unit": "modeled ILO estimate",
+     "description": "World Bank indicator SL.EMP.WORK.ZS: Wage and salaried workers, total (% of total employment) (modeled ILO estimate).",
      "type": "num",
      "filled": 8071
     },
@@ -17220,12 +17292,20 @@
      "filled": 8071
     },
     {
+     "name": "labor_force_total",
+     "title": "Labor force, total",
+     "unit": "",
+     "description": "World Bank indicator SL.TLF.TOTL.IN: Labor force, total.",
+     "type": "num",
+     "filled": 8302
+    },
+    {
      "name": "gdp_per_person_employed",
      "title": "GDP per person employed",
      "unit": "constant 2021 PPP $",
      "description": "World Bank indicator SL.GDP.PCAP.EM.KD: GDP per person employed (constant 2021 PPP $).",
      "type": "num",
-     "filled": 7659
+     "filled": 7661
     },
     {
      "name": "children_in_employment_total",
@@ -17260,8 +17340,8 @@
      "filled": 8071
     }
    ],
-   "bytes": 696001,
-   "built": "2026-12-16",
+   "bytes": 1106038,
+   "built": "2026-12-20",
    "coverage": "1970 to 2025",
    "entities": 248,
    "chart_entities": [
@@ -19897,7 +19977,7 @@
     "label_col": "country",
     "label": "Country or region"
    },
-   "rows": 15929,
+   "rows": 15930,
    "columns": [
     {
      "name": "trade",
@@ -19905,7 +19985,7 @@
      "unit": "% of GDP",
      "description": "World Bank indicator NE.TRD.GNFS.ZS: Trade (% of GDP).",
      "type": "num",
-     "filled": 10999
+     "filled": 10978
     },
     {
      "name": "merchandise_exports",
@@ -19913,7 +19993,7 @@
      "unit": "current US$",
      "description": "World Bank indicator TX.VAL.MRCH.CD.WT: Merchandise exports (current US$).",
      "type": "num",
-     "filled": 14696
+     "filled": 14697
     },
     {
      "name": "merchandise_imports",
@@ -19929,7 +20009,7 @@
      "unit": "% of GDP",
      "description": "World Bank indicator TG.VAL.TOTL.GD.ZS: Merchandise trade (% of GDP).",
      "type": "num",
-     "filled": 13897
+     "filled": 13878
     },
     {
      "name": "tariff_rate_applied_weighted_mean_all_products",
@@ -19945,7 +20025,15 @@
      "unit": "% of GDP",
      "description": "World Bank indicator BX.TRF.PWKR.DT.GD.ZS: Personal remittances, received (% of GDP).",
      "type": "num",
-     "filled": 9035
+     "filled": 9087
+    },
+    {
+     "name": "personal_remittances_received_dt",
+     "title": "Personal remittances, received",
+     "unit": "current US$",
+     "description": "World Bank indicator BX.TRF.PWKR.CD.DT: Personal remittances, received (current US$).",
+     "type": "num",
+     "filled": 9635
     },
     {
      "name": "total_reserves",
@@ -19953,7 +20041,7 @@
      "unit": "includes gold, current US$",
      "description": "World Bank indicator FI.RES.TOTL.CD: Total reserves (includes gold, current US$).",
      "type": "num",
-     "filled": 9515
+     "filled": 9505
     },
     {
      "name": "external_debt_stocks",
@@ -19969,7 +20057,7 @@
      "unit": "% of GDP",
      "description": "World Bank indicator GC.DOD.TOTL.GD.ZS: Central government debt, total (% of GDP).",
      "type": "num",
-     "filled": 1799
+     "filled": 1817
     },
     {
      "name": "expense",
@@ -19985,7 +20073,7 @@
      "unit": "% of GDP",
      "description": "World Bank indicator GC.REV.XGRT.GD.ZS: Revenue, excluding grants (% of GDP).",
      "type": "num",
-     "filled": 5581
+     "filled": 5603
     },
     {
      "name": "domestic_credit_to_private_sector",
@@ -19993,7 +20081,7 @@
      "unit": "% of GDP",
      "description": "World Bank indicator FS.AST.PRVT.GD.ZS: Domestic credit to private sector (% of GDP).",
      "type": "num",
-     "filled": 9785
+     "filled": 9751
     },
     {
      "name": "market_capitalization_of_listed_domestic_companies",
@@ -20001,7 +20089,7 @@
      "unit": "% of GDP",
      "description": "World Bank indicator CM.MKT.LCAP.GD.ZS: Market capitalization of listed domestic companies (% of GDP).",
      "type": "num",
-     "filled": 3673
+     "filled": 3675
     },
     {
      "name": "lending_interest_rate",
@@ -20009,7 +20097,7 @@
      "unit": "%",
      "description": "World Bank indicator FR.INR.LEND: Lending interest rate (%).",
      "type": "num",
-     "filled": 4806
+     "filled": 4803
     },
     {
      "name": "real_interest_rate",
@@ -20017,7 +20105,7 @@
      "unit": "%",
      "description": "World Bank indicator FR.INR.RINR: Real interest rate (%).",
      "type": "num",
-     "filled": 4781
+     "filled": 4779
     },
     {
      "name": "bank_capital_to_assets_ratio",
@@ -20041,7 +20129,7 @@
      "unit": "% of population ages 15+",
      "description": "World Bank indicator FX.OWN.TOTL.ZS: Account ownership at a financial institution or with a mobile-money-service provider (% of population ages 15+).",
      "type": "num",
-     "filled": 784
+     "filled": 919
     },
     {
      "name": "commercial_bank_branches",
@@ -20065,7 +20153,7 @@
      "unit": "BoP, current US$",
      "description": "World Bank indicator BX.KLT.DINV.CD.WD: Foreign direct investment, net inflows (BoP, current US$).",
      "type": "num",
-     "filled": 12254
+     "filled": 12253
     },
     {
      "name": "foreign_direct_investment_net_outflows",
@@ -20073,7 +20161,7 @@
      "unit": "% of GDP",
      "description": "World Bank indicator BM.KLT.DINV.WD.GD.ZS: Foreign direct investment, net outflows (% of GDP).",
      "type": "num",
-     "filled": 9454
+     "filled": 9446
     },
     {
      "name": "net_oda_received",
@@ -20081,7 +20169,7 @@
      "unit": "% of GNI",
      "description": "World Bank indicator DT.ODA.ODAT.GN.ZS: Net ODA received (% of GNI).",
      "type": "num",
-     "filled": 9966
+     "filled": 9908
     },
     {
      "name": "net_oda_received_per_capita",
@@ -20097,7 +20185,7 @@
      "unit": "annual %",
      "description": "World Bank indicator NY.GDP.DEFL.KD.ZG: Inflation, GDP deflator (annual %).",
      "type": "num",
-     "filled": 14027
+     "filled": 14001
     },
     {
      "name": "ppp_conversion_factor_gdp",
@@ -20105,7 +20193,7 @@
      "unit": "LCU per international $",
      "description": "World Bank indicator PA.NUS.PPP: PPP conversion factor, GDP (LCU per international $).",
      "type": "num",
-     "filled": 7043
+     "filled": 7052
     },
     {
      "name": "gdp_ppp",
@@ -20113,7 +20201,7 @@
      "unit": "current international $",
      "description": "World Bank indicator NY.GDP.MKTP.PP.CD: GDP, PPP (current international $).",
      "type": "num",
-     "filled": 8604
+     "filled": 8615
     },
     {
      "name": "gdp",
@@ -20121,7 +20209,7 @@
      "unit": "constant 2015 US$",
      "description": "World Bank indicator NY.GDP.MKTP.KD: GDP (constant 2015 US$).",
      "type": "num",
-     "filled": 14304
+     "filled": 14315
     },
     {
      "name": "gdp_per_capita",
@@ -20129,7 +20217,7 @@
      "unit": "constant 2015 US$",
      "description": "World Bank indicator NY.GDP.PCAP.KD: GDP per capita (constant 2015 US$).",
      "type": "num",
-     "filled": 14304
+     "filled": 14315
     },
     {
      "name": "gdp_per_capita_growth",
@@ -20137,7 +20225,7 @@
      "unit": "annual %",
      "description": "World Bank indicator NY.GDP.PCAP.KD.ZG: GDP per capita growth (annual %).",
      "type": "num",
-     "filled": 14135
+     "filled": 14147
     },
     {
      "name": "households_and_npishs_final_consumption_expenditure",
@@ -20145,7 +20233,7 @@
      "unit": "% of GDP",
      "description": "World Bank indicator NE.CON.PRVT.ZS: Households and NPISHs final consumption expenditure (% of GDP).",
      "type": "num",
-     "filled": 10835
+     "filled": 10627
     },
     {
      "name": "general_government_final_consumption_expenditure",
@@ -20153,7 +20241,7 @@
      "unit": "% of GDP",
      "description": "World Bank indicator NE.CON.GOVT.ZS: General government final consumption expenditure (% of GDP).",
      "type": "num",
-     "filled": 10841
+     "filled": 10639
     },
     {
      "name": "new_business_density",
@@ -20162,10 +20250,18 @@
      "description": "World Bank indicator IC.BUS.NDNS.ZS: New business density (new registrations per 1,000 people ages 15-64).",
      "type": "num",
      "filled": 3588
+    },
+    {
+     "name": "logistics_performance_index_overall",
+     "title": "Logistics performance index: Overall",
+     "unit": "1=low to 5=high",
+     "description": "World Bank indicator LP.LPI.OVRL.XQ: Logistics performance index: Overall (1=low to 5=high).",
+     "type": "num",
+     "filled": 1379
     }
    ],
-   "bytes": 3244361,
-   "built": "2026-12-17",
+   "bytes": 3371357,
+   "built": "2026-12-20",
    "coverage": "1960 to 2025",
    "entities": 261,
    "chart_entities": [
@@ -21249,7 +21345,7 @@
     "label_col": "country",
     "label": "Country or region"
    },
-   "rows": 4451,
+   "rows": 4452,
    "columns": [
     {
      "name": "goods_exports",
@@ -21257,7 +21353,7 @@
      "unit": "current US$",
      "description": "UN Comtrade, as each country reported it, all goods, all trading partners together.",
      "type": "num",
-     "filled": 4414
+     "filled": 4415
     },
     {
      "name": "goods_imports",
@@ -21265,7 +21361,7 @@
      "unit": "current US$",
      "description": "UN Comtrade, as each country reported it, all goods, all trading partners together.",
      "type": "num",
-     "filled": 4436
+     "filled": 4437
     },
     {
      "name": "goods_trade_balance",
@@ -21273,11 +21369,11 @@
      "unit": "current US$",
      "description": "Exports minus imports of goods, worked out here from the two reported totals.",
      "type": "num",
-     "filled": 4399
+     "filled": 4400
     }
    ],
-   "bytes": 238335,
-   "built": "2026-12-17",
+   "bytes": 238385,
+   "built": "2026-12-20",
    "coverage": "2000 to 2025",
    "entities": 204,
    "chart_entities": [
@@ -22245,7 +22341,7 @@
      "unit": "constant 2015 US$",
      "description": "World Bank indicator NV.AGR.EMPL.KD: Agriculture, forestry, and fishing, value added per worker (constant 2015 US$).",
      "type": "num",
-     "filled": 7080
+     "filled": 7163
     },
     {
      "name": "food_imports",
@@ -22253,7 +22349,7 @@
      "unit": "% of merchandise imports",
      "description": "World Bank indicator TM.VAL.FOOD.ZS.UN: Food imports (% of merchandise imports).",
      "type": "num",
-     "filled": 9987
+     "filled": 10030
     },
     {
      "name": "food_exports",
@@ -22261,7 +22357,7 @@
      "unit": "% of merchandise exports",
      "description": "World Bank indicator TX.VAL.FOOD.ZS.UN: Food exports (% of merchandise exports).",
      "type": "num",
-     "filled": 9970
+     "filled": 10008
     },
     {
      "name": "rural_population",
@@ -22280,8 +22376,8 @@
      "filled": 17196
     }
    ],
-   "bytes": 2031921,
-   "built": "2026-12-16",
+   "bytes": 2033215,
+   "built": "2026-12-20",
    "coverage": "1960 to 2025",
    "entities": 261,
    "chart_entities": [
@@ -25285,7 +25381,7 @@
     "label_col": "country",
     "label": "Country or region"
    },
-   "rows": 15076,
+   "rows": 15191,
    "columns": [
     {
      "name": "fixed_broadband_subscriptions",
@@ -25293,7 +25389,15 @@
      "unit": "per 100 people",
      "description": "World Bank indicator IT.NET.BBND.P2: Fixed broadband subscriptions (per 100 people).",
      "type": "num",
-     "filled": 5293
+     "filled": 5487
+    },
+    {
+     "name": "secure_internet_servers",
+     "title": "Secure Internet servers",
+     "unit": "per 1 million people",
+     "description": "World Bank indicator IT.NET.SECR.P6: Secure Internet servers (per 1 million people).",
+     "type": "num",
+     "filled": 3853
     },
     {
      "name": "fixed_telephone_subscriptions",
@@ -25301,7 +25405,7 @@
      "unit": "per 100 people",
      "description": "World Bank indicator IT.MLT.MAIN.P2: Fixed telephone subscriptions (per 100 people).",
      "type": "num",
-     "filled": 14348
+     "filled": 14536
     },
     {
      "name": "patent_applications_residents",
@@ -25333,7 +25437,15 @@
      "unit": "per million people",
      "description": "World Bank indicator SP.POP.SCIE.RD.P6: Researchers in R&D (per million people).",
      "type": "num",
-     "filled": 2425
+     "filled": 2438
+    },
+    {
+     "name": "high_technology_exports",
+     "title": "High-technology exports",
+     "unit": "current US$",
+     "description": "World Bank indicator TX.VAL.TECH.CD: High-technology exports (current US$).",
+     "type": "num",
+     "filled": 3383
     },
     {
      "name": "ict_goods_exports",
@@ -25349,7 +25461,15 @@
      "unit": "% of service exports, BoP",
      "description": "World Bank indicator BX.GSR.CCIS.ZS: ICT service exports (% of service exports, BoP).",
      "type": "num",
-     "filled": 6534
+     "filled": 6573
+    },
+    {
+     "name": "air_transport_passengers_carried",
+     "title": "Air transport, passengers carried",
+     "unit": "",
+     "description": "World Bank indicator IS.AIR.PSGR: Air transport, passengers carried.",
+     "type": "num",
+     "filled": 10096
     },
     {
      "name": "air_transport_registered_carrier_departures",
@@ -25398,12 +25518,20 @@
      "description": "World Bank indicator ST.INT.RCPT.CD: International tourism, receipts (current US$).",
      "type": "num",
      "filled": 4906
+    },
+    {
+     "name": "international_tourism_number_of_departures",
+     "title": "International tourism, number of departures",
+     "unit": "",
+     "description": "World Bank indicator ST.INT.DPRT: International tourism, number of departures.",
+     "type": "num",
+     "filled": 2921
     }
    ],
-   "bytes": 1073723,
-   "built": "2026-12-17",
+   "bytes": 1301044,
+   "built": "2026-12-20",
    "coverage": "1960 to 2025",
-   "entities": 258,
+   "entities": 260,
    "chart_entities": [
     "WLD",
     "CHN",
@@ -25871,6 +25999,10 @@
      "Ireland"
     ],
     [
+     "IMN",
+     "Isle of Man"
+    ],
+    [
      "ISR",
      "Israel"
     ],
@@ -26299,6 +26431,10 @@
      "St. Lucia"
     ],
     [
+     "MAF",
+     "St. Martin (French part)"
+    ],
+    [
      "VCT",
      "St. Vincent and the Grenadines"
     ],
@@ -26492,6 +26628,14 @@
      "filled": 3318
     },
     {
+     "name": "marine_protected_areas",
+     "title": "Marine protected areas",
+     "unit": "% of territorial waters",
+     "description": "World Bank indicator ER.MRN.PTMR.ZS: Marine protected areas (% of territorial waters).",
+     "type": "num",
+     "filled": 2795
+    },
+    {
      "name": "forest_area",
      "title": "Forest area",
      "unit": "sq. km",
@@ -26522,6 +26666,14 @@
      "description": "World Bank indicator ER.H2O.INTR.PC: Renewable internal freshwater resources per capita (cubic meters).",
      "type": "num",
      "filled": 13068
+    },
+    {
+     "name": "level_of_water_stress_freshwater_withdrawal_as_a",
+     "title": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources",
+     "unit": "",
+     "description": "World Bank indicator ER.H2O.FWST.ZS: Level of water stress: freshwater withdrawal as a proportion of available freshwater resources.",
+     "type": "num",
+     "filled": 6200
     },
     {
      "name": "mammal_species_threatened",
@@ -26668,8 +26820,8 @@
      "filled": 13585
     }
    ],
-   "bytes": 1981845,
-   "built": "2026-12-17",
+   "bytes": 2075037,
+   "built": "2026-12-20",
    "coverage": "1961 to 2025",
    "entities": 261,
    "chart_entities": [
@@ -36699,8 +36851,8 @@
      "filled": 35
     }
    ],
-   "bytes": 3063,
-   "built": "2026-12-17",
+   "bytes": 3068,
+   "built": "2026-12-20",
    "coverage": "1950 to 2025",
    "step": "year",
    "cadence": "Counts grow every day as papers are indexed"
@@ -36741,8 +36893,8 @@
      "filled": 5214
     }
    ],
-   "bytes": 124556,
-   "built": "2026-12-17",
+   "bytes": 124554,
+   "built": "2026-12-20",
    "coverage": "2000 to 2025",
    "entities": 222,
    "chart_entities": [
@@ -39924,10 +40076,10 @@
     "col": "date",
     "type": "date",
     "min": "2026-10-22",
-    "max": "2026-12-14"
+    "max": "2026-12-17"
    },
    "entity": null,
-   "rows": 54,
+   "rows": 57,
    "columns": [
     {
      "name": "checklists_us",
@@ -39935,7 +40087,7 @@
      "unit": "checklists",
      "description": "eBird, Cornell Lab of Ornithology: lists of birds seen, sent in by birdwatchers. The newest three days are left out because lists are still arriving.",
      "type": "num",
-     "filled": 54
+     "filled": 57
     },
     {
      "name": "species_us",
@@ -39943,7 +40095,7 @@
      "unit": "species",
      "description": "eBird, Cornell Lab of Ornithology.",
      "type": "num",
-     "filled": 54
+     "filled": 57
     },
     {
      "name": "checklists_india",
@@ -39951,7 +40103,7 @@
      "unit": "checklists",
      "description": "eBird, Cornell Lab of Ornithology: lists of birds seen, sent in by birdwatchers. The newest three days are left out because lists are still arriving.",
      "type": "num",
-     "filled": 54
+     "filled": 57
     },
     {
      "name": "species_india",
@@ -39959,7 +40111,7 @@
      "unit": "species",
      "description": "eBird, Cornell Lab of Ornithology.",
      "type": "num",
-     "filled": 54
+     "filled": 57
     },
     {
      "name": "checklists_uk",
@@ -39967,7 +40119,7 @@
      "unit": "checklists",
      "description": "eBird, Cornell Lab of Ornithology: lists of birds seen, sent in by birdwatchers. The newest three days are left out because lists are still arriving.",
      "type": "num",
-     "filled": 54
+     "filled": 57
     },
     {
      "name": "species_uk",
@@ -39975,11 +40127,11 @@
      "unit": "species",
      "description": "eBird, Cornell Lab of Ornithology.",
      "type": "num",
-     "filled": 54
+     "filled": 57
     }
    ],
-   "bytes": 2222,
-   "built": "2026-12-17",
+   "bytes": 2339,
+   "built": "2026-12-20",
    "coverage": "2026",
    "step": "day",
    "cadence": "Every day"
@@ -42972,10 +43124,10 @@
     "col": "date",
     "type": "date",
     "min": "1993-04-01",
-    "max": "2026-12-15"
+    "max": "2026-12-17"
    },
    "entity": null,
-   "rows": 8455,
+   "rows": 8457,
    "columns": [
     {
      "name": "total_public_debt",
@@ -42983,7 +43135,7 @@
      "unit": "current US$",
      "description": "Total public debt outstanding: everything the federal government owes.",
      "type": "num",
-     "filled": 8455
+     "filled": 8457
     },
     {
      "name": "debt_held_by_the_public",
@@ -42991,7 +43143,7 @@
      "unit": "current US$",
      "description": "Federal debt held by investors outside the government.",
      "type": "num",
-     "filled": 5497
+     "filled": 5499
     },
     {
      "name": "intragovernmental_holdings",
@@ -42999,11 +43151,11 @@
      "unit": "current US$",
      "description": "Federal debt held by government trust funds such as Social Security.",
      "type": "num",
-     "filled": 5497
+     "filled": 5499
     }
    ],
-   "bytes": 388146,
-   "built": "2026-12-17",
+   "bytes": 388258,
+   "built": "2026-12-20",
    "coverage": "1993 to 2026",
    "step": "day",
    "cadence": "Every business day"
@@ -43078,10 +43230,10 @@
     "col": "date",
     "type": "date",
     "min": "2019-01-01",
-    "max": "2026-12-16"
+    "max": "2026-12-19"
    },
    "entity": null,
-   "rows": 2907,
+   "rows": 2910,
    "columns": [
     {
      "name": "demand_us48",
@@ -43089,7 +43241,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority US48.",
      "type": "num",
-     "filled": 2907
+     "filled": 2910
     },
     {
      "name": "demand_pjm",
@@ -43097,7 +43249,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority PJM.",
      "type": "num",
-     "filled": 2906
+     "filled": 2909
     },
     {
      "name": "demand_miso",
@@ -43105,7 +43257,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority MISO.",
      "type": "num",
-     "filled": 2907
+     "filled": 2910
     },
     {
      "name": "demand_erco",
@@ -43113,7 +43265,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority ERCO.",
      "type": "num",
-     "filled": 2907
+     "filled": 2910
     },
     {
      "name": "demand_ciso",
@@ -43121,7 +43273,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority CISO.",
      "type": "num",
-     "filled": 2907
+     "filled": 2910
     },
     {
      "name": "demand_swpp",
@@ -43129,7 +43281,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority SWPP.",
      "type": "num",
-     "filled": 2907
+     "filled": 2910
     },
     {
      "name": "demand_nyis",
@@ -43137,7 +43289,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority NYIS.",
      "type": "num",
-     "filled": 2907
+     "filled": 2910
     },
     {
      "name": "demand_isne",
@@ -43145,11 +43297,11 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority ISNE.",
      "type": "num",
-     "filled": 2907
+     "filled": 2910
     }
    ],
-   "bytes": 211284,
-   "built": "2026-12-17",
+   "bytes": 211503,
+   "built": "2026-12-20",
    "coverage": "2019 to 2026",
    "step": "day",
    "cadence": "Every day"
@@ -45243,11 +45395,11 @@
      "Germanna Community College"
     ],
     [
-     "104708",
+     "115001",
      "Glendale Community College"
     ],
     [
-     "115001",
+     "104708",
      "Glendale Community College"
     ],
     [
@@ -50834,26 +50986,10 @@
      "description": "US Geological Survey stream gauge 01646500: the average of the daily mean flow in each month with at least 25 days recorded.",
      "type": "num",
      "filled": 923
-    },
-    {
-     "name": "hudson_at_green_island",
-     "title": "Flow of the Hudson River at Green Island, monthly average",
-     "unit": "cubic feet per second",
-     "description": "US Geological Survey stream gauge 01358000: the average of the daily mean flow in each month with at least 25 days recorded.",
-     "type": "num",
-     "filled": 888
-    },
-    {
-     "name": "sacramento_at_freeport",
-     "title": "Flow of the Sacramento River at Freeport, monthly average",
-     "unit": "cubic feet per second",
-     "description": "US Geological Survey stream gauge 11447650: the average of the daily mean flow in each month with at least 25 days recorded.",
-     "type": "num",
-     "filled": 789
     }
    ],
-   "bytes": 55763,
-   "built": "2026-12-17",
+   "bytes": 45951,
+   "built": "2026-12-20",
    "coverage": "1950 to 2026",
    "step": "month",
    "cadence": "A new month every month"

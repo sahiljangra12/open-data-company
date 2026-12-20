@@ -95,12 +95,12 @@ ARB,Arab World,2004,,,,,,,,,,,41.16764
 ARB,Arab World,2006,,,,,,,,,,,36.41577
 ARB,Arab World,2008,,,,,,,,,,,33.37676
 ARB,Arab World,2010,,,,,,,,,,,30.66288
-ARB,Arab World,2012,,,,,,,,,,,27.35419
-ARB,Arab World,2014,,,,,,,,,,,24.08022
-ARB,Arab World,2016,,,,,,,,,,,22.92522
-ARB,Arab World,2018,,,,,,,,,,,22.69485
-ARB,Arab World,2020,,,,,,,,,,,23.01058
-ARB,Arab World,2022,,,,,,,,,,,22.19598
+ARB,Arab World,2012,,,,,,,,,,,27.33825
+ARB,Arab World,2014,,,,,,,,,,,24.07283
+ARB,Arab World,2016,,,,,,,,,,,22.91065
+ARB,Arab World,2018,,,,,,,,,,,22.67665
+ARB,Arab World,2020,,,,,,,,,,,23.00666
+ARB,Arab World,2022,,,,,,,,,,,22.17301
 ARE,United Arab Emirates,2000,,,,,,,,,,,0.7025
 ARE,United Arab Emirates,2002,,,,,,,,,,,0.95
 ARE,United Arab Emirates,2004,,,,,,,,,,,0.95
@@ -636,7 +636,7 @@ CEB,Central Europe and the Baltics,2014,,,,,,,,,,,1.312072
 CEB,Central Europe and the Baltics,2016,,,,,,,,,,,2.869172
 CEB,Central Europe and the Baltics,2018,,,,,,,,,,,2.18915
 CEB,Central Europe and the Baltics,2020,,,,,,,,,,,1.882645
-CEB,Central Europe and the Baltics,2022,,,,,,,,,,,2.243269
+CEB,Central Europe and the Baltics,2022,,,,,,,,,,,2.243177
 CHE,Switzerland,1982,0.7,0.9,,0.5,7.4,43.5,28.6,2.9,9.1,10.4,
 CHE,Switzerland,1992,0.7,1.3,,0.5,7.5,41.3,26.4,2.8,10,11.2,
 CHE,Switzerland,2000,0.2,0.4,,0.1,7.8,41.3,25.9,3.1,9.1,10.4,0
@@ -1058,7 +1058,7 @@ DZA,Algeria,2016,,,,,,,,,,,21.07581
 DZA,Algeria,2018,,,,,,,,,,,17.17042
 DZA,Algeria,2020,,,,,,,,,,,13.26502
 DZA,Algeria,2022,,,,,,,,,,,13.246
-EAP,East Asia & Pacific (excluding high income),2022,,,,,,,,,,,26.59497
+EAP,East Asia & Pacific (excluding high income),2022,,,,,,,,,,,26.59492
 EAR,Early-demographic dividend,2018,,,,,,,,,,,22.01805
 EAS,East Asia & Pacific,1981,81.8,87.1,,43.1,,,,,,79.9,
 EAS,East Asia & Pacific,1982,81.5,86.9,,41.2,,,,,,79.1,
@@ -1101,7 +1101,7 @@ EAS,East Asia & Pacific,2018,9.9,35.8,,0.7,,,,,,23.4,
 EAS,East Asia & Pacific,2019,8.1,33.5,,0.6,,,,,,22.5,
 EAS,East Asia & Pacific,2020,7.5,34.1,,0.6,,,,,,21.8,
 EAS,East Asia & Pacific,2021,6.5,29.2,,0.6,,,,,,20.6,
-EAS,East Asia & Pacific,2022,6.4,29.6,,0.5,,,,,,20.6,23.32625
+EAS,East Asia & Pacific,2022,6.4,29.6,,0.5,,,,,,20.6,23.32622
 EAS,East Asia & Pacific,2023,5.8,27.6,,0.5,,,,,,20.1,
 EAS,East Asia & Pacific,2024,5.5,26.4,,0.4,,,,,,19.8,
 ECA,Europe & Central Asia (excluding high income),2000,,,,,,,,,,,18.60457
@@ -1112,10 +1112,10 @@ ECA,Europe & Central Asia (excluding high income),2008,,,,,,,,,,,13.47019
 ECA,Europe & Central Asia (excluding high income),2010,,,,,,,,,,,12.29007
 ECA,Europe & Central Asia (excluding high income),2012,,,,,,,,,,,11.13264
 ECA,Europe & Central Asia (excluding high income),2014,,,,,,,,,,,9.45306
-ECA,Europe & Central Asia (excluding high income),2016,,,,,,,,,,,8.567645
-ECA,Europe & Central Asia (excluding high income),2018,,,,,,,,,,,8.323196
-ECA,Europe & Central Asia (excluding high income),2020,,,,,,,,,,,9.951847
-ECA,Europe & Central Asia (excluding high income),2022,,,,,,,,,,,10.3263
+ECA,Europe & Central Asia (excluding high income),2016,,,,,,,,,,,8.567648
+ECA,Europe & Central Asia (excluding high income),2018,,,,,,,,,,,8.323134
+ECA,Europe & Central Asia (excluding high income),2020,,,,,,,,,,,9.951077
+ECA,Europe & Central Asia (excluding high income),2022,,,,,,,,,,,10.32491
 ECS,Europe & Central Asia,1988,7.2,20.4,,1.3,,,,,,18.7,
 ECS,Europe & Central Asia,1989,7.3,20.3,,1.3,,,,,,18.6,
 ECS,Europe & Central Asia,1990,7.5,20.9,,1.4,,,,,,19,
@@ -1134,23 +1134,23 @@ ECS,Europe & Central Asia,2002,10.3,26.4,,2.6,,,,,,20.7,4.806873
 ECS,Europe & Central Asia,2003,9.7,25.5,,2.6,,,,,,20.5,
 ECS,Europe & Central Asia,2004,8.3,22.7,,2.2,,,,,,19.9,4.541322
 ECS,Europe & Central Asia,2005,7.8,20.7,,2.2,,,,,,19.7,
-ECS,Europe & Central Asia,2006,6.7,18.6,,2,,,,,,19.1,4.217598
+ECS,Europe & Central Asia,2006,6.7,18.6,,2,,,,,,19.1,4.2176
 ECS,Europe & Central Asia,2007,6,16.4,,1.9,,,,,,18.4,
 ECS,Europe & Central Asia,2008,5.3,14.1,,1.8,,,,,,17.9,3.888193
 ECS,Europe & Central Asia,2009,5.3,14.4,,1.7,,,,,,17.9,
 ECS,Europe & Central Asia,2010,5.3,13.7,,1.7,,,,,,17.7,3.617765
 ECS,Europe & Central Asia,2011,5.1,12.9,,1.7,,,,,,17.5,
-ECS,Europe & Central Asia,2012,5.1,12.7,,1.6,,,,,,17.6,3.37616
+ECS,Europe & Central Asia,2012,5.1,12.7,,1.6,,,,,,17.6,3.376106
 ECS,Europe & Central Asia,2013,2.5,10.7,,0.4,,,,,,15.7,
-ECS,Europe & Central Asia,2014,2.6,10.6,,0.4,,,,,,15.9,2.841498
+ECS,Europe & Central Asia,2014,2.6,10.6,,0.4,,,,,,15.9,2.841449
 ECS,Europe & Central Asia,2015,2.6,10.9,,0.4,,,,,,15.7,
-ECS,Europe & Central Asia,2016,2.2,10.5,,0.4,,,,,,15.6,2.840765
+ECS,Europe & Central Asia,2016,2.2,10.5,,0.4,,,,,,15.6,2.840754
 ECS,Europe & Central Asia,2017,2.1,9.7,,0.4,,,,,,15.4,
-ECS,Europe & Central Asia,2018,1.9,8.9,,0.3,,,,,,15,2.872228
+ECS,Europe & Central Asia,2018,1.9,8.9,,0.3,,,,,,15,2.872243
 ECS,Europe & Central Asia,2019,1.8,8.5,,0.3,,,,,,15.1,
-ECS,Europe & Central Asia,2020,1.9,8.1,,0.3,,,,,,14.8,2.886931
+ECS,Europe & Central Asia,2020,1.9,8.1,,0.3,,,,,,14.8,2.886938
 ECS,Europe & Central Asia,2021,1.6,7.1,,0.3,,,,,,14.8,
-ECS,Europe & Central Asia,2022,1.5,6.8,,0.3,,,,,,14.6,2.799346
+ECS,Europe & Central Asia,2022,1.5,6.8,,0.3,,,,,,14.6,2.79853
 ECS,Europe & Central Asia,2023,1.3,5.3,,0.3,,,,,,14.3,
 ECS,Europe & Central Asia,2024,1.1,4.8,,0.3,,,,,,14.2,
 ECU,Ecuador,1987,31.7,60.8,,9.2,3.3,54.4,38.4,1,,34.9,
@@ -1206,15 +1206,15 @@ EGY,"Egypt, Arab Rep.",2022,,,,,,,,,,,3.83938
 EMU,Euro area,2000,,,,,,,,,,,0.2982487
 EMU,Euro area,2002,,,,,,,,,,,0.2899627
 EMU,Euro area,2004,,,,,,,,,,,0.2837657
-EMU,Euro area,2006,,,,,,,,,,,0.2750344
+EMU,Euro area,2006,,,,,,,,,,,0.2750443
 EMU,Euro area,2008,,,,,,,,,,,0.162953
 EMU,Euro area,2010,,,,,,,,,,,0.1551465
-EMU,Euro area,2012,,,,,,,,,,,0.144889
-EMU,Euro area,2014,,,,,,,,,,,0.1310844
-EMU,Euro area,2016,,,,,,,,,,,0.1288428
-EMU,Euro area,2018,,,,,,,,,,,0.1416148
-EMU,Euro area,2020,,,,,,,,,,,0.1459461
-EMU,Euro area,2022,,,,,,,,,,,0.1387579
+EMU,Euro area,2012,,,,,,,,,,,0.1448939
+EMU,Euro area,2014,,,,,,,,,,,0.1310852
+EMU,Euro area,2016,,,,,,,,,,,0.1288407
+EMU,Euro area,2018,,,,,,,,,,,0.1416017
+EMU,Euro area,2020,,,,,,,,,,,0.1459256
+EMU,Euro area,2022,,,,,,,,,,,0.1386699
 ERI,Eritrea,2000,,,,,,,,,,,76.73784
 ERI,Eritrea,2002,,,,,,,,,,,74.76156
 ERI,Eritrea,2004,,,,,,,,,,,72.35662
@@ -1305,15 +1305,15 @@ ETH,Ethiopia,2022,,,,,,,,,,,64.31438
 EUU,European Union,2000,,,,,,,,,,,0.7884792
 EUU,European Union,2002,,,,,,,,,,,0.876412
 EUU,European Union,2004,,,,,,,,,,,0.8117296
-EUU,European Union,2006,,,,,,,,,,,0.7451189
+EUU,European Union,2006,,,,,,,,,,,0.7451261
 EUU,European Union,2008,,,,,,,,,,,0.5894996
 EUU,European Union,2010,,,,,,,,,,,0.5131487
-EUU,European Union,2012,,,,,,,,,,,0.4358396
-EUU,European Union,2014,,,,,,,,,,,0.3566924
-EUU,European Union,2016,,,,,,,,,,,0.6634955
-EUU,European Union,2018,,,,,,,,,,,0.5487205
-EUU,European Union,2020,,,,,,,,,,,0.4835458
-EUU,European Union,2022,,,,,,,,,,,0.494954
+EUU,European Union,2012,,,,,,,,,,,0.4358329
+EUU,European Union,2014,,,,,,,,,,,0.3566849
+EUU,European Union,2016,,,,,,,,,,,0.6634615
+EUU,European Union,2018,,,,,,,,,,,0.5486636
+EUU,European Union,2020,,,,,,,,,,,0.4834717
+EUU,European Union,2022,,,,,,,,,,,0.4945852
 FCV,"Fragility, Conflict, and Violence (FCV) situations",1993,62.4,84.5,,26.2,,,,,,57.5,
 FCV,"Fragility, Conflict, and Violence (FCV) situations",1994,63.8,85,,26.7,,,,,,58.4,
 FCV,"Fragility, Conflict, and Violence (FCV) situations",1995,64.3,84.8,,26.9,,,,,,59,
@@ -1760,9 +1760,9 @@ HUN,Hungary,2018,,,12.3,,,,,,,,
 HUN,Hungary,2019,,,12.3,,,,,,,,
 HUN,Hungary,2020,,,12.6,,,,,,,,
 HUN,Hungary,2021,,,12.1,,,,,,,,
-IBD,IBRD only,2022,,,,,,,,,,,22.52049
-IBT,IDA & IBRD total,2018,,,,,,,,,,,25.8215
-IBT,IDA & IBRD total,2022,,,,,,,,,,,30.04
+IBD,IBRD only,2022,,,,,,,,,,,22.5201
+IBT,IDA & IBRD total,2018,,,,,,,,,,,25.82134
+IBT,IDA & IBRD total,2022,,,,,,,,,,,30.03955
 IDA,IDA total,1989,77.4,93.4,,28.5,,,,,,64.7,
 IDA,IDA total,1990,77.5,93.4,,28.7,,,,,,64.8,
 IDA,IDA total,1991,77.4,93.5,,28.4,,,,,,64.4,
@@ -2372,11 +2372,11 @@ LMY,Low & middle income,2014,33.9,66.3,,5,,,,,,31.4,
 LMY,Low & middle income,2015,31.9,64.7,,4.7,,,,,,30.7,
 LMY,Low & middle income,2016,30.2,63.4,,4.5,,,,,,30.2,
 LMY,Low & middle income,2017,28.6,62.3,,4.3,,,,,,29.7,
-LMY,Low & middle income,2018,27.1,60.8,,4.2,,,,,,29,27.5437
+LMY,Low & middle income,2018,27.1,60.8,,4.2,,,,,,29,27.54351
 LMY,Low & middle income,2019,26,59.9,,4.2,,,,,,28.5,
 LMY,Low & middle income,2020,26.7,60.8,,4.5,,,,,,28.6,
 LMY,Low & middle income,2021,25.9,58.7,,4.5,,,,,,28.1,
-LMY,Low & middle income,2022,24.7,58.1,,4.3,,,,,,27.7,31.60194
+LMY,Low & middle income,2022,24.7,58.1,,4.3,,,,,,27.7,31.60144
 LMY,Low & middle income,2023,23.2,56.7,,4.2,,,,,,27,
 LMY,Low & middle income,2024,21.9,55.5,,4.2,,,,,,26.3,
 LSO,Lesotho,1986,74.8,90.6,46.8,34.1,2.9,60,43.6,1,25.9,63.2,
@@ -2395,7 +2395,7 @@ LSO,Lesotho,2017,56.8,83.8,49.7,17,4.6,49.7,32.9,1.7,21,43.3,
 LSO,Lesotho,2018,,,,,,,,,,,29.68363
 LSO,Lesotho,2020,,,,,,,,,,,25.55318
 LSO,Lesotho,2022,,,,,,,,,,,25.55318
-LTE,Late-demographic dividend,2022,,,,,,,,,,,20.60542
+LTE,Late-demographic dividend,2022,,,,,,,,,,,20.60104
 LTU,Lithuania,1993,32.6,80.8,,2.7,8.1,41.7,27.5,3.5,9.7,28.5,
 LTU,Lithuania,1996,5.5,31.2,,0,7.8,40.4,25.6,3.2,11.9,20,
 LTU,Lithuania,1998,3.6,27.4,,0.2,7.8,40.2,25.2,3.1,11.4,18.9,
@@ -2607,16 +2607,16 @@ MEA,"Middle East, North Africa, Afghanistan & Pakistan",2008,30.5,62.8,,3.3,,,,,
 MEA,"Middle East, North Africa, Afghanistan & Pakistan",2009,30.5,62.1,,3.5,,,,,,27.7,
 MEA,"Middle East, North Africa, Afghanistan & Pakistan",2010,28.4,61.3,,2.9,,,,,,26.4,40.60281
 MEA,"Middle East, North Africa, Afghanistan & Pakistan",2011,27.6,60.7,,2.8,,,,,,25.8,
-MEA,"Middle East, North Africa, Afghanistan & Pakistan",2012,26.5,59.9,,2.7,,,,,,25.2,38.26072
+MEA,"Middle East, North Africa, Afghanistan & Pakistan",2012,26.5,59.9,,2.7,,,,,,25.2,38.24706
 MEA,"Middle East, North Africa, Afghanistan & Pakistan",2013,25.7,60.2,,2.5,,,,,,24.8,
-MEA,"Middle East, North Africa, Afghanistan & Pakistan",2014,25.4,60,,2.5,,,,,,24.8,35.59832
+MEA,"Middle East, North Africa, Afghanistan & Pakistan",2014,25.4,60,,2.5,,,,,,24.8,35.59146
 MEA,"Middle East, North Africa, Afghanistan & Pakistan",2015,24.9,59.1,,2.6,,,,,,25,
-MEA,"Middle East, North Africa, Afghanistan & Pakistan",2016,25.1,59.2,,2.7,,,,,,25.3,34.5556
+MEA,"Middle East, North Africa, Afghanistan & Pakistan",2016,25.1,59.2,,2.7,,,,,,25.3,34.54172
 MEA,"Middle East, North Africa, Afghanistan & Pakistan",2017,24.8,59.1,,2.7,,,,,,25.2,
-MEA,"Middle East, North Africa, Afghanistan & Pakistan",2018,24.8,59.5,,2.7,,,,,,25.2,34.16026
+MEA,"Middle East, North Africa, Afghanistan & Pakistan",2018,24.8,59.5,,2.7,,,,,,25.2,34.14308
 MEA,"Middle East, North Africa, Afghanistan & Pakistan",2019,25.5,59.9,,2.9,,,,,,25.5,
-MEA,"Middle East, North Africa, Afghanistan & Pakistan",2020,,,,,,,,,,,34.00763
-MEA,"Middle East, North Africa, Afghanistan & Pakistan",2022,26.4,59.7,,3.7,,,,,,26.6,31.91169
+MEA,"Middle East, North Africa, Afghanistan & Pakistan",2020,,,,,,,,,,,34.004
+MEA,"Middle East, North Africa, Afghanistan & Pakistan",2022,26.4,59.7,,3.7,,,,,,26.6,31.89027
 MEA,"Middle East, North Africa, Afghanistan & Pakistan",2023,26.6,59.3,,3.9,,,,,,26.8,
 MEA,"Middle East, North Africa, Afghanistan & Pakistan",2024,26.8,59,,4.1,,,,,,27,
 MEX,Mexico,1984,28.9,59,,4.3,4.6,53.9,37.9,1.7,18.4,33.2,
@@ -2651,8 +2651,8 @@ MHL,Marshall Islands,2018,,,,,,,,,,,0.1
 MHL,Marshall Islands,2019,6.7,36.5,7.2,0.4,7.2,43.2,27.5,2.8,11.3,20.5,
 MHL,Marshall Islands,2020,,,,,,,,,,,2.2206
 MHL,Marshall Islands,2022,,,,,,,,,,,2.37518
-MIC,Middle income,2018,,,,,,,,,,,24.03338
-MIC,Middle income,2022,,,,,,,,,,,28.83752
+MIC,Middle income,2018,,,,,,,,,,,24.03321
+MIC,Middle income,2022,,,,,,,,,,,28.83704
 MKD,North Macedonia,1998,9.4,44.4,,0.4,8.5,36.8,22.2,3.4,10.8,20.2,
 MKD,North Macedonia,2000,20.2,58.3,,2.4,6.6,40.9,25.9,2.6,16.8,27.4,1.3
 MKD,North Macedonia,2002,7.5,33.1,19.1,0.6,6.1,44.9,29,2.4,16.5,24.6,1.3
@@ -3063,15 +3063,15 @@ NZL,New Zealand,2022,,,,,,,,,,,0
 OED,OECD members,2000,,,,,,,,,,,6.046434
 OED,OECD members,2002,,,,,,,,,,,5.75585
 OED,OECD members,2004,,,,,,,,,,,5.445993
-OED,OECD members,2006,,,,,,,,,,,5.541285
+OED,OECD members,2006,,,,,,,,,,,5.541286
 OED,OECD members,2008,,,,,,,,,,,4.89793
 OED,OECD members,2010,,,,,,,,,,,4.809579
-OED,OECD members,2012,,,,,,,,,,,4.321811
-OED,OECD members,2014,,,,,,,,,,,4.002166
-OED,OECD members,2016,,,,,,,,,,,3.948265
-OED,OECD members,2018,,,,,,,,,,,4.029053
-OED,OECD members,2020,,,,,,,,,,,4.004042
-OED,OECD members,2022,,,,,,,,,,,3.674817
+OED,OECD members,2012,,,,,,,,,,,4.32176
+OED,OECD members,2014,,,,,,,,,,,4.002117
+OED,OECD members,2016,,,,,,,,,,,3.94818
+OED,OECD members,2018,,,,,,,,,,,4.028915
+OED,OECD members,2020,,,,,,,,,,,4.003838
+OED,OECD members,2022,,,,,,,,,,,3.67393
 OMN,Oman,2000,,,,,,,,,,,4.25
 OMN,Oman,2002,,,,,,,,,,,4
 OMN,Oman,2004,,,,,,,,,,,3.55
@@ -3365,12 +3365,12 @@ PST,Post-demographic dividend,2004,,,,,,,,,,,0.5897192
 PST,Post-demographic dividend,2006,,,,,,,,,,,1.268474
 PST,Post-demographic dividend,2008,,,,,,,,,,,0.4734276
 PST,Post-demographic dividend,2010,,,,,,,,,,,0.9577247
-PST,Post-demographic dividend,2012,,,,,,,,,,,0.3924261
-PST,Post-demographic dividend,2014,,,,,,,,,,,0.5965533
-PST,Post-demographic dividend,2016,,,,,,,,,,,0.664985
-PST,Post-demographic dividend,2018,,,,,,,,,,,0.68571
-PST,Post-demographic dividend,2020,,,,,,,,,,,0.5930927
-PST,Post-demographic dividend,2022,,,,,,,,,,,0.7024352
+PST,Post-demographic dividend,2012,,,,,,,,,,,0.3924239
+PST,Post-demographic dividend,2014,,,,,,,,,,,0.5965463
+PST,Post-demographic dividend,2016,,,,,,,,,,,0.6649693
+PST,Post-demographic dividend,2018,,,,,,,,,,,0.685682
+PST,Post-demographic dividend,2020,,,,,,,,,,,0.5930554
+PST,Post-demographic dividend,2022,,,,,,,,,,,0.7022297
 PYF,French Polynesia,2022,,,,,,,,,,,1.5
 QAT,Qatar,2012,,,,,,,,,,,0
 QAT,Qatar,2014,,,,,,,,,,,0
@@ -3863,7 +3863,7 @@ TCD,Chad,2016,,,,,,,,,,,82.56551
 TCD,Chad,2018,63.2,90.1,42.3,12.8,7.1,45.2,29.7,2.9,10.9,41.9,82
 TCD,Chad,2020,,,,,,,,,,,82
 TCD,Chad,2022,61.4,89.5,44.8,12.7,6.9,44.9,29.5,2.8,14,40.8,82
-TEA,East Asia & Pacific (IDA & IBRD countries),2022,,,,,,,,,,,26.64327
+TEA,East Asia & Pacific (IDA & IBRD countries),2022,,,,,,,,,,,26.64322
 TEC,Europe & Central Asia (IDA & IBRD countries),2000,,,,,,,,,,,9.701375
 TEC,Europe & Central Asia (IDA & IBRD countries),2002,,,,,,,,,,,9.444863
 TEC,Europe & Central Asia (IDA & IBRD countries),2004,,,,,,,,,,,8.95379
@@ -3872,10 +3872,10 @@ TEC,Europe & Central Asia (IDA & IBRD countries),2008,,,,,,,,,,,7.691719
 TEC,Europe & Central Asia (IDA & IBRD countries),2010,,,,,,,,,,,7.151812
 TEC,Europe & Central Asia (IDA & IBRD countries),2012,,,,,,,,,,,6.637631
 TEC,Europe & Central Asia (IDA & IBRD countries),2014,,,,,,,,,,,5.813937
-TEC,Europe & Central Asia (IDA & IBRD countries),2016,,,,,,,,,,,5.769222
-TEC,Europe & Central Asia (IDA & IBRD countries),2018,,,,,,,,,,,5.611158
-TEC,Europe & Central Asia (IDA & IBRD countries),2020,,,,,,,,,,,5.964474
-TEC,Europe & Central Asia (IDA & IBRD countries),2022,,,,,,,,,,,6.221716
+TEC,Europe & Central Asia (IDA & IBRD countries),2016,,,,,,,,,,,5.769302
+TEC,Europe & Central Asia (IDA & IBRD countries),2018,,,,,,,,,,,5.611304
+TEC,Europe & Central Asia (IDA & IBRD countries),2020,,,,,,,,,,,5.964609
+TEC,Europe & Central Asia (IDA & IBRD countries),2022,,,,,,,,,,,6.22188
 TGO,Togo,2000,,,,,,,,,,,69.27204
 TGO,Togo,2002,,,,,,,,,,,66.02873
 TGO,Togo,2004,,,,,,,,,,,62.78541
@@ -4356,10 +4356,10 @@ WLD,World,2014,27.9,54.7,,4.1,,,,,,28.5,
 WLD,World,2015,26.3,53.5,,3.9,,,,,,27.9,
 WLD,World,2016,24.9,52.4,,3.8,,,,,,27.6,
 WLD,World,2017,23.6,51.5,,3.6,,,,,,27.1,
-WLD,World,2018,22.3,50.4,,3.5,,,,,,26.6,19.66601
+WLD,World,2018,22.3,50.4,,3.5,,,,,,26.6,19.66448
 WLD,World,2020,22.1,50.4,,3.7,,,,,,26.2,
 WLD,World,2021,21.4,48.7,,3.7,,,,,,25.8,
-WLD,World,2022,20.5,48.3,,3.6,,,,,,25.5,23.22802
+WLD,World,2022,20.5,48.3,,3.6,,,,,,25.5,23.22455
 WLD,World,2023,19.3,47.1,,3.6,,,,,,24.9,
 WLD,World,2024,18.2,46.2,,3.5,,,,,,24.4,
 WSM,Samoa,2000,,,,,,,,,,,4.55
