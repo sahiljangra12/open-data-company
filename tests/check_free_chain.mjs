@@ -23,7 +23,7 @@ const chat = { messages: [{ role: "user", content: "What is machine learning?" }
 
 let fn = await load("a");
 let r = await post(fn, table);
-assert.equal(r.j.provider, "Gemini"); assert.equal(hits[0].model, "gemini-4-hydrogen"); assert.equal(hits[0].auth, "Bearer g-key");
+assert.equal(r.j.provider, "Gemini"); assert.equal(hits[0].model, "gemini-flash-latest"); assert.equal(hits[0].auth, "Bearer g-key");
 console.log("ok   a file question goes to Gemini first, with no Claude key needed");
 
 hits.length = 0; r = await post(fn, chat);
@@ -31,8 +31,10 @@ assert.equal(r.j.provider, "Groq"); assert.equal(hits[0].h, "groq");
 console.log("ok   a quick question with no file goes to Groq first");
 
 hits.length = 0; plan.googleapis = [404, 200]; r = await post(fn, table);
-assert.deepEqual(hits.map(x => x.model), ["gemini-4-hydrogen", "gemini-flash-latest"]); assert.equal(r.j.provider, "Gemini");
-console.log("ok   a retired Gemini model name falls back to the next name");
+assert.deepEqual(hits.map(x => x.model), ["gemini-flash-latest", "gemini-4-hydrogen"]); assert.equal(r.j.provider, "Gemini");
+hits.length = 0; plan.googleapis = [503, 200]; r = await post(fn, table);
+assert.deepEqual(hits.map(x => x.model), ["gemini-flash-latest", "gemini-4-hydrogen"]); assert.equal(r.j.provider, "Gemini");
+console.log("ok   a retired or overloaded Gemini model falls back to the next name");
 
 fn = await load("b"); hits.length = 0; plan.googleapis = [429]; r = await post(fn, table);
 assert.equal(r.j.provider, "Groq"); assert.deepEqual(hits.map(x => x.h), ["googleapis", "groq"]);
@@ -40,7 +42,7 @@ hits.length = 0; r = await post(fn, table);
 assert.deepEqual(hits.map(x => x.h), ["groq"]);
 console.log("ok   a full service hands over to the next, and is rested afterwards");
 
-fn = await load("c"); hits.length = 0; plan.googleapis = [500]; plan.groq = [429]; r = await post(fn, table);
+fn = await load("c"); hits.length = 0; plan.googleapis = [500, 500]; plan.groq = [429]; r = await post(fn, table);
 assert.equal(r.j.provider, "OpenRouter"); assert.equal(hits.at(-1).referer, "https://sahiljangra12.github.io/data-ai-studio/");
 console.log("ok   two failures in a row still end with an answer (OpenRouter)");
 
@@ -56,6 +58,11 @@ r = await post(fn, { mode: "file", file: { name: "p.png", kind: "image", brief: 
 assert.deepEqual(hits.map(x => x.h), ["googleapis", "groq"]); assert.equal(hits[1].model, "qwen/qwen3.8-27b");
 console.log("ok   pictures go only to services that can read them (Gemini, then Groq's vision model)");
 
+vars.SAMBANOVA_API_KEY = "sn-key"; fn = await load("e2"); hits.length = 0; plan.googleapis = [429]; plan.groq = [429]; plan.openrouter = [429]; plan.nvidia = [429]; plan.sambanova = [402];
+r = await post(fn, table); hits.length = 0; r = await post(fn, table);
+assert.ok(!hits.some(x => x.h === "sambanova"));
+console.log("ok   a service that asks for payment is skipped afterwards");
+delete vars.SAMBANOVA_API_KEY;
 const g = await (await fn(new Request("https://x/api/data-ai", { headers: { origin: "https://sahiljangra12.github.io" } }), ctx)).json();
 assert.deepEqual(g.free, ["Gemini", "Groq", "OpenRouter", "NVIDIA"]); assert.ok(g.ai && g.free_first);
 console.log("ok   the health check lists the free services that have keys");

@@ -380,7 +380,7 @@ const names = (v: string | undefined, d: string) => (v || d).split(",").map(x =>
 const CF_ACCOUNT = env("CLOUDFLARE_ACCOUNT_ID") || "";
 const FREE_ALL: FreeService[] = [
   { name: "Gemini", url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", key: env("GEMINI_API_KEY") || "",
-    models: names(env("GEMINI_MODEL"), "gemini-4-hydrogen,gemini-flash-latest"), vision: "", tpm: Number(env("GEMINI_TPM") || 30000) },
+    models: names(env("GEMINI_MODEL"), "gemini-flash-latest,gemini-4-hydrogen"), vision: "", tpm: Number(env("GEMINI_TPM") || 30000) },
   { name: "Groq", url: FREE_URL, key: FREE_KEY, models: [FREE_MODEL], vision: FREE_VISION, tpm: Number(env("FREE_AI_TPM") || 8000) },
   { name: "OpenRouter", url: "https://openrouter.ai/api/v1/chat/completions", key: env("OPENROUTER_API_KEY") || "",
     models: names(env("OPENROUTER_MODEL"), "openrouter/free"), vision: "-", tpm: Number(env("OPENROUTER_TPM") || 16000),
@@ -513,8 +513,9 @@ async function callChat(messages: Anthropic.MessageParam[], onText?: (piece: str
         if (flag.wrote || (signal && signal.aborted)) throw e;   // words already shown, or the visitor stopped it: never start a second answer
         last = e; console.warn("free service failed, trying the next", svc.name, model, e && e.status, String((e && e.message) || "").slice(0, 160));
         if (e && e.status === 429) { const w = e.wait || 30; resting.set(svc.name, Date.now() + w * 1000); soonest = soonest ? Math.min(soonest, w) : w; break; }   // this service is full: rest it, go to the next
-        if (e && (e.status === 401 || e.status === 403)) { resting.set(svc.name, Date.now() + 600000); break; }                                              // a bad key: leave it alone for ten minutes
-        if (!(e && (e.status === 400 || e.status === 404))) break;                                                                                        // only a refused model is worth trying the service's next model for
+        if (e && (e.status === 401 || e.status === 403)) { resting.set(svc.name, Date.now() + 600000); break; }
+        if (e && e.status === 402) { resting.set(svc.name, Date.now() + 86400000); break; }                                                                // asks for a payment method: not free for this account, skip it for a day                                              // a bad key: leave it alone for ten minutes
+        if (!(e && [400, 404, 500, 503].includes(e.status))) break;                                                                                      // a refused or overloaded model: try the service's next model
       }
     }
   }
@@ -538,11 +539,15 @@ export default async (req: Request, context: Context) => {
     if (probe === "free" || probe === "vision") {                 // checks each free service's key with a one-word call; costs nothing
       if (!freeReady) return reply({ ok: false, services: [], message: "No free service key is set." });
       const services = await Promise.all(FREE.filter(f => probe !== "vision" || visionOf(f)).map(async f => {
-        const model = probe === "vision" ? visionOf(f) : f.models[0];
-        try {
-          const r = await fetch(f.url, { method: "POST", signal: AbortSignal.timeout(15000), headers: { "content-type": "application/json", authorization: `Bearer ${f.key}`, ...(f.headers || {}) }, body: JSON.stringify({ model, messages: [{ role: "user", content: "Say OK." }], max_tokens: 5 }) });
-          return { service: f.name, model, ok: r.ok, status: r.status, ...(r.ok ? {} : { detail: (await r.text()).slice(0, 200) }) };
-        } catch (e) { return { service: f.name, model, ok: false, message: "could not be reached" }; }
+        let last: any = null;
+        for (const model of probe === "vision" ? [visionOf(f)] : f.models) {      // each of the service's models in turn, until one answers
+          try {
+            const r = await fetch(f.url, { method: "POST", signal: AbortSignal.timeout(15000), headers: { "content-type": "application/json", authorization: `Bearer ${f.key}`, ...(f.headers || {}) }, body: JSON.stringify({ model, messages: [{ role: "user", content: "Say OK." }], max_tokens: 5 }) });
+            last = { service: f.name, model, ok: r.ok, status: r.status, ...(r.ok ? {} : { detail: (await r.text()).slice(0, 200) }) };
+          } catch (e) { last = { service: f.name, model, ok: false, message: "could not be reached" }; }
+          if (last.ok || ![400, 404, 500, 503].includes(last.status)) break;
+        }
+        return last;
       }));
       return reply({ ok: services.some(x => x.ok), backup: services.find(x => x.ok)?.model || null, services });
     }
