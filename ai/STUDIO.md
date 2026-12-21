@@ -23,4 +23,4 @@ A service is used once its key is set in Netlify (Project configuration → Envi
 | `SAMBANOVA_API_KEY` | cloud.sambanova.ai → API keys | `SAMBANOVA_MODEL` |
 | `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` | dash.cloudflare.com → Workers AI | `CLOUDFLARE_MODEL` |
 
-Free model names change often: change the model variable, no code change needed. `FREE_ORDER` (e.g. `Gemini,Groq,OpenRouter`) changes the order. `GET /api/data-ai?probe=free` checks every key with a one-word call and says which services answer. Checked by `node tests/check_free_chain.mjs`.
+Free model names change often: change the model variable, no code change needed. The default order is the fastest first: Groq (three models, each with its own per-minute allowance), Cloudflare, Gemini, SambaNova, OpenRouter, then NVIDIA (reliable but 15–30 s a step). A service out of its daily allowance is skipped until the next day on every instance. `FREE_ORDER` (e.g. `Gemini,Groq,OpenRouter`) changes the order. `GET /api/data-ai?probe=free` checks every key with a one-word call and says which services answer. Checked by `node tests/check_free_chain.mjs`.

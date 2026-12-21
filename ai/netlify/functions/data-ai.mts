@@ -357,8 +357,8 @@ const answerPut = (k: string | null, reply: any) => (k && reply && reply.ok ? an
 
 /* ---------- capacity: a chain of free models ----------
    Every free service below speaks the OpenAI chat format. A service is used once its key is set as a Netlify environment
-   variable; services without a key are skipped. A request goes to the best service for the job first (Gemini for files and
-   pictures, Groq for quick chat) and moves to the next one when a service is busy, out of its daily allowance or down, so a
+   variable; services without a key are skipped. A request goes to the fastest service first (Groq, then Cloudflare; Gemini first
+   for pictures) and moves to the next one when a service is busy, out of its daily allowance or down, so a
    visitor only sees an error when every free service has said no. A service that answered "too many requests" is rested
    for as long as it asked. The conversation, the tools and the reply are translated between the two formats here, so the
    pages notice nothing except the model's name.
@@ -381,7 +381,7 @@ const CF_ACCOUNT = env("CLOUDFLARE_ACCOUNT_ID") || "";
 const FREE_ALL: FreeService[] = [
   { name: "Gemini", url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", key: env("GEMINI_API_KEY") || "",
     models: names(env("GEMINI_MODEL"), "gemini-flash-latest,gemini-4-hydrogen"), vision: "", tpm: Number(env("GEMINI_TPM") || 30000) },
-  { name: "Groq", url: FREE_URL, key: FREE_KEY, models: [FREE_MODEL], vision: FREE_VISION, tpm: Number(env("FREE_AI_TPM") || 8000) },
+  { name: "Groq", url: FREE_URL, key: FREE_KEY, models: names(env("FREE_AI_MODELS"), [FREE_MODEL, "openai/gpt-oss-20b", "llama-3.3-70b-versatile"].filter((m, i, a) => a.indexOf(m) === i).join(",")), vision: FREE_VISION, tpm: Number(env("FREE_AI_TPM") || 8000) },
   { name: "OpenRouter", url: "https://openrouter.ai/api/v1/chat/completions", key: env("OPENROUTER_API_KEY") || "",
     models: names(env("OPENROUTER_MODEL"), "openrouter/free"), vision: "-", tpm: Number(env("OPENROUTER_TPM") || 16000),
     headers: { "HTTP-Referer": "https://sahiljangra12.github.io/data-ai-studio/", "X-Title": "Data AI Studio" } },
@@ -395,9 +395,25 @@ const FREE_ALL: FreeService[] = [
 const FREE = FREE_ALL.filter(f => f.key);                       // only the services that have a key
 const freeReady = FREE.length > 0, FREE_FIRST = env("FREE_FIRST") !== "off";
 const visionOf = (f: FreeService) => (f.vision === "-" ? "" : f.vision || f.models[0]);   // "" = this service cannot read pictures; Gemini reads them with its own model
-const resting = new Map<string, number>();                    // service -> time it may be asked again (kept while this function instance is warm)
+const resting = new Map<string, number>();                    // service -> time it may be asked again
+/* A rest of a minute or more is also written to the blob store, so a new instance of this function does not spend
+   seconds asking a service that is out of its daily allowance. Read at most every 30 s. */
+let restsRead = 0;
+const restStore = () => env("DATA_AI_STORE") === "memory" ? null : getStore({ name: "data-ai-rests", consistency: "eventual" });
+async function loadRests() {
+  if (Date.now() - restsRead < 30000) return; restsRead = Date.now();
+  try { const st = restStore(); if (!st) return; const j: any = await st.get("rests", { type: "json" }); for (const [k, v] of Object.entries(j || {})) if (Number(v) > (resting.get(k) || 0)) resting.set(k, Number(v)); } catch (e) { /* rests stay local */ }
+}
+function rest(name: string, until: number) {
+  resting.set(name, until);
+  if (until - Date.now() < 60000) return;
+  const st = restStore(); if (!st) return;
+  st.setJSON("rests", Object.fromEntries([...resting].filter(([, v]) => v > Date.now()))).catch(() => {});
+}
+const tomorrow = () => { const d = new Date(); d.setUTCHours(24, 5, 0, 0); return d.getTime(); };
+const dailyOut = (e: any) => /quota|per-day|per day|daily|free-models-per-day|limit: 0/i.test(String((e && e.message) || ""));
 function freeOrder(file?: FileReq): FreeService[] {
-  const pick = env("FREE_ORDER") ? names(env("FREE_ORDER"), "") : file && file.kind !== "none" ? ["Gemini", "Groq", "OpenRouter", "NVIDIA", "SambaNova", "Cloudflare"] : ["Groq", "Gemini", "OpenRouter", "NVIDIA", "SambaNova", "Cloudflare"];
+  const pick = env("FREE_ORDER") ? names(env("FREE_ORDER"), "") : file && file.image ? ["Gemini", "Groq"] : ["Groq", "Cloudflare", "Gemini", "SambaNova", "OpenRouter", "NVIDIA"];   // fastest first (pictures: Gemini reads them best); NVIDIA answers, but takes 15-30 s a step
   const rank = (f: FreeService) => { const i = pick.indexOf(f.name); return i < 0 ? 99 : i; };
   const usable = FREE.filter(f => !(file && file.image) || visionOf(f)).sort((a, b) => rank(a) - rank(b));
   const now = Date.now(), awake = usable.filter(f => (resting.get(f.name) || 0) <= now);
@@ -462,7 +478,7 @@ async function callOnce(messages: Anthropic.MessageParam[], onText: ((piece: str
       body: JSON.stringify({ ...paid, ...(onText ? { stream: true, stream_options: { include_usage: true } } : {}) })
     });
     const lean = leanForFree(file ? file.system : system(await datasetsText()), messages, file, svc!.tpm);
-    return fetch(svc!.url, { method: "POST", signal: AbortSignal.any([AbortSignal.timeout(60000), ...(signal ? [signal] : [])]),
+    return fetch(svc!.url, { method: "POST", signal: AbortSignal.any([AbortSignal.timeout(onText ? 60000 : 25000), ...(signal ? [signal] : [])]),
       headers: { "content-type": "application/json", authorization: `Bearer ${svc!.key}`, ...(svc!.headers || {}) },
       body: JSON.stringify({ model, messages: toOpenAI(lean.sys, lean.msgs), tools: lean.tools, tool_choice: "auto", max_tokens: lean.max, temperature: 0.3, stream: !!onText }) });
   };
@@ -505,6 +521,7 @@ async function callChat(messages: Anthropic.MessageParam[], onText?: (piece: str
   const flag = { wrote: false };
   if (paid) return callOnce(messages, onText, signal, file, paid, undefined, GPT_MODEL || "", flag);
   let last: any = null, soonest = 0;
+  await loadRests();
   for (const svc of freeOrder(file)) {
     const models = file && file.image ? [visionOf(svc)] : svc.models;
     for (const model of models) {
@@ -512,9 +529,11 @@ async function callChat(messages: Anthropic.MessageParam[], onText?: (piece: str
       catch (e: any) {
         if (flag.wrote || (signal && signal.aborted)) throw e;   // words already shown, or the visitor stopped it: never start a second answer
         last = e; console.warn("free service failed, trying the next", svc.name, model, e && e.status, String((e && e.message) || "").slice(0, 160));
-        if (e && e.status === 429) { const w = e.wait || 30; soonest = soonest ? Math.min(soonest, w) : w; if (model !== models[models.length - 1]) continue; resting.set(svc.name, Date.now() + w * 1000); break; }   // this model is full: try the service's next model; all full: rest the service
-        if (e && (e.status === 401 || e.status === 403)) { resting.set(svc.name, Date.now() + 600000); break; }
-        if (e && e.status === 402) { resting.set(svc.name, Date.now() + 86400000); break; }                                                                // asks for a payment method: not free for this account, skip it for a day                                              // a bad key: leave it alone for ten minutes
+        if (e && e.status === 429 && dailyOut(e)) { if (model !== models[models.length - 1]) continue; rest(svc.name, tomorrow()); break; }       // out of today's allowance: skip it until tomorrow, on every instance
+        if (e && e.status === 429) { const w = e.wait || 30; soonest = soonest ? Math.min(soonest, w) : w; if (model !== models[models.length - 1]) continue; rest(svc.name, Date.now() + w * 1000); break; }   // this model is full: try the service's next model; all full: rest the service
+        if (e && (e.status === 401 || e.status === 403)) { rest(svc.name, Date.now() + 600000); break; }
+        if (e && e.status === 402) { rest(svc.name, Date.now() + 86400000); break; }                                                                // asks for a payment method: not free for this account, skip it for a day                                              // a bad key: leave it alone for ten minutes
+        if (e && (e.name === "TimeoutError" || /timed? ?out|aborted due to timeout/i.test(String(e.message)))) { rest(svc.name, Date.now() + 120000); break; }   // too slow right now: rest it two minutes, try the next service
         if (!(e && [400, 404, 410, 500, 503].includes(e.status))) break;                                                                                      // a refused or overloaded model: try the service's next model
       }
     }
@@ -538,12 +557,14 @@ export default async (req: Request, context: Context) => {
     const probe = new URL(req.url).searchParams.get("probe");
     if (probe === "free" || probe === "vision") {                 // checks each free service's key with a one-word call; costs nothing
       if (!freeReady) return reply({ ok: false, services: [], message: "No free service key is set." });
+      await loadRests();
       const services = await Promise.all(FREE.filter(f => probe !== "vision" || visionOf(f)).map(async f => {
         let last: any = null;
         for (const model of probe === "vision" ? [visionOf(f)] : f.models) {      // each of the service's models in turn, until one answers
+          const t0 = Date.now();
           try {
             const r = await fetch(f.url, { method: "POST", signal: AbortSignal.timeout(15000), headers: { "content-type": "application/json", authorization: `Bearer ${f.key}`, ...(f.headers || {}) }, body: JSON.stringify({ model, messages: [{ role: "user", content: "Say OK." }], max_tokens: 5 }) });
-            last = { service: f.name, model, ok: r.ok, status: r.status, ...(r.ok ? {} : { detail: (await r.text()).slice(0, 200) }) };
+            last = { service: f.name, model, ok: r.ok, status: r.status, ms: Date.now() - t0, resting: (resting.get(f.name) || 0) > Date.now(), ...(r.ok ? {} : { detail: (await r.text()).slice(0, 200) }) };
           } catch (e) { last = { service: f.name, model, ok: false, message: "could not be reached" }; }
           if (last.ok || ![400, 404, 410, 429, 500, 503].includes(last.status)) break;
         }

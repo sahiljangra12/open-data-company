@@ -23,32 +23,38 @@ const chat = { mode: "file", file: { name: "", kind: "none" }, messages: [{ role
 
 let fn = await load("a");
 let r = await post(fn, table);
-assert.equal(r.j.provider, "Gemini"); assert.equal(hits[0].model, "gemini-flash-latest"); assert.equal(hits[0].auth, "Bearer g-key");
-console.log("ok   a file question goes to Gemini first, with no Claude key needed");
+assert.equal(r.j.provider, "Groq"); assert.equal(hits[0].model, "openai/gpt-oss-120b"); assert.equal(hits[0].auth, "Bearer groq-key");
+console.log("ok   a file question goes to the fastest service (Groq) first, with no Claude key needed");
 
 hits.length = 0; r = await post(fn, chat);
 assert.equal(r.j.provider, "Groq"); assert.equal(hits[0].h, "groq");
 console.log("ok   a quick question with no file goes to Groq first");
 
-hits.length = 0; plan.googleapis = [404, 200]; r = await post(fn, table);
-assert.deepEqual(hits.map(x => x.model), ["gemini-flash-latest", "gemini-4-hydrogen"]); assert.equal(r.j.provider, "Gemini");
-hits.length = 0; plan.googleapis = [429, 200]; r = await post(fn, table);
-assert.deepEqual(hits.map(x => x.model), ["gemini-flash-latest", "gemini-4-hydrogen"]); assert.equal(r.j.provider, "Gemini");
-fn = await load("a2"); hits.length = 0; plan.googleapis = [503, 200]; r = await post(fn, table);
-assert.deepEqual(hits.map(x => x.model), ["gemini-flash-latest", "gemini-4-hydrogen"]); assert.equal(r.j.provider, "Gemini");
-console.log("ok   a retired or overloaded Gemini model falls back to the next name");
+hits.length = 0; plan.groq = [429, 200]; r = await post(fn, table);
+assert.deepEqual(hits.map(x => x.model), ["openai/gpt-oss-120b", "openai/gpt-oss-20b"]); assert.equal(r.j.provider, "Groq");
+console.log("ok   a Groq model over its minute's allowance hands over to Groq's next model (each has its own allowance)");
 
-fn = await load("b"); hits.length = 0; plan.googleapis = [429, 429]; r = await post(fn, table);
-assert.equal(r.j.provider, "Groq"); assert.deepEqual(hits.map(x => x.h), ["googleapis", "googleapis", "groq"]);
+fn = await load("a2"); hits.length = 0; plan.groq = [404, 200]; r = await post(fn, table);
+assert.deepEqual(hits.map(x => x.model), ["openai/gpt-oss-120b", "openai/gpt-oss-20b"]); assert.equal(r.j.provider, "Groq");
+console.log("ok   a retired model falls back to the next name");
+
+fn = await load("b"); hits.length = 0; plan.groq = [429, 429, 429]; r = await post(fn, table);
+assert.equal(r.j.provider, "Gemini"); assert.deepEqual(hits.map(x => x.h), ["groq", "groq", "groq", "googleapis"]);
 hits.length = 0; r = await post(fn, table);
-assert.deepEqual(hits.map(x => x.h), ["groq"]);
+assert.deepEqual(hits.map(x => x.h), ["googleapis"]);
 console.log("ok   a full service hands over to the next, and is rested afterwards");
 
-fn = await load("c"); hits.length = 0; plan.googleapis = [500, 500]; plan.groq = [429]; r = await post(fn, table);
+fn = await load("c"); hits.length = 0; plan.groq = [500, 500, 500]; plan.googleapis = [429, 429]; r = await post(fn, table);
 assert.equal(r.j.provider, "OpenRouter"); assert.equal(hits.at(-1).referer, "https://sahiljangra12.github.io/data-ai-studio/");
 console.log("ok   two failures in a row still end with an answer (OpenRouter)");
 
-fn = await load("d"); hits.length = 0; plan.googleapis = [429, 429]; plan.groq = [429]; plan.openrouter = [429]; plan.nvidia = [429, 429]; r = await post(fn, table);
+fn = await load("c2"); hits.length = 0; globalThis.__daily = true; plan.groq = [429, 429, 429];
+const realFetch = globalThis.fetch; globalThis.fetch = async (u, i) => { const h = host(String(u)); if (h === "groq" && (plan.groq || []).length) { plan.groq.shift(); hits.push({ h }); return new Response('{"error":{"message":"Rate limit reached: tokens per day (TPD)"}}', { status: 429 }); } return realFetch(u, i); };
+r = await post(fn, table); hits.length = 0; r = await post(fn, table); globalThis.fetch = realFetch;
+assert.ok(!hits.some(x => x.h === "groq"), "a service out of its daily allowance is skipped");
+console.log("ok   a service out of its daily allowance is skipped until tomorrow");
+
+fn = await load("d"); hits.length = 0; plan.groq = [429, 429, 429]; plan.googleapis = [429, 429]; plan.openrouter = [429]; plan.nvidia = [429, 429]; r = await post(fn, table);
 assert.equal(r.status, 429); assert.equal(r.j.reason, "slow"); assert.ok(r.j.wait > 0 && r.j.wait <= 65);
 console.log("ok   with every free service full and no Claude key, the page is told how long to wait");
 
@@ -60,7 +66,7 @@ r = await post(fn, { mode: "file", file: { name: "p.png", kind: "image", brief: 
 assert.equal(hits.at(-1).h, "groq"); assert.equal(hits.at(-1).model, "qwen/qwen3.8-27b");
 console.log("ok   pictures go only to services that can read them (Gemini, then Groq's vision model)");
 
-vars.SAMBANOVA_API_KEY = "sn-key"; fn = await load("e2"); hits.length = 0; plan.googleapis = [429, 429]; plan.groq = [429]; plan.openrouter = [429]; plan.nvidia = [429, 429]; plan.sambanova = [402];
+vars.SAMBANOVA_API_KEY = "sn-key"; fn = await load("e2"); hits.length = 0; plan.googleapis = [429, 429]; plan.groq = [429, 429, 429]; plan.openrouter = [429]; plan.nvidia = [429, 429]; plan.sambanova = [402];
 r = await post(fn, table); hits.length = 0; r = await post(fn, table);
 assert.ok(!hits.some(x => x.h === "sambanova"));
 console.log("ok   a service that asks for payment is skipped afterwards");
