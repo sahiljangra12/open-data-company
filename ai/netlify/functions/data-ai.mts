@@ -697,5 +697,5 @@ export default async (req: Request, context: Context) => {
 export const config: Config = {
   path: "/api/data-ai",
   method: ["GET", "POST", "OPTIONS"],
-  rateLimit: { action: "rate_limit", aggregateBy: ["ip", "domain"], windowSize: 60, windowLimit: 30 },     // each answer takes two or three requests
+  rateLimit: { action: "rate_limit", aggregateBy: ["ip", "domain"], windowSize: 60, windowLimit: 60 },     // a "why" question can take six or more requests (the agent reads, computes and charts)
 };
