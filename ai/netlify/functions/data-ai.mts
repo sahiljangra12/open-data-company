@@ -386,7 +386,7 @@ const FREE_ALL: FreeService[] = [
     models: names(env("OPENROUTER_MODEL"), "openrouter/free"), vision: "-", tpm: Number(env("OPENROUTER_TPM") || 16000),
     headers: { "HTTP-Referer": "https://sahiljangra12.github.io/data-ai-studio/", "X-Title": "Data AI Studio" } },
   { name: "NVIDIA", url: "https://integrate.api.nvidia.com/v1/chat/completions", key: env("NVIDIA_API_KEY") || "",
-    models: names(env("NVIDIA_MODEL"), "openai/gpt-oss-120b"), vision: "-", tpm: Number(env("NVIDIA_TPM") || 16000) },
+    models: names(env("NVIDIA_MODEL"), "qwen/qwen4-35b-a3b,moonshotai/kimi-k3.1-pro"), vision: "-", tpm: Number(env("NVIDIA_TPM") || 16000) },
   { name: "SambaNova", url: "https://api.sambanova.ai/v1/chat/completions", key: env("SAMBANOVA_API_KEY") || "",
     models: names(env("SAMBANOVA_MODEL"), "gpt-oss-120b"), vision: "-", tpm: Number(env("SAMBANOVA_TPM") || 16000) },
   { name: "Cloudflare", url: `https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT}/ai/v1/chat/completions`, key: CF_ACCOUNT ? env("CLOUDFLARE_API_TOKEN") || "" : "",
@@ -512,10 +512,10 @@ async function callChat(messages: Anthropic.MessageParam[], onText?: (piece: str
       catch (e: any) {
         if (flag.wrote || (signal && signal.aborted)) throw e;   // words already shown, or the visitor stopped it: never start a second answer
         last = e; console.warn("free service failed, trying the next", svc.name, model, e && e.status, String((e && e.message) || "").slice(0, 160));
-        if (e && e.status === 429) { const w = e.wait || 30; resting.set(svc.name, Date.now() + w * 1000); soonest = soonest ? Math.min(soonest, w) : w; break; }   // this service is full: rest it, go to the next
+        if (e && e.status === 429) { const w = e.wait || 30; soonest = soonest ? Math.min(soonest, w) : w; if (model !== models[models.length - 1]) continue; resting.set(svc.name, Date.now() + w * 1000); break; }   // this model is full: try the service's next model; all full: rest the service
         if (e && (e.status === 401 || e.status === 403)) { resting.set(svc.name, Date.now() + 600000); break; }
         if (e && e.status === 402) { resting.set(svc.name, Date.now() + 86400000); break; }                                                                // asks for a payment method: not free for this account, skip it for a day                                              // a bad key: leave it alone for ten minutes
-        if (!(e && [400, 404, 500, 503].includes(e.status))) break;                                                                                      // a refused or overloaded model: try the service's next model
+        if (!(e && [400, 404, 410, 500, 503].includes(e.status))) break;                                                                                      // a refused or overloaded model: try the service's next model
       }
     }
   }
@@ -545,7 +545,7 @@ export default async (req: Request, context: Context) => {
             const r = await fetch(f.url, { method: "POST", signal: AbortSignal.timeout(15000), headers: { "content-type": "application/json", authorization: `Bearer ${f.key}`, ...(f.headers || {}) }, body: JSON.stringify({ model, messages: [{ role: "user", content: "Say OK." }], max_tokens: 5 }) });
             last = { service: f.name, model, ok: r.ok, status: r.status, ...(r.ok ? {} : { detail: (await r.text()).slice(0, 200) }) };
           } catch (e) { last = { service: f.name, model, ok: false, message: "could not be reached" }; }
-          if (last.ok || ![400, 404, 500, 503].includes(last.status)) break;
+          if (last.ok || ![400, 404, 410, 429, 500, 503].includes(last.status)) break;
         }
         return last;
       }));
@@ -589,7 +589,7 @@ export default async (req: Request, context: Context) => {
     return new Response((text ? JSON.stringify({ t: "text", d: text }) + "\n" : "") + JSON.stringify({ t: "done", ...hit }) + "\n", { status: 200, headers: { ...headers, "content-type": "application/x-ndjson; charset=utf-8" } });
   }
   // Use GPT for standard analysis. Keep deep reasoning, papers and vision with Claude.
-  const freeFirst = canBackup && FREE_FIRST;                                  // free services answer first; Claude only if every one of them fails
+  const freeFirst = canBackup && FREE_FIRST && !!fileReq;               // Data AI Studio: free services first. Open Data Company's chat keeps Claude first while its allowance lasts (its data answers rely on Claude's tool use)                                  // free services answer first; Claude only if every one of them fails
   let gpt = !freeFirst && ready && gptReady && fileReq && body.options?.studio === true && !fileReq.deep && !fileReq.image && !body.options.research
     ? studioRequest(fileReq, messages as Anthropic.MessageParam[]) : undefined;
   const gptReserve = gpt ? ((new TextEncoder().encode(JSON.stringify(gpt)).length + 2048) * GPT_IN + MAX_TOKENS * GPT_OUT) / 1e6 : 0;
