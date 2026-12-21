@@ -36,6 +36,7 @@ jobs:
         run: |
           cd ai && npm ci --no-audit --no-fund && cd ..
           node tests/check_ai_service.mjs
+          node tests/check_free_chain.mjs
       - name: Upload to Netlify and build
         run: |
           UPLOAD=$(jq -r '.inputs.upload // ""' "$GITHUB_EVENT_PATH")

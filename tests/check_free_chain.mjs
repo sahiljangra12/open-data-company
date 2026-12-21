@@ -1,0 +1,68 @@
+// Node 22+. Checks the chain of free AI services in ai/netlify/functions/data-ai.mts with stand-ins: no keys, no traffic.
+//   cd ai && npm ci && cd .. && node tests/check_free_chain.mjs
+import assert from "node:assert/strict";
+const vars = { DATA_AI_STORE: "memory", GEMINI_API_KEY: "g-key", FREE_AI_KEY: "groq-key", OPENROUTER_API_KEY: "or-key",
+  NVIDIA_API_KEY: "nv-key", DATA_AI_DAILY_USD: "1", DATA_AI_MONTHLY_USD: "1" };
+globalThis.Netlify = { env: { get: k => vars[k] } };
+const host = u => new URL(u).hostname.split(".").slice(-2, -1)[0];          // generativelanguage.googleapis.com -> googleapis
+const hits = [], plan = {};                                                   // plan[host] = list of statuses to answer with, in turn
+globalThis.fetch = async (url, init) => {
+  if (String(url).includes("datasets.json")) return Response.json({ datasets: [] });
+  const h = host(String(url)), body = JSON.parse(init.body);
+  hits.push({ h, model: body.model, auth: init.headers.authorization, pic: JSON.stringify(body.messages).includes("image_url"), referer: init.headers["HTTP-Referer"] });
+  const status = (plan[h] || []).shift() || 200;
+  if (status === 429) return new Response("{}", { status, headers: { "retry-after": "20" } });
+  if (status !== 200) return new Response("{}", { status });
+  return Response.json({ choices: [{ finish_reason: "stop", message: { content: `answer from ${h}` } }], usage: { prompt_tokens: 10, completion_tokens: 5 } });
+};
+const ctx = { waitUntil: () => {} };
+const load = async tag => (await import(`../ai/netlify/functions/data-ai.mts?${tag}`)).default;
+const post = async (fn, body) => { const r = await fn(new Request("https://x/api/data-ai", { method: "POST", headers: { origin: "https://sahiljangra12.github.io", "content-type": "application/json" }, body: JSON.stringify(body) }), ctx); return { status: r.status, j: await r.json() }; };
+const table = { mode: "file", file: { name: "s.csv", kind: "table", brief: "sales (number)" }, messages: [{ role: "user", content: "Average sales?" }] };
+const chat = { messages: [{ role: "user", content: "What is machine learning?" }] };
+
+let fn = await load("a");
+let r = await post(fn, table);
+assert.equal(r.j.provider, "Gemini"); assert.equal(hits[0].model, "gemini-4-hydrogen"); assert.equal(hits[0].auth, "Bearer g-key");
+console.log("ok   a file question goes to Gemini first, with no Claude key needed");
+
+hits.length = 0; r = await post(fn, chat);
+assert.equal(r.j.provider, "Groq"); assert.equal(hits[0].h, "groq");
+console.log("ok   a quick question with no file goes to Groq first");
+
+hits.length = 0; plan.googleapis = [404, 200]; r = await post(fn, table);
+assert.deepEqual(hits.map(x => x.model), ["gemini-4-hydrogen", "gemini-flash-latest"]); assert.equal(r.j.provider, "Gemini");
+console.log("ok   a retired Gemini model name falls back to the next name");
+
+fn = await load("b"); hits.length = 0; plan.googleapis = [429]; r = await post(fn, table);
+assert.equal(r.j.provider, "Groq"); assert.deepEqual(hits.map(x => x.h), ["googleapis", "groq"]);
+hits.length = 0; r = await post(fn, table);
+assert.deepEqual(hits.map(x => x.h), ["groq"]);
+console.log("ok   a full service hands over to the next, and is rested afterwards");
+
+fn = await load("c"); hits.length = 0; plan.googleapis = [500]; plan.groq = [429]; r = await post(fn, table);
+assert.equal(r.j.provider, "OpenRouter"); assert.equal(hits.at(-1).referer, "https://sahiljangra12.github.io/data-ai-studio/");
+console.log("ok   two failures in a row still end with an answer (OpenRouter)");
+
+fn = await load("d"); hits.length = 0; plan.googleapis = [429]; plan.groq = [429]; plan.openrouter = [429]; plan.nvidia = [429]; r = await post(fn, table);
+assert.equal(r.status, 429); assert.equal(r.j.reason, "slow"); assert.ok(r.j.wait > 0 && r.j.wait <= 65);
+console.log("ok   with every free service full and no Claude key, the page is told how long to wait");
+
+fn = await load("e"); hits.length = 0;
+r = await post(fn, { mode: "file", file: { name: "p.png", kind: "image", brief: "A photo.", image: { media_type: "image/png", data: "iVBORw0KGgo" + "A".repeat(500) } }, messages: [{ role: "user", content: "What is this?" }] });
+assert.equal(r.j.provider, "Gemini"); assert.ok(hits[0].pic);
+hits.length = 0; plan.googleapis = [429];
+r = await post(fn, { mode: "file", file: { name: "p.png", kind: "image", brief: "A photo.", image: { media_type: "image/png", data: "iVBORw0KGgo" + "A".repeat(500) } }, messages: [{ role: "user", content: "What is this?" }] });
+assert.deepEqual(hits.map(x => x.h), ["googleapis", "groq"]); assert.equal(hits[1].model, "qwen/qwen3.8-27b");
+console.log("ok   pictures go only to services that can read them (Gemini, then Groq's vision model)");
+
+const g = await (await fn(new Request("https://x/api/data-ai", { headers: { origin: "https://sahiljangra12.github.io" } }), ctx)).json();
+assert.deepEqual(g.free, ["Gemini", "Groq", "OpenRouter", "NVIDIA"]); assert.ok(g.ai && g.free_first);
+console.log("ok   the health check lists the free services that have keys");
+
+vars.ANTHROPIC_API_KEY = "test"; vars.ANTHROPIC_BASE_URL = "http://127.0.0.1:9"; vars.FREE_FIRST = "off";
+fn = await load("f"); hits.length = 0;
+const gh = await (await fn(new Request("https://x/api/data-ai", { headers: { origin: "https://sahiljangra12.github.io" } }), ctx)).json();
+assert.equal(gh.free_first, false);
+console.log("ok   FREE_FIRST=off puts Claude back in front");
+console.log("all free-chain checks passed");

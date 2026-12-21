@@ -355,13 +355,54 @@ async function answerKey(messages: Anthropic.MessageParam[], file?: FileReq): Pr
 async function answerGet(k: string | null) { if (!k) return null; try { const v = await answerStore().get(k); return v ? JSON.parse(v) : null; } catch (e) { console.warn("answer store unavailable", e); return null; } }
 const answerPut = (k: string | null, reply: any) => (k && reply && reply.ok ? answerStore().set(k, JSON.stringify(reply)).catch(() => {}) : Promise.resolve());
 
-/* ---------- capacity: a free backup model for when the Claude allowance is used up ----------
-   Optional. With FREE_AI_KEY set (a free key from Groq, or any service that speaks the OpenAI chat format, with FREE_AI_URL
-   and FREE_AI_MODEL), questions keep being answered after the day's Claude allowance runs out, or when Claude fails, by an
-   open model on that service at no cost. The conversation, the tools and the reply are translated between the two
-   formats here, so the pages notice nothing except the model's name. */
-const FREE_KEY = env("FREE_AI_KEY") || "", FREE_URL = env("FREE_AI_URL") || "https://api.groq.com/openai/v1/chat/completions", FREE_MODEL = env("FREE_AI_MODEL") || "openai/gpt-oss-120b";
-const freeReady = !!FREE_KEY, FREE_VISION = env("FREE_AI_VISION_MODEL") || "qwen/qwen3.8-27b";   // the free model that can read pictures
+/* ---------- capacity: a chain of free models ----------
+   Every free service below speaks the OpenAI chat format. A service is used once its key is set as a Netlify environment
+   variable; services without a key are skipped. A request goes to the best service for the job first (Gemini for files and
+   pictures, Groq for quick chat) and moves to the next one when a service is busy, out of its daily allowance or down, so a
+   visitor only sees an error when every free service has said no. A service that answered "too many requests" is rested
+   for as long as it asked. The conversation, the tools and the reply are translated between the two formats here, so the
+   pages notice nothing except the model's name.
+
+     GEMINI_API_KEY                         Google AI Studio (aistudio.google.com)     GEMINI_MODEL (comma-separated, tried in turn)
+     FREE_AI_KEY or GROQ_API_KEY            Groq (console.groq.com)                    FREE_AI_MODEL, FREE_AI_VISION_MODEL
+     OPENROUTER_API_KEY                     OpenRouter (openrouter.ai)                 OPENROUTER_MODEL
+     NVIDIA_API_KEY                         NVIDIA (build.nvidia.com)                  NVIDIA_MODEL
+     SAMBANOVA_API_KEY                      SambaNova (cloud.sambanova.ai)             SAMBANOVA_MODEL
+     CLOUDFLARE_API_TOKEN + _ACCOUNT_ID     Cloudflare Workers AI                      CLOUDFLARE_MODEL
+     FREE_ORDER   optional, e.g. "Gemini,Groq,OpenRouter" to change the order
+     FREE_FIRST   "off" puts Claude back in front of the free services (default: free services first, Claude last)
+
+   Free model names change often; each one can be changed with its variable, without touching this file. */
+const FREE_KEY = env("FREE_AI_KEY") || env("GROQ_API_KEY") || "", FREE_URL = env("FREE_AI_URL") || "https://api.groq.com/openai/v1/chat/completions", FREE_MODEL = env("FREE_AI_MODEL") || env("GROQ_MODEL") || "openai/gpt-oss-120b";
+const FREE_VISION = env("FREE_AI_VISION_MODEL") || "qwen/qwen3.8-27b";   // Groq's model that can read pictures
+type FreeService = { name: string; url: string; key: string; models: string[]; vision: string; tpm: number; headers?: Record<string, string> };
+const names = (v: string | undefined, d: string) => (v || d).split(",").map(x => x.trim()).filter(Boolean);
+const CF_ACCOUNT = env("CLOUDFLARE_ACCOUNT_ID") || "";
+const FREE_ALL: FreeService[] = [
+  { name: "Gemini", url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", key: env("GEMINI_API_KEY") || "",
+    models: names(env("GEMINI_MODEL"), "gemini-4-hydrogen,gemini-flash-latest"), vision: "", tpm: Number(env("GEMINI_TPM") || 30000) },
+  { name: "Groq", url: FREE_URL, key: FREE_KEY, models: [FREE_MODEL], vision: FREE_VISION, tpm: Number(env("FREE_AI_TPM") || 8000) },
+  { name: "OpenRouter", url: "https://openrouter.ai/api/v1/chat/completions", key: env("OPENROUTER_API_KEY") || "",
+    models: names(env("OPENROUTER_MODEL"), "openrouter/free"), vision: "-", tpm: Number(env("OPENROUTER_TPM") || 16000),
+    headers: { "HTTP-Referer": "https://sahiljangra12.github.io/data-ai-studio/", "X-Title": "Data AI Studio" } },
+  { name: "NVIDIA", url: "https://integrate.api.nvidia.com/v1/chat/completions", key: env("NVIDIA_API_KEY") || "",
+    models: names(env("NVIDIA_MODEL"), "openai/gpt-oss-120b"), vision: "-", tpm: Number(env("NVIDIA_TPM") || 16000) },
+  { name: "SambaNova", url: "https://api.sambanova.ai/v1/chat/completions", key: env("SAMBANOVA_API_KEY") || "",
+    models: names(env("SAMBANOVA_MODEL"), "gpt-oss-120b"), vision: "-", tpm: Number(env("SAMBANOVA_TPM") || 16000) },
+  { name: "Cloudflare", url: `https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT}/ai/v1/chat/completions`, key: CF_ACCOUNT ? env("CLOUDFLARE_API_TOKEN") || "" : "",
+    models: names(env("CLOUDFLARE_MODEL"), "@cf/openai/gpt-oss-120b"), vision: "-", tpm: Number(env("CLOUDFLARE_TPM") || 8000) },
+];
+const FREE = FREE_ALL.filter(f => f.key);                       // only the services that have a key
+const freeReady = FREE.length > 0, FREE_FIRST = env("FREE_FIRST") !== "off";
+const visionOf = (f: FreeService) => (f.vision === "-" ? "" : f.vision || f.models[0]);   // "" = this service cannot read pictures; Gemini reads them with its own model
+const resting = new Map<string, number>();                    // service -> time it may be asked again (kept while this function instance is warm)
+function freeOrder(file?: FileReq): FreeService[] {
+  const pick = env("FREE_ORDER") ? names(env("FREE_ORDER"), "") : file && file.kind !== "none" ? ["Gemini", "Groq", "OpenRouter", "NVIDIA", "SambaNova", "Cloudflare"] : ["Groq", "Gemini", "OpenRouter", "NVIDIA", "SambaNova", "Cloudflare"];
+  const rank = (f: FreeService) => { const i = pick.indexOf(f.name); return i < 0 ? 99 : i; };
+  const usable = FREE.filter(f => !(file && file.image) || visionOf(f)).sort((a, b) => rank(a) - rank(b));
+  const now = Date.now(), awake = usable.filter(f => (resting.get(f.name) || 0) <= now);
+  return awake.length ? awake : usable.slice().sort((a, b) => (resting.get(a.name) || 0) - (resting.get(b.name) || 0)).slice(0, 1);   // all resting: try the one that wakes first
+}
 function toOpenAI(sys: string, messages: Anthropic.MessageParam[]) {
   const out: any[] = [{ role: "system", content: sys }];
   for (const m of messages) {
@@ -382,7 +423,6 @@ function toOpenAI(sys: string, messages: Anthropic.MessageParam[]) {
 /* The free backup allows only about 8,000 tokens a minute, prompt and reply together, so each request to it is kept lean:
    only the tools that fit the chat, short tool descriptions, long tool results shortened, the oldest turns dropped if
    needed, and a reply budget that fits what is left. A "slow down" answer is waited out once. */
-const FREE_TPM = Number(env("FREE_AI_TPM") || 8000);
 const FREE_TOOLS: Record<string, string[]> = {
   none: ["search_database", "open_dataset", "search_papers", "look_up", "get_weather", "get_exchange_rate", "open_link", "save_file", "remember"],
   table: ["describe_columns", "aggregate", "get_rows", "run_test", "show_chart", "run_python", "save_file", "search_database", "open_dataset", "search_papers", "get_weather", "remember"],
@@ -391,7 +431,7 @@ const FREE_TOOLS: Record<string, string[]> = {
 };
 const est = (x: unknown) => { const t = typeof x === "string" ? x : JSON.stringify(x), pics = (t.match(/"data":"[A-Za-z0-9+\/=]{400,}"/g) || []).length;   // a picture counts as about 2,048 tokens, not its size
   return Math.ceil(t.replace(/"data":"[A-Za-z0-9+\/=]{400,}"/g, '"data":""').length / 3.3) + pics * 2100; };
-function leanForFree(sys: string, messages: Anthropic.MessageParam[], file?: FileReq) {
+function leanForFree(sys: string, messages: Anthropic.MessageParam[], file?: FileReq, FREE_TPM = 8000) {
   const names = file ? FREE_TOOLS[file.kind || "table"] || FREE_TOOLS.table : null;
   const short = (d: string) => { const one = d.split(/(?<=\.)\s/)[0]; return (one.length > 260 ? one.slice(0, 257) + "…" : one); };
   let tools = (file ? FILE_TOOLS.filter(t => names!.includes(t.name)) : TOOLS).map(t => ({ type: "function", function: { name: t.name, description: file ? short(t.description || "") : t.description, parameters: t.input_schema } }));
@@ -401,7 +441,7 @@ function leanForFree(sys: string, messages: Anthropic.MessageParam[], file?: Fil
   if (room() < 900) msgs = cut(1600);
   while (room() < 900 && msgs.length > 3) { msgs = msgs.slice(2); while (msgs.length && (msgs[0].role !== "user" || (Array.isArray(msgs[0].content) && (msgs[0].content as any[]).some(b => b.type === "tool_result")))) msgs = msgs.slice(1); }
   if (room() < 900) s = s.slice(0, Math.max(3000, s.length - (900 - room()) * 3.3));
-  return { sys: s, msgs, tools, max: Math.max(350, Math.min(1400, room())) };
+  return { sys: s, msgs, tools, max: Math.max(350, Math.min(FREE_TPM > 20000 ? 4000 : 1400, room())) };
 }
 // Optional paid route for Studio only. Never send the paid key to a configurable backup URL.
 const GPT_KEY = env("STUDIO_OPENAI_KEY"), GPT_MODEL = env("STUDIO_OPENAI_MODEL");
@@ -412,25 +452,28 @@ function studioRequest(file: FileReq, messages: Anthropic.MessageParam[]) {
     tools: FILE_TOOLS.map(t => ({ type: "function", function: { name: t.name, description: t.description, parameters: t.input_schema } })),
     tool_choice: "auto", max_completion_tokens: MAX_TOKENS };
 }
-async function callChat(messages: Anthropic.MessageParam[], onText?: (piece: string) => void, signal?: AbortSignal, file?: FileReq, paid?: ReturnType<typeof studioRequest>): Promise<any> {
+/* One call to one service. "wrote" says whether any words reached the visitor, after which nothing may be retried. */
+async function callOnce(messages: Anthropic.MessageParam[], onText: ((piece: string) => void) | undefined, signal: AbortSignal | undefined, file: FileReq | undefined,
+                        paid: ReturnType<typeof studioRequest> | undefined, svc: FreeService | undefined, model: string, flag: { wrote: boolean }): Promise<any> {
   const ask = async () => {
     if (paid) return fetch("https://api.openai.com/v1/chat/completions", {
       method: "POST", signal: AbortSignal.any([AbortSignal.timeout(45000), ...(signal ? [signal] : [])]),
       headers: { "content-type": "application/json", authorization: `Bearer ${GPT_KEY}` },
       body: JSON.stringify({ ...paid, ...(onText ? { stream: true, stream_options: { include_usage: true } } : {}) })
     });
-    const lean = leanForFree(file ? file.system : system(await datasetsText()), messages, file);
-    return fetch(FREE_URL, { method: "POST", signal, headers: { "content-type": "application/json", authorization: `Bearer ${FREE_KEY}` },
-      body: JSON.stringify({ model: file && file.image ? FREE_VISION : FREE_MODEL, messages: toOpenAI(lean.sys, lean.msgs), tools: lean.tools, tool_choice: "auto", max_tokens: lean.max, temperature: 0.3, stream: !!onText }) });
+    const lean = leanForFree(file ? file.system : system(await datasetsText()), messages, file, svc!.tpm);
+    return fetch(svc!.url, { method: "POST", signal: AbortSignal.any([AbortSignal.timeout(60000), ...(signal ? [signal] : [])]),
+      headers: { "content-type": "application/json", authorization: `Bearer ${svc!.key}`, ...(svc!.headers || {}) },
+      body: JSON.stringify({ model, messages: toOpenAI(lean.sys, lean.msgs), tools: lean.tools, tool_choice: "auto", max_tokens: lean.max, temperature: 0.3, stream: !!onText }) });
   };
   const secs = (v: string | null) => { if (!v) return 0; const m = /^(?:(\d+(?:\.\d+)?)m)?(?:(\d+(?:\.\d+)?)s)?$/.exec(v.trim()); return m && (m[1] || m[2]) ? (+(m[1] || 0)) * 60 + (+(m[2] || 0)) : parseFloat(v) || 0; };
   const waitOf = (x: Response) => Math.max(secs(x.headers.get("retry-after")), secs(x.headers.get("x-ratelimit-reset-tokens"))) || 8;
   let r = await ask();
-  if (!paid && r.status === 429 && waitOf(r) <= 12) {                    // over the minute's allowance: wait it out here once, if the wait is short
+  if (!paid && r.status === 429 && waitOf(r) <= 12 && FREE.length === 1) {   // the only free service is over its minute's allowance: wait it out once, if the wait is short
     const w = waitOf(r); await r.text().catch(() => ""); await new Promise(ok => setTimeout(ok, w * 1000 + 300)); r = await ask();
   }
   if (paid && !r.ok) throw Object.assign(new Error("Studio provider unavailable"), { status: r.status });
-  if (!r.ok) { const e: any = new Error(`backup model ${r.status}: ${(await r.text()).slice(0, 200)}`); e.status = r.status; if (r.status === 429) e.wait = Math.min(65, Math.ceil(waitOf(r))); throw e; }
+  if (!r.ok) { const e: any = new Error(`${svc!.name} ${r.status}: ${(await r.text()).slice(0, 200)}`); e.status = r.status; if (r.status === 429) e.wait = Math.min(65, Math.ceil(waitOf(r))); throw e; }
   let text = "", finish = "", usage: any = {}; const calls: any[] = [];
   if (onText && r.body) {
     const reader = r.body.getReader(), dec = new TextDecoder(); let buf = "";
@@ -441,7 +484,7 @@ async function callChat(messages: Anthropic.MessageParam[], onText?: (piece: str
         const data = line.slice(5).trim(); if (data === "[DONE]") continue;
         let o: any; try { o = JSON.parse(data); } catch { continue; }
         const c = o.choices && o.choices[0]; if (o.usage || (o.x_groq && o.x_groq.usage)) usage = o.usage || o.x_groq.usage; if (!c) continue;
-        if (c.delta && c.delta.content) { text += c.delta.content; onText(c.delta.content); }
+        if (c.delta && c.delta.content) { text += c.delta.content; flag.wrote = true; onText(c.delta.content); }
         for (const t of (c.delta && c.delta.tool_calls) || []) { const k = t.index ?? calls.length; calls[k] = calls[k] || { id: t.id, name: "", args: "" }; if (t.id) calls[k].id = t.id; if (t.function && t.function.name) calls[k].name += t.function.name; if (t.function && t.function.arguments) calls[k].args += t.function.arguments; }
         if (c.finish_reason) finish = c.finish_reason;
       }
@@ -452,9 +495,33 @@ async function callChat(messages: Anthropic.MessageParam[], onText?: (piece: str
     for (const t of (c && c.message && c.message.tool_calls) || []) calls.push({ id: t.id, name: t.function.name, args: t.function.arguments });
   }
   if (paid && (!finish || (!text.trim() && !calls.length))) throw new Error("Incomplete response");
+  if (!paid && !text.trim() && !calls.filter(Boolean).length) throw Object.assign(new Error(`${svc!.name} gave an empty answer`), { status: 502 });   // e.g. a thinking model that spent its whole budget thinking
   const content: any[] = []; if (text.trim()) content.push({ type: "text", text });
   for (const c of calls.filter(Boolean)) { let input = {}; try { input = JSON.parse(c.args || "{}"); } catch { /* a malformed call becomes an empty one */ } content.push({ type: "tool_use", id: String(c.id || "call_" + Math.random().toString(36).slice(2, 10)).replace(/[^a-zA-Z0-9_-]/g, "_"), name: c.name, input }); }
-  return { content, stop_reason: calls.length ? "tool_use" : finish === "length" ? "max_tokens" : "end_turn", model: paid ? GPT_MODEL : FREE_MODEL, paid: !!paid, usage: { input_tokens: usage.prompt_tokens || 0, output_tokens: usage.completion_tokens || 0 }, free: !paid };
+  return { content, stop_reason: calls.length ? "tool_use" : finish === "length" ? "max_tokens" : "end_turn", model: paid ? GPT_MODEL : model, paid: !!paid, provider: paid ? "OpenAI" : svc!.name, usage: { input_tokens: usage.prompt_tokens || 0, output_tokens: usage.completion_tokens || 0 }, free: !paid };
+}
+/* The paid Studio route, or the chain of free services: each service in turn (and each of its models), until one answers. */
+async function callChat(messages: Anthropic.MessageParam[], onText?: (piece: string) => void, signal?: AbortSignal, file?: FileReq, paid?: ReturnType<typeof studioRequest>): Promise<any> {
+  const flag = { wrote: false };
+  if (paid) return callOnce(messages, onText, signal, file, paid, undefined, GPT_MODEL || "", flag);
+  let last: any = null, soonest = 0;
+  for (const svc of freeOrder(file)) {
+    const models = file && file.image ? [visionOf(svc)] : svc.models;
+    for (const model of models) {
+      try { return await callOnce(messages, onText, signal, file, undefined, svc, model, flag); }
+      catch (e: any) {
+        if (flag.wrote || (signal && signal.aborted)) throw e;   // words already shown, or the visitor stopped it: never start a second answer
+        last = e; console.warn("free service failed, trying the next", svc.name, model, e && e.status, String((e && e.message) || "").slice(0, 160));
+        if (e && e.status === 429) { const w = e.wait || 30; resting.set(svc.name, Date.now() + w * 1000); soonest = soonest ? Math.min(soonest, w) : w; break; }   // this service is full: rest it, go to the next
+        if (e && (e.status === 401 || e.status === 403)) { resting.set(svc.name, Date.now() + 600000); break; }                                              // a bad key: leave it alone for ten minutes
+        if (!(e && (e.status === 400 || e.status === 404))) break;                                                                                        // only a refused model is worth trying the service's next model for
+      }
+    }
+  }
+  if (!last) last = Object.assign(new Error("No free service is set up"), { status: 503 });
+  if (soonest && (!last.status || last.status === 429)) { last.status = 429; last.wait = Math.min(65, soonest); }
+  else if (soonest) { last.wait = Math.min(65, soonest); }
+  throw last;
 }
 
 export default async (req: Request, context: Context) => {
@@ -468,18 +535,22 @@ export default async (req: Request, context: Context) => {
 
   if (req.method === "GET") {                                  // a free check the page makes before offering AI answers
     const probe = new URL(req.url).searchParams.get("probe");
-    if (probe === "free" || probe === "vision") {                 // checks the free backup key (or its picture model) with a one-word call; costs nothing
-      const model = probe === "vision" ? FREE_VISION : FREE_MODEL;
-      if (!freeReady) return reply({ ok: false, backup: null, message: "No free backup key is set." });
-      try {
-        const r = await fetch(FREE_URL, { method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${FREE_KEY}` }, body: JSON.stringify({ model, messages: [{ role: "user", content: "Say OK." }], max_tokens: 3 }) });
-        return reply({ ok: r.ok, backup: model, status: r.status, ...(r.ok ? {} : { detail: (await r.text()).slice(0, 200) }) });
-      } catch (e) { return reply({ ok: false, backup: model, message: "The free backup could not be reached." }); }
+    if (probe === "free" || probe === "vision") {                 // checks each free service's key with a one-word call; costs nothing
+      if (!freeReady) return reply({ ok: false, services: [], message: "No free service key is set." });
+      const services = await Promise.all(FREE.filter(f => probe !== "vision" || visionOf(f)).map(async f => {
+        const model = probe === "vision" ? visionOf(f) : f.models[0];
+        try {
+          const r = await fetch(f.url, { method: "POST", signal: AbortSignal.timeout(15000), headers: { "content-type": "application/json", authorization: `Bearer ${f.key}`, ...(f.headers || {}) }, body: JSON.stringify({ model, messages: [{ role: "user", content: "Say OK." }], max_tokens: 5 }) });
+          return { service: f.name, model, ok: r.ok, status: r.status, ...(r.ok ? {} : { detail: (await r.text()).slice(0, 200) }) };
+        } catch (e) { return { service: f.name, model, ok: false, message: "could not be reached" }; }
+      }));
+      return reply({ ok: services.some(x => x.ok), backup: services.find(x => x.ok)?.model || null, services });
     }
     let open = ready, left: { day: number; month: number } | undefined;
     try { const s = await spent(20000); if (s.month >= MONTH_USD || s.day >= DAY_USD) open = false; const f = (used: number, cap: number) => (cap > 0 ? Math.max(0, Math.round((1 - used / cap) * 100) / 100) : 0); left = { day: f(s.day, DAY_USD), month: f(s.month, MONTH_USD) }; }
     catch (e) { open = false; }
-    return reply({ ok: true, ai: open || freeReady, site_search: true, file_chat: true, python: true, images: open || (freeReady && !!FREE_VISION), deep: true, research: true, deep_model: DEEP_MODEL || null, stream: true, tools: TOOLS.map(t => t.name), model: open ? MODEL : freeReady ? FREE_MODEL : MODEL, backup: freeReady ? FREE_MODEL : null, left });                                                           // "left" is the share of today's and this month's allowance still unused
+    const lead = freeReady ? freeOrder()[0] : undefined, leadModel = lead ? lead.models[0] : null;
+    return reply({ ok: true, ai: open || freeReady, site_search: true, file_chat: true, python: true, images: open || FREE.some(f => !!visionOf(f)), deep: true, research: true, deep_model: DEEP_MODEL || null, stream: true, tools: TOOLS.map(t => t.name), model: leadModel && (FREE_FIRST || !open) ? leadModel : MODEL, backup: leadModel, free: FREE.map(f => f.name), free_first: FREE_FIRST && freeReady, claude: open, left });                                                           // "left" is the share of today's and this month's allowance still unused
   }
   if (req.method !== "POST") return reply({ ok: false, reason: "method" }, 405);
   if (origin && !allowed) return reply({ ok: false, reason: "origin" }, 403);
@@ -498,7 +569,7 @@ export default async (req: Request, context: Context) => {
     const first = messages[0] as any;
     first.content = [{ type: "image", source: { type: "base64", media_type: image.media_type, data: image.data } }, ...(typeof first.content === "string" ? [{ type: "text", text: first.content }] : first.content)];
   }
-  const textOnly = image ? JSON.stringify(messages).length - image.data.length : JSON.stringify(messages).length, canBackup = freeReady && !siteReq && (!image || !!FREE_VISION);   // pictures go to the free vision model
+  const textOnly = image ? JSON.stringify(messages).length - image.data.length : JSON.stringify(messages).length, canBackup = freeReady && !siteReq && (!image || FREE.some(f => !!visionOf(f)));   // pictures go to a free service that can read them
   if (!ready && !canBackup) return reply({ ok: false, reason: "off", message: "The AI service is not switched on for this project yet." }, 503);
 
   /* set the worst likely cost of this call aside before making it; if that cannot be written down, nothing is spent */
@@ -513,11 +584,12 @@ export default async (req: Request, context: Context) => {
     return new Response((text ? JSON.stringify({ t: "text", d: text }) + "\n" : "") + JSON.stringify({ t: "done", ...hit }) + "\n", { status: 200, headers: { ...headers, "content-type": "application/x-ndjson; charset=utf-8" } });
   }
   // Use GPT for standard analysis. Keep deep reasoning, papers and vision with Claude.
-  let gpt = ready && gptReady && fileReq && body.options?.studio === true && !fileReq.deep && !fileReq.image && !body.options.research
+  const freeFirst = canBackup && FREE_FIRST;                                  // free services answer first; Claude only if every one of them fails
+  let gpt = !freeFirst && ready && gptReady && fileReq && body.options?.studio === true && !fileReq.deep && !fileReq.image && !body.options.research
     ? studioRequest(fileReq, messages as Anthropic.MessageParam[]) : undefined;
   const gptReserve = gpt ? ((new TextEncoder().encode(JSON.stringify(gpt)).length + 2048) * GPT_IN + MAX_TOKENS * GPT_OUT) / 1e6 : 0;
   let estimate = gptReserve || claudeEstimate;
-  let backup = !ready && canBackup;                                           // true: answer with the free backup model, and set nothing aside
+  let backup = (!ready || freeFirst) && canBackup;                                           // true: answer with the free backup model, and set nothing aside
   if (!backup) try {
     let verdict = await reserve(estimate, !!gpt);
     if (gpt && verdict === "budget") {
@@ -531,8 +603,18 @@ export default async (req: Request, context: Context) => {
   } catch (e) { console.error("budget store unavailable", e); if (canBackup) backup = true; else return reply({ ok: false, reason: "busy", message: "The AI service is busy." }, 503); }
 
   const answer = async (onText?: (p: string) => void, signal?: AbortSignal): Promise<any> => {
-    if (backup) return callChat(messages as Anthropic.MessageParam[], onText, signal, fileReq);
     let wrote = false;
+    if (backup) {
+      try { return await callChat(messages as Anthropic.MessageParam[], onText && (p => { wrote = true; onText(p); }), signal, fileReq); }
+      catch (e: any) {
+        if (!ready || wrote || (signal && signal.aborted) || !freeFirst) throw e;   // nothing left to try, or part of an answer is already shown
+        let ok = "budget"; try { ok = await reserve(claudeEstimate, true); } catch { /* no budget store: Claude stays off */ }
+        if (ok !== "ok") throw e;
+        console.warn("every free service failed, answering with Claude", e && e.status);
+        backup = false; estimate = claudeEstimate;
+        return callModel(messages as Anthropic.MessageParam[], onText, signal, fileReq);
+      }
+    }
     if (gpt) {
       try {
         return await callChat(messages as Anthropic.MessageParam[], onText && (p => { wrote = true; onText(p); }), signal, fileReq, gpt);
@@ -563,7 +645,7 @@ export default async (req: Request, context: Context) => {
   const shaped = (res: Anthropic.Message, u: any, usd: number) => ({ ok: true,
     content: res.content.map((b: any) => b.type === "text" ? { type: "text", text: b.text } : b.type === "tool_use" ? { type: "tool_use", id: b.id, name: b.name, input: b.input }
       : b.type === "thinking" ? { type: "thinking", thinking: b.thinking, signature: b.signature } : b.type === "redacted_thinking" ? { type: "redacted_thinking", data: b.data } : null).filter(Boolean),
-    stop_reason: res.stop_reason, model: res.model, provider: (res as any).paid ? "OpenAI" : (res as any).free ? "Backup" : "Claude",
+    stop_reason: res.stop_reason, model: res.model, provider: (res as any).paid ? "OpenAI" : (res as any).free ? ((res as any).provider || "Backup") : "Claude",
     usage: { input: u.input_tokens || 0, output: u.output_tokens || 0, cache_read: u.cache_read_input_tokens || 0, cache_write: u.cache_creation_input_tokens || 0, usd: Math.round(usd * 1e6) / 1e6 },
     diag: { thinking: thinkingOff ? "off" : "on", key: keyHeader ? "x-api-key" : "bearer", datasets: catalog.n, backup: !!res.free } });
 

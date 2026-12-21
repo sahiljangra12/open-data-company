@@ -7,3 +7,20 @@ Set STUDIO_OPENAI_KEY in the Netlify function secret store, STUDIO_OPENAI_MODEL 
 The shared day and month allowances apply. A conservative estimate reserves capacity before an OpenAI request. On rejection, Claude may retry if there is room and no text was shown. Ambiguous failures keep the reservation. The existing free backup can still answer after budget exhaustion. Provider-side spending limits are advised because multiple function instances can run concurrently.
 
 Run node tests/check_ai_service.mjs and node tests/check_studio_provider.mjs at the repository root after npm ci in ai. Both use stand-ins. No questions, answers or attachments feed the training job.
+
+## Free AI services (answer first, at no cost)
+
+The function tries a chain of free services before Claude: Gemini first for files and pictures, Groq first for quick chat, then OpenRouter, NVIDIA, SambaNova and Cloudflare. When one service is full, out of its daily allowance or down, the next one answers; a full service is rested for as long as it asked. Claude is used only when every free service has failed and the day's allowance has room. Set `FREE_FIRST=off` to put Claude back in front.
+
+A service is used once its key is set in Netlify (Project configuration → Environment variables). Keys stay on Netlify, never in GitHub:
+
+| Variable | Where to get it (free, no card) | Model variable |
+|---|---|---|
+| `GEMINI_API_KEY` | aistudio.google.com → Get API key | `GEMINI_MODEL` (comma-separated, tried in turn; default `gemini-4-hydrogen,gemini-flash-latest`) |
+| `FREE_AI_KEY` (or `GROQ_API_KEY`) | console.groq.com → API Keys | `FREE_AI_MODEL`, `FREE_AI_VISION_MODEL` |
+| `OPENROUTER_API_KEY` | openrouter.ai → Keys | `OPENROUTER_MODEL` (default `openrouter/free`) |
+| `NVIDIA_API_KEY` | build.nvidia.com → Get API key | `NVIDIA_MODEL` |
+| `SAMBANOVA_API_KEY` | cloud.sambanova.ai → API keys | `SAMBANOVA_MODEL` |
+| `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` | dash.cloudflare.com → Workers AI | `CLOUDFLARE_MODEL` |
+
+Free model names change often: change the model variable, no code change needed. `FREE_ORDER` (e.g. `Gemini,Groq,OpenRouter`) changes the order. `GET /api/data-ai?probe=free` checks every key with a one-word call and says which services answer. Checked by `node tests/check_free_chain.mjs`.
