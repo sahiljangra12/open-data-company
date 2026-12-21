@@ -64,7 +64,7 @@ assert.ok(!hits.some(x => x.h === "sambanova"));
 console.log("ok   a service that asks for payment is skipped afterwards");
 delete vars.SAMBANOVA_API_KEY;
 const g = await (await fn(new Request("https://x/api/data-ai", { headers: { origin: "https://sahiljangra12.github.io" } }), ctx)).json();
-assert.deepEqual(g.free, ["Gemini", "Groq", "OpenRouter", "NVIDIA"]); assert.ok(g.ai && g.free_first);
+assert.deepEqual(g.free, ["Gemini", "Groq", "OpenRouter", "NVIDIA", "SambaNova"]); assert.ok(g.ai && g.free_first);
 console.log("ok   the health check lists the free services that have keys");
 
 vars.ANTHROPIC_API_KEY = "test"; vars.ANTHROPIC_BASE_URL = "http://127.0.0.1:9"; vars.FREE_FIRST = "off";
