@@ -1,6 +1,16 @@
 {
  "briefs": [
   {
+   "at": "2026-12-22T14:01:58Z",
+   "model": "qwen3:4b-instruct",
+   "tools": [
+    "find_variables",
+    "get_series",
+    "earthquakes_live"
+   ],
+   "markdown": "**10 earthquakes recorded in the past day, with the strongest at 5.5 magnitude near Atka, Alaska**\n\n### What changed\n- 282,909,700 animal records observed in 2025 (unit: records, date: 2025-01-01, source: GBIF)\n- 9,999,569 scholarly records registered with Crossref in 2025 (unit: records, date: 2025-01-01, source: OpenAlex, Crossref and arXiv)\n- 10 earthquakes recorded in the past day, strongest at 5.5 magnitude near Atka, Alaska (date: 2026-12-21 to 2026-12-22, source: US Geological Survey)\n\n### Worth a look\n- **research-papers-by-year**: Tracks scholarly records by year, useful for understanding academic output trends.\n- **biodiversity-records-by-year**: Shows animal and plant records over time, ideal for tracking species observations."
+  },
+  {
    "at": "2026-12-20T12:25:55Z",
    "model": "qwen3:4b-instruct",
    "tools": [
