@@ -381,7 +381,7 @@ const CF_ACCOUNT = env("CLOUDFLARE_ACCOUNT_ID") || "";
 const FREE_ALL: FreeService[] = [
   { name: "Gemini", url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", key: env("GEMINI_API_KEY") || "",
     models: names(env("GEMINI_MODEL"), "gemini-flash-latest,gemini-4-hydrogen"), vision: "", tpm: Number(env("GEMINI_TPM") || 30000) },
-  { name: "Groq", url: FREE_URL, key: FREE_KEY, models: names(env("FREE_AI_MODELS"), [FREE_MODEL, "openai/gpt-oss-20b", "llama-3.3-70b-versatile"].filter((m, i, a) => a.indexOf(m) === i).join(",")), vision: FREE_VISION, tpm: Number(env("FREE_AI_TPM") || 8000) },
+  { name: "Groq", url: FREE_URL, key: FREE_KEY, models: names(env("FREE_AI_MODELS"), [FREE_MODEL, "openai/gpt-oss-20b", "qwen/qwen3.6-27b", FREE_VISION].filter((m, i, a) => a.indexOf(m) === i).join(",")), vision: FREE_VISION, tpm: Number(env("FREE_AI_TPM") || 8000) },
   { name: "OpenRouter", url: "https://openrouter.ai/api/v1/chat/completions", key: env("OPENROUTER_API_KEY") || "",
     models: names(env("OPENROUTER_MODEL"), "openrouter/free"), vision: "-", tpm: Number(env("OPENROUTER_TPM") || 16000),
     headers: { "HTTP-Referer": "https://sahiljangra12.github.io/data-ai-studio/", "X-Title": "Data AI Studio" } },
@@ -413,7 +413,7 @@ function rest(name: string, until: number) {
 const tomorrow = () => { const d = new Date(); d.setUTCHours(24, 5, 0, 0); return d.getTime(); };
 const dailyOut = (e: any) => /quota|per-day|per day|daily|free-models-per-day|limit: 0/i.test(String((e && e.message) || ""));
 function freeOrder(file?: FileReq): FreeService[] {
-  const pick = env("FREE_ORDER") ? names(env("FREE_ORDER"), "") : file && file.image ? ["Gemini", "Groq"] : ["Groq", "Cloudflare", "Gemini", "SambaNova", "OpenRouter", "NVIDIA"];   // fastest first (pictures: Gemini reads them best); NVIDIA answers, but takes 15-30 s a step
+  const pick = env("FREE_ORDER") ? names(env("FREE_ORDER"), "") : file && file.image ? ["Gemini", "Groq"] : ["Groq", "Cloudflare", "OpenRouter", "Gemini", "SambaNova", "NVIDIA"];   // fastest first (pictures: Gemini reads them best); NVIDIA answers, but takes 15-30 s a step
   const rank = (f: FreeService) => { const i = pick.indexOf(f.name); return i < 0 ? 99 : i; };
   const usable = FREE.filter(f => !(file && file.image) || visionOf(f)).sort((a, b) => rank(a) - rank(b));
   const now = Date.now(), awake = usable.filter(f => (resting.get(f.name) || 0) <= now);
@@ -426,7 +426,7 @@ function toOpenAI(sys: string, messages: Anthropic.MessageParam[]) {
     const blocks: any[] = m.content as any[];
     if (m.role === "assistant") {
       const text = blocks.filter(b => b.type === "text").map(b => b.text).join("\n"), calls = blocks.filter(b => b.type === "tool_use");
-      out.push({ role: "assistant", content: text || null, ...(calls.length ? { tool_calls: calls.map(b => ({ id: b.id, type: "function", function: { name: b.name, arguments: JSON.stringify(b.input || {}) } })) } : {}) });
+      out.push({ role: "assistant", content: text || "", ...(calls.length ? { tool_calls: calls.map(b => ({ id: b.id, type: "function", function: { name: b.name, arguments: JSON.stringify(b.input || {}) } })) } : {}) });
     } else {
       for (const b of blocks) if (b.type === "tool_result") out.push({ role: "tool", tool_call_id: b.tool_use_id, content: typeof b.content === "string" ? b.content : JSON.stringify(b.content) });
       const text = blocks.filter(b => b.type === "text").map(b => b.text).join("\n"), pics = blocks.filter(b => b.type === "image" && b.source && b.source.data);
@@ -470,7 +470,7 @@ function studioRequest(file: FileReq, messages: Anthropic.MessageParam[]) {
 }
 /* One call to one service. "wrote" says whether any words reached the visitor, after which nothing may be retried. */
 async function callOnce(messages: Anthropic.MessageParam[], onText: ((piece: string) => void) | undefined, signal: AbortSignal | undefined, file: FileReq | undefined,
-                        paid: ReturnType<typeof studioRequest> | undefined, svc: FreeService | undefined, model: string, flag: { wrote: boolean }): Promise<any> {
+                        paid: ReturnType<typeof studioRequest> | undefined, svc: FreeService | undefined, model: string, flag: { wrote: boolean }, until = 0): Promise<any> {
   const ask = async () => {
     if (paid) return fetch("https://api.openai.com/v1/chat/completions", {
       method: "POST", signal: AbortSignal.any([AbortSignal.timeout(45000), ...(signal ? [signal] : [])]),
@@ -478,14 +478,14 @@ async function callOnce(messages: Anthropic.MessageParam[], onText: ((piece: str
       body: JSON.stringify({ ...paid, ...(onText ? { stream: true, stream_options: { include_usage: true } } : {}) })
     });
     const lean = leanForFree(file ? file.system : system(await datasetsText()), messages, file, svc!.tpm);
-    return fetch(svc!.url, { method: "POST", signal: AbortSignal.any([AbortSignal.timeout(onText ? 60000 : 25000), ...(signal ? [signal] : [])]),
+    return fetch(svc!.url, { method: "POST", signal: AbortSignal.any([AbortSignal.timeout(onText ? 60000 : Math.max(1000, Math.min(25000, until ? until - Date.now() : 25000))), ...(signal ? [signal] : [])]),
       headers: { "content-type": "application/json", authorization: `Bearer ${svc!.key}`, ...(svc!.headers || {}) },
       body: JSON.stringify({ model, messages: toOpenAI(lean.sys, lean.msgs), tools: lean.tools, tool_choice: "auto", max_tokens: lean.max, temperature: 0.3, stream: !!onText }) });
   };
   const secs = (v: string | null) => { if (!v) return 0; const m = /^(?:(\d+(?:\.\d+)?)m)?(?:(\d+(?:\.\d+)?)s)?$/.exec(v.trim()); return m && (m[1] || m[2]) ? (+(m[1] || 0)) * 60 + (+(m[2] || 0)) : parseFloat(v) || 0; };
   const waitOf = (x: Response) => Math.max(secs(x.headers.get("retry-after")), secs(x.headers.get("x-ratelimit-reset-tokens"))) || 8;
   let r = await ask();
-  if (!paid && r.status === 429 && waitOf(r) <= 12 && FREE.length === 1) {   // the only free service is over its minute's allowance: wait it out once, if the wait is short
+  if (!paid && r.status === 429 && waitOf(r) <= 12 && FREE.length === 1 && (!until || Date.now() + waitOf(r) * 1000 + 3000 < until)) {   // the only free service is over its minute's allowance: wait it out once, if the wait is short
     const w = waitOf(r); await r.text().catch(() => ""); await new Promise(ok => setTimeout(ok, w * 1000 + 300)); r = await ask();
   }
   if (paid && !r.ok) throw Object.assign(new Error("Studio provider unavailable"), { status: r.status });
@@ -520,12 +520,16 @@ async function callOnce(messages: Anthropic.MessageParam[], onText: ((piece: str
 async function callChat(messages: Anthropic.MessageParam[], onText?: (piece: string) => void, signal?: AbortSignal, file?: FileReq, paid?: ReturnType<typeof studioRequest>): Promise<any> {
   const flag = { wrote: false };
   if (paid) return callOnce(messages, onText, signal, file, paid, undefined, GPT_MODEL || "", flag);
-  let last: any = null, soonest = 0;
+  let last: any = null, soonest = 0, outOfTime = false;
+  const until = onText ? 0 : Date.now() + 24000;   // a plain reply must be back inside Netlify's 30 s, or the visitor gets a bare 504: stop early and say when to try again
   await loadRests();
   for (const svc of freeOrder(file)) {
     const models = file && file.image ? [visionOf(svc)] : svc.models;
+    if (until && until - Date.now() < 3000) { outOfTime = true; break; }
     for (const model of models) {
-      try { return await callOnce(messages, onText, signal, file, undefined, svc, model, flag); }
+      if (until && until - Date.now() < 3000) { outOfTime = true; break; }
+      const had = until ? until - Date.now() : 25000;            // time this call was given
+      try { return await callOnce(messages, onText, signal, file, undefined, svc, model, flag, until); }
       catch (e: any) {
         if (flag.wrote || (signal && signal.aborted)) throw e;   // words already shown, or the visitor stopped it: never start a second answer
         last = e; console.warn("free service failed, trying the next", svc.name, model, e && e.status, String((e && e.message) || "").slice(0, 160));
@@ -533,12 +537,13 @@ async function callChat(messages: Anthropic.MessageParam[], onText?: (piece: str
         if (e && e.status === 429) { const w = e.wait || 30; soonest = soonest ? Math.min(soonest, w) : w; if (model !== models[models.length - 1]) continue; rest(svc.name, Date.now() + w * 1000); break; }   // this model is full: try the service's next model; all full: rest the service
         if (e && (e.status === 401 || e.status === 403)) { rest(svc.name, Date.now() + 600000); break; }
         if (e && e.status === 402) { rest(svc.name, Date.now() + 86400000); break; }                                                                // asks for a payment method: not free for this account, skip it for a day                                              // a bad key: leave it alone for ten minutes
-        if (e && (e.name === "TimeoutError" || /timed? ?out|aborted due to timeout/i.test(String(e.message)))) { rest(svc.name, Date.now() + 120000); break; }   // too slow right now: rest it two minutes, try the next service
+        if (e && (e.name === "TimeoutError" || /timed? ?out|aborted due to timeout/i.test(String(e.message)))) { if (had < 10000) { outOfTime = true; break; } rest(svc.name, Date.now() + 120000); break; }   // given under 10 s by the reply deadline: not the service's fault, no rest   // too slow right now: rest it two minutes, try the next service
         if (!(e && [400, 404, 410, 500, 503].includes(e.status))) break;                                                                                      // a refused or overloaded model: try the service's next model
       }
     }
   }
   if (!last) last = Object.assign(new Error("No free service is set up"), { status: 503 });
+  if (outOfTime && !(signal && signal.aborted)) { console.warn("free services too slow this time, asking the visitor to try again shortly"); last.status = 429; last.wait = Math.min(65, soonest || 10); last.late = true; return Promise.reject(last); }
   if (soonest && (!last.status || last.status === 429)) { last.status = 429; last.wait = Math.min(65, soonest); }
   else if (soonest) { last.wait = Math.min(65, soonest); }
   throw last;
@@ -633,7 +638,7 @@ export default async (req: Request, context: Context) => {
     if (backup) {
       try { return await callChat(messages as Anthropic.MessageParam[], onText && (p => { wrote = true; onText(p); }), signal, fileReq); }
       catch (e: any) {
-        if (!ready || wrote || (signal && signal.aborted) || !freeFirst) throw e;   // nothing left to try, or part of an answer is already shown
+        if (!ready || wrote || (signal && signal.aborted) || !freeFirst || (e && e.late)) throw e;   // nothing left to try, part of an answer is already shown, or no time left for Claude inside the 30 s
         let ok = "budget"; try { ok = await reserve(claudeEstimate, true); } catch { /* no budget store: Claude stays off */ }
         if (ok !== "ok") throw e;
         console.warn("every free service failed, answering with Claude", e && e.status);
