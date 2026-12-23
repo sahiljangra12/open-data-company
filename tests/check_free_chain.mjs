@@ -81,6 +81,9 @@ console.log("ok   Open Data Company's own chat keeps Claude first");
 console.log("ok   the health check lists the free services that have keys");
 
 const code = { ...table, options: { task: "code" } };
+fn = await load("g0"); hits.length = 0; r = await post(fn, code); assert.equal(hits[0].h, "groq"); assert.equal(hits[0].tools, false);
+console.log("ok   a code request goes to Groq, without tools, while Inkling is off (the default)");
+vars.CODE_MODEL = "thinkingmachines/inkling-2-mini";
 fn = await load("g"); hits.length = 0; r = await post(fn, code);
 assert.equal(hits.length, 1); assert.equal(hits[0].model, "thinkingmachines/inkling-2-mini"); assert.equal(hits[0].auth, "Bearer nv-key"); assert.equal(hits[0].tools, false); assert.equal(r.j.provider, "NVIDIA");
 hits.length = 0; await post(fn, table); assert.equal(hits[0].h, "groq");

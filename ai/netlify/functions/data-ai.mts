@@ -369,7 +369,7 @@ const answerPut = (k: string | null, reply: any) => (k && reply && reply.ok ? an
      NVIDIA_API_KEY                         NVIDIA (build.nvidia.com)                  NVIDIA_MODEL
      SAMBANOVA_API_KEY                      SambaNova (cloud.sambanova.ai)             SAMBANOVA_MODEL
      CLOUDFLARE_API_TOKEN + _ACCOUNT_ID     Cloudflare Workers AI                      CLOUDFLARE_MODEL
-     CODE_MODEL   optional, the NVIDIA-hosted model that writes code first (default Inkling 2 Mini; "off" turns it off)
+     CODE_MODEL   optional, an NVIDIA-hosted model that writes code first, e.g. thinkingmachines/inkling-2-mini (default "off")
      FREE_ORDER   optional, e.g. "Gemini,Groq,OpenRouter" to change the order
      FREE_FIRST   "off" puts Claude back in front of the free services (default: free services first, Claude last)
 
@@ -394,10 +394,10 @@ const FREE_ALL: FreeService[] = [
     models: names(env("CLOUDFLARE_MODEL"), "@cf/openai/gpt-oss-120b"), vision: "-", tpm: Number(env("CLOUDFLARE_TPM") || 8000) },
 ];
 const FREE = FREE_ALL.filter(f => f.key);                       // only the services that have a key
-/* Requests for code only (the studio's Python, R, Stata, SPSS and Excel boxes) try Inkling 2 Mini first, on the NVIDIA key.
+/* Requests for code only (the studio's Python, R, Stata, SPSS and Excel boxes) go to the usual chain without tools. Set CODE_MODEL=thinkingmachines/inkling-2-mini to try Inkling 2 Mini first, on the NVIDIA key.
    It is its own entry, so when it is slow or full it rests alone and NVIDIA's other models stay in the chain. "cap" is the
    most it may take, which leaves time for the next service inside the reply deadline. It gets no tools: the answer is code. */
-const CODE_MODEL = env("CODE_MODEL") || "thinkingmachines/inkling-2-mini";
+const CODE_MODEL = env("CODE_MODEL") || "off";   // off by default: on 22 Dec 2026 NVIDIA's free Inkling answered 0 of 10 test requests in time
 const CODER: FreeService | null = CODE_MODEL !== "off" && env("NVIDIA_API_KEY")
   ? { name: "Inkling", provider: "NVIDIA", url: "https://integrate.api.nvidia.com/v1/chat/completions", key: env("NVIDIA_API_KEY")!, models: [CODE_MODEL], vision: "-", tpm: 24000, cap: 12000, bare: true, extra: { reasoning_effort: "low" } } : null;
 const freeReady = FREE.length > 0, FREE_FIRST = env("FREE_FIRST") !== "off";
