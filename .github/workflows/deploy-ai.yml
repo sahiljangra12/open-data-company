@@ -43,7 +43,8 @@ jobs:
           if [ -z "$UPLOAD" ]; then echo "No upload address given, so nothing is deployed."; exit 0; fi
           echo "::add-mask::$UPLOAD"
           echo "::add-mask::${UPLOAD##*/}"
-          cd ai
+          # The Netlify project's base directory is "ai", so the upload must hold the ai folder itself, not only its contents.
+          mkdir -p "$RUNNER_TEMP/upload" && rsync -a --exclude node_modules ai "$RUNNER_TEMP/upload/" && cd "$RUNNER_TEMP/upload"
           npx -y @netlify/mcp@1.22.1 --site-id 468f3fdf-49e6-405c-b06e-bdf1814e1059 --proxy-path "$UPLOAD"
       - uses: actions/setup-python@v5
         if: ${{ inputs.live }}
