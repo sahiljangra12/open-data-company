@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-22T13:56:21Z",
+ "checked": "2026-12-23T13:47:52Z",
  "cron": "23 5 * * *",
  "datasets": [
   {
@@ -5632,10 +5632,10 @@
     "col": "month",
     "type": "date",
     "min": "1958-03-01",
-    "max": "2026-10-01"
+    "max": "2026-11-01"
    },
    "entity": null,
-   "rows": 824,
+   "rows": 825,
    "columns": [
     {
      "name": "mauna_loa_ppm",
@@ -5643,7 +5643,7 @@
      "unit": "parts per million",
      "description": "Monthly mean CO2 at Mauna Loa Observatory, Hawaii.",
      "type": "num",
-     "filled": 824
+     "filled": 825
     },
     {
      "name": "mauna_loa_trend_ppm",
@@ -5651,7 +5651,7 @@
      "unit": "parts per million",
      "description": "",
      "type": "num",
-     "filled": 824
+     "filled": 825
     },
     {
      "name": "global_ppm",
@@ -5659,7 +5659,7 @@
      "unit": "parts per million",
      "description": "Monthly mean over marine surface sites worldwide.",
      "type": "num",
-     "filled": 572
+     "filled": 573
     },
     {
      "name": "global_trend_ppm",
@@ -5667,11 +5667,11 @@
      "unit": "parts per million",
      "description": "",
      "type": "num",
-     "filled": 572
+     "filled": 573
     }
    ],
-   "bytes": 30005,
-   "built": "2026-12-02",
+   "bytes": 30045,
+   "built": "2026-12-23",
    "coverage": "1958 to 2026",
    "cadence": "A new month about once a month"
   },
@@ -5692,11 +5692,11 @@
    "time": {
     "col": "time",
     "type": "date",
-    "min": "2026-11-22T13:14:33Z",
-    "max": "2026-12-22T11:33:18Z"
+    "min": "2026-11-23T12:32:02Z",
+    "max": "2026-12-23T12:16:35Z"
    },
    "entity": null,
-   "rows": 2486,
+   "rows": 2483,
    "columns": [
     {
      "name": "magnitude",
@@ -5704,7 +5704,7 @@
      "unit": "",
      "description": "",
      "type": "num",
-     "filled": 2486
+     "filled": 2483
     },
     {
      "name": "place",
@@ -5712,7 +5712,7 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 2484
+     "filled": 2481
     },
     {
      "name": "latitude",
@@ -5720,7 +5720,7 @@
      "unit": "degrees",
      "description": "",
      "type": "num",
-     "filled": 2486
+     "filled": 2483
     },
     {
      "name": "longitude",
@@ -5728,7 +5728,7 @@
      "unit": "degrees",
      "description": "",
      "type": "num",
-     "filled": 2486
+     "filled": 2483
     },
     {
      "name": "depth_km",
@@ -5736,7 +5736,7 @@
      "unit": "km",
      "description": "",
      "type": "num",
-     "filled": 2486
+     "filled": 2483
     },
     {
      "name": "magnitude_type",
@@ -5744,7 +5744,7 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 2486
+     "filled": 2483
     },
     {
      "name": "event_type",
@@ -5752,7 +5752,7 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 2486
+     "filled": 2483
     },
     {
      "name": "significance",
@@ -5760,7 +5760,7 @@
      "unit": "0-1000",
      "description": "USGS score combining magnitude, felt reports and estimated impact.",
      "type": "num",
-     "filled": 2486
+     "filled": 2483
     },
     {
      "name": "tsunami_flag",
@@ -5768,7 +5768,7 @@
      "unit": "",
      "description": "1 if the event was in an oceanic region and may warrant tsunami information; not a warning.",
      "type": "num",
-     "filled": 2486
+     "filled": 2483
     },
     {
      "name": "felt_reports",
@@ -5776,7 +5776,7 @@
      "unit": "reports",
      "description": "",
      "type": "num",
-     "filled": 236
+     "filled": 241
     },
     {
      "name": "url",
@@ -5784,11 +5784,11 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 2486
+     "filled": 2483
     }
    ],
-   "bytes": 437147,
-   "built": "2026-12-22",
+   "bytes": 436627,
+   "built": "2026-12-23",
    "coverage": "Rolling 30 days",
    "default_vars": [
     "magnitude",
@@ -13641,16 +13641,8 @@
     "label_col": "country",
     "label": "Country or region"
    },
-   "rows": 12654,
+   "rows": 12034,
    "columns": [
-    {
-     "name": "school_enrollment_preprimary",
-     "title": "School enrollment, preprimary",
-     "unit": "% gross",
-     "description": "World Bank indicator SE.PRE.ENRR: School enrollment, preprimary (% gross).",
-     "type": "num",
-     "filled": 8112
-    },
     {
      "name": "school_enrollment_primary",
      "title": "School enrollment, primary",
@@ -13674,14 +13666,6 @@
      "description": "World Bank indicator SE.SEC.NENR: School enrollment, secondary (% net).",
      "type": "num",
      "filled": 3902
-    },
-    {
-     "name": "lower_secondary_completion_rate_total",
-     "title": "Lower secondary completion rate, total",
-     "unit": "% of relevant age group",
-     "description": "World Bank indicator SE.SEC.CMPT.LO.ZS: Lower secondary completion rate, total (% of relevant age group).",
-     "type": "num",
-     "filled": 6802
     },
     {
      "name": "literacy_rate_youth_total",
@@ -13716,14 +13700,6 @@
      "filled": 5175
     },
     {
-     "name": "children_out_of_school",
-     "title": "Children out of school",
-     "unit": "% of primary school age",
-     "description": "World Bank indicator SE.PRM.UNER.ZS: Children out of school (% of primary school age).",
-     "type": "num",
-     "filled": 5152
-    },
-    {
      "name": "pupil_teacher_ratio_primary",
      "title": "Pupil-teacher ratio, primary",
      "unit": "",
@@ -13740,44 +13716,12 @@
      "filled": 6140
     },
     {
-     "name": "government_expenditure_on_education_total",
-     "title": "Government expenditure on education, total",
-     "unit": "% of government expenditure",
-     "description": "World Bank indicator SE.XPD.TOTL.GB.ZS: Government expenditure on education, total (% of government expenditure).",
-     "type": "num",
-     "filled": 5710
-    },
-    {
-     "name": "school_enrollment_primary_and_secondary_gross",
-     "title": "School enrollment, primary and secondary (gross), gender parity index",
-     "unit": "GPI",
-     "description": "World Bank indicator SE.ENR.PRSC.FM.ZS: School enrollment, primary and secondary (gross), gender parity index (GPI).",
-     "type": "num",
-     "filled": 7882
-    },
-    {
-     "name": "school_enrollment_tertiary_gross_gender_parity_index",
-     "title": "School enrollment, tertiary (gross), gender parity index",
-     "unit": "GPI",
-     "description": "World Bank indicator SE.ENR.TERT.FM.ZS: School enrollment, tertiary (gross), gender parity index (GPI).",
-     "type": "num",
-     "filled": 7833
-    },
-    {
      "name": "compulsory_education_duration",
      "title": "Compulsory education, duration",
      "unit": "years",
      "description": "World Bank indicator SE.COM.DURS: Compulsory education, duration (years).",
      "type": "num",
      "filled": 6453
-    },
-    {
-     "name": "trained_teachers_in_primary_education",
-     "title": "Trained teachers in primary education",
-     "unit": "% of total teachers",
-     "description": "World Bank indicator SE.PRM.TCAQ.ZS: Trained teachers in primary education (% of total teachers).",
-     "type": "num",
-     "filled": 2910
     },
     {
      "name": "learning_poverty_share_of_children_at_the_end_of",
@@ -13810,18 +13754,10 @@
      "description": "World Bank indicator HD.HCI.OVRL: Human Capital Index (HCI) (scale 0-1).",
      "type": "num",
      "filled": 597
-    },
-    {
-     "name": "school_enrollment_tertiary_female",
-     "title": "School enrollment, tertiary, female",
-     "unit": "% gross",
-     "description": "World Bank indicator SE.TER.ENRR.FE: School enrollment, tertiary, female (% gross).",
-     "type": "num",
-     "filled": 7845
     }
    ],
-   "bytes": 1357334,
-   "built": "2026-12-20",
+   "bytes": 852052,
+   "built": "2026-12-23",
    "coverage": "1970 to 2025",
    "entities": 257,
    "chart_entities": [
@@ -14060,7 +13996,7 @@
     ],
     [
      "CZE",
-     "Czechia"
+     "Czech Republic"
     ],
     [
      "DNK",
@@ -14784,7 +14720,7 @@
     ],
     [
      "TUR",
-     "Turkiye"
+     "Turkey"
     ],
     [
      "TKM",
@@ -14836,7 +14772,7 @@
     ],
     [
      "VNM",
-     "Viet Nam"
+     "Vietnam"
     ],
     [
      "VIR",
@@ -25381,40 +25317,8 @@
     "label_col": "country",
     "label": "Country or region"
    },
-   "rows": 15191,
+   "rows": 12308,
    "columns": [
-    {
-     "name": "fixed_broadband_subscriptions",
-     "title": "Fixed broadband subscriptions",
-     "unit": "per 100 people",
-     "description": "World Bank indicator IT.NET.BBND.P2: Fixed broadband subscriptions (per 100 people).",
-     "type": "num",
-     "filled": 5487
-    },
-    {
-     "name": "secure_internet_servers",
-     "title": "Secure Internet servers",
-     "unit": "per 1 million people",
-     "description": "World Bank indicator IT.NET.SECR.P6: Secure Internet servers (per 1 million people).",
-     "type": "num",
-     "filled": 3853
-    },
-    {
-     "name": "fixed_telephone_subscriptions",
-     "title": "Fixed telephone subscriptions",
-     "unit": "per 100 people",
-     "description": "World Bank indicator IT.MLT.MAIN.P2: Fixed telephone subscriptions (per 100 people).",
-     "type": "num",
-     "filled": 14536
-    },
-    {
-     "name": "patent_applications_residents",
-     "title": "Patent applications, residents",
-     "unit": "",
-     "description": "World Bank indicator IP.PAT.RESD: Patent applications, residents.",
-     "type": "num",
-     "filled": 4581
-    },
     {
      "name": "patent_applications_nonresidents",
      "title": "Patent applications, nonresidents",
@@ -25528,10 +25432,10 @@
      "filled": 2921
     }
    ],
-   "bytes": 1301044,
-   "built": "2026-12-20",
+   "bytes": 929650,
+   "built": "2026-12-23",
    "coverage": "1960 to 2025",
-   "entities": 260,
+   "entities": 258,
    "chart_entities": [
     "WLD",
     "CHN",
@@ -25999,10 +25903,6 @@
      "Ireland"
     ],
     [
-     "IMN",
-     "Isle of Man"
-    ],
-    [
      "ISR",
      "Israel"
     ],
@@ -26429,10 +26329,6 @@
     [
      "LCA",
      "St. Lucia"
-    ],
-    [
-     "MAF",
-     "St. Martin (French part)"
     ],
     [
      "VCT",
@@ -28892,8 +28788,8 @@
      "filled": 2739
     }
    ],
-   "bytes": 153080,
-   "built": "2026-11-24",
+   "bytes": 153068,
+   "built": "2026-12-23",
    "coverage": "2015 to 2025",
    "entities": 249,
    "chart_entities": [
@@ -36851,8 +36747,8 @@
      "filled": 35
     }
    ],
-   "bytes": 3065,
-   "built": "2026-12-22",
+   "bytes": 3069,
+   "built": "2026-12-23",
    "coverage": "1950 to 2025",
    "step": "year",
    "cadence": "Counts grow every day as papers are indexed"
@@ -36893,8 +36789,8 @@
      "filled": 5214
     }
    ],
-   "bytes": 124554,
-   "built": "2026-12-20",
+   "bytes": 124555,
+   "built": "2026-12-23",
    "coverage": "2000 to 2025",
    "entities": 222,
    "chart_entities": [
@@ -40076,10 +39972,10 @@
     "col": "date",
     "type": "date",
     "min": "2026-10-22",
-    "max": "2026-12-19"
+    "max": "2026-12-20"
    },
    "entity": null,
-   "rows": 59,
+   "rows": 60,
    "columns": [
     {
      "name": "checklists_us",
@@ -40087,7 +39983,7 @@
      "unit": "checklists",
      "description": "eBird, Cornell Lab of Ornithology: lists of birds seen, sent in by birdwatchers. The newest three days are left out because lists are still arriving.",
      "type": "num",
-     "filled": 59
+     "filled": 60
     },
     {
      "name": "species_us",
@@ -40095,7 +39991,7 @@
      "unit": "species",
      "description": "eBird, Cornell Lab of Ornithology.",
      "type": "num",
-     "filled": 59
+     "filled": 60
     },
     {
      "name": "checklists_india",
@@ -40103,7 +39999,7 @@
      "unit": "checklists",
      "description": "eBird, Cornell Lab of Ornithology: lists of birds seen, sent in by birdwatchers. The newest three days are left out because lists are still arriving.",
      "type": "num",
-     "filled": 59
+     "filled": 60
     },
     {
      "name": "species_india",
@@ -40111,7 +40007,7 @@
      "unit": "species",
      "description": "eBird, Cornell Lab of Ornithology.",
      "type": "num",
-     "filled": 59
+     "filled": 60
     },
     {
      "name": "checklists_uk",
@@ -40119,7 +40015,7 @@
      "unit": "checklists",
      "description": "eBird, Cornell Lab of Ornithology: lists of birds seen, sent in by birdwatchers. The newest three days are left out because lists are still arriving.",
      "type": "num",
-     "filled": 59
+     "filled": 60
     },
     {
      "name": "species_uk",
@@ -40127,11 +40023,11 @@
      "unit": "species",
      "description": "eBird, Cornell Lab of Ornithology.",
      "type": "num",
-     "filled": 59
+     "filled": 60
     }
    ],
-   "bytes": 2418,
-   "built": "2026-12-22",
+   "bytes": 2458,
+   "built": "2026-12-23",
    "coverage": "2026",
    "step": "day",
    "cadence": "Every day"
@@ -42856,7 +42752,7 @@
      "unit": "current US$",
      "description": "Published by Federal Reserve; FRED series M2SL.",
      "type": "num",
-     "filled": 814
+     "filled": 815
     },
     {
      "name": "retail_sales",
@@ -42899,8 +42795,8 @@
      "filled": 429
     }
    ],
-   "bytes": 189916,
-   "built": "2026-12-22",
+   "bytes": 189930,
+   "built": "2026-12-23",
    "coverage": "1913 to 2026",
    "step": "month",
    "cadence": "New months through the month, as each agency reports"
@@ -43015,10 +42911,10 @@
     "col": "date",
     "type": "date",
     "min": "1954-07-01",
-    "max": "2026-12-21"
+    "max": "2026-12-22"
    },
    "entity": null,
-   "rows": 26470,
+   "rows": 26473,
    "columns": [
     {
      "name": "federal_funds_rate_daily",
@@ -43026,7 +42922,7 @@
      "unit": "% a year",
      "description": "Published by Federal Reserve; FRED series DFF.",
      "type": "num",
-     "filled": 26469
+     "filled": 26472
     },
     {
      "name": "treasury_2_year",
@@ -43034,7 +42930,7 @@
      "unit": "% a year",
      "description": "Published by Federal Reserve; FRED series DGS2.",
      "type": "num",
-     "filled": 12634
+     "filled": 12635
     },
     {
      "name": "treasury_10_year",
@@ -43042,7 +42938,7 @@
      "unit": "% a year",
      "description": "Published by Federal Reserve; FRED series DGS10.",
      "type": "num",
-     "filled": 16226
+     "filled": 16227
     },
     {
      "name": "treasury_30_year",
@@ -43050,7 +42946,7 @@
      "unit": "% a year",
      "description": "Published by Federal Reserve; FRED series DGS30.",
      "type": "num",
-     "filled": 12456
+     "filled": 12457
     },
     {
      "name": "yield_curve_10_year_minus_2_year",
@@ -43058,7 +42954,7 @@
      "unit": "percentage points",
      "description": "Published by Federal Reserve; FRED series T10Y2Y.",
      "type": "num",
-     "filled": 12635
+     "filled": 12636
     },
     {
      "name": "expected_inflation_10_year",
@@ -43066,7 +42962,7 @@
      "unit": "% a year",
      "description": "Published by Federal Reserve; FRED series T10YIE.",
      "type": "num",
-     "filled": 5996
+     "filled": 5997
     },
     {
      "name": "dollars_per_euro",
@@ -43101,8 +42997,8 @@
      "filled": 14027
     }
    ],
-   "bytes": 1168425,
-   "built": "2026-12-22",
+   "bytes": 1168523,
+   "built": "2026-12-23",
    "coverage": "1954 to 2026",
    "step": "day",
    "cadence": "Every business day"
@@ -43124,10 +43020,10 @@
     "col": "date",
     "type": "date",
     "min": "1993-04-01",
-    "max": "2026-12-18"
+    "max": "2026-12-21"
    },
    "entity": null,
-   "rows": 8458,
+   "rows": 8459,
    "columns": [
     {
      "name": "total_public_debt",
@@ -43135,7 +43031,7 @@
      "unit": "current US$",
      "description": "Total public debt outstanding: everything the federal government owes.",
      "type": "num",
-     "filled": 8458
+     "filled": 8459
     },
     {
      "name": "debt_held_by_the_public",
@@ -43143,7 +43039,7 @@
      "unit": "current US$",
      "description": "Federal debt held by investors outside the government.",
      "type": "num",
-     "filled": 5500
+     "filled": 5501
     },
     {
      "name": "intragovernmental_holdings",
@@ -43151,11 +43047,11 @@
      "unit": "current US$",
      "description": "Federal debt held by government trust funds such as Social Security.",
      "type": "num",
-     "filled": 5500
+     "filled": 5501
     }
    ],
-   "bytes": 388314,
-   "built": "2026-12-22",
+   "bytes": 388370,
+   "built": "2026-12-23",
    "coverage": "1993 to 2026",
    "step": "day",
    "cadence": "Every business day"
@@ -43230,10 +43126,10 @@
     "col": "date",
     "type": "date",
     "min": "2019-01-01",
-    "max": "2026-12-21"
+    "max": "2026-12-22"
    },
    "entity": null,
-   "rows": 2912,
+   "rows": 2913,
    "columns": [
     {
      "name": "demand_us48",
@@ -43241,7 +43137,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority US48.",
      "type": "num",
-     "filled": 2912
+     "filled": 2913
     },
     {
      "name": "demand_pjm",
@@ -43249,7 +43145,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority PJM.",
      "type": "num",
-     "filled": 2911
+     "filled": 2912
     },
     {
      "name": "demand_miso",
@@ -43257,7 +43153,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority MISO.",
      "type": "num",
-     "filled": 2912
+     "filled": 2913
     },
     {
      "name": "demand_erco",
@@ -43265,7 +43161,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority ERCO.",
      "type": "num",
-     "filled": 2912
+     "filled": 2913
     },
     {
      "name": "demand_ciso",
@@ -43273,7 +43169,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority CISO.",
      "type": "num",
-     "filled": 2912
+     "filled": 2913
     },
     {
      "name": "demand_swpp",
@@ -43281,7 +43177,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority SWPP.",
      "type": "num",
-     "filled": 2912
+     "filled": 2913
     },
     {
      "name": "demand_nyis",
@@ -43289,7 +43185,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority NYIS.",
      "type": "num",
-     "filled": 2912
+     "filled": 2913
     },
     {
      "name": "demand_isne",
@@ -43297,11 +43193,11 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority ISNE.",
      "type": "num",
-     "filled": 2912
+     "filled": 2913
     }
    ],
-   "bytes": 211649,
-   "built": "2026-12-22",
+   "bytes": 211722,
+   "built": "2026-12-23",
    "coverage": "2019 to 2026",
    "step": "day",
    "cadence": "Every day"
@@ -45395,11 +45291,11 @@
      "Germanna Community College"
     ],
     [
-     "104708",
+     "115001",
      "Glendale Community College"
     ],
     [
-     "115001",
+     "104708",
      "Glendale Community College"
     ],
     [
@@ -50948,6 +50844,14 @@
      "filled": 923
     },
     {
+     "name": "missouri_at_hermann",
+     "title": "Flow of the Missouri River at Hermann, monthly average",
+     "unit": "cubic feet per second",
+     "description": "US Geological Survey stream gauge 06934500: the average of the daily mean flow in each month with at least 25 days recorded.",
+     "type": "num",
+     "filled": 923
+    },
+    {
      "name": "ohio_at_louisville",
      "title": "Flow of the Ohio River at Louisville, monthly average",
      "unit": "cubic feet per second",
@@ -50969,7 +50873,15 @@
      "unit": "cubic feet per second",
      "description": "US Geological Survey stream gauge 09380000: the average of the daily mean flow in each month with at least 25 days recorded.",
      "type": "num",
-     "filled": 922
+     "filled": 923
+    },
+    {
+     "name": "potomac_near_washington",
+     "title": "Flow of the Potomac River near Washington, DC, monthly average",
+     "unit": "cubic feet per second",
+     "description": "US Geological Survey stream gauge 01646500: the average of the daily mean flow in each month with at least 25 days recorded.",
+     "type": "num",
+     "filled": 923
     },
     {
      "name": "hudson_at_green_island",
@@ -50978,18 +50890,10 @@
      "description": "US Geological Survey stream gauge 01358000: the average of the daily mean flow in each month with at least 25 days recorded.",
      "type": "num",
      "filled": 888
-    },
-    {
-     "name": "sacramento_at_freeport",
-     "title": "Flow of the Sacramento River at Freeport, monthly average",
-     "unit": "cubic feet per second",
-     "description": "US Geological Survey stream gauge 11447650: the average of the daily mean flow in each month with at least 25 days recorded.",
-     "type": "num",
-     "filled": 789
     }
    ],
-   "bytes": 44894,
-   "built": "2026-12-22",
+   "bytes": 50980,
+   "built": "2026-12-23",
    "coverage": "1950 to 2026",
    "step": "month",
    "cadence": "A new month every month"
@@ -51498,14 +51402,6 @@
      "filled": 140
     },
     {
-     "name": "homicides",
-     "title": "US homicides reported to police in the month",
-     "unit": "offences",
-     "description": "FBI Crime Data Explorer, from the police agencies that report. The three newest months are left out, because agencies are still sending their reports for them.",
-     "type": "num",
-     "filled": 140
-    },
-    {
      "name": "motor_vehicle_thefts",
      "title": "US motor vehicle thefts reported to police in the month",
      "unit": "offences",
@@ -51514,8 +51410,8 @@
      "filled": 140
     }
    ],
-   "bytes": 5170,
-   "built": "2026-12-12",
+   "bytes": 4469,
+   "built": "2026-12-23",
    "coverage": "2015 to 2026",
    "step": "month",
    "cadence": "A new month every month"
