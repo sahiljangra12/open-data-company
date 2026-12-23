@@ -488,7 +488,7 @@ async function callOnce(messages: Anthropic.MessageParam[], onText: ((piece: str
     const lean = leanForFree(file ? file.system : system(await datasetsText()), messages, file, svc!.tpm);
     return fetch(svc!.url, { method: "POST", signal: AbortSignal.any([AbortSignal.timeout(Math.min(svc!.cap || 60000, onText ? 60000 : Math.max(1000, Math.min(25000, until ? until - Date.now() : 25000)))), ...(signal ? [signal] : [])]),
       headers: { "content-type": "application/json", authorization: `Bearer ${svc!.key}`, ...(svc!.headers || {}) },
-      body: JSON.stringify({ model, messages: toOpenAI(lean.sys, lean.msgs), ...(svc!.bare ? {} : { tools: lean.tools, tool_choice: "auto" }), max_tokens: lean.max, temperature: 0.3, stream: !!onText, ...(svc!.extra || {}) }) });
+      body: JSON.stringify({ model, messages: toOpenAI(lean.sys, lean.msgs), ...(svc!.bare || (file && file.code) ? {} : { tools: lean.tools, tool_choice: "auto" }), max_tokens: lean.max, temperature: 0.3, stream: !!onText, ...(svc!.extra || {}) }) });
   };
   const secs = (v: string | null) => { if (!v) return 0; const m = /^(?:(\d+(?:\.\d+)?)m)?(?:(\d+(?:\.\d+)?)s)?$/.exec(v.trim()); return m && (m[1] || m[2]) ? (+(m[1] || 0)) * 60 + (+(m[2] || 0)) : parseFloat(v) || 0; };
   const waitOf = (x: Response) => Math.max(secs(x.headers.get("retry-after")), secs(x.headers.get("x-ratelimit-reset-tokens"))) || 8;

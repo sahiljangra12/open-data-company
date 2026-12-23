@@ -86,7 +86,7 @@ assert.equal(hits.length, 1); assert.equal(hits[0].model, "thinkingmachines/inkl
 hits.length = 0; await post(fn, table); assert.equal(hits[0].h, "groq");
 console.log("ok   a code request goes to Inkling 2 Mini, without tools; other questions still go to Groq");
 hits.length = 0; plan.nvidia = [429]; r = await post(fn, code);
-assert.deepEqual(hits.map(x => x.h), ["nvidia", "groq"]); assert.equal(r.j.provider, "Groq");
+assert.deepEqual(hits.map(x => x.h), ["nvidia", "groq"]); assert.equal(r.j.provider, "Groq"); assert.equal(hits[1].tools, false);   // no tools for code, whichever service writes it: with tools, models call run_python and the studio gets no code
 hits.length = 0; await post(fn, code); assert.equal(hits[0].h, "groq");
 console.log("ok   when Inkling is full, Groq writes the code and Inkling is rested");
 { fn = await load("g2"); hits.length = 0; const real = globalThis.fetch; globalThis.fetch = async (u, i) => { if (host(String(u)) === "nvidia") throw new DOMException("The operation timed out.", "TimeoutError"); return real(u, i); };
