@@ -24,3 +24,7 @@ A service is used once its key is set in Netlify (Project configuration → Envi
 | `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` | dash.cloudflare.com → Workers AI | `CLOUDFLARE_MODEL` |
 
 Free model names change often: change the model variable, no code change needed. The default order is the fastest first: Groq (three models, each with its own per-minute allowance), Cloudflare, Gemini, SambaNova, OpenRouter, then NVIDIA (reliable but 15–30 s a step). A service out of its daily allowance is skipped until the next day on every instance. `FREE_ORDER` (e.g. `Gemini,Groq,OpenRouter`) changes the order. `GET /api/data-ai?probe=free` checks every key with a one-word call and says which services answer. Checked by `node tests/check_free_chain.mjs`.
+
+## Code requests: Inkling 2 Mini first
+
+A request with `options.task: "code"` (the studio's Python, R, Stata, SPSS and Excel boxes) tries Inkling 2 Mini (Thinking Machines Lab, open weights, Apache 2.0) first, hosted by NVIDIA on the existing `NVIDIA_API_KEY`. It gets at most 12 seconds and no tools; if it is slow, full or down, the usual chain answers. `CODE_MODEL` names another NVIDIA-hosted model, or `off` turns this route off without a code change (redeploy to apply).

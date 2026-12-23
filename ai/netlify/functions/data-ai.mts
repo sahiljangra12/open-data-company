@@ -203,7 +203,7 @@ async function callModel(messages: Anthropic.MessageParam[], onText?: (piece: st
    stays in the browser. The page sends a short brief (the columns and their profile, or the document's outline) and the model
    asks for tools; the browser runs each one on the file and sends back only what it returned: a few rows, a grouped figure,
    a test result, or the passages that match. Paid from the same daily and monthly budget as Data AI. */
-type FileReq = { system: string; brief: number; image?: { media_type: string; data: string }; deep?: boolean; kind?: string };
+type FileReq = { system: string; brief: number; image?: { media_type: string; data: string }; deep?: boolean; kind?: string; code?: boolean };
 const MAX_NOTES = 30, MAX_NOTE = 200;
 const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"], MAX_IMAGE = 1_600_000;   // base64 characters: about 1.2 MB of picture
 const MAX_BRIEF = 9000;
@@ -300,7 +300,7 @@ ${notes.map((n: string) => "- " + n).join("\n")}
 ` : ""}
 ${kind === "none" ? "" : `The file, as the browser described it
 ${brief}`}`;
-  return { system, brief: brief.length, image, deep, kind };
+  return { system, brief: brief.length, image, deep, kind, code: o.task === "code" && kind === "table" && !deep && !research };
 }
 
 /* ---------- site search: the "Ask" box on Sahil's other sites ----------
@@ -369,13 +369,14 @@ const answerPut = (k: string | null, reply: any) => (k && reply && reply.ok ? an
      NVIDIA_API_KEY                         NVIDIA (build.nvidia.com)                  NVIDIA_MODEL
      SAMBANOVA_API_KEY                      SambaNova (cloud.sambanova.ai)             SAMBANOVA_MODEL
      CLOUDFLARE_API_TOKEN + _ACCOUNT_ID     Cloudflare Workers AI                      CLOUDFLARE_MODEL
+     CODE_MODEL   optional, the NVIDIA-hosted model that writes code first (default Inkling 2 Mini; "off" turns it off)
      FREE_ORDER   optional, e.g. "Gemini,Groq,OpenRouter" to change the order
      FREE_FIRST   "off" puts Claude back in front of the free services (default: free services first, Claude last)
 
    Free model names change often; each one can be changed with its variable, without touching this file. */
 const FREE_KEY = env("FREE_AI_KEY") || env("GROQ_API_KEY") || "", FREE_URL = env("FREE_AI_URL") || "https://api.groq.com/openai/v1/chat/completions", FREE_MODEL = env("FREE_AI_MODEL") || env("GROQ_MODEL") || "openai/gpt-oss-120b";
 const FREE_VISION = env("FREE_AI_VISION_MODEL") || "qwen/qwen3.8-27b";   // Groq's model that can read pictures
-type FreeService = { name: string; url: string; key: string; models: string[]; vision: string; tpm: number; headers?: Record<string, string> };
+type FreeService = { name: string; url: string; key: string; models: string[]; vision: string; tpm: number; headers?: Record<string, string>; provider?: string; cap?: number; bare?: boolean; extra?: Record<string, unknown> };
 const names = (v: string | undefined, d: string) => (v || d).split(",").map(x => x.trim()).filter(Boolean);
 const CF_ACCOUNT = env("CLOUDFLARE_ACCOUNT_ID") || "";
 const FREE_ALL: FreeService[] = [
@@ -393,6 +394,12 @@ const FREE_ALL: FreeService[] = [
     models: names(env("CLOUDFLARE_MODEL"), "@cf/openai/gpt-oss-120b"), vision: "-", tpm: Number(env("CLOUDFLARE_TPM") || 8000) },
 ];
 const FREE = FREE_ALL.filter(f => f.key);                       // only the services that have a key
+/* Requests for code only (the studio's Python, R, Stata, SPSS and Excel boxes) try Inkling 2 Mini first, on the NVIDIA key.
+   It is its own entry, so when it is slow or full it rests alone and NVIDIA's other models stay in the chain. "cap" is the
+   most it may take, which leaves time for the next service inside the reply deadline. It gets no tools: the answer is code. */
+const CODE_MODEL = env("CODE_MODEL") || "thinkingmachines/inkling-2-mini";
+const CODER: FreeService | null = CODE_MODEL !== "off" && env("NVIDIA_API_KEY")
+  ? { name: "Inkling", provider: "NVIDIA", url: "https://integrate.api.nvidia.com/v1/chat/completions", key: env("NVIDIA_API_KEY")!, models: [CODE_MODEL], vision: "-", tpm: 24000, cap: 12000, bare: true, extra: { reasoning_effort: "low" } } : null;
 const freeReady = FREE.length > 0, FREE_FIRST = env("FREE_FIRST") !== "off";
 const visionOf = (f: FreeService) => (f.vision === "-" ? "" : f.vision || f.models[0]);   // "" = this service cannot read pictures; Gemini reads them with its own model
 const resting = new Map<string, number>();                    // service -> time it may be asked again
@@ -417,6 +424,7 @@ function freeOrder(file?: FileReq): FreeService[] {
   const rank = (f: FreeService) => { const i = pick.indexOf(f.name); return i < 0 ? 99 : i; };
   const usable = FREE.filter(f => !(file && file.image) || visionOf(f)).sort((a, b) => rank(a) - rank(b));
   const now = Date.now(), awake = usable.filter(f => (resting.get(f.name) || 0) <= now);
+  if (file && file.code && CODER && (resting.get(CODER.name) || 0) <= now) return [CODER, ...awake];
   return awake.length ? awake : usable.slice().sort((a, b) => (resting.get(a.name) || 0) - (resting.get(b.name) || 0)).slice(0, 1);   // all resting: try the one that wakes first
 }
 function toOpenAI(sys: string, messages: Anthropic.MessageParam[]) {
@@ -478,9 +486,9 @@ async function callOnce(messages: Anthropic.MessageParam[], onText: ((piece: str
       body: JSON.stringify({ ...paid, ...(onText ? { stream: true, stream_options: { include_usage: true } } : {}) })
     });
     const lean = leanForFree(file ? file.system : system(await datasetsText()), messages, file, svc!.tpm);
-    return fetch(svc!.url, { method: "POST", signal: AbortSignal.any([AbortSignal.timeout(onText ? 60000 : Math.max(1000, Math.min(25000, until ? until - Date.now() : 25000))), ...(signal ? [signal] : [])]),
+    return fetch(svc!.url, { method: "POST", signal: AbortSignal.any([AbortSignal.timeout(Math.min(svc!.cap || 60000, onText ? 60000 : Math.max(1000, Math.min(25000, until ? until - Date.now() : 25000)))), ...(signal ? [signal] : [])]),
       headers: { "content-type": "application/json", authorization: `Bearer ${svc!.key}`, ...(svc!.headers || {}) },
-      body: JSON.stringify({ model, messages: toOpenAI(lean.sys, lean.msgs), tools: lean.tools, tool_choice: "auto", max_tokens: lean.max, temperature: 0.3, stream: !!onText }) });
+      body: JSON.stringify({ model, messages: toOpenAI(lean.sys, lean.msgs), ...(svc!.bare ? {} : { tools: lean.tools, tool_choice: "auto" }), max_tokens: lean.max, temperature: 0.3, stream: !!onText, ...(svc!.extra || {}) }) });
   };
   const secs = (v: string | null) => { if (!v) return 0; const m = /^(?:(\d+(?:\.\d+)?)m)?(?:(\d+(?:\.\d+)?)s)?$/.exec(v.trim()); return m && (m[1] || m[2]) ? (+(m[1] || 0)) * 60 + (+(m[2] || 0)) : parseFloat(v) || 0; };
   const waitOf = (x: Response) => Math.max(secs(x.headers.get("retry-after")), secs(x.headers.get("x-ratelimit-reset-tokens"))) || 8;
@@ -514,7 +522,7 @@ async function callOnce(messages: Anthropic.MessageParam[], onText: ((piece: str
   if (!paid && !text.trim() && !calls.filter(Boolean).length) throw Object.assign(new Error(`${svc!.name} gave an empty answer`), { status: 502 });   // e.g. a thinking model that spent its whole budget thinking
   const content: any[] = []; if (text.trim()) content.push({ type: "text", text });
   for (const c of calls.filter(Boolean)) { let input = {}; try { input = JSON.parse(c.args || "{}"); } catch { /* a malformed call becomes an empty one */ } content.push({ type: "tool_use", id: String(c.id || "call_" + Math.random().toString(36).slice(2, 10)).replace(/[^a-zA-Z0-9_-]/g, "_"), name: c.name, input }); }
-  return { content, stop_reason: calls.length ? "tool_use" : finish === "length" ? "max_tokens" : "end_turn", model: paid ? GPT_MODEL : model, paid: !!paid, provider: paid ? "OpenAI" : svc!.name, usage: { input_tokens: usage.prompt_tokens || 0, output_tokens: usage.completion_tokens || 0 }, free: !paid };
+  return { content, stop_reason: calls.length ? "tool_use" : finish === "length" ? "max_tokens" : "end_turn", model: paid ? GPT_MODEL : model, paid: !!paid, provider: paid ? "OpenAI" : svc!.provider || svc!.name, usage: { input_tokens: usage.prompt_tokens || 0, output_tokens: usage.completion_tokens || 0 }, free: !paid };
 }
 /* The paid Studio route, or the chain of free services: each service in turn (and each of its models), until one answers. */
 async function callChat(messages: Anthropic.MessageParam[], onText?: (piece: string) => void, signal?: AbortSignal, file?: FileReq, paid?: ReturnType<typeof studioRequest>): Promise<any> {
@@ -563,7 +571,7 @@ export default async (req: Request, context: Context) => {
     if (probe === "free" || probe === "vision") {                 // checks each free service's key with a one-word call; costs nothing
       if (!freeReady) return reply({ ok: false, services: [], message: "No free service key is set." });
       await loadRests();
-      const services = await Promise.all(FREE.filter(f => probe !== "vision" || visionOf(f)).map(async f => {
+      const services = await Promise.all([...FREE, ...(CODER ? [CODER] : [])].filter(f => probe !== "vision" || visionOf(f)).map(async f => {
         let last: any = null;
         for (const model of probe === "vision" ? [visionOf(f)] : f.models) {      // each of the service's models in turn, until one answers
           const t0 = Date.now();
