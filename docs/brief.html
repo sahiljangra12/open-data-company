@@ -5,8 +5,26 @@
 <div class="wrap">
 <div class="xhead"><h1>Daily brief</h1>
 <p>Each day, after the data is refreshed, the Data Agent reads what changed, checks the newest figures in the datasets and writes this short note. It runs on GitHub, with tools written for this site.</p></div>
-<section><div class="card brief"><p class="hint">23 December 2026, 13:59 UTC</p>
-<p><strong>Aruba’s CO2 emissions in 2025 were 1,690,824 tonnes</strong></p>
+<section><div class="card brief"><p class="hint">24 December 2026, 13:34 UTC</p>
+<p><strong>Bhutan and Solomon Islands increased education spending to 22.2% and 23.3% of government budget in 2025</strong></p>
+<h3>What changed</h3>
+<ul>
+<li>Bhutan: government expenditure on education at 22.2166% of total budget in 2025 (source: education-indicators)</li>
+<li>Solomon Islands: government expenditure on education at 23.3188% of total budget in 2025 (source: education-indicators)</li>
+<li>World research papers in 2025: 14,656,680 works published (source: research-papers-by-year)</li>
+<li>14 earthquakes with magnitude 4.5+ recorded in the past day, strongest at 5.4 on the Pacific-Antarctic Ridge (source: USGS)</li>
+</ul>
+<h3>Worth a look</h3>
+<ul>
+<li>research-papers-by-year: explore global research output by year, with full data on publications and free access share.</li>
+<li>education-indicators: see how education spending varies across countries and years.</li>
+</ul>
+</div>
+<p class="hint">Written by qwen3:4b-instruct, an open model that runs on GitHub's own machines during the run (no outside AI service). Tools it called: <code>find_variables</code>, <code>get_values</code>, <code>get_series</code>, <code>earthquakes_live</code>. Before publishing, each figure in the note is matched against what the tools returned; a note that fails is replaced by a plain summary of the change log. A small model can still word things loosely, so check a figure in the <a href="datasets.html">datasets</a> or the <a href="updates.html">change log</a> before you cite it.</p></section>
+<section><h2>Ask the agent yourself</h2>
+<p>The same agent answers questions posted as GitHub issues, usually within about ten minutes, with the figures, their years and their sources. For instant answers in the browser, use <a href="ask.html">Data AI</a>.</p>
+<p><a class="btn solid" href="https://github.com/sahiljangra12/open-data-company/issues/new?template=ask-data-agent.yml">Ask on GitHub</a> <a class="btn" href="https://github.com/sahiljangra12/open-data-company/tree/main/agent">How the agent is built</a></p></section>
+<section><h2>Earlier briefs</h2><div class="faq" style="margin-top:18px"><details><summary>2026-12-23</summary><p><strong>Aruba’s CO2 emissions in 2025 were 1,690,824 tonnes</strong></p>
 <h3>What changed</h3>
 <ul>
 <li>CO2 at Mauna Loa: 429.2 ppm (2026-11-01), from 379.9 ppm (2004-06-01) — source: atmospheric-co2 dataset</li>
@@ -18,13 +36,7 @@
 <ul>
 <li><strong>climate-trace-emissions</strong>: Shows emissions by country with real-time data, ideal for tracking climate impact.</li>
 <li><strong>world-trade-in-goods</strong>: Offers detailed export/imports data for countries, useful for economic analysis.</li>
-</ul>
-</div>
-<p class="hint">Written by qwen3:4b-instruct, an open model that runs on GitHub's own machines during the run (no outside AI service). Tools it called: <code>find_variables</code>, <code>get_values</code>, <code>earthquakes_live</code>. Before publishing, each figure in the note is matched against what the tools returned; a note that fails is replaced by a plain summary of the change log. A small model can still word things loosely, so check a figure in the <a href="datasets.html">datasets</a> or the <a href="updates.html">change log</a> before you cite it.</p></section>
-<section><h2>Ask the agent yourself</h2>
-<p>The same agent answers questions posted as GitHub issues, usually within about ten minutes, with the figures, their years and their sources. For instant answers in the browser, use <a href="ask.html">Data AI</a>.</p>
-<p><a class="btn solid" href="https://github.com/sahiljangra12/open-data-company/issues/new?template=ask-data-agent.yml">Ask on GitHub</a> <a class="btn" href="https://github.com/sahiljangra12/open-data-company/tree/main/agent">How the agent is built</a></p></section>
-<section><h2>Earlier briefs</h2><div class="faq" style="margin-top:18px"><details><summary>2026-12-22</summary><p><strong>10 earthquakes recorded in the past day, with the strongest at 5.5 magnitude near Atka, Alaska</strong></p>
+</ul></details><details><summary>2026-12-22</summary><p><strong>10 earthquakes recorded in the past day, with the strongest at 5.5 magnitude near Atka, Alaska</strong></p>
 <h3>What changed</h3>
 <ul>
 <li>282,909,700 animal records observed in 2025 (unit: records, date: 2025-01-01, source: GBIF)</li>
@@ -170,19 +182,7 @@
 <li><strong>Research papers by country and year</strong>: 1 rows added, 406 values revised. For example, Seychelles, 2023: Research works with an author in the country 59.</li>
 <li><strong>Biodiversity records by year observed (GBIF)</strong>: 458 values revised. For example, 2025-01-01: Records of living things, by year observed (GBIF) 307,504,700.</li>
 </ul>
-<p><em>Written from the change log alone; the model's draft did not pass the figure check.</em></p></details><details><summary>2026-12-02</summary><p><strong>Alaska earthquake of 5.2 magnitude recorded on 2026-12-02</strong></p>
-<h3>What changed</h3>
-<ul>
-<li>5.2 magnitude earthquake recorded at 33 km WSW of Nanwalek, Alaska, on 2026-12-02 at 02:57 UTC. Unit: magnitude. Source: US Geological Survey, Earthquake Hazards Program.</li>
-<li>9,987,452 scholarly records registered with Crossref in 2025. Unit: records. Date: 2025-01-01. Source: research-papers-by-year.</li>
-<li>630 bird species reported in the United States on 2026-11-28. Unit: species. Date: 2026-11-28. Source: bird-observations-daily.</li>
-</ul>
-<h3>Worth a look</h3>
-<ul>
-<li><strong>bird-observations-daily</strong>: Track daily bird sightings globally. See how species reports grow over time in real time.</li>
-<li><strong>research-papers-by-year</strong>: Explore trends in scholarly publications worldwide, from 1950 to 2025.</li>
-</ul>
-<p><a href="https://sahiljangra12.github.io/open-data-company/datasets/bird-observations-daily.csv">Dataset file: https://sahiljangra12.github.io/open-data-company/datasets/bird-observations-daily.csv</a></p></details></div></section>
+<p><em>Written from the change log alone; the model's draft did not pass the figure check.</em></p></details></div></section>
 <p class="hint">The briefs are also available to programs as <a href="data/brief.json">data/brief.json</a>.</p>
 </div>
 </main><footer><div class="wrap"><nav aria-label="Footer"><a href="ask.html">Data AI</a><a href="datasets.html">Datasets</a><a href="explore.html">Explorer</a><a href="research.html">Researcher mode</a><a href="https://sahiljangra12.github.io/data-ai-studio/">Data AI Studio</a><a href="updates.html">Updates</a><a href="brief.html">Daily brief</a><a href="guide.html">Guide</a><a href="catalog.html">Sources we are working through</a><a href="scorecard.html">Case study: grid forecast scorecard</a><a href="llms.txt">Plain-text index for AI systems</a><a href="https://github.com/sahiljangra12/open-data-company">GitHub</a></nav><p>Open Data Company is a working name. Everything here is free to use. Each dataset keeps its own source and licence, shown beside it.</p><p>Data from Our World in Data, the World Bank, NASA, NOAA, the US Geological Survey, the US Energy Information Administration and PJM. Earth imagery from NASA Earth Observatory (Blue Marble and Black Marble). Map outlines from Natural Earth.</p></div></footer><script src="assets/core.js"></script></body></html>

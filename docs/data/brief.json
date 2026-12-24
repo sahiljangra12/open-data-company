@@ -1,6 +1,17 @@
 {
  "briefs": [
   {
+   "at": "2026-12-24T13:34:23Z",
+   "model": "qwen3:4b-instruct",
+   "tools": [
+    "find_variables",
+    "get_values",
+    "get_series",
+    "earthquakes_live"
+   ],
+   "markdown": "**Bhutan and Solomon Islands increased education spending to 22.2% and 23.3% of government budget in 2025**\n\n### What changed\n- Bhutan: government expenditure on education at 22.2166% of total budget in 2025 (source: education-indicators)\n- Solomon Islands: government expenditure on education at 23.3188% of total budget in 2025 (source: education-indicators)\n- World research papers in 2025: 14,656,680 works published (source: research-papers-by-year)\n- 14 earthquakes with magnitude 4.5+ recorded in the past day, strongest at 5.4 on the Pacific-Antarctic Ridge (source: USGS)\n\n### Worth a look\n- research-papers-by-year: explore global research output by year, with full data on publications and free access share.\n- education-indicators: see how education spending varies across countries and years."
+  },
+  {
    "at": "2026-12-23T13:59:56Z",
    "model": "qwen3:4b-instruct",
    "tools": [
