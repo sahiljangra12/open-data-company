@@ -33,7 +33,7 @@ const server = http.createServer((req, res) => {
   });
 });
 await new Promise(r => server.listen(0, r));
-const port = server.address().port, vars = { ANTHROPIC_BASE_URL: `http://127.0.0.1:${port}`, ANTHROPIC_API_KEY: "test-key", DATA_AI_STORE: "memory", DATA_AI_DAILY_USD: "0.0006", DATA_AI_MONTHLY_USD: "1", DATA_AI_CATALOG_URL: `http://127.0.0.1:${port}/datasets.json` };
+const port = server.address().port, vars = { ZERO_COST: "off", /* this file tests the paid routes */ ANTHROPIC_BASE_URL: `http://127.0.0.1:${port}`, ANTHROPIC_API_KEY: "test-key", DATA_AI_STORE: "memory", DATA_AI_DAILY_USD: "0.0006", DATA_AI_MONTHLY_USD: "1", DATA_AI_CATALOG_URL: `http://127.0.0.1:${port}/datasets.json` };
 globalThis.Netlify = { env: { get: k => vars[k] } };
 process.env.ANTHROPIC_BASE_URL = vars.ANTHROPIC_BASE_URL; process.env.ANTHROPIC_API_KEY = vars.ANTHROPIC_API_KEY;
 const fn = (await import(new URL("../ai/netlify/functions/data-ai.mts", import.meta.url).href + "")).default;

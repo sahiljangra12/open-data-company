@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 const vars = { DATA_AI_STORE:"memory", ANTHROPIC_API_KEY:"test", STUDIO_OPENAI_KEY:"test-studio",
   STUDIO_OPENAI_MODEL:"test-model", STUDIO_OPENAI_PRICE_IN:"1", STUDIO_OPENAI_PRICE_OUT:"2",
-  DATA_AI_MONTHLY_USD:"2", DATA_AI_DAILY_USD:"1" };
+  DATA_AI_MONTHLY_USD:"2", DATA_AI_DAILY_USD:"1", ZERO_COST:"off" };   // this file tests the paid route, which the zero-cost lock closes by default
 globalThis.Netlify = {env:{get:k=>vars[k]}};
 const waits = [], ctx = { waitUntil:p=>waits.push(p) };
 const fixture = {mode:"file", options:{studio:true}, file:{kind:"table",name:"sales.csv",brief:"sales (number)"},

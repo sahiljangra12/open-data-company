@@ -30,3 +30,15 @@ Free model names change often: change the model variable, no code change needed.
 A request with `options.task: "code"` (the studio's Python, R, Stata, SPSS and Excel boxes) goes through the usual chain with no tools, so the reply is code and not a tool call.
 
 Optional: set `CODE_MODEL=thinkingmachines/inkling-2-mini` and redeploy to try Inkling 2 Mini first, hosted by NVIDIA on the existing `NVIDIA_API_KEY`. It gets at most 12 seconds, then the usual chain answers. It is off by default: on 22 December 2026 NVIDIA's free endpoint answered 0 of 10 test requests in time.
+
+## The zero-cost lock
+
+`ZERO_COST` decides whether a paid model may ever be called. Unset, it is `studio`.
+
+| Value | Data AI Studio | Open Data Company's chat and site search |
+|---|---|---|
+| `studio` (default) | Free services only. If all of them fail, the visitor is told to try again | Unchanged: Claude inside the daily and monthly budget, then the free services |
+| `all` | Free services only | Free services only; site search is off |
+| `off` | Paid routes allowed, inside the budgets | Unchanged |
+
+Any other value counts as `all`. The lock is checked again at the two places where a paid request would be sent. `node tests/check_zero_cost.mjs` sets every paid key, takes every free service down, and checks that no paid address is called.

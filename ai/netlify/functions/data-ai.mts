@@ -178,6 +178,7 @@ function client() {
   return new Anthropic(keyHeader && key ? { ...base, defaultHeaders: { "x-api-key": key, Authorization: null } } : base);
 }
 async function callModel(messages: Anthropic.MessageParam[], onText?: (piece: string) => void, signal?: AbortSignal, file?: FileReq): Promise<Anthropic.Message> {
+  if (ZERO === "all" || (ZERO === "studio" && file)) throw Object.assign(new Error("The zero-cost lock refused a paid call"), { status: 503 });
   const deep = !!(file && file.deep);
   const base = { model: deep && DEEP_MODEL ? DEEP_MODEL : MODEL, system: [{ type: "text" as const, text: file ? file.system : system(await datasetsText()), cache_control: { type: "ephemeral" as const } }], tools: file ? FILE_TOOLS : TOOLS, messages };   // the fixed part is cached when long enough, which makes the later rounds of an answer cheaper
   for (let attempt = 0; ; attempt++) {
@@ -479,6 +480,7 @@ function studioRequest(file: FileReq, messages: Anthropic.MessageParam[]) {
 /* One call to one service. "wrote" says whether any words reached the visitor, after which nothing may be retried. */
 async function callOnce(messages: Anthropic.MessageParam[], onText: ((piece: string) => void) | undefined, signal: AbortSignal | undefined, file: FileReq | undefined,
                         paid: ReturnType<typeof studioRequest> | undefined, svc: FreeService | undefined, model: string, flag: { wrote: boolean }, until = 0): Promise<any> {
+  if (paid && ZERO !== "off") throw Object.assign(new Error("The zero-cost lock refused a paid call"), { status: 503 });
   const ask = async () => {
     if (paid) return fetch("https://api.openai.com/v1/chat/completions", {
       method: "POST", signal: AbortSignal.any([AbortSignal.timeout(45000), ...(signal ? [signal] : [])]),
@@ -524,6 +526,11 @@ async function callOnce(messages: Anthropic.MessageParam[], onText: ((piece: str
   for (const c of calls.filter(Boolean)) { let input = {}; try { input = JSON.parse(c.args || "{}"); } catch { /* a malformed call becomes an empty one */ } content.push({ type: "tool_use", id: String(c.id || "call_" + Math.random().toString(36).slice(2, 10)).replace(/[^a-zA-Z0-9_-]/g, "_"), name: c.name, input }); }
   return { content, stop_reason: calls.length ? "tool_use" : finish === "length" ? "max_tokens" : "end_turn", model: paid ? GPT_MODEL : model, paid: !!paid, provider: paid ? "OpenAI" : svc!.provider || svc!.name, usage: { input_tokens: usage.prompt_tokens || 0, output_tokens: usage.completion_tokens || 0 }, free: !paid };
 }
+/* The zero-cost lock. ZERO_COST=studio (the default): a Data AI Studio request can only ever reach a free service; if every one
+   fails, the visitor is told, and nothing is bought. ZERO_COST=all does the same for every request (Open Data Company's chat
+   then uses the free services and its site search is off). ZERO_COST=off restores the paid routes, inside the budgets above.
+   An unknown value counts as "all", so a typing mistake can never open a paid route. */
+const ZERO = ((v) => (v === "off" || v === "studio" ? v : "all"))((env("ZERO_COST") || "studio").trim().toLowerCase());
 /* The paid Studio route, or the chain of free services: each service in turn (and each of its models), until one answers. */
 async function callChat(messages: Anthropic.MessageParam[], onText?: (piece: string) => void, signal?: AbortSignal, file?: FileReq, paid?: ReturnType<typeof studioRequest>): Promise<any> {
   const flag = { wrote: false };
@@ -564,7 +571,7 @@ export default async (req: Request, context: Context) => {
     ...(allowed ? { "access-control-allow-origin": origin, "access-control-allow-methods": "GET, POST, OPTIONS", "access-control-allow-headers": "content-type", "access-control-max-age": "86400" } : {}) };
   const reply = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers });
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers });
-  const ready = !!env("ANTHROPIC_BASE_URL") || !!env("ANTHROPIC_API_KEY");
+  const paidSetUp = ZERO !== "all" && (!!env("ANTHROPIC_BASE_URL") || !!env("ANTHROPIC_API_KEY")); let ready = paidSetUp;
 
   if (req.method === "GET") {                                  // a free check the page makes before offering AI answers
     const probe = new URL(req.url).searchParams.get("probe");
@@ -589,7 +596,7 @@ export default async (req: Request, context: Context) => {
     try { const s = await spent(20000); if (s.month >= MONTH_USD || s.day >= DAY_USD) open = false; const f = (used: number, cap: number) => (cap > 0 ? Math.max(0, Math.round((1 - used / cap) * 100) / 100) : 0); left = { day: f(s.day, DAY_USD), month: f(s.month, MONTH_USD) }; }
     catch (e) { open = false; }
     const lead = freeReady ? freeOrder()[0] : undefined, leadModel = lead ? lead.models[0] : null;
-    return reply({ ok: true, ai: open || freeReady, site_search: true, file_chat: true, python: true, images: open || FREE.some(f => !!visionOf(f)), deep: true, research: true, deep_model: DEEP_MODEL || null, stream: true, tools: TOOLS.map(t => t.name), model: leadModel && (FREE_FIRST || !open) ? leadModel : MODEL, backup: leadModel, free: FREE.map(f => f.name), free_first: FREE_FIRST && freeReady, claude: open, left });                                                           // "left" is the share of today's and this month's allowance still unused
+    return reply({ ok: true, ai: open || freeReady, site_search: true, file_chat: true, python: true, images: open || FREE.some(f => !!visionOf(f)), deep: true, research: true, deep_model: DEEP_MODEL || null, stream: true, tools: TOOLS.map(t => t.name), model: leadModel && (FREE_FIRST || !open) ? leadModel : MODEL, backup: leadModel, free: FREE.map(f => f.name), free_first: FREE_FIRST && freeReady, claude: open, zero_cost: ZERO, left });                                                           // "left" is the share of today's and this month's allowance still unused
   }
   if (req.method !== "POST") return reply({ ok: false, reason: "method" }, 405);
   if (origin && !allowed) return reply({ ok: false, reason: "origin" }, 403);
@@ -601,6 +608,7 @@ export default async (req: Request, context: Context) => {
   if (typeof siteReq === "string") return reply({ ok: false, reason: "bad", message: siteReq }, 400);
   const fileReq = !siteMode && body && body.mode === "file" ? fileRequest(body) : undefined;
   if (typeof fileReq === "string") return reply({ ok: false, reason: "bad", message: fileReq }, 400);
+  if (ZERO === "studio" && (fileReq || (siteReq && body.site === "Data AI Studio"))) ready = false;                  // from here on no paid model exists for this request: not first, not as a fallback, not after an error
   const messages = siteReq ? siteReq.messages : clean(body && body.messages, fileReq ? FILE_TOOLS : TOOLS);
   if (typeof messages === "string") return reply({ ok: false, reason: "bad", message: messages }, 400);
   const image = fileReq && fileReq.image;
@@ -624,7 +632,7 @@ export default async (req: Request, context: Context) => {
   }
   // Use GPT for standard analysis. Keep deep reasoning, papers and vision with Claude.
   const freeFirst = canBackup && FREE_FIRST && !!fileReq;               // Data AI Studio: free services first. Open Data Company's chat keeps Claude first while its allowance lasts (its data answers rely on Claude's tool use)                                  // free services answer first; Claude only if every one of them fails
-  let gpt = !freeFirst && ready && gptReady && fileReq && body.options?.studio === true && !fileReq.deep && !fileReq.image && !body.options.research
+  let gpt = ZERO === "off" && !freeFirst && ready && gptReady && fileReq && body.options?.studio === true && !fileReq.deep && !fileReq.image && !body.options.research
     ? studioRequest(fileReq, messages as Anthropic.MessageParam[]) : undefined;
   const gptReserve = gpt ? ((new TextEncoder().encode(JSON.stringify(gpt)).length + 2048) * GPT_IN + MAX_TOKENS * GPT_OUT) / 1e6 : 0;
   let estimate = gptReserve || claudeEstimate;
