@@ -34,6 +34,7 @@ jobs:
           node tests/check_ai_service.mjs
           node tests/check_free_chain.mjs
           node tests/check_zero_cost.mjs
+          node tests/check_load.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

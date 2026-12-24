@@ -42,3 +42,9 @@ Optional: set `CODE_MODEL=thinkingmachines/inkling-2-mini` and redeploy to try I
 | `off` | Paid routes allowed, inside the budgets | Unchanged |
 
 Any other value counts as `all`. The lock is checked again at the two places where a paid request would be sent. `node tests/check_zero_cost.mjs` sets every paid key, takes every free service down, and checks that no paid address is called.
+
+## Many people at once
+
+`node tests/check_load.mjs [people]` sends the function many requests at the same moment, with stand-in AI services. On 24 December 2026, on a two-core machine: 200 people asking the same question about their own files all got their own answer, half within 0.4 s and 95% within 0.6 s (the stand-in itself takes 0.15 to 0.4 s). With the free services full after 30 calls, 30 were answered, 170 were told plainly to wait, and no paid address was called. Nobody received another person's data in 900 requests.
+
+This measures one instance of this function. It says nothing about the speed or the real limits of the free AI services, or about Netlify, which were not load-tested: that would use up the day's free allowance for real visitors.
