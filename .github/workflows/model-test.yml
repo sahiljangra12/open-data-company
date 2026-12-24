@@ -1,0 +1,49 @@
+name: Model test
+
+# Compares Inkling 2 Mini with the model the studio uses now, on free services. Deploys nothing and changes nothing.
+# Needs two repository secrets: NVIDIA_API_KEY and GROQ_API_KEY. After adding them: Actions > Model test > Re-run all jobs.
+on:
+  push:
+    branches: [inkling-test]
+    paths: ["tools/model_test/**", ".github/workflows/model-test.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: model-test
+
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install --quiet pandas numpy scipy statsmodels
+      - name: Ask both models
+        working-directory: tools/model_test
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: python ask.py
+      - uses: actions/upload-artifact@v4
+        with: { name: replies, path: tools/model_test/replies.json, overwrite: true }
+  score:                      # runs the code the models wrote, so this job gets no keys
+    needs: ask
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install --quiet pandas numpy scipy statsmodels
+      - uses: actions/download-artifact@v4
+        with: { name: replies, path: tools/model_test }
+      - run: python score.py
+        working-directory: tools/model_test
