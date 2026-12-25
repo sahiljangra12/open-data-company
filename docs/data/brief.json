@@ -1,6 +1,15 @@
 {
  "briefs": [
   {
+   "at": "2026-12-25T12:49:03Z",
+   "model": "qwen3:4b-instruct",
+   "tools": [
+    "find_variables",
+    "earthquakes_live"
+   ],
+   "markdown": "**A 5.3-magnitude earthquake struck 76 km SSE of Pondaguitan, Philippines, on 2026-12-24.**\n\n### What changed\n- Earthquakes past 30 days: 2473 events recorded, with 83 added and 104 removed; latest at 2026-12-25T11:45:56Z; magnitudes range from 3.2 to 5.3. Source: USGS, Earthquake Hazards Program.\n- Research papers: 14,678,480 works published in 2025 (up from 14,656,680); 69.89% open access (up from 69.84%). Source: OpenAlex.\n- Biodiversity records: 308,156,800 total records observed in 2025 (up from 308,156,500); 282,921,400 animal records (down from 282,927,900). Source: GBIF.\n\n### Worth a look\n- Earthquakes-past-30-days: Track real-time seismic events with magnitude and location.  \n- Research-papers-by-year: Explore global research output and open-access trends over time.  \n\n[Full dataset: https://sahiljangra12.github.io/open-data-company/earthquakes-past-30-days](https://sahiljangra12.github.io/open-data-company/earthquakes-past-30-days)"
+  },
+  {
    "at": "2026-12-24T13:34:23Z",
    "model": "qwen3:4b-instruct",
    "tools": [
