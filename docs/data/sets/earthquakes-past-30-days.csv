@@ -1,80 +1,4 @@
 id,time,magnitude,place,latitude,longitude,depth_km,magnitude_type,event_type,significance,tsunami_flag,felt_reports,url
-aka2026xgzcfi,2026-11-24T12:57:46Z,2.6,"68 km SE of Adak, Alaska",51.464,-175.898,31.4,ml,earthquake,104,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xgzcfi
-us6000ueuu,2026-11-24T13:15:16Z,4.2,"108 km SSW of Abepura, Indonesia",-3.5502,140.3942,51.893,mb,earthquake,271,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueuu
-us6000ud7h,2026-11-24T13:22:40Z,4.8,"65 km W of Vallenar, Chile",-28.6013,-71.4257,46.889,mwr,earthquake,354,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ud7h
-aka2026xhalqf,2026-11-24T13:38:36Z,2.9,"89 km SW of Adak, Alaska",51.427,-177.716,32.7,ml,earthquake,129,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xhalqf
-us6000ue28,2026-11-24T13:38:45Z,2.8,"59 km SE of Adak, Alaska",51.4372,-176.1401,35,ml,earthquake,121,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue28
-us6000ud7i,2026-11-24T13:49:05Z,4.2,south of the Fiji Islands,-24.855,179.7422,510.024,mb,earthquake,271,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ud7i
-us6000ue2d,2026-11-24T13:53:27Z,3,"89 km SW of Nikolski, Alaska",52.3867,-169.8199,18.134,ml,earthquake,138,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue2d
-pr2026328000,2026-11-24T14:11:54Z,3.73,"72 km N of Charlotte Amalie, U.S. Virgin Islands",18.9913,-65.0265,25,md,earthquake,214,0,,https://earthquake.usgs.gov/earthquakes/eventpage/pr2026328000
-us6000udb1,2026-11-24T14:41:30Z,3.4,"176 km SSE of Atka, Alaska",50.7904,-173.0371,10,ml,earthquake,178,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000udb1
-hv75075907,2026-11-24T15:32:19Z,2.47,"25 km E of Honaunau-Napoopoo, Hawaii",19.4893,-155.628,11.4,ml,earthquake,94,0,,https://earthquake.usgs.gov/earthquakes/eventpage/hv75075907
-us6000udb4,2026-11-24T15:36:52Z,3.3,"84 km SW of Nikolski, Alaska",52.399,-169.75,14.126,ml,earthquake,168,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000udb4
-us6000ud7z,2026-11-24T15:39:43Z,4.7,"14 km ESE of Güvercinlik, Turkey",37.1101,27.7471,10,mb,earthquake,340,0,1,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ud7z
-us6000ud82,2026-11-24T15:55:22Z,4.3,"13 km SSE of Kónitsa, Greece",39.9486,20.8421,10,mb,earthquake,284,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ud82
-us6000ueuy,2026-11-24T16:11:00Z,4.4,"113 km S of Kokopo, Papua New Guinea",-5.3506,152.4579,42.832,mb,earthquake,298,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueuy
-us6000ueuz,2026-11-24T16:20:18Z,4.5,"179 km SSE of Vilyuchinsk, Russia",51.4898,159.5694,28.214,mb,earthquake,312,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueuz
-hv75075932,2026-11-24T16:26:20Z,2.54,"27 km SW of Laupāhoehoe, Hawaii",19.7777,-155.3857,27.24,ml,earthquake,99,0,,https://earthquake.usgs.gov/earthquakes/eventpage/hv75075932
-aka2026xhgksb,2026-11-24T16:37:31Z,4.2,"10 km WSW of Point MacKenzie, Alaska",61.32,-150.154,44.6,ml,earthquake,637,0,891,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xhgksb
-us6000ud9h,2026-11-24T16:40:47Z,4.6,"47 km SSE of Kushima, Japan",31.0822,131.4186,49.863,mb,earthquake,326,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ud9h
-us6000uev0,2026-11-24T17:01:04Z,4.3,"27 km W of Ponot, Philippines",8.464,122.7708,10,mb,earthquake,284,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uev0
-aka2026xhhuwq,2026-11-24T17:19:11Z,2.5,"128 km WSW of Adak, Alaska",51.299,-178.235,29.4,ml,earthquake,96,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xhhuwq
-aka2026xhiowe,2026-11-24T17:42:22Z,2.8,"88 km SSE of Sand Point, Alaska",54.621,-159.892,0.6,ml,earthquake,121,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xhiowe
-aka2026xhjlso,2026-11-24T18:08:37Z,2.6,"42 km W of Nanwalek, Alaska",59.429,-152.653,75.6,ml,earthquake,104,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xhjlso
-aka2026xhkdci,2026-11-24T18:28:39Z,2.9,"10 km WSW of Point MacKenzie, Alaska",61.339,-150.161,44.2,ml,earthquake,130,0,2,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xhkdci
-us6000udau,2026-11-24T18:47:24Z,4.4,"10 km W of Bowangshan, China",28.3221,104.9437,10,mb,earthquake,298,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000udau
-aka2026xhlzkg,2026-11-24T19:24:20Z,2.5,"32 km SW of Lake Minchumina, Alaska",63.649,-152.711,28.2,ml,earthquake,96,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xhlzkg
-aka2026xhmdpp,2026-11-24T19:29:12Z,2.7,"133 km E of Chignik, Alaska",56.452,-156.27,5,ml,earthquake,112,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xhmdpp
-us6000uev3,2026-11-24T19:32:59Z,4.2,"175 km ESE of Nabire, Indonesia",-4.1977,136.8424,10,mb,earthquake,271,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uev3
-us6000udb8,2026-11-24T20:27:57Z,4.5,"50 km SSW of Ovalle, Chile",-30.9912,-71.4669,47.435,mb,earthquake,312,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000udb8
-pr71539908,2026-11-24T20:41:24Z,3.39,"38 km SSE of Boca de Yuma, Dominican Republic",18.066,-68.4512,91.28,md,earthquake,177,0,,https://earthquake.usgs.gov/earthquakes/eventpage/pr71539908
-aka2026xhounu,2026-11-24T20:48:43Z,3.3,"15 km W of Nikiski, Alaska",60.692,-151.568,79.8,ml,earthquake,168,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xhounu
-tx2026xdvvyp,2026-11-24T20:48:49Z,2.8,"19 km S of Nixon, Texas",29.093,-97.774,5.8176,ml,earthquake,121,0,,https://earthquake.usgs.gov/earthquakes/eventpage/tx2026xdvvyp
-us6000udbn,2026-11-24T21:11:41Z,5.1,"210 km WNW of Panguna, Papua New Guinea",-5.6575,153.7057,10,mb,earthquake,400,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000udbn
-aka2026xhpzak,2026-11-24T21:25:18Z,2.7,"51 km S of Chiniak, Alaska",57.151,-152.137,11,ml,earthquake,112,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xhpzak
-aka2026xhqjlg,2026-11-24T21:35:51Z,3.3,"7 km SW of Fox River, Alaska",59.806,-151.037,39.8,ml,earthquake,169,0,4,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xhqjlg
-us6000udci,2026-11-24T21:36:42Z,2.8,"56 km NW of Dutch Harbor, Alaska",54.2804,-167.1012,11.313,ml,earthquake,121,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000udci
-us6000uev5,2026-11-24T21:46:40Z,4.4,"23 km SE of Tochio-honchō, Japan",37.3555,139.2078,10,mb,earthquake,298,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uev5
-us6000uev6,2026-11-24T22:04:10Z,4,"35 km ESE of Archángelos, Greece",36.1,28.4856,45.212,mb,earthquake,246,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uev6
-us6000udcc,2026-11-24T22:36:31Z,4.5,"52 km W of San Juan, Peru",-15.3309,-75.6467,10,mb,earthquake,312,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000udcc
-aka2026xhtdas,2026-11-24T22:58:16Z,2.5,"69 km ESE of Denali National Park, Alaska",63.342,-150.4,124.7,ml,earthquake,96,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xhtdas
-us6000uev8,2026-11-24T23:16:22Z,4.2,"233 km WSW of Sinabang, Indonesia",1.5946,94.4789,10,mb,earthquake,271,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uev8
-us6000udck,2026-11-24T23:29:55Z,4.7,"1 km W of Cabatuan, Philippines",10.8781,122.474,36.512,mb,earthquake,343,0,7,https://earthquake.usgs.gov/earthquakes/eventpage/us6000udck
-us6000uddt,2026-11-24T23:52:18Z,3.2,"239 km SSW of Adak, Alaska",49.9571,-178.1938,10,ml,earthquake,158,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uddt
-hv75076132,2026-11-25T00:49:33Z,2.57,"49 km S of Hawaiian Ocean View, Hawaii",18.6258,-155.7378,34.43,ml,earthquake,102,0,,https://earthquake.usgs.gov/earthquakes/eventpage/hv75076132
-us6000udcy,2026-11-25T01:19:54Z,4.4,"74 km S of Shihezi, China",43.6357,86.1649,10,mb,earthquake,298,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000udcy
-aka2026xhxvxj,2026-11-25T01:20:13Z,2.8,"87 km SE of Akutan, Alaska",53.507,-164.971,22,ml,earthquake,121,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xhxvxj
-us6000udd1,2026-11-25T01:38:45Z,5.9,Balleny Islands region,-63.1005,170.8833,10,mww,earthquake,536,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000udd1
-aka2026xhzecn,2026-11-25T01:59:37Z,2.6,"62 km W of Tyonek, Alaska",61.08,-152.289,116.2,ml,earthquake,104,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xhzecn
-aka2026xhztij,2026-11-25T02:17:09Z,3,"47 km W of Karluk, Alaska",57.536,-155.238,79.4,ml,earthquake,138,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xhztij
-pr2026329000,2026-11-25T02:23:40Z,3.76,"21 km SW of San Rafael del Yuma, Dominican Republic",18.2883,-68.8096,126,md,earthquake,218,0,,https://earthquake.usgs.gov/earthquakes/eventpage/pr2026329000
-us6000uf26,2026-11-25T02:29:59Z,3.8,"89 km SE of Nikolski, Alaska",52.387,-167.9032,35,mb,earthquake,222,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf26
-aka2026xidkjs,2026-11-25T04:06:46Z,2.5,"57 km ENE of Whittier, Alaska",60.998,-147.73,13.9,ml,earthquake,96,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xidkjs
-aka2026xidqfg,2026-11-25T04:13:31Z,2.6,"32 km E of Ouzinkie, Alaska",57.961,-151.949,4,ml,earthquake,104,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xidqfg
-us6000uddj,2026-11-25T04:30:32Z,4.7,"174 km ESE of Kimbe, Papua New Guinea",-6.3513,151.4933,10,mb,earthquake,340,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uddj
-pr71539933,2026-11-25T05:40:48Z,2.91,"70 km N of San Juan, Puerto Rico",19.1063,-66.1122,18.26,md,earthquake,130,0,,https://earthquake.usgs.gov/earthquakes/eventpage/pr71539933
-pr71539943,2026-11-25T05:56:10Z,3.12,"51 km N of San Juan, Puerto Rico",18.933,-66.1238,26.02,md,earthquake,150,0,,https://earthquake.usgs.gov/earthquakes/eventpage/pr71539943
-us6000uf28,2026-11-25T06:05:42Z,4.6,"181 km N of Hicks Bay, New Zealand",-35.9691,178.1919,10,mb,earthquake,326,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf28
-us6000udl2,2026-11-25T06:08:38Z,2.6,"63 km SE of Unalaska, Alaska",53.4695,-165.8548,29.908,ml,earthquake,104,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000udl2
-us6000ude3,2026-11-25T06:34:05Z,5.2,"179 km N of Hicks Bay, New Zealand",-35.9821,178.4312,10,mww,earthquake,416,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ude3
-us6000ude6,2026-11-25T07:40:43Z,4.1,"18 km S of Weston, Colorado",36.9631,-104.8262,5,mwr,earthquake,276,0,47,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ude6
-pr71539968,2026-11-25T07:41:05Z,2.71,"13 km S of Arroyo, Puerto Rico",17.8493,-66.0813,14.93,md,earthquake,113,0,,https://earthquake.usgs.gov/earthquakes/eventpage/pr71539968
-us6000uf2b,2026-11-25T08:10:34Z,4.4,"98 km WNW of Panguna, Papua New Guinea",-5.9042,154.6994,180.976,mb,earthquake,298,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf2b
-us6000uf2c,2026-11-25T08:18:03Z,4.6,Mauritius - Reunion region,-17.5928,65.7957,10,mb,earthquake,326,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf2c
-us6000uf2d,2026-11-25T08:25:18Z,4.3,"225 km E of Levuka, Fiji",-17.8708,-178.567,584.594,mb,earthquake,284,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf2d
-us6000udef,2026-11-25T08:47:16Z,5.3,"77 km ESE of Hengchun, Taiwan",21.8308,121.4702,10,mww,earthquake,432,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000udef
-aka2026xinrue,2026-11-25T09:15:10Z,2.6,"22 km NW of Susitna, Alaska",61.675,-150.826,62.1,ml,earthquake,104,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xinrue
-us6000udfw,2026-11-25T09:48:41Z,3.5,"42 km ESE of False Pass, Alaska",54.7054,-162.8062,81.544,mb,earthquake,188,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000udfw
-us6000udeq,2026-11-25T09:54:29Z,4.2,"Izu Islands, Japan region",29.8877,138.777,414.21,mb,earthquake,271,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000udeq
-us6000udes,2026-11-25T10:01:08Z,4.1,Revilla Gigedo Islands region,19.889,-109.0388,10,mb,earthquake,259,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000udes
-us6000uf2h,2026-11-25T10:14:29Z,4.3,"41 km E of Lakatoro, Vanuatu",-16.1612,167.7977,171.299,mb,earthquake,284,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf2h
-us6000udew,2026-11-25T10:18:45Z,4.3,"19 km SSW of Yonakuni, Japan",24.2953,122.9527,48.892,mwr,earthquake,284,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000udew
-us6000udta,2026-11-25T10:37:34Z,3,"104 km SE of Atka, Alaska",51.4417,-173.2876,35,ml,earthquake,138,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000udta
-us6000uf2i,2026-11-25T11:14:35Z,4.2,"141 km S of Methóni, Greece",35.5467,21.5761,45.349,mb,earthquake,271,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf2i
-tx2026xeyqni,2026-11-25T11:17:30Z,2.5,"18 km S of Nixon, Texas",29.103,-97.774,7.7529,ml,earthquake,96,0,,https://earthquake.usgs.gov/earthquakes/eventpage/tx2026xeyqni
-aka2026xisfke,2026-11-25T11:31:51Z,2.5,"51 km S of Denali National Park, Alaska",63.086,-151.58,5,ml,earthquake,96,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xisfke
-us6000uf2j,2026-11-25T11:55:45Z,4.3,"125 km E of Kokopo, Papua New Guinea",-4.4228,153.3921,122.082,mb,earthquake,284,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf2j
-us6000udf2,2026-11-25T12:08:13Z,5.1,"71 km NNE of Luwuk, Indonesia",-0.3577,123.0389,109.066,mb,earthquake,400,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000udf2
 us6000udu9,2026-11-25T12:42:14Z,3,"134 km WSW of Nikolski, Alaska",52.3119,-170.5538,35,ml,earthquake,138,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000udu9
 us6000udf9,2026-11-25T13:16:05Z,4.3,"142 km S of False Pass, Alaska",53.5933,-163.0166,10,mb,earthquake,284,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000udf9
 tx2026xfdirs,2026-11-25T13:39:19Z,2.9,"32 km SE of Malaga, New Mexico",32.007,-103.835,7.7789,ml,earthquake,129,0,,https://earthquake.usgs.gov/earthquakes/eventpage/tx2026xfdirs
@@ -145,14 +69,15 @@ us6000uh52,2026-11-26T07:44:49Z,2.7,"102 km SE of False Pass, Alaska",54.106,-16
 us6000uh55,2026-11-26T07:54:20Z,2.9,"142 km S of Sand Point, Alaska",54.0589,-160.5404,10,ml,earthquake,129,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh55
 tx2026xgpmsr,2026-11-26T08:50:30Z,3,"49 km NW of Toyah, Texas",31.652,-104.137,6.7023,ml,earthquake,139,0,1,https://earthquake.usgs.gov/earthquakes/eventpage/tx2026xgpmsr
 aka2026xkjdvb,2026-11-26T08:59:13Z,2.7,"134 km S of Unalaska, Alaska",52.677,-166.787,25.3,ml,earthquake,112,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xkjdvb
-us6000udm5,2026-11-26T09:00:41Z,4.8,"225 km S of Taliwang, Indonesia",-10.773,117.1007,10,mb,earthquake,354,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000udm5
+us6000udm5,2026-11-26T09:00:40Z,4.8,"225 km S of Taliwang, Indonesia",-10.7565,117.1598,10,mb,earthquake,354,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000udm5
 us6000udm8,2026-11-26T09:08:39Z,5.5,"202 km SSE of Taliwang, Indonesia",-10.5365,117.2485,10,mb,earthquake,465,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000udm8
-us6000udmc,2026-11-26T09:22:45Z,5.2,"265 km WNW of Houma, Tonga",-20.5363,-177.7629,493.861,mb,earthquake,416,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000udmc
+us6000udmc,2026-11-26T09:22:44Z,4.8,"241 km WNW of Houma, Tonga",-20.559,-177.529,495.116,mb,earthquake,354,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000udmc
 aka2026xkkapt,2026-11-26T09:24:21Z,3.5,"193 km SE of Perryville, Alaska",54.696,-156.964,0.9,ml,earthquake,188,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xkkapt
 us6000ufde,2026-11-26T09:33:48Z,4.1,"111 km SW of Puerto Madero, Mexico",14.1178,-93.2445,10,mb,earthquake,259,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufde
 aka2026xkmqrs,2026-11-26T10:43:13Z,2.5,"38 km NNW of Valdez, Alaska",61.45,-146.603,15.7,ml,earthquake,96,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xkmqrs
 aka2026xknezb,2026-11-26T10:59:40Z,2.9,"78 km SE of Atka, Alaska",51.806,-173.249,30.3,ml,earthquake,129,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xknezb
 us6000uf1y,2026-11-26T11:17:38Z,4.3,"283 km E of Levuka, Fiji",-18.1948,-178.0076,528.282,mb,earthquake,284,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf1y
+us6000ufcz,2026-11-26T11:41:14Z,4.3,"86 km ENE of Petropavlovsk-Kamchatsky, Russia",53.2408,159.8899,60.274,mb,earthquake,284,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufcz
 aka2026xkpopy,2026-11-26T12:10:44Z,2.6,"44 km W of Happy Valley, Alaska",59.971,-152.528,100.3,ml,earthquake,104,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xkpopy
 ci41580488,2026-11-26T12:16:31Z,2.68,"27 km NW of Ocotillo, CA",32.8763,-116.2273,10.33,ml,earthquake,112,0,5,https://earthquake.usgs.gov/earthquakes/eventpage/ci41580488
 us6000udmu,2026-11-26T12:24:49Z,4.4,"100 km S of Acajutla, El Salvador",12.6876,-89.8102,49.574,mb,earthquake,298,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000udmu
@@ -203,12 +128,14 @@ us6000udu6,2026-11-27T04:17:08Z,4.7,"150 km WNW of Tobelo, Indonesia",2.0474,126
 us6000udua,2026-11-27T04:44:35Z,5,"Off the coast of Aisen, Chile",-44.5674,-79.7795,10,mww,earthquake,385,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000udua
 us6000uduf,2026-11-27T05:09:56Z,4.3,"110 km E of Tomioka, Japan",37.3221,142.2581,44.914,mb,earthquake,284,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uduf
 us6000udup,2026-11-27T05:46:52Z,4.2,"41 km NE of Calama, Chile",-22.1793,-68.6517,119.346,mb,earthquake,271,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000udup
+us6000ufc7,2026-11-27T06:04:00Z,4.4,"22 km WSW of Hihifo, Tonga",-16.0189,-173.9942,118.342,mb,earthquake,298,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufc7
 us6000ufca,2026-11-27T06:35:25Z,4.4,"148 km SSE of Wada, Japan",33.8712,140.8087,75.71,mb,earthquake,298,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufca
 pr71540173,2026-11-27T07:56:45Z,3.31,"13 km SSW of Guánica, Puerto Rico",17.8647,-66.9663,7.76,md,earthquake,169,0,,https://earthquake.usgs.gov/earthquakes/eventpage/pr71540173
 us6000udvv,2026-11-27T10:03:07Z,4.1,"293 km WNW of Houma, Tonga",-20.0386,-177.8536,544.826,mb,earthquake,259,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000udvv
 us6000udw4,2026-11-27T11:02:25Z,4.9,"182 km SSE of Vilyuchinsk, Russia",51.3744,159.2472,33.002,mb,earthquake,369,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000udw4
 pr2026331000,2026-11-27T12:07:32Z,3.52,"73 km NNW of San Antonio, Puerto Rico",19.1303,-67.2811,9,md,earthquake,191,0,,https://earthquake.usgs.gov/earthquakes/eventpage/pr2026331000
 ci41580744,2026-11-27T12:19:45Z,2.9,"23 km N of Ridgecrest, CA",35.8295,-117.67,6.15,ml,earthquake,130,0,2,https://earthquake.usgs.gov/earthquakes/eventpage/ci41580744
+us6000udwj,2026-11-27T12:44:43Z,4.4,"112 km NNW of Ozernovskiy, Russia",52.4695,156.0843,10,mb,earthquake,298,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000udwj
 us6000udwh,2026-11-27T12:48:14Z,4.5,"158 km W of Neiafu, Tonga",-18.4692,-175.4725,216.581,mb,earthquake,312,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000udwh
 nc75470036,2026-11-27T13:21:24Z,2.59,"38 km WNW of Petrolia, CA",40.4525,-124.6953,22.93,md,earthquake,103,0,,https://earthquake.usgs.gov/earthquakes/eventpage/nc75470036
 aka2026xmoffn,2026-11-27T13:29:14Z,2.6,"74 km SSW of Nanwalek, Alaska",58.704,-152.196,49.2,ml,earthquake,104,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xmoffn
@@ -684,8 +611,9 @@ tx2026xpqmav,2026-12-01T07:02:55Z,3.3,"17 km SSE of Ackerly, Texas",32.376,-101.
 tx2026xpqqbu,2026-12-01T07:04:52Z,3.2,"17 km SSE of Ackerly, Texas",32.379,-101.652,5.7861,ml,earthquake,159,0,4,https://earthquake.usgs.gov/earthquakes/eventpage/tx2026xpqqbu
 aka2026xtlygd,2026-12-01T07:19:26Z,2.7,"97 km SSE of King Cove, Alaska",54.294,-161.58,9.5,ml,earthquake,112,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xtlygd
 us6000ues2,2026-12-01T07:20:46Z,4.8,"19 km NNW of Maliana, Timor Leste",-8.8181,125.1818,10,mb,earthquake,355,0,1,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ues2
-us6000uf3n,2026-12-01T07:45:33Z,4.4,West Chile Rise,-40.6803,-90.7461,10,mb,earthquake,298,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf3n
+us6000uf3n,2026-12-01T07:45:33Z,4.4,West Chile Rise,-40.6946,-90.7277,10,mb,earthquake,298,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf3n
 us6000ues7,2026-12-01T08:03:53Z,4.6,"25 km NW of Albardón, Argentina",-31.2458,-68.6778,102.239,mb,earthquake,326,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ues7
+us6000uese,2026-12-01T08:11:16Z,4.3,"15 km NNE of Káto Dhiminió, Greece",38.1579,22.7806,31.842,mb,earthquake,284,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uese
 us6000uf85,2026-12-01T08:13:44Z,3.4,"Rat Islands, Aleutian Islands, Alaska",51.9481,177.3872,13.414,ml,earthquake,178,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf85
 tx2026xptflz,2026-12-01T08:23:07Z,2.8,"17 km SSE of Ackerly, Texas",32.379,-101.648,6.1768,ml,earthquake,121,0,1,https://earthquake.usgs.gov/earthquakes/eventpage/tx2026xptflz
 us6000uf8c,2026-12-01T08:26:41Z,3.5,"Rat Islands, Aleutian Islands, Alaska",52.156,177.49,9.38,ml,earthquake,188,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf8c
@@ -930,11 +858,11 @@ us6000ufup,2026-12-02T23:05:20Z,2.6,"289 km W of Adak, Alaska",51.6297,179.1915,
 us6000ufuq,2026-12-02T23:40:31Z,2.7,"113 km ESE of Akutan, Alaska",53.6948,-164.2177,35,ml,earthquake,112,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufuq
 us6000uf7v,2026-12-02T23:47:27Z,4.6,south of the Kermadec Islands,-32.8303,-179.6162,71.488,mb,earthquake,326,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf7v
 us6000uh8z,2026-12-02T23:48:18Z,4,"120 km NW of Fangale’ounga, Tonga",-19.046,-175.1944,247.14,mb,earthquake,246,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh8z
-us6000uf88,2026-12-03T00:11:04Z,3.7,"91 km SW of Atka, Alaska",51.6077,-175.1327,33.207,mb,earthquake,211,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf88
-us6000ufec,2026-12-03T00:15:57Z,3.5,"271 km ESE of Attu Station, Alaska",51.7027,176.7021,8.426,ml,earthquake,188,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufec
+us6000uf88,2026-12-03T00:11:05Z,3.8,"92 km SW of Atka, Alaska",51.6477,-175.2075,40.114,mb,earthquake,222,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf88
+us6000ufec,2026-12-03T00:15:58Z,3.5,"277 km ESE of Attu Station, Alaska",51.6212,176.7191,16.186,ml,earthquake,188,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufec
 us6000ufed,2026-12-03T00:18:08Z,2.7,"79 km SSE of King Cove, Alaska",54.3802,-161.9213,10,ml,earthquake,112,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufed
-aka2026xwqinu,2026-12-03T00:29:30Z,3,"Rat Islands, Aleutian Islands, Alaska",51.935,177.456,10,ml,earthquake,138,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xwqinu
-aka2026xwqqwf,2026-12-03T00:39:06Z,3.2,"287 km ESE of Attu Station, Alaska",51.711,176.969,5,ml,earthquake,158,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xwqqwf
+us6000ufi4,2026-12-03T00:29:30Z,2.9,"Rat Islands, Aleutian Islands, Alaska",51.9337,177.506,10.815,ml,earthquake,129,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufi4
+us6000ufi3,2026-12-03T00:39:05Z,2.8,"286 km ESE of Attu Station, Alaska",51.7098,176.956,4.338,ml,earthquake,121,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufi3
 aka2026xwquka,2026-12-03T00:43:08Z,2.6,"90 km NW of Yakutat, Alaska",60.174,-140.752,1.6,ml,earthquake,104,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xwquka
 us6000uf8m,2026-12-03T01:02:28Z,4.4,"25 km W of Puerto Madero, Mexico",14.708,-92.6549,69.317,mb,earthquake,298,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf8m
 aka2026xwrmji,2026-12-03T01:03:53Z,2.7,"10 km WNW of Salamatof, Alaska",60.645,-151.511,74.1,ml,earthquake,112,0,1,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xwrmji
@@ -1186,9 +1114,9 @@ us7000u5m9,2026-12-05T00:26:04Z,3.9,"273 km ESE of Attu Station, Alaska",52.0805
 ok2026xtoy,2026-12-05T00:27:16Z,2.58,"6 km E of Calumet, Oklahoma",35.6128,-98.0468,6.41,ml,earthquake,102,0,,https://earthquake.usgs.gov/earthquakes/eventpage/ok2026xtoy
 aka2026yajldb,2026-12-05T01:01:05Z,3.2,"9 km W of Anchor Point, Alaska",59.77,-152.008,73.6,ml,earthquake,158,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yajldb
 aka2026yajqdj,2026-12-05T01:08:47Z,2.9,"16 km SW of Susitna, Alaska",61.433,-150.712,59.1,ml,earthquake,129,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yajqdj
-aka2026yakrpn,2026-12-05T01:38:24Z,4.2,"281 km ESE of Attu Station, Alaska",51.725,176.882,7.2,ml,earthquake,271,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yakrpn
-aka2026yalcqa,2026-12-05T01:51:26Z,3.9,"126 km S of Unalaska, Alaska",52.743,-166.653,22.1,ml,earthquake,234,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yalcqa
-us6000ufua,2026-12-05T01:55:25Z,4.3,"92 km NNW of Hirara, Japan",25.5043,124.8054,121.594,mb,earthquake,284,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufua
+us6000ufvd,2026-12-05T01:38:24Z,4.2,"292 km ESE of Attu Station, Alaska",51.6246,176.9726,8.919,mb,earthquake,271,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufvd
+us6000ufvg,2026-12-05T01:51:26Z,3.8,"129 km S of Unalaska, Alaska",52.7133,-166.6045,23.828,mb,earthquake,222,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufvg
+us6000ufua,2026-12-05T01:55:26Z,4.2,"98 km N of Tarama, Japan",25.5546,124.651,123.253,mb,earthquake,271,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufua
 us6000ufui,2026-12-05T02:36:30Z,4.5,"77 km SSW of Severo-Kuril’sk, Russia",49.9926,155.9043,80.49,mb,earthquake,312,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufui
 hv75080437,2026-12-05T03:02:51Z,2.86,"11 km NNW of Wai‘ōhinu, Hawaii",19.1712,-155.6538,0.06,ml,earthquake,129,0,12,https://earthquake.usgs.gov/earthquakes/eventpage/hv75080437
 aka2026yanntv,2026-12-05T03:04:09Z,3.8,"38 km W of Adak, Alaska",51.888,-177.189,2.9,ml,earthquake,222,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yanntv
@@ -1604,15 +1532,17 @@ aka2026ykvcln,2026-12-10T16:47:29Z,3.2,"8 km NNW of Chase, Alaska",62.514,-150.1
 us6000uhhs,2026-12-10T16:56:48Z,4.7,"46 km NW of San Antonio de los Cobres, Argentina",-23.9683,-66.6823,201.421,mb,earthquake,340,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhhs
 aka2026ykvuyr,2026-12-10T17:08:46Z,2.5,"73 km SE of Unalaska, Alaska",53.426,-165.718,45.1,ml,earthquake,96,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ykvuyr
 aka2026ykwtin,2026-12-10T17:36:54Z,2.8,"103 km SE of Akutan, Alaska",53.523,-164.591,17.2,ml,earthquake,121,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ykwtin
-aka2026ykwvzg,2026-12-10T17:40:00Z,3.2,"204 km SE of Old Harbor, Alaska",55.691,-151.411,5,ml,earthquake,158,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ykwvzg
-us6000uhj2,2026-12-10T18:01:12Z,4.7,"296 km S of Aqqan, China",33.8244,82.4206,10,mb,earthquake,340,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhj2
+us7000u6vd,2026-12-10T17:38:52Z,4,"79 km ESE of Kokopo, Papua New Guinea",-4.5803,152.9476,60.312,mb,earthquake,246,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6vd
+us7000u670,2026-12-10T17:40:00Z,2.8,"214 km SE of Old Harbor, Alaska",55.6375,-151.2809,19.023,ml,earthquake,121,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u670
+us6000uhj2,2026-12-10T18:01:12Z,4.7,"298 km S of Aqqan, China",33.8036,82.4657,10,mb,earthquake,340,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhj2
 aka2026ykygqe,2026-12-10T18:22:14Z,2.9,"61 km SSW of Nikolski, Alaska",52.463,-169.31,20,ml,earthquake,129,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ykygqe
 pr71541253,2026-12-10T18:36:37Z,3.05,"74 km N of San Antonio, Puerto Rico",19.1568,-67.1802,20.89,md,earthquake,143,0,,https://earthquake.usgs.gov/earthquakes/eventpage/pr71541253
+us7000u6vg,2026-12-10T19:06:06Z,4,Mariana Islands region,21.8864,144.8583,35,mb,earthquake,246,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6vg
 aka2026ylaqed,2026-12-10T19:33:20Z,2.7,"11 km E of Tyonek, Alaska",61.07,-150.928,57.8,ml,earthquake,112,0,1,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ylaqed
 aka2026ylaryx,2026-12-10T19:35:15Z,2.5,"51 km E of Denali National Park, Alaska",63.588,-150.684,0.3,ml,earthquake,96,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ylaryx
-aka2026ylchom,2026-12-10T20:23:14Z,4,"Rat Islands, Aleutian Islands, Alaska",50.804,178.475,16.9,ml,earthquake,246,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ylchom
+us7000u69p,2026-12-10T20:23:14Z,3.7,"Rat Islands, Aleutian Islands, Alaska",50.9119,178.4401,10,ml,earthquake,211,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u69p
 aka2026ylclqo,2026-12-10T20:27:57Z,3.2,"8 km E of Nikolaevsk, Alaska",59.816,-151.46,72.1,ml,earthquake,158,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ylclqo
-aka2026yldbcg,2026-12-10T20:45:46Z,2.9,"101 km SSE of False Pass, Alaska",54.075,-162.584,6.8,ml,earthquake,129,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yldbcg
+us7000u67y,2026-12-10T20:45:47Z,2.6,"96 km SSE of False Pass, Alaska",54.1344,-162.5881,10.378,ml,earthquake,104,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u67y
 us7000u69q,2026-12-10T21:16:57Z,3.9,"Rat Islands, Aleutian Islands, Alaska",51.8483,177.3097,10.585,ml,earthquake,234,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u69q
 us6000uhkr,2026-12-10T21:21:23Z,4.6,"16 km ENE of Caraballeda, Venezuela",10.6685,-66.7167,10,mb,earthquake,372,0,108,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhkr
 pr71541298,2026-12-10T21:34:48Z,3.25,"23 km SE of Christiansted, U.S. Virgin Islands",17.5888,-64.5592,71.81,md,earthquake,163,0,1,https://earthquake.usgs.gov/earthquakes/eventpage/pr71541298
@@ -1660,7 +1590,7 @@ aka2026ymiglp,2026-12-11T12:21:36Z,2.5,"73 km NNE of Aleneva, Alaska",58.697,-15
 us7000u5l9,2026-12-11T12:22:31Z,4.3,"56 km SW of Ashkāsham, Afghanistan",36.2849,71.1404,91.569,mb,earthquake,284,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5l9
 us7000u5ld,2026-12-11T12:58:22Z,5,"77 km ENE of Mutsu, Japan",41.6642,141.998,88.951,mb,earthquake,385,0,1,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5ld
 us7000u5lg,2026-12-11T13:20:00Z,5.1,"238 km W of Adak, Alaska",51.6345,179.9356,10,mb,earthquake,400,1,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5lg
-us7000u5lj,2026-12-11T13:38:50Z,4.5,south of the Fiji Islands,-23.1421,179.0152,557.581,mb,earthquake,312,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5lj
+us7000u5lj,2026-12-11T13:38:50Z,4.5,south of the Fiji Islands,-23.1442,178.9994,554.713,mb,earthquake,312,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5lj
 aka2026ymkypi,2026-12-11T13:42:25Z,3.4,"234 km WSW of Adak, Alaska",51.491,-179.966,3.4,ml,earthquake,178,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ymkypi
 us7000u5ln,2026-12-11T14:39:56Z,4.6,"93 km WSW of Challapata, Bolivia",-19.1848,-67.6071,208.337,mb,earthquake,326,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5ln
 aka2026ymmyyo,2026-12-11T14:42:53Z,3,"100 km W of Akhiok, Alaska",56.86,-155.822,11.6,ml,earthquake,138,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ymmyyo
@@ -1912,11 +1842,11 @@ aka2026yrupqv,2026-12-14T11:30:16Z,2.5,"94 km SE of False Pass, Alaska",54.183,-
 aka2026yruuue,2026-12-14T11:35:48Z,3.4,"159 km SE of Atka, Alaska",51.096,-172.728,20,ml,earthquake,178,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yruuue
 aka2026yrvmai,2026-12-14T11:56:02Z,2.5,"97 km SE of False Pass, Alaska",54.169,-162.476,8,ml,earthquake,96,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yrvmai
 aka2026yrxolj,2026-12-14T12:58:55Z,3,"58 km S of Nikolski, Alaska",52.419,-168.922,21.4,ml,earthquake,138,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yrxolj
-aka2026yrxvjj,2026-12-14T13:06:45Z,3.1,"237 km W of Adak, Alaska",51.522,179.978,9.4,ml,earthquake,148,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yrxvjj
-aka2026yryxcj,2026-12-14T13:38:26Z,2.9,"229 km WSW of Adak, Alaska",51.443,-179.874,19.5,ml,earthquake,129,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yryxcj
-aka2026ysaoru,2026-12-14T14:28:50Z,3.1,"Rat Islands, Aleutian Islands, Alaska",52.075,177.52,15.2,ml,earthquake,148,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ysaoru
-aka2026ysbiiu,2026-12-14T14:51:40Z,2.9,"177 km S of False Pass, Alaska",53.267,-163.156,18.1,ml,earthquake,129,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ysbiiu
-us7000u64g,2026-12-14T14:53:24Z,5.2,"103 km SE of Vilyuchinsk, Russia",52.29,159.5108,47.512,mww,earthquake,416,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u64g
+us7000u6ky,2026-12-14T13:06:45Z,3.1,"234 km WSW of Adak, Alaska",51.4963,-179.973,10.657,ml,earthquake,148,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6ky
+us7000u6ne,2026-12-14T13:38:27Z,2.6,"235 km WSW of Adak, Alaska",51.4776,-179.9817,21.357,ml,earthquake,104,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6ne
+us7000u6kz,2026-12-14T14:28:47Z,3,"296 km ESE of Attu Station, Alaska",52.0974,177.3683,10,ml,earthquake,138,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6kz
+us7000u65p,2026-12-14T14:51:39Z,2.8,"175 km S of False Pass, Alaska",53.2861,-163.2119,10,ml,earthquake,121,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u65p
+us7000u64g,2026-12-14T14:53:25Z,5.3,"106 km SE of Petropavlovsk-Kamchatsky, Russia",52.3142,159.6102,58.419,mww,earthquake,432,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u64g
 aka2026ysdfbt,2026-12-14T15:47:52Z,2.8,"235 km W of Adak, Alaska",51.512,-179.992,4.9,ml,earthquake,121,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ysdfbt
 aka2026ysdpdl,2026-12-14T15:59:53Z,2.9,"62 km SE of Kokhanok, Alaska",58.986,-154.131,133.7,ml,earthquake,129,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ysdpdl
 aka2026ysdytj,2026-12-14T16:10:34Z,2.7,"230 km WSW of Adak, Alaska",51.497,-179.905,15.1,ml,earthquake,112,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ysdytj
@@ -2007,16 +1937,17 @@ us7000u6ca,2026-12-15T15:26:45Z,4.5,"40 km W of Palaióchora, Greece",35.2901,23
 us7000u6yy,2026-12-15T16:38:36Z,3.9,"84 km S of Adak, Alaska",51.1219,-176.4919,43.154,mb,earthquake,234,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6yy
 us7000u6yz,2026-12-15T16:51:30Z,3.2,"216 km SSE of Sand Point, Alaska",53.4514,-159.6817,10,ml,earthquake,158,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6yz
 us7000u6e7,2026-12-15T17:36:00Z,2.5,"12 km NNW of Guffey, Colorado",38.8544,-105.5774,5,ml,earthquake,97,0,2,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6e7
-aka2026yudbnm,2026-12-15T17:43:04Z,3.2,"283 km ESE of Attu Station, Alaska",51.867,177.031,6.3,ml,earthquake,158,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yudbnm
-us7000u6dj,2026-12-15T17:50:56Z,4.5,"48 km SE of Boyuibe, Bolivia",-20.7411,-62.9573,556.13,mb,earthquake,312,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6dj
-us7000u6dl,2026-12-15T17:52:06Z,4.8,"Bonin Islands, Japan region",28.5992,142.6265,10,mww,earthquake,354,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6dl
+us7000u7wq,2026-12-15T17:39:02Z,4.6,"159 km E of Neiafu, Tonga",-18.5437,-172.4795,10,mb,earthquake,326,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7wq
+us7000u76u,2026-12-15T17:43:04Z,3,"284 km ESE of Attu Station, Alaska",51.8872,177.0579,10,ml,earthquake,138,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u76u
+us7000u6dj,2026-12-15T17:50:56Z,4.4,"51 km SE of Boyuibe, Bolivia",-20.7535,-62.9184,562.834,mb,earthquake,298,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6dj
+us7000u6dl,2026-12-15T17:52:06Z,4.8,"Bonin Islands, Japan region",28.5757,142.5725,10,mww,earthquake,354,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6dl
 pr71541618,2026-12-15T18:06:19Z,3.18,"51 km N of Loíza, Puerto Rico",18.8993,-65.909,22.87,md,earthquake,156,0,,https://earthquake.usgs.gov/earthquakes/eventpage/pr71541618
-aka2026yuepry,2026-12-15T18:29:22Z,3.3,"90 km S of Sand Point, Alaska",54.529,-160.3,3.5,ml,earthquake,168,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yuepry
-aka2026yuezpm,2026-12-15T18:40:49Z,3.4,"Rat Islands, Aleutian Islands, Alaska",51.827,177.394,8.2,ml,earthquake,178,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yuezpm
-us7000u6dw,2026-12-15T18:54:11Z,4.7,"92 km SE of Gul’cha, Kyrgyzstan",39.6885,74.1655,10,mb,earthquake,340,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6dw
-aka2026yufnns,2026-12-15T18:56:53Z,3.3,"283 km ESE of Attu Station, Alaska",51.656,176.854,3.3,ml,earthquake,168,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yufnns
-us7000u6e1,2026-12-15T19:12:27Z,5.3,"24 km NW of Norsup, Vanuatu",-15.9244,167.218,34.061,mww,earthquake,432,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6e1
-us7000u6e5,2026-12-15T19:23:08Z,4.6,"140 km NW of Tobelo, Indonesia",2.6408,127.1355,78.919,mb,earthquake,326,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6e5
+us7000u754,2026-12-15T18:29:23Z,3.1,"89 km S of Sand Point, Alaska",54.538,-160.3206,10,ml,earthquake,148,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u754
+us7000u76v,2026-12-15T18:40:50Z,3.2,"Rat Islands, Aleutian Islands, Alaska",51.8226,177.4496,10.739,ml,earthquake,158,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u76v
+us7000u6dw,2026-12-15T18:54:11Z,4.6,"86 km SE of Gul’cha, Kyrgyzstan",39.7183,74.0942,10,mb,earthquake,326,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6dw
+us7000u76w,2026-12-15T18:56:52Z,3,"278 km ESE of Attu Station, Alaska",51.6771,176.7855,10,ml,earthquake,138,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u76w
+us7000u6e1,2026-12-15T19:12:27Z,5.3,"29 km NNW of Norsup, Vanuatu",-15.8269,167.274,37.679,mww,earthquake,432,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6e1
+us7000u6e5,2026-12-15T19:23:10Z,4.6,"148 km NW of Tobelo, Indonesia",2.7163,127.1086,94.779,mb,earthquake,326,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6e5
 aka2026yuhove,2026-12-15T19:58:22Z,3.5,"17 km E of Funny River, Alaska",60.516,-150.445,40.9,ml,earthquake,191,0,9,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yuhove
 aka2026yuivxf,2026-12-15T20:36:33Z,3.3,"94 km S of Adak, Alaska",51.032,-176.471,11.7,ml,earthquake,168,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yuivxf
 us7000u6eh,2026-12-15T20:50:55Z,4.6,"181 km SW of Nikolski, Alaska",51.8352,-170.8146,10,mb,earthquake,326,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6eh
@@ -2234,7 +2165,7 @@ pr71541838,2026-12-19T09:05:15Z,3.01,"72 km N of San Juan, Puerto Rico",19.12,-6
 uw714150352,2026-12-19T09:20:29Z,2.45,"6 km ESE of Quilcene, Washington",47.8053,-122.7877,21.92,ml,earthquake,94,0,6,https://earthquake.usgs.gov/earthquakes/eventpage/uw714150352
 aka2026zaxzox,2026-12-19T10:08:23Z,2.5,"22 km ENE of Yakutat, Alaska",59.61,-139.348,14.7,ml,earthquake,96,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zaxzox
 aka2026zayuse,2026-12-19T10:32:47Z,2.6,"41 km S of Halibut Cove, Alaska",59.229,-151.103,0.1,ml,earthquake,104,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zayuse
-ci41592192,2026-12-19T10:34:09Z,3.44,"6 km ENE of Simi Valley, CA",34.2962,-118.6875,9.45,ml,earthquake,512,0,1409,https://earthquake.usgs.gov/earthquakes/eventpage/ci41592192
+ci41592192,2026-12-19T10:34:09Z,3.44,"6 km ENE of Simi Valley, CA",34.2962,-118.6875,9.45,ml,earthquake,512,0,1410,https://earthquake.usgs.gov/earthquakes/eventpage/ci41592192
 aka2026zazfoy,2026-12-19T10:45:18Z,3.2,"43 km NW of Elfin Cove, Alaska",58.419,-136.949,1.8,ml,earthquake,158,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zazfoy
 ci41592224,2026-12-19T11:34:04Z,2.88,"16 km S of Rancho Palos Verdes, CA",33.6007,-118.36,2.93,ml,earthquake,134,0,21,https://earthquake.usgs.gov/earthquakes/eventpage/ci41592224
 aka2026zbcsgr,2026-12-19T12:30:03Z,2.5,"14 km SW of Hope, Alaska",60.82,-149.825,33.8,ml,earthquake,96,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zbcsgr
@@ -2304,8 +2235,8 @@ us7000u7fl,2026-12-20T14:37:03Z,4.6,"117 km SSE of Kūh Sefīd, Iran",28.2863,57
 us7000u7fm,2026-12-20T14:41:03Z,4.5,"101 km W of El Aguilar, Argentina",-23.2648,-66.6695,203.268,mb,earthquake,312,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7fm
 nc75481171,2026-12-20T15:15:31Z,2.9,"11 km SSW of Tres Pinos, CA",36.6985,-121.3628,5.15999984741211,md,earthquake,130,0,2,https://earthquake.usgs.gov/earthquakes/eventpage/nc75481171
 hv75087152,2026-12-20T15:15:34Z,2.51,"4 km SSW of Pāhala, Hawaii",19.1713,-155.4975,30.2800006866455,md,earthquake,97,0,,https://earthquake.usgs.gov/earthquakes/eventpage/hv75087152
-av94557703,2026-12-20T15:20:00Z,2.89,"155 km W of Adak, Alaska",51.7713,-178.8883,6.45,ml,earthquake,128,0,,https://earthquake.usgs.gov/earthquakes/eventpage/av94557703
-av94557723,2026-12-20T15:30:50Z,2.46,"157 km W of Adak, Alaska",51.78,-178.9087,6.73,ml,earthquake,93,0,,https://earthquake.usgs.gov/earthquakes/eventpage/av94557723
+us7000u7rc,2026-12-20T15:20:00Z,3.1,"157 km W of Adak, Alaska",51.7833,-178.9123,6.003,ml,earthquake,148,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7rc
+us7000u7rf,2026-12-20T15:30:50Z,2.5,"156 km W of Adak, Alaska",51.802,-178.9,9.261,ml,earthquake,96,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7rf
 hv75087162,2026-12-20T15:57:07Z,2.6,"2 km W of Pāhala, Hawaii",19.2,-155.5042,30.7000007629395,ml,earthquake,104,0,,https://earthquake.usgs.gov/earthquakes/eventpage/hv75087162
 hv75087172,2026-12-20T16:46:30Z,2.47,"10 km NE of Pāhala, Hawaii",19.2667,-155.4052,30.9200000762939,md,earthquake,94,0,,https://earthquake.usgs.gov/earthquakes/eventpage/hv75087172
 us7000u7gl,2026-12-20T17:52:28Z,2.6,"7 km E of Hilo, Hawaii",19.7317,-155.0152,46.587,ml,earthquake,104,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7gl
@@ -2418,26 +2349,27 @@ aka2026zhhmnu,2026-12-22T20:51:05Z,3,"92 km SSE of Sand Point, Alaska",54.57,-15
 aka2026zhiamk,2026-12-22T21:07:11Z,3.2,"10 km W of Houston, Alaska",61.622,-150.019,46.7,ml,earthquake,158,0,1,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zhiamk
 aka2026zhidha,2026-12-22T21:10:23Z,2.6,"23 km W of Salamatof, Alaska",60.606,-151.747,80.3,ml,earthquake,104,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zhidha
 us7000u86r,2026-12-22T21:44:59Z,3.5,"51 km WSW of Nikolski, Alaska",52.7763,-169.5828,135.231,ml,earthquake,188,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u86r
-nc75482216,2026-12-22T23:23:33Z,3.74,"2 km ENE of San Ramon, CA",37.789,-121.9602,9.39,mw,earthquake,564,0,943,https://earthquake.usgs.gov/earthquakes/eventpage/nc75482216
+nc75482216,2026-12-22T23:23:33Z,3.74,"2 km ENE of San Ramon, CA",37.789,-121.9602,9.39,mw,earthquake,565,0,946,https://earthquake.usgs.gov/earthquakes/eventpage/nc75482216
 us7000u7zv,2026-12-23T00:05:05Z,4.7,"62 km NW of Abra Pampa, Argentina",-22.3661,-66.1691,266.679,mb,earthquake,340,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7zv
 aka2026zholqs,2026-12-23T00:20:00Z,3.3,"107 km S of Adak, Alaska",50.917,-176.413,11.9,ml,earthquake,168,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zholqs
 us7000u804,2026-12-23T00:45:13Z,4.7,"7 km SE of El Cacao, Panama",7.406,-80.3572,10,mb,earthquake,340,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u804
-aka2026zhpvpw,2026-12-23T01:01:26Z,2.7,"90 km NNW of Aleneva, Alaska",58.776,-153.659,5,ml,earthquake,112,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zhpvpw
+aka2026zhpvpw,2026-12-23T01:01:27Z,2.7,"90 km NNW of Aleneva, Alaska",58.773,-153.668,3.7,ml,earthquake,112,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zhpvpw
 aka2026zhqrvt,2026-12-23T01:27:05Z,3.3,"Rat Islands, Aleutian Islands, Alaska",51.379,178.785,44.5,ml,earthquake,168,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zhqrvt
 nc75482491,2026-12-23T01:49:18Z,2.67,"16 km NW of Pinnacles, CA",36.6295,-121.2755,6.11999988555908,md,earthquake,110,0,,https://earthquake.usgs.gov/earthquakes/eventpage/nc75482491
 aka2026zhsoop,2026-12-23T02:23:53Z,3.8,"141 km S of False Pass, Alaska",53.59,-163.235,23.3,ml,earthquake,222,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zhsoop
 us7000u80r,2026-12-23T03:07:58Z,4.2,"Bonin Islands, Japan region",27.8918,139.7224,467.245,mb,earthquake,271,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u80r
-aka2026zhwxgg,2026-12-23T04:33:19Z,2.5,"49 km SSE of Glacier View, Alaska",61.381,-147.409,17.6,ml,earthquake,96,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zhwxgg
+aka2026zhwxgg,2026-12-23T04:33:19Z,2.6,"48 km SSE of Glacier View, Alaska",61.385,-147.412,17.9,ml,earthquake,104,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zhwxgg
 aka2026zhytfh,2026-12-23T05:28:58Z,3.3,"163 km SSE of Nikolski, Alaska",51.533,-168.155,16.3,ml,earthquake,168,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zhytfh
-aka2026zhyvtu,2026-12-23T05:31:30Z,2.7,"29 km SSE of Denali National Park, Alaska",63.291,-151.525,11.8,ml,earthquake,112,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zhyvtu
-aka2026zhzerx,2026-12-23T05:42:25Z,2.6,"44 km WSW of Cantwell, Alaska",63.241,-149.779,87.7,ml,earthquake,104,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zhzerx
+aka2026zhyvtu,2026-12-23T05:31:30Z,2.7,"27 km SSE of Denali National Park, Alaska",63.301,-151.562,15.8,ml,earthquake,112,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zhyvtu
+aka2026zhzerx,2026-12-23T05:42:25Z,2.6,"43 km WSW of Cantwell, Alaska",63.242,-149.757,89.1,ml,earthquake,104,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zhzerx
 nc75482696,2026-12-23T06:42:34Z,2.65,"17 km W of Bridgeport, CA",38.251,-119.4235,10.3400001525879,md,earthquake,109,0,3,https://earthquake.usgs.gov/earthquakes/eventpage/nc75482696
+aka2026zibizo,2026-12-23T06:46:48Z,2.8,"76 km SSE of Akutan, Alaska",53.49,-165.352,26.6,ml,earthquake,121,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zibizo
 us7000u81e,2026-12-23T07:10:52Z,4.9,south of the Fiji Islands,-23.7772,179.9064,521.751,mb,earthquake,369,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u81e
 aka2026ziesxi,2026-12-23T08:28:05Z,2.5,"48 km WNW of Nanwalek, Alaska",59.446,-152.748,93.8,ml,earthquake,96,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ziesxi
 nc75482731,2026-12-23T08:41:53Z,3.08,"3 km ENE of San Ramon, CA",37.7925,-121.9527,8.25,ml,earthquake,191,0,140,https://earthquake.usgs.gov/earthquakes/eventpage/nc75482731
 us7000u820,2026-12-23T09:11:12Z,4.6,"99 km E of La Tirana, Chile",-20.3034,-68.7062,122.837,mb,earthquake,326,0,1,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u820
 us7000u821,2026-12-23T09:26:30Z,4.3,"262 km ENE of Lospalos, Timor Leste",-7.2727,129.0201,156.694,mb,earthquake,284,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u821
-aka2026zigytr,2026-12-23T09:34:52Z,3.6,"60 km S of Adak, Alaska",51.334,-176.763,22.2,ml,earthquake,199,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zigytr
+us7000u86q,2026-12-23T09:34:53Z,3.5,"49 km S of Adak, Alaska",51.4314,-176.7398,34.125,ml,earthquake,188,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u86q
 nc75482781,2026-12-23T10:02:57Z,3.34,"3 km NE of San Ramon, CA",37.797,-121.9517,9.39999961853027,mw,earthquake,254,0,234,https://earthquake.usgs.gov/earthquakes/eventpage/nc75482781
 hv75088367,2026-12-23T10:21:37Z,2.47,"9 km E of Pāhala, Hawaii",19.2008,-155.385,30.9699993133545,ml,earthquake,94,0,,https://earthquake.usgs.gov/earthquakes/eventpage/hv75088367
 aka2026zikkmn,2026-12-23T11:18:41Z,2.7,"15 km S of Point Possession, Alaska",60.788,-150.637,0.4,ml,earthquake,112,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zikkmn
@@ -2445,23 +2377,28 @@ us7000u8az,2026-12-23T11:58:46Z,4.6,south of the Kermadec Islands,-32.3607,-178.
 us7000u82k,2026-12-23T12:02:52Z,4.5,"33 km NE of Okhotsk, Russia",59.5424,143.6868,10,mb,earthquake,312,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u82k
 aka2026zimagz,2026-12-23T12:06:33Z,2.7,"19 km ESE of Glacier View, Alaska",61.746,-147.31,18,ml,earthquake,112,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zimagz
 aka2026zimcsc,2026-12-23T12:09:46Z,3.4,"273 km WSW of Adak, Alaska",51.374,179.503,52.8,ml,earthquake,178,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zimcsc
-aka2026zimizu,2026-12-23T12:16:35Z,2.5,"69 km WSW of Akhiok, Alaska",56.672,-155.203,5,ml,earthquake,96,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zimizu
+aka2026zimizu,2026-12-23T12:16:34Z,2.5,"79 km WSW of Akhiok, Alaska",56.559,-155.257,5,ml,earthquake,96,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zimizu
 aka2026zinwji,2026-12-23T13:01:43Z,4.3,"254 km ESE of Attu Station, Alaska",51.732,176.452,10,ml,earthquake,284,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zinwji
-aka2026zinzdg,2026-12-23T13:06:22Z,2.5,"48 km NNE of Chase, Alaska",62.823,-149.629,79.7,ml,earthquake,96,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zinzdg
+aka2026zinzdg,2026-12-23T13:06:22Z,2.7,"48 km NNE of Chase, Alaska",62.824,-149.63,80.9,ml,earthquake,112,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zinzdg
 us7000u82u,2026-12-23T13:06:54Z,5,north of Svalbard,86.0119,29.3635,10,mb,earthquake,385,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u82u
+aka2026ziobdk,2026-12-23T13:07:27Z,2.9,"74 km SE of Unalaska, Alaska",53.319,-165.904,19.7,ml,earthquake,129,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ziobdk
 us7000u82x,2026-12-23T13:13:45Z,4.5,south of the Fiji Islands,-26.1277,178.5877,649.734,mb,earthquake,312,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u82x
+aka2026ziovla,2026-12-23T13:30:55Z,2.6,"32 km ESE of Akhiok, Alaska",56.866,-153.667,36.3,ml,earthquake,104,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ziovla
 us7000u830,2026-12-23T13:36:43Z,4.3,Revilla Gigedo Islands region,19.567,-109.1358,10,mb,earthquake,284,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u830
-aka2026zipglz,2026-12-23T13:43:38Z,2.9,"60 km N of Petersville, Alaska",63.029,-150.549,113.9,ml,earthquake,129,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zipglz
+aka2026zipglz,2026-12-23T13:43:38Z,2.9,"60 km N of Petersville, Alaska",63.032,-150.563,113.6,ml,earthquake,129,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zipglz
+aka2026zipifr,2026-12-23T13:45:39Z,3.3,"298 km WSW of Adak, Alaska",50.98,179.32,19.5,ml,earthquake,168,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zipifr
+aka2026ziqjfo,2026-12-23T14:16:57Z,3,"147 km S of False Pass, Alaska",53.534,-163.172,18.8,ml,earthquake,138,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ziqjfo
 us7000u837,2026-12-23T14:38:22Z,5,Southwest Indian Ridge,-31.2604,58.4561,10,mb,earthquake,385,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u837
 us7000u83i,2026-12-23T15:57:04Z,4.9,"71 km SSE of Copiapó, Chile",-27.9537,-70.026,89.38,mb,earthquake,369,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u83i
 us7000u83r,2026-12-23T16:21:55Z,5.3,South Sandwich Islands region,-57.7781,-25.2217,35,mb,earthquake,432,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u83r
 us7000u863,2026-12-23T17:13:14Z,4.4,"38 km NNW of Padangsidempuan, Indonesia",1.6982,99.1433,10,mb,earthquake,298,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u863
 aka2026ziwihb,2026-12-23T17:18:13Z,2.9,"87 km SE of King Cove, Alaska",54.607,-161.204,6.4,ml,earthquake,129,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ziwihb
-aka2026ziwzbp,2026-12-23T17:35:00Z,2.5,"76 km S of Perryville, Alaska",55.224,-159.092,8.9,ml,earthquake,96,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ziwzbp
+aka2026ziwzbp,2026-12-23T17:35:00Z,2.8,"74 km S of Perryville, Alaska",55.241,-159.103,10.8,ml,earthquake,121,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ziwzbp
 hv75088497,2026-12-23T17:41:33Z,2.72,"3 km SW of Pāhala, Hawaii",19.1768,-155.5007,29.8799991607666,ml,earthquake,114,0,2,https://earthquake.usgs.gov/earthquakes/eventpage/hv75088497
 ci41379495,2026-12-23T18:17:35Z,2.48,"1 km WSW of Brawley, CA",32.9753,-115.5395,12.17,ml,earthquake,96,0,4,https://earthquake.usgs.gov/earthquakes/eventpage/ci41379495
 aka2026zjaoym,2026-12-23T19:23:20Z,3,"147 km ESE of Nikolski, Alaska",52.546,-166.778,2.7,ml,earthquake,138,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zjaoym
-us7000u85e,2026-12-23T19:45:54Z,4.4,"32 km N of Kerben, Kyrgyzstan",41.7849,71.7139,10,mb,earthquake,298,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u85e
+se60506778,2026-12-23T19:24:38Z,2.48,"11 km ENE of Lancaster, Kentucky",37.6673,-84.4683,11.51,md,earthquake,95,0,,https://earthquake.usgs.gov/earthquakes/eventpage/se60506778
+us7000u85e,2026-12-23T19:45:54Z,4.4,"32 km N of Kerben, Kyrgyzstan",41.7849,71.7139,10,mb,earthquake,298,0,1,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u85e
 us7000u85u,2026-12-23T20:12:15Z,5.1,"124 km S of Kokopo, Papua New Guinea",-5.4651,152.2608,10,mww,earthquake,400,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u85u
 ci41379551,2026-12-23T20:23:07Z,2.7,"1 km SW of Brawley, CA",32.9738,-115.538,12.68,ml,earthquake,113,0,4,https://earthquake.usgs.gov/earthquakes/eventpage/ci41379551
 aka2026zjdoxo,2026-12-23T20:53:11Z,2.7,"9 km SSE of Susitna North, Alaska",62.082,-149.812,49.8,ml,earthquake,112,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zjdoxo
@@ -2469,27 +2406,69 @@ us7000u86p,2026-12-23T20:58:29Z,4.3,"97 km S of Adak, Alaska",51.0111,-176.3815,
 us7000u87a,2026-12-23T21:58:43Z,4.8,"Kermadec Islands, New Zealand",-30.1154,-178.4209,10,mb,earthquake,354,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u87a
 us7000u87h,2026-12-23T22:20:50Z,5,"31 km N of Port-Olry, Vanuatu",-14.7592,167.0599,76.413,mww,earthquake,385,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u87h
 pr71542073,2026-12-23T22:48:09Z,3.34,"66 km SE of Punta Cana, Dominican Republic",18.1803,-67.939,97.33,md,earthquake,172,0,,https://earthquake.usgs.gov/earthquakes/eventpage/pr71542073
-nc75483181,2026-12-24T00:29:31Z,2.68,"3 km NE of San Ramon, CA",37.7962,-121.9578,8.60999965667725,md,earthquake,118,0,29,https://earthquake.usgs.gov/earthquakes/eventpage/nc75483181
-nc75483186,2026-12-24T00:35:54Z,2.86,"11 km S of South Lake Tahoe, CA",38.8297,-120.0042,7.3600001335144,md,earthquake,138,0,33,https://earthquake.usgs.gov/earthquakes/eventpage/nc75483186
+nc75483181,2026-12-24T00:29:31Z,2.68,"3 km NE of San Ramon, CA",37.7962,-121.9578,8.60999965667725,md,earthquake,119,0,30,https://earthquake.usgs.gov/earthquakes/eventpage/nc75483181
+nc75483186,2026-12-24T00:35:54Z,2.86,"11 km S of South Lake Tahoe, CA",38.8297,-120.0042,7.3600001335144,md,earthquake,140,0,37,https://earthquake.usgs.gov/earthquakes/eventpage/nc75483186
+aka2026zjlldh,2026-12-24T00:48:35Z,3.8,"79 km SSE of Akutan, Alaska",53.496,-165.244,29.1,ml,earthquake,222,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zjlldh
 nc75483196,2026-12-24T00:59:07Z,2.57,"9 km SSW of Muir Beach, CA",37.7985,-122.6355,4.84000015258789,md,earthquake,102,0,,https://earthquake.usgs.gov/earthquakes/eventpage/nc75483196
-aka2026zjlxpx,2026-12-24T01:03:04Z,2.8,"134 km SSE of Perryville, Alaska",54.9,-157.969,5,ml,earthquake,121,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zjlxpx
-aka2026zjmnyb,2026-12-24T01:21:55Z,2.6,"135 km SSE of Perryville, Alaska",54.852,-158.094,5.4,ml,earthquake,104,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zjmnyb
-us7000u88x,2026-12-24T01:53:34Z,3,"9 km S of Greenfield, Ohio",39.2647,-83.3773,2.634,mb_lg,earthquake,168,0,88,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u88x
-us7000u88z,2026-12-24T01:55:45Z,4.5,"9 km WNW of Ōzu, Japan",33.5463,132.461,48.282,mb,earthquake,312,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u88z
+aka2026zjlxpx,2026-12-24T01:03:06Z,3,"137 km SSE of Perryville, Alaska",54.877,-157.948,19.3,ml,earthquake,138,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zjlxpx
+aka2026zjmnyb,2026-12-24T01:21:55Z,2.7,"133 km SSE of Perryville, Alaska",54.877,-158.07,6.5,ml,earthquake,112,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zjmnyb
+aka2026zjnjyu,2026-12-24T01:47:17Z,3.7,"75 km SE of Adak, Alaska",51.384,-175.876,22.4,ml,earthquake,211,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zjnjyu
+us7000u88x,2026-12-24T01:53:34Z,3,"9 km S of Greenfield, Ohio",39.2647,-83.3773,2.634,mb_lg,earthquake,181,0,130,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u88x
+us7000u88z,2026-12-24T01:55:45Z,4.5,"9 km WNW of Ōzu, Japan",33.5463,132.461,48.282,mb,earthquake,312,0,1,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u88z
 us7000u890,2026-12-24T02:04:11Z,4.6,"254 km SSE of Amahai, Indonesia",-5.4834,129.7653,187.454,mb,earthquake,326,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u890
 nn00928521,2026-12-24T02:16:49Z,3.17,"18 km SE of Silver Springs, Nevada",39.3,-119.0737,7.1159,ml,earthquake,157,0,10,https://earthquake.usgs.gov/earthquakes/eventpage/nn00928521
 us7000u899,2026-12-24T03:02:07Z,4.2,"1 km S of Cumbre de Barranca Honda, Mexico",16.7213,-98.3367,40.422,mb,earthquake,272,0,1,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u899
-aka2026zjqezh,2026-12-24T03:11:31Z,3.2,"68 km ENE of Chignik, Alaska",56.452,-157.33,54.4,ml,earthquake,158,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zjqezh
+aka2026zjqaur,2026-12-24T03:07:40Z,2.6,"92 km SSE of Sand Point, Alaska",54.549,-160.053,10,ml,earthquake,104,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zjqaur
+aka2026zjqezh,2026-12-24T03:11:31Z,3.3,"67 km ENE of Chignik, Alaska",56.472,-157.358,57.6,ml,earthquake,168,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zjqezh
 us7000u89d,2026-12-24T03:29:11Z,4.2,western Xizang,34.418,86.715,10,mb,earthquake,271,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u89d
-us7000u89g,2026-12-24T04:06:29Z,5.1,"88 km SE of Shinmachi, Japan",34.6553,141.0788,42.351,mb,earthquake,400,0,1,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u89g
+us7000u89g,2026-12-24T04:06:29Z,5.1,"88 km SE of Shinmachi, Japan",34.6553,141.0788,42.351,mb,earthquake,401,0,2,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u89g
 us7000u89s,2026-12-24T05:23:15Z,4.8,"15 km NNE of Netrakona, Bangladesh",25.0111,90.7791,10,mb,earthquake,378,0,55,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u89s
 us7000u89z,2026-12-24T05:55:15Z,5.4,Pacific-Antarctic Ridge,-56.6385,-141.7883,10,mb,earthquake,449,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u89z
 us7000u8a2,2026-12-24T06:32:31Z,3.3,"279 km SSW of Akhiok, Alaska",54.5051,-155.2388,10,mb,earthquake,168,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8a2
-us7000u8a6,2026-12-24T07:03:57Z,4.7,"13 km SSW of Santiago Tepextla, Mexico",16.228,-98.5026,10,mb,earthquake,340,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8a6
-aka2026zjycbx,2026-12-24T07:08:04Z,3.9,"44 km NNW of Juneau, Alaska",58.689,-134.621,5,ml,earthquake,248,0,58,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zjycbx
+us7000u8a6,2026-12-24T07:03:57Z,4.7,"13 km SSW of Santiago Tepextla, Mexico",16.228,-98.5026,10,mb,earthquake,340,0,2,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8a6
+aka2026zjycbx,2026-12-24T07:08:04Z,3.9,"44 km NNW of Juneau, Alaska",58.689,-134.621,5,ml,earthquake,248,0,60,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zjycbx
 aka2026zjykue,2026-12-24T07:18:07Z,2.5,"19 km N of Fishhook, Alaska",61.915,-149.166,7.9,ml,earthquake,96,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zjykue
 us7000u8ac,2026-12-24T07:40:46Z,4.5,"83 km ENE of Puerto Ocopa, Peru",-10.7401,-73.6635,121.268,mb,earthquake,312,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8ac
 us7000u8ad,2026-12-24T07:55:11Z,4.1,"13 km S of Cuya, Chile",-19.283,-70.1776,56.611,mb,earthquake,259,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8ad
 aka2026zkagwh,2026-12-24T08:13:35Z,2.6,"59 km E of Egegik, Alaska",58.129,-156.381,9.9,ml,earthquake,104,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zkagwh
+aka2026zkaide,2026-12-24T08:15:07Z,3.9,"102 km S of Adak, Alaska",50.963,-176.391,12.3,ml,earthquake,234,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zkaide
 aka2026zkbnmy,2026-12-24T08:51:35Z,2.6,"44 km WSW of Cantwell, Alaska",63.264,-149.792,92.5,ml,earthquake,104,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zkbnmy
-ci41379807,2026-12-24T12:48:29Z,2.77,"20 km SSW of San Pedro, CA",33.563,-118.3567,0.57,ml,earthquake,118,0,,https://earthquake.usgs.gov/earthquakes/eventpage/ci41379807
+aka2026zkfwex,2026-12-24T11:01:10Z,3.5,"90 km SSE of Akutan, Alaska",53.407,-165.147,4.6,ml,earthquake,188,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zkfwex
+aka2026zkiojv,2026-12-24T12:22:09Z,3.2,"109 km S of Adak, Alaska",50.908,-176.371,11.7,ml,earthquake,158,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zkiojv
+us7000u8b6,2026-12-24T12:47:37Z,5,south of the Fiji Islands,-25.8638,179.2782,530.803,mb,earthquake,385,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8b6
+ci41379807,2026-12-24T12:48:29Z,3.1,"20 km SSW of San Pedro, CA",33.5618,-118.3477,2.05,ml,earthquake,150,0,9,https://earthquake.usgs.gov/earthquakes/eventpage/ci41379807
+us7000u8bf,2026-12-24T13:44:51Z,4.4,"108 km ENE of Nabire, Indonesia",-2.9078,136.3705,10,mb,earthquake,298,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8bf
+us7000u8bi,2026-12-24T14:22:39Z,5.2,"78 km WSW of Tuapejat, Indonesia",-2.1893,98.8987,10,mww,earthquake,416,0,1,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8bi
+aka2026zkmzcl,2026-12-24T14:35:14Z,2.6,"29 km N of Chickaloon, Alaska",62.063,-148.428,21.2,ml,earthquake,104,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zkmzcl
+us7000u8bk,2026-12-24T14:37:12Z,5.3,"76 km SSE of Pondaguitan, Philippines",5.6923,126.344,114.925,mww,earthquake,435,0,8,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8bk
+us7000u8bl,2026-12-24T14:41:51Z,4.5,"17 km ENE of San Clemente, Chile",-35.4832,-71.3057,93.186,mb,earthquake,312,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8bl
+aka2026zkolzg,2026-12-24T15:19:41Z,3.4,"228 km SE of Chiniak, Alaska",56.255,-149.454,37.1,ml,earthquake,178,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zkolzg
+pr71542078,2026-12-24T15:24:50Z,2.85,"6 km SSW of Indios, Puerto Rico",17.9368,-66.842,13.9,md,earthquake,125,0,,https://earthquake.usgs.gov/earthquakes/eventpage/pr71542078
+us7000u8bu,2026-12-24T15:25:17Z,4.5,western Indian-Antarctic Ridge,-49.758,125.5391,10,mb,earthquake,312,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8bu
+aka2026zkpulk,2026-12-24T15:58:52Z,2.6,"110 km SSW of Clarks Point, Alaska",57.957,-159.428,5,ml,earthquake,104,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zkpulk
+us7000u8c3,2026-12-24T16:23:53Z,5,"17 km NNE of Dharamsala, India",32.3667,76.39,10,mb,earthquake,403,0,43,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8c3
+aka2026zkrpnc,2026-12-24T16:53:18Z,2.5,"63 km W of Ninilchik, Alaska",60.166,-152.786,109.3,ml,earthquake,96,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zkrpnc
+us7000u8cb,2026-12-24T16:59:57Z,5.1,"130 km S of Kokopo, Papua New Guinea",-5.5214,152.1982,10,mww,earthquake,400,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8cb
+aka2026zksfaz,2026-12-24T17:13:32Z,3.6,"Rat Islands, Aleutian Islands, Alaska",50.176,179.96,10,ml,earthquake,199,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zksfaz
+us7000u8cg,2026-12-24T17:35:11Z,5,Southwest Indian Ridge,-31.2808,58.4175,10,mb,earthquake,385,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8cg
+us7000u8ck,2026-12-24T18:41:02Z,4.4,Owen Fracture Zone region,14.2139,56.6363,10,mb,earthquake,298,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8ck
+aka2026zkwmot,2026-12-24T19:19:40Z,2.7,"113 km ENE of Ouzinkie, Alaska",58.404,-150.801,5.1,ml,earthquake,112,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zkwmot
+aka2026zlalju,2026-12-24T21:18:03Z,3.5,"230 km S of Sand Point, Alaska",53.266,-160.53,20,ml,earthquake,188,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zlalju
+us7000u8dl,2026-12-24T23:00:23Z,4.8,"2 km S of Yamato, Japan",35.4465,139.4503,106.938,mb,earthquake,358,0,12,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8dl
+pr71542103,2026-12-25T01:45:45Z,3,"48 km N of Isabela, Puerto Rico",18.9417,-66.9887,21.25,md,earthquake,139,0,1,https://earthquake.usgs.gov/earthquakes/eventpage/pr71542103
+us7000u8ek,2026-12-25T02:47:09Z,4.8,"17 km WSW of Orkney, South Africa",-27.0567,26.5181,10,mb,earthquake,361,0,11,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8ek
+us7000u8ep,2026-12-25T03:29:13Z,4.5,"93 km SSW of Atocha, Bolivia",-21.6658,-66.6767,236.364,mb,earthquake,312,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8ep
+nc75483806,2026-12-25T03:54:25Z,3.59,"21 km SE of Pinnacles, CA",36.4063,-120.961,9.84000015258789,mw,earthquake,198,0,1,https://earthquake.usgs.gov/earthquakes/eventpage/nc75483806
+nc75483821,2026-12-25T04:33:15Z,2.67,"33 km WSW of Ferndale, CA",40.511,-124.6507,23.7299995422363,md,earthquake,110,0,,https://earthquake.usgs.gov/earthquakes/eventpage/nc75483821
+aka2026zlpyqj,2026-12-25T05:03:30Z,4.3,"297 km ESE of Attu Station, Alaska",51.44,176.878,1.2,ml,earthquake,284,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zlpyqj
+pr71542118,2026-12-25T05:06:22Z,2.67,"5 km NNE of Villalba, Puerto Rico",18.1698,-66.4747,55.1,md,earthquake,110,0,,https://earthquake.usgs.gov/earthquakes/eventpage/pr71542118
+pr71542128,2026-12-25T05:18:07Z,3.02,"2 km SE of Maria Antonia, Puerto Rico",17.9585,-66.873,14.58,md,earthquake,140,0,,https://earthquake.usgs.gov/earthquakes/eventpage/pr71542128
+pr71542143,2026-12-25T05:39:21Z,2.54,"6 km SSW of Indios, Puerto Rico",17.9428,-66.8392,14.56,md,earthquake,99,0,,https://earthquake.usgs.gov/earthquakes/eventpage/pr71542143
+pr71542148,2026-12-25T05:40:33Z,2.59,"4 km SW of Indios, Puerto Rico",17.9603,-66.8452,11.8,md,earthquake,103,0,,https://earthquake.usgs.gov/earthquakes/eventpage/pr71542148
+aka2026zlughb,2026-12-25T07:12:20Z,4,"41 km W of Anchor Point, Alaska",59.808,-152.574,105.6,ml,earthquake,246,0,1,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zlughb
+aka2026zlwqil,2026-12-25T08:24:00Z,3.4,"71 km SSE of Atka, Alaska",51.617,-173.739,32.2,ml,earthquake,178,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zlwqil
+us7000u8fm,2026-12-25T08:26:37Z,4.4,"117 km NNW of Hirara, Japan",25.7479,124.7601,10,mb,earthquake,298,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8fm
+aka2026zlxfyq,2026-12-25T08:41:53Z,3.2,"85 km SSE of Sand Point, Alaska",54.586,-160.224,6,ml,earthquake,158,0,,https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zlxfyq
+us7000u8fv,2026-12-25T09:16:36Z,5.1,"173 km ESE of Gizo, Solomon Islands",-8.9773,158.1527,10,mww,earthquake,400,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8fv
+us7000u8gl,2026-12-25T10:48:00Z,3.2,"33 km NW of Whites City, New Mexico",32.3577,-104.6614,3.635,mb_lg,earthquake,158,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8gl
+us7000u8gw,2026-12-25T11:45:56Z,5,South Sandwich Islands region,-56.0527,-27.7758,114.591,mb,earthquake,385,0,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8gw
