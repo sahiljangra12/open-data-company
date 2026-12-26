@@ -1,6 +1,12 @@
 {
  "briefs": [
   {
+   "at": "2026-12-26T12:18:51Z",
+   "model": null,
+   "tools": [],
+   "markdown": "**12 datasets changed in the latest check**\n\n### What changed\n- **Earthquakes, past 30 days**: 85 rows added, 47 values revised. For example, 88 km SSW of Alberto Oviedo Mota, B.C., MX, 2026-12-26 11:10 UTC: Magnitude 2.79.\n- **Research papers published each year, worldwide**: 204 values revised. For example, 2025-01-01: Research works published in the year (OpenAlex) 14,711,790.\n- **Research papers by country and year**: 359 values revised. For example, Afghanistan, 2025: Research works with an author in the country 3338.\n- **Biodiversity records by year observed (GBIF)**: 280 values revised. For example, 2025-01-01: Records of living things, by year observed (GBIF) 308,158,200.\n- **Biodiversity records by country (GBIF)**: 204 values revised. For example, Angola, 2026: Records of living things located in the country (GBIF) 458,659.\n- **Birds seen each day: eBird checklists and species**: 1 rows added, 23 values revised. For example, 2026-12-23: Bird checklists sent in from the United States that day 13,917.\n\n_Written from the change log alone; the model's draft did not pass the figure check._"
+  },
+  {
    "at": "2026-12-25T12:49:03Z",
    "model": "qwen3:4b-instruct",
    "tools": [
