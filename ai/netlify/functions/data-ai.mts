@@ -14,7 +14,7 @@ import type { Config, Context } from "@netlify/functions";
 import Anthropic from "@anthropic-ai/sdk";
 import { getStore } from "@netlify/blobs";
 
-const ORIGINS = ["https://sahiljangra12.github.io", "http://localhost:8766", "http://127.0.0.1:8766"];
+const ORIGINS = ["https://studio.sahillab.com", "https://sahillab.com", "https://sahiljangra12.github.io", "http://localhost:8766", "http://127.0.0.1:8766"];
 const env = (k: string) => Netlify.env.get(k);
 const MODEL = env("DATA_AI_MODEL") || "claude-haiku-5-5";
 /* US dollars per million tokens for MODEL, from Netlify's AI pricing table. Change both together with DATA_AI_MODEL. */
