@@ -1,6 +1,17 @@
 {
  "briefs": [
   {
+   "at": "2026-12-27T12:24:23Z",
+   "model": "qwen3:4b-instruct",
+   "tools": [
+    "find_variables",
+    "get_values",
+    "get_series",
+    "earthquakes_live"
+   ],
+   "markdown": "**Global temperature was 1.4057°C above the 20th-century average in October 2026 (source: NOAA)**\n\n### What changed\n- Global temperature against the 20th-century average (NOAA): 1.4057°C on 2026-10-01 (source: NASA GISTEMP and NOAA Climate at a Glance)\n- Earthquakes with magnitude 4.5 or higher in the past day: 11 events, strongest at 5.5 near Indonesia (2026-12-26 21:08 UTC)\n- Biodiversity records observed in 2025: 308,163,300 (source: GBIF)\n\n### Worth a look\n- **global-temperature**: See monthly trends in global warming with NOAA data.\n- **biodiversity-records-by-year**: Explore how species observations grow over time."
+  },
+  {
    "at": "2026-12-26T12:18:51Z",
    "model": null,
    "tools": [],
