@@ -43,6 +43,9 @@ const out = [], check = (name, ok, detail) => { out.push(ok); console.log(`${ok 
 let r = await call("OPTIONS"); check("preflight allowed for the site", r.status === 204 && r.cors === "https://sahiljangra12.github.io");
 r = await call("GET"); check("health reports AI on, with the allowance untouched", r.json.ok && r.json.ai === true && r.json.model === "claude-haiku-5-5" && r.json.left.day === 1 && r.json.left.month === 1, JSON.stringify(r.json));
 r = await call("POST", { messages: [{ role: "user", content: "What is India's life expectancy?" }] }, "https://evil.example"); check("another website is refused", r.status === 403 && !r.cors);
+{ const before = seen.length + freeSeen.length, bare = async (method, q = "") => { const r = await fn(new Request("https://x/api/data-ai" + q, { method, headers: { "content-type": "application/json" }, body: method === "POST" ? JSON.stringify({ messages: [{ role: "user", content: "Hi" }] }) : undefined }), ctx); return r.status; };
+  check("a request that names no website is refused before any model is called", await bare("POST") === 403 && await bare("GET", "?probe=free") === 403 && await bare("GET", "?probe=vision") === 403 && seen.length + freeSeen.length === before);
+  check("the free health check still answers anyone", await bare("GET") === 200); }
 r = await call("POST", { messages: [{ role: "user", content: "What is India's life expectancy?" }] });
 check("first round asks for a tool", r.json.ok && r.json.stop_reason === "tool_use" && r.json.content[1].name === "get_values", JSON.stringify(r.json.content[1]));
 check("thinking is switched off to keep replies cheap and within the limit", seen[0].thinking && seen[0].thinking.type === "disabled");

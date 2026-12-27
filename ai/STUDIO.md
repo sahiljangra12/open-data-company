@@ -25,6 +25,10 @@ A service is used once its key is set in Netlify (Project configuration → Envi
 
 Free model names change often: change the model variable, no code change needed. The default order is the fastest first: Groq (three models, each with its own per-minute allowance), Cloudflare, Gemini, SambaNova, OpenRouter, then NVIDIA (reliable but 15–30 s a step). A service out of its daily allowance is skipped until the next day on every instance. `FREE_ORDER` (e.g. `Gemini,Groq,OpenRouter`) changes the order. `GET /api/data-ai?probe=free` checks every key with a one-word call and says which services answer. Checked by `node tests/check_free_chain.mjs`.
 
+## Who may call it
+
+A POST, or a `?probe=` check, must come from one of the addresses in `ORIGINS`; a browser adds that by itself. From a terminal, send it: `curl -H "Origin: https://studio.sahillab.com" "https://open-data-ai.netlify.app/api/data-ai?probe=free"`. This keeps casual scripts off the allowance. It is not a login: a script can send the same header, so the rate limit and the daily and monthly budget remain the real guard.
+
 ## Code requests
 
 A request with `options.task: "code"` (the studio's Python, R, Stata, SPSS and Excel boxes) goes through the usual chain with no tools, so the reply is code and not a tool call.
