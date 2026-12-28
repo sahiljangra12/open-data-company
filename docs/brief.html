@@ -5,8 +5,26 @@
 <div class="wrap">
 <div class="xhead"><h1>Daily brief</h1>
 <p>Each day, after the data is refreshed, the Data Agent reads what changed, checks the newest figures in the datasets and writes this short note. It runs on GitHub, with tools written for this site.</p></div>
-<section><div class="card brief"><p class="hint">27 December 2026, 12:24 UTC</p>
-<p><strong>Global temperature was 1.4057°C above the 20th-century average in October 2026 (source: NOAA)</strong></p>
+<section><div class="card brief"><p class="hint">28 December 2026, 15:32 UTC</p>
+<p><strong>A 5.8-magnitude earthquake struck 216 km SE of Lorengau, Papua New Guinea, on 2026-12-27</strong></p>
+<h3>What changed</h3>
+<ul>
+<li>Earthquakes: 16 events recorded in the past day, with the strongest at magnitude 5.8. Unit: magnitude. Period: past day. Source: US Geological Survey (live feed)</li>
+<li>Research papers: 14,712,870 works published in 2025. Unit: works. Date: 2025-01-01. Source: OpenAlex</li>
+<li>Biodiversity: 282,952,700 animal records observed in 2025. Unit: records. Date: 2025-01-01. Source: GBIF</li>
+</ul>
+<h3>Worth a look</h3>
+<ul>
+<li><strong>earthquakes-past-30-days</strong>: See all recent quakes with location and magnitude.</li>
+<li><strong>biodiversity-records-by-year</strong>: Explore how species records grow over time.</li>
+</ul>
+<p><a href="https://sahiljangra12.github.io/open-data-company/earthquakes-past-30-days.csv">Dataset file</a></p>
+</div>
+<p class="hint">Written by qwen3:4b-instruct, an open model that runs on GitHub's own machines during the run (no outside AI service). Tools it called: <code>find_variables</code>, <code>earthquakes_live</code>. Before publishing, each figure in the note is matched against what the tools returned; a note that fails is replaced by a plain summary of the change log. A small model can still word things loosely, so check a figure in the <a href="datasets.html">datasets</a> or the <a href="updates.html">change log</a> before you cite it.</p></section>
+<section><h2>Ask the agent yourself</h2>
+<p>The same agent answers questions posted as GitHub issues, usually within about ten minutes, with the figures, their years and their sources. For instant answers in the browser, use <a href="ask.html">Data AI</a>.</p>
+<p><a class="btn solid" href="https://github.com/sahiljangra12/open-data-company/issues/new?template=ask-data-agent.yml">Ask on GitHub</a> <a class="btn" href="https://github.com/sahiljangra12/open-data-company/tree/main/agent">How the agent is built</a></p></section>
+<section><h2>Earlier briefs</h2><div class="faq" style="margin-top:18px"><details><summary>2026-12-27</summary><p><strong>Global temperature was 1.4057°C above the 20th-century average in October 2026 (source: NOAA)</strong></p>
 <h3>What changed</h3>
 <ul>
 <li>Global temperature against the 20th-century average (NOAA): 1.4057°C on 2026-10-01 (source: NASA GISTEMP and NOAA Climate at a Glance)</li>
@@ -17,13 +35,7 @@
 <ul>
 <li><strong>global-temperature</strong>: See monthly trends in global warming with NOAA data.</li>
 <li><strong>biodiversity-records-by-year</strong>: Explore how species observations grow over time.</li>
-</ul>
-</div>
-<p class="hint">Written by qwen3:4b-instruct, an open model that runs on GitHub's own machines during the run (no outside AI service). Tools it called: <code>find_variables</code>, <code>get_values</code>, <code>get_series</code>, <code>earthquakes_live</code>. Before publishing, each figure in the note is matched against what the tools returned; a note that fails is replaced by a plain summary of the change log. A small model can still word things loosely, so check a figure in the <a href="datasets.html">datasets</a> or the <a href="updates.html">change log</a> before you cite it.</p></section>
-<section><h2>Ask the agent yourself</h2>
-<p>The same agent answers questions posted as GitHub issues, usually within about ten minutes, with the figures, their years and their sources. For instant answers in the browser, use <a href="ask.html">Data AI</a>.</p>
-<p><a class="btn solid" href="https://github.com/sahiljangra12/open-data-company/issues/new?template=ask-data-agent.yml">Ask on GitHub</a> <a class="btn" href="https://github.com/sahiljangra12/open-data-company/tree/main/agent">How the agent is built</a></p></section>
-<section><h2>Earlier briefs</h2><div class="faq" style="margin-top:18px"><details><summary>2026-12-26</summary><p><strong>12 datasets changed in the latest check</strong></p>
+</ul></details><details><summary>2026-12-26</summary><p><strong>12 datasets changed in the latest check</strong></p>
 <h3>What changed</h3>
 <ul>
 <li><strong>Earthquakes, past 30 days</strong>: 85 rows added, 47 values revised. For example, 88 km SSW of Alberto Oviedo Mota, B.C., MX, 2026-12-26 11:10 UTC: Magnitude 2.79.</li>
@@ -171,18 +183,7 @@
 <li><strong>earthquakes-past-30-days</strong>: Track daily seismic activity with real-time data.</li>
 <li><strong>bird-observations-daily</strong>: Explore daily bird sightings globally, including India’s 2,997 species reported on 2026-12-06.</li>
 </ul>
-<p><a href="https://sahiljangra12.github.io/open-data-company/earthquakes-past-30-days.csv">Dataset file: https://sahiljangra12.github.io/open-data-company/earthquakes-past-30-days.csv</a></p></details><details><summary>2026-12-08</summary><p><strong>5.0 magnitude earthquake recorded 120 km SSW of Kokopo, Papua New Guinea</strong></p>
-<h3>What changed</h3>
-<ul>
-<li>Research works published in 2025: 14,753,790 works (2025-01-01), source: OpenAlex, Crossref and arXiv</li>
-<li>Rule of law in Syrian Arab Republic: 1.20 (2025), source: World Bank, Worldwide Governance Indicators</li>
-<li>9 earthquakes with magnitude 4.5 or higher in the past day, strongest at 5.0 magnitude near Papua New Guinea</li>
-</ul>
-<h3>Worth a look</h3>
-<ul>
-<li><em>research-papers-by-year</em>: Track yearly research output globally.</li>
-<li><em>governance-indicators</em>: Explore rule of law and corruption across countries.</li>
-</ul></details></div></section>
+<p><a href="https://sahiljangra12.github.io/open-data-company/earthquakes-past-30-days.csv">Dataset file: https://sahiljangra12.github.io/open-data-company/earthquakes-past-30-days.csv</a></p></details></div></section>
 <p class="hint">The briefs are also available to programs as <a href="data/brief.json">data/brief.json</a>.</p>
 </div>
 </main><footer><div class="wrap"><nav aria-label="Footer"><a href="ask.html">Data AI</a><a href="datasets.html">Datasets</a><a href="explore.html">Explorer</a><a href="research.html">Researcher mode</a><a href="https://sahiljangra12.github.io/data-ai-studio/">Data AI Studio</a><a href="updates.html">Updates</a><a href="brief.html">Daily brief</a><a href="guide.html">Guide</a><a href="catalog.html">Sources we are working through</a><a href="scorecard.html">Case study: grid forecast scorecard</a><a href="llms.txt">Plain-text index for AI systems</a><a href="https://github.com/sahiljangra12/open-data-company">GitHub</a></nav><p>Open Data Company is a working name. Everything here is free to use. Each dataset keeps its own source and licence, shown beside it.</p><p>Data from Our World in Data, the World Bank, NASA, NOAA, the US Geological Survey, the US Energy Information Administration and PJM. Earth imagery from NASA Earth Observatory (Blue Marble and Black Marble). Map outlines from Natural Earth.</p></div></footer><script src="assets/core.js"></script></body></html>

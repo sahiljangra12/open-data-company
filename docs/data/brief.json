@@ -1,6 +1,15 @@
 {
  "briefs": [
   {
+   "at": "2026-12-28T15:32:04Z",
+   "model": "qwen3:4b-instruct",
+   "tools": [
+    "find_variables",
+    "earthquakes_live"
+   ],
+   "markdown": "**A 5.8-magnitude earthquake struck 216 km SE of Lorengau, Papua New Guinea, on 2026-12-27**\n\n### What changed\n- Earthquakes: 16 events recorded in the past day, with the strongest at magnitude 5.8. Unit: magnitude. Period: past day. Source: US Geological Survey (live feed)\n- Research papers: 14,712,870 works published in 2025. Unit: works. Date: 2025-01-01. Source: OpenAlex\n- Biodiversity: 282,952,700 animal records observed in 2025. Unit: records. Date: 2025-01-01. Source: GBIF\n\n### Worth a look\n- **earthquakes-past-30-days**: See all recent quakes with location and magnitude.  \n- **biodiversity-records-by-year**: Explore how species records grow over time.  \n\n[Dataset file](https://sahiljangra12.github.io/open-data-company/earthquakes-past-30-days.csv)"
+  },
+  {
    "at": "2026-12-27T12:24:23Z",
    "model": "qwen3:4b-instruct",
    "tools": [
