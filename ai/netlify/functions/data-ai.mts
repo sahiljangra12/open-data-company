@@ -13,6 +13,7 @@
 import type { Config, Context } from "@netlify/functions";
 import Anthropic from "@anthropic-ai/sdk";
 import { getStore } from "@netlify/blobs";
+import { callClaude, choose, hold, limits, report, settle, used, type Task } from "../../lib/providers.mts";
 
 const ORIGINS = ["https://studio.sahillab.com", "https://sahillab.com", "https://sahiljangra12.github.io", "http://localhost:8766", "http://127.0.0.1:8766"];
 const env = (k: string) => Netlify.env.get(k);
@@ -204,7 +205,7 @@ async function callModel(messages: Anthropic.MessageParam[], onText?: (piece: st
    stays in the browser. The page sends a short brief (the columns and their profile, or the document's outline) and the model
    asks for tools; the browser runs each one on the file and sends back only what it returned: a few rows, a grouped figure,
    a test result, or the passages that match. Paid from the same daily and monthly budget as Data AI. */
-type FileReq = { system: string; brief: number; image?: { media_type: string; data: string }; deep?: boolean; kind?: string; code?: boolean };
+type FileReq = { sensitive?: boolean; hard?: boolean; system: string; brief: number; image?: { media_type: string; data: string }; deep?: boolean; kind?: string; code?: boolean };
 const MAX_NOTES = 30, MAX_NOTE = 200;
 const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"], MAX_IMAGE = 1_600_000;   // base64 characters: about 1.2 MB of picture
 const MAX_BRIEF = 9000;
@@ -301,7 +302,7 @@ ${notes.map((n: string) => "- " + n).join("\n")}
 ` : ""}
 ${kind === "none" ? "" : `The file, as the browser described it
 ${brief}`}`;
-  return { system, brief: brief.length, image, deep, kind, code: o.task === "code" && kind === "table" && !deep && !research };
+  return { system, brief: brief.length, image, deep, kind, sensitive: o.sensitive === true, hard: o.hard === true, code: o.task === "code" && kind === "table" && !deep && !research };
 }
 
 /* ---------- site search: the "Ask" box on Sahil's other sites ----------
@@ -377,13 +378,15 @@ const answerPut = (k: string | null, reply: any) => (k && reply && reply.ok ? an
    Free model names change often; each one can be changed with its variable, without touching this file. */
 const FREE_KEY = env("FREE_AI_KEY") || env("GROQ_API_KEY") || "", FREE_URL = env("FREE_AI_URL") || "https://api.groq.com/openai/v1/chat/completions", FREE_MODEL = env("FREE_AI_MODEL") || env("GROQ_MODEL") || "openai/gpt-oss-120b";
 const FREE_VISION = env("FREE_AI_VISION_MODEL") || "qwen/qwen3.8-27b";   // Groq's model that can read pictures
-type FreeService = { name: string; url: string; key: string; models: string[]; vision: string; tpm: number; headers?: Record<string, string>; provider?: string; cap?: number; bare?: boolean; extra?: Record<string, unknown> };
+/* trains: what the service's own terms say about using free requests to improve its models (read 28 Dec 2026). Requests marked
+   sensitive go only to services that say no. Gemini's unpaid quota says yes, and asks not to be sent personal or confidential text. */
+type FreeService = { trains?: "no" | "yes" | "unverified"; openai?: boolean; name: string; url: string; key: string; models: string[]; vision: string; tpm: number; headers?: Record<string, string>; provider?: string; cap?: number; bare?: boolean; extra?: Record<string, unknown> };
 const names = (v: string | undefined, d: string) => (v || d).split(",").map(x => x.trim()).filter(Boolean);
 const CF_ACCOUNT = env("CLOUDFLARE_ACCOUNT_ID") || "";
 const FREE_ALL: FreeService[] = [
-  { name: "Gemini", url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", key: env("GEMINI_API_KEY") || "",
+  { name: "Gemini", trains: "yes", url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", key: env("GEMINI_API_KEY") || "",
     models: names(env("GEMINI_MODEL"), "gemini-flash-latest,gemini-4-hydrogen"), vision: "", tpm: Number(env("GEMINI_TPM") || 30000) },
-  { name: "Groq", url: FREE_URL, key: FREE_KEY, models: names(env("FREE_AI_MODELS"), [FREE_MODEL, "openai/gpt-oss-20b", "qwen/qwen3.6-27b", FREE_VISION].filter((m, i, a) => a.indexOf(m) === i).join(",")), vision: FREE_VISION, tpm: Number(env("FREE_AI_TPM") || 8000) },
+  { name: "Groq", trains: FREE_URL.startsWith("https://api.groq.com/") ? "no" : "unverified", url: FREE_URL, key: FREE_KEY, models: names(env("FREE_AI_MODELS"), [FREE_MODEL, "openai/gpt-oss-20b", "qwen/qwen3.6-27b", FREE_VISION].filter((m, i, a) => a.indexOf(m) === i).join(",")), vision: FREE_VISION, tpm: Number(env("FREE_AI_TPM") || 8000) },
   { name: "OpenRouter", url: "https://openrouter.ai/api/v1/chat/completions", key: env("OPENROUTER_API_KEY") || "",
     models: names(env("OPENROUTER_MODEL"), "openrouter/free"), vision: "-", tpm: Number(env("OPENROUTER_TPM") || 16000),
     headers: { "HTTP-Referer": "https://sahiljangra12.github.io/data-ai-studio/", "X-Title": "Data AI Studio" } },
@@ -391,7 +394,7 @@ const FREE_ALL: FreeService[] = [
     models: names(env("NVIDIA_MODEL"), "qwen/qwen4-35b-a3b,moonshotai/kimi-k3.1-pro"), vision: "-", tpm: Number(env("NVIDIA_TPM") || 16000) },
   { name: "SambaNova", url: "https://api.sambanova.ai/v1/chat/completions", key: env("SAMBANOVA_API_KEY") || "",
     models: names(env("SAMBANOVA_MODEL"), "gpt-oss-120b"), vision: "-", tpm: Number(env("SAMBANOVA_TPM") || 16000) },
-  { name: "Cloudflare", url: `https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT}/ai/v1/chat/completions`, key: CF_ACCOUNT ? env("CLOUDFLARE_API_TOKEN") || "" : "",
+  { name: "Cloudflare", trains: "no", url: `https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT}/ai/v1/chat/completions`, key: CF_ACCOUNT ? env("CLOUDFLARE_API_TOKEN") || "" : "",
     models: names(env("CLOUDFLARE_MODEL"), "@cf/openai/gpt-oss-120b"), vision: "-", tpm: Number(env("CLOUDFLARE_TPM") || 8000) },
 ];
 const FREE = FREE_ALL.filter(f => f.key);                       // only the services that have a key
@@ -423,9 +426,9 @@ const dailyOut = (e: any) => /quota|per-day|per day|daily|free-models-per-day|li
 function freeOrder(file?: FileReq): FreeService[] {
   const pick = env("FREE_ORDER") ? names(env("FREE_ORDER"), "") : file && file.image ? ["Gemini", "Groq"] : ["Groq", "Cloudflare", "OpenRouter", "Gemini", "SambaNova", "NVIDIA"];   // fastest first (pictures: Gemini reads them best); NVIDIA answers, but takes 15-30 s a step
   const rank = (f: FreeService) => { const i = pick.indexOf(f.name); return i < 0 ? 99 : i; };
-  const usable = FREE.filter(f => !(file && file.image) || visionOf(f)).sort((a, b) => rank(a) - rank(b));
+  const usable = FREE.filter(f => (!(file && file.image) || visionOf(f)) && (!(file && file.sensitive) || f.trains === "no")).sort((a, b) => rank(a) - rank(b));
   const now = Date.now(), awake = usable.filter(f => (resting.get(f.name) || 0) <= now);
-  if (file && file.code && CODER && (resting.get(CODER.name) || 0) <= now) return [CODER, ...awake];
+  if (file && file.code && !file.sensitive && CODER && (resting.get(CODER.name) || 0) <= now) return [CODER, ...awake];
   return awake.length ? awake : usable.slice().sort((a, b) => (resting.get(a.name) || 0) - (resting.get(b.name) || 0)).slice(0, 1);   // all resting: try the one that wakes first
 }
 function toOpenAI(sys: string, messages: Anthropic.MessageParam[]) {
@@ -448,6 +451,8 @@ function toOpenAI(sys: string, messages: Anthropic.MessageParam[]) {
 /* The free backup allows only about 8,000 tokens a minute, prompt and reply together, so each request to it is kept lean:
    only the tools that fit the chat, short tool descriptions, long tool results shortened, the oldest turns dropped if
    needed, and a reply budget that fits what is left. A "slow down" answer is waited out once. */
+/* Rows of a visitor's table are not asked for unless the owner allows it: the model works from summaries, tests and grouped figures. */
+const RAW_OK = (env("ALLOW_RAW_DATA_CLOUD_UPLOAD") || "false").trim().toLowerCase() === "true";
 const FREE_TOOLS: Record<string, string[]> = {
   none: ["search_database", "open_dataset", "search_papers", "look_up", "get_weather", "get_exchange_rate", "open_link", "save_file", "remember"],
   table: ["describe_columns", "aggregate", "get_rows", "run_test", "show_chart", "run_python", "save_file", "search_database", "open_dataset", "search_papers", "get_weather", "remember"],
@@ -459,7 +464,7 @@ const est = (x: unknown) => { const t = typeof x === "string" ? x : JSON.stringi
 function leanForFree(sys: string, messages: Anthropic.MessageParam[], file?: FileReq, FREE_TPM = 8000) {
   const names = file ? FREE_TOOLS[file.kind || "table"] || FREE_TOOLS.table : null;
   const short = (d: string) => { const one = d.split(/(?<=\.)\s/)[0]; return (one.length > 260 ? one.slice(0, 257) + "…" : one); };
-  let tools = (file ? FILE_TOOLS.filter(t => names!.includes(t.name)) : TOOLS).map(t => ({ type: "function", function: { name: t.name, description: file ? short(t.description || "") : t.description, parameters: t.input_schema } }));
+  let tools = (file ? FILE_TOOLS.filter(t => names!.includes(t.name) && (t.name !== "get_rows" || RAW_OK)) : TOOLS).map(t => ({ type: "function", function: { name: t.name, description: file ? short(t.description || "") : t.description, parameters: t.input_schema } }));
   const cut = (n: number) => messages.map(m => (Array.isArray(m.content) ? { ...m, content: (m.content as any[]).map(b => (b.type === "tool_result" && typeof b.content === "string" && b.content.length > n ? { ...b, content: b.content.slice(0, n) + " …(shortened)" } : b)) } : m)) as Anthropic.MessageParam[];
   let msgs = cut(4000), s = sys;
   const room = () => FREE_TPM - 250 - est(s) - est(msgs) - est(tools);
@@ -490,7 +495,7 @@ async function callOnce(messages: Anthropic.MessageParam[], onText: ((piece: str
     const lean = leanForFree(file ? file.system : system(await datasetsText()), messages, file, svc!.tpm);
     return fetch(svc!.url, { method: "POST", signal: AbortSignal.any([AbortSignal.timeout(Math.min(svc!.cap || 60000, onText ? 60000 : Math.max(1000, Math.min(25000, until ? until - Date.now() : 25000)))), ...(signal ? [signal] : [])]),
       headers: { "content-type": "application/json", authorization: `Bearer ${svc!.key}`, ...(svc!.headers || {}) },
-      body: JSON.stringify({ model, messages: toOpenAI(lean.sys, lean.msgs), ...(svc!.bare || (file && file.code) ? {} : { tools: lean.tools, tool_choice: "auto" }), max_tokens: lean.max, temperature: 0.3, stream: !!onText, ...(svc!.extra || {}) }) });
+      body: JSON.stringify(svc!.openai ? { model, messages: toOpenAI(lean.sys, lean.msgs), ...(file && file.code ? {} : { tools: lean.tools, tool_choice: "auto" }), max_completion_tokens: PAID_OUT, store: false, stream: !!onText, ...(onText ? { stream_options: { include_usage: true } } : {}) } : { model, messages: toOpenAI(lean.sys, lean.msgs), ...(svc!.bare || (file && file.code) ? {} : { tools: lean.tools, tool_choice: "auto" }), max_tokens: lean.max, temperature: 0.3, stream: !!onText, ...(svc!.extra || {}) }) });
   };
   const secs = (v: string | null) => { if (!v) return 0; const m = /^(?:(\d+(?:\.\d+)?)m)?(?:(\d+(?:\.\d+)?)s)?$/.exec(v.trim()); return m && (m[1] || m[2]) ? (+(m[1] || 0)) * 60 + (+(m[2] || 0)) : parseFloat(v) || 0; };
   const waitOf = (x: Response) => Math.max(secs(x.headers.get("retry-after")), secs(x.headers.get("x-ratelimit-reset-tokens"))) || 8;
@@ -521,6 +526,7 @@ async function callOnce(messages: Anthropic.MessageParam[], onText: ((piece: str
     for (const t of (c && c.message && c.message.tool_calls) || []) calls.push({ id: t.id, name: t.function.name, args: t.function.arguments });
   }
   if (paid && (!finish || (!text.trim() && !calls.length))) throw new Error("Incomplete response");
+  if (!paid && !svc!.openai && Number(usage.cost) > 0) { console.error("a free service reported a cost, resting it", svc!.name); rest(svc!.name, Date.now() + 30 * 86400000); }   // OpenRouter reports what each call cost: anything above zero is not a free route
   if (!paid && !text.trim() && !calls.filter(Boolean).length) throw Object.assign(new Error(`${svc!.name} gave an empty answer`), { status: 502 });   // e.g. a thinking model that spent its whole budget thinking
   const content: any[] = []; if (text.trim()) content.push({ type: "text", text });
   for (const c of calls.filter(Boolean)) { let input = {}; try { input = JSON.parse(c.args || "{}"); } catch { /* a malformed call becomes an empty one */ } content.push({ type: "tool_use", id: String(c.id || "call_" + Math.random().toString(36).slice(2, 10)).replace(/[^a-zA-Z0-9_-]/g, "_"), name: c.name, input }); }
@@ -531,11 +537,45 @@ async function callOnce(messages: Anthropic.MessageParam[], onText: ((piece: str
    then uses the free services and its site search is off). ZERO_COST=off restores the paid routes, inside the budgets above.
    An unknown value counts as "all", so a typing mistake can never open a paid route. */
 const ZERO = ((v) => (v === "off" || v === "studio" ? v : "all"))((env("ZERO_COST") || "studio").trim().toLowerCase());
+/* Circuit breaker: a service that fails three times in a row rests two minutes, so visitors do not wait for it one after another.
+   The counts also tell the owner, on a free status check, how each service has been doing on this instance. */
+const health = new Map<string, { ok: number; bad: number; row: number; ms: number }>();
+function noted(name: string, ok: boolean, ms: number) {
+  const h = health.get(name) || { ok: 0, bad: 0, row: 0, ms: 0 }; health.set(name, h);
+  if (ok) { h.ok++; h.row = 0; h.ms = h.ms ? Math.round(.7 * h.ms + .3 * ms) : ms; } else { h.bad++; if (++h.row >= 3) { h.row = 0; if ((resting.get(name) || 0) < Date.now() + 120000) resting.set(name, Date.now() + 120000); } }
+}
+/* The paid providers (ai/lib/providers.mts), only after every free service has failed and only inside a budget the owner has set.
+   With the settings as shipped, choose() returns nothing and no paid address is ever called. */
+const PAID_OUT = 1400;
+async function callPaid(messages: Anthropic.MessageParam[], onText: ((piece: string) => void) | undefined, signal: AbortSignal | undefined, file: FileReq, flag: { wrote: boolean }, left: number): Promise<any> {
+  const L = limits(env); if (!L.open || !L.fallback || left < 5000) return null;
+  const lean = leanForFree(file.system, messages, file, 30000), stop = AbortSignal.any([AbortSignal.timeout(left), ...(signal ? [signal] : [])]);
+  const bytes = new TextEncoder().encode(JSON.stringify([lean.sys, lean.msgs.map(m => Array.isArray(m.content) ? { ...m, content: (m.content as any[]).filter(b => b.type !== "image") } : m), lean.tools])).length;
+  const task: Task = { tokens: Math.ceil(bytes / 2) + 1500 + (file.image ? 6000 : 0), maxOut: PAID_OUT, tier: file.deep || file.hard ? "advanced" : "standard", image: !!file.image, sensitive: !!file.sensitive };   // two bytes a token is more than any of them counts for ordinary text, so the amount set aside is a ceiling
+  const ledger = store() as any;
+  for (const c of choose(env, task, n => (resting.get(n) || 0) > Date.now()).slice(0, 2)) {
+    if (flag.wrote || stop.aborted || !(await hold(env, ledger, c.worst))) return null;
+    const t0 = Date.now();
+    try {
+      const res: any = c.provider.kind === "anthropic" ? await callClaude(c, lean.sys, lean.msgs, file.code ? [] : lean.tools.map((t: any) => ({ name: t.function.name, description: t.function.description, input_schema: t.function.parameters })), PAID_OUT, onText, stop, () => { flag.wrote = true; })
+        : await callOnce(messages, onText, stop, file, undefined, { name: c.provider.name, url: c.provider.url, key: c.provider.key, models: [c.model.id], vision: "", tpm: 30000, openai: true }, c.model.id, flag);
+      const u = res.usage || {}, usd = u.input_tokens && u.output_tokens ? (u.input_tokens * c.model.in + u.output_tokens * c.model.out) / 1e6 : c.worst;
+      await settle(ledger, c.worst, usd).catch(() => {}); noted(c.provider.name, true, Date.now() - t0);
+      return { ...res, model: c.model.id, provider: c.provider.name, free: false, paid: true, usd };
+    } catch (e: any) {
+      noted(c.provider.name, false, Date.now() - t0); console.warn("paid provider failed", c.provider.name, e && e.status);
+      if (e && [400, 401, 403, 404, 429].includes(e.status)) await settle(ledger, c.worst, 0).catch(() => {});          // refused before any work: nothing was charged. After any other failure the amount stays counted
+      if (e && [401, 403].includes(e.status)) rest(c.provider.name, Date.now() + 600000);
+      if (flag.wrote) throw e;
+    }
+  }
+  return null;
+}
 /* The paid Studio route, or the chain of free services: each service in turn (and each of its models), until one answers. */
 async function callChat(messages: Anthropic.MessageParam[], onText?: (piece: string) => void, signal?: AbortSignal, file?: FileReq, paid?: ReturnType<typeof studioRequest>): Promise<any> {
   const flag = { wrote: false };
   if (paid) return callOnce(messages, onText, signal, file, paid, undefined, GPT_MODEL || "", flag);
-  let last: any = null, soonest = 0, outOfTime = false;
+  let last: any = null, soonest = 0, outOfTime = false; const began = Date.now();
   const until = onText ? 0 : Date.now() + 24000;   // a plain reply must be back inside Netlify's 30 s, or the visitor gets a bare 504: stop early and say when to try again
   await loadRests();
   for (const svc of freeOrder(file)) {
@@ -544,10 +584,10 @@ async function callChat(messages: Anthropic.MessageParam[], onText?: (piece: str
     for (const model of models) {
       if (until && until - Date.now() < 3000) { outOfTime = true; break; }
       const had = until ? until - Date.now() : 25000;            // time this call was given
-      try { return await callOnce(messages, onText, signal, file, undefined, svc, model, flag, until); }
+      const t0 = Date.now(); try { const got = await callOnce(messages, onText, signal, file, undefined, svc, model, flag, until); noted(svc.name, true, Date.now() - t0); return got; }
       catch (e: any) {
         if (flag.wrote || (signal && signal.aborted)) throw e;   // words already shown, or the visitor stopped it: never start a second answer
-        last = e; console.warn("free service failed, trying the next", svc.name, model, e && e.status, String((e && e.message) || "").slice(0, 160));
+        last = e; noted(svc.name, false, Date.now() - t0); console.warn("free service failed, trying the next", svc.name, model, e && e.status, String((e && e.message) || "").slice(0, 160));
         if (e && e.status === 429 && dailyOut(e)) { if (model !== models[models.length - 1]) continue; rest(svc.name, tomorrow()); break; }       // out of today's allowance: skip it until tomorrow, on every instance
         if (e && e.status === 429) { const w = e.wait || 30; soonest = soonest ? Math.min(soonest, w) : w; if (model !== models[models.length - 1]) continue; rest(svc.name, Date.now() + w * 1000); break; }   // this model is full: try the service's next model; all full: rest the service
         if (e && (e.status === 401 || e.status === 403)) { rest(svc.name, Date.now() + 600000); break; }
@@ -557,13 +597,15 @@ async function callChat(messages: Anthropic.MessageParam[], onText?: (piece: str
       }
     }
   }
-  if (!last) last = Object.assign(new Error("No free service is set up"), { status: 503 });
+  if (!last) last = Object.assign(new Error(file && file.sensitive ? "No service that may read private text is set up" : "No free service is set up"), { status: 503 });
+  if (file && !(signal && signal.aborted)) { const bought = await callPaid(messages, onText, signal, file, flag, onText ? 45000 : 27000 - (Date.now() - began)); if (bought) return bought; }
   if (outOfTime && !(signal && signal.aborted)) { console.warn("free services too slow this time, asking the visitor to try again shortly"); last.status = 429; last.wait = Math.min(65, soonest || 10); last.late = true; return Promise.reject(last); }
   if (soonest && (!last.status || last.status === 429)) { last.status = 429; last.wait = Math.min(65, soonest); }
   else if (soonest) { last.wait = Math.min(65, soonest); }
   throw last;
 }
 
+async function paidState() { const L = limits(env); let left = null; if (L.open) try { const s = await used(store() as any); left = { day: Math.max(0, L.day - s.day), month: Math.max(0, L.month - s.month) }; } catch { left = { day: 0, month: 0 }; } return { allowed: L.open, why: L.why || "ready", left_usd: left, providers: report(env) }; }
 export default async (req: Request, context: Context) => {
   const origin = req.headers.get("origin") || "", allowed = ORIGINS.includes(origin);
   /* The website lives on another address (GitHub Pages), so the browser needs these headers to be allowed to call this one. */
@@ -597,7 +639,7 @@ export default async (req: Request, context: Context) => {
     try { const s = await spent(20000); if (s.month >= MONTH_USD || s.day >= DAY_USD) open = false; const f = (used: number, cap: number) => (cap > 0 ? Math.max(0, Math.round((1 - used / cap) * 100) / 100) : 0); left = { day: f(s.day, DAY_USD), month: f(s.month, MONTH_USD) }; }
     catch (e) { open = false; }
     const lead = freeReady ? freeOrder()[0] : undefined, leadModel = lead ? lead.models[0] : null;
-    return reply({ ok: true, ai: open || freeReady, site_search: true, file_chat: true, python: true, images: open || FREE.some(f => !!visionOf(f)), deep: true, research: true, deep_model: DEEP_MODEL || null, stream: true, tools: TOOLS.map(t => t.name), model: leadModel && (FREE_FIRST || !open) ? leadModel : MODEL, backup: leadModel, free: FREE.map(f => f.name), free_first: FREE_FIRST && freeReady, claude: open, zero_cost: ZERO, left });                                                           // "left" is the share of today's and this month's allowance still unused
+    return reply({ ok: true, ai: open || freeReady, site_search: true, file_chat: true, python: true, images: open || FREE.some(f => !!visionOf(f)), deep: true, research: true, deep_model: DEEP_MODEL || null, stream: true, tools: TOOLS.map(t => t.name), model: leadModel && (FREE_FIRST || !open) ? leadModel : MODEL, backup: leadModel, free: FREE.map(f => f.name), free_first: FREE_FIRST && freeReady, claude: open, zero_cost: ZERO, paid: await paidState(), services: FREE.map(f => ({ name: f.name, training_on_requests: f.trains || "unverified", resting: (resting.get(f.name) || 0) > Date.now(), ...(health.get(f.name) || {}) })), left });                                                           // "left" is the share of today's and this month's allowance still unused
   }
   if (req.method !== "POST") return reply({ ok: false, reason: "method" }, 405);
   if (!allowed) return reply({ ok: false, reason: "origin" }, 403);      // a browser always names the page a POST comes from; a request that names none is a script using the allowance
@@ -684,7 +726,7 @@ export default async (req: Request, context: Context) => {
     }
   };
 
-  const cost = (res: any) => { if (res.paid) {
+  const cost = (res: any) => { if (typeof res.usd === "number") return { u: res.usage || {}, usd: res.usd }; if (res.paid) {
       const u = res.usage;
       const usd = u.input_tokens && u.output_tokens ? (u.input_tokens * GPT_IN + u.output_tokens * GPT_OUT) / 1e6 : gptReserve;
       return { u, usd };
@@ -693,7 +735,7 @@ export default async (req: Request, context: Context) => {
   const shaped = (res: Anthropic.Message, u: any, usd: number) => ({ ok: true,
     content: res.content.map((b: any) => b.type === "text" ? { type: "text", text: b.text } : b.type === "tool_use" ? { type: "tool_use", id: b.id, name: b.name, input: b.input }
       : b.type === "thinking" ? { type: "thinking", thinking: b.thinking, signature: b.signature } : b.type === "redacted_thinking" ? { type: "redacted_thinking", data: b.data } : null).filter(Boolean),
-    stop_reason: res.stop_reason, model: res.model, provider: (res as any).paid ? "OpenAI" : (res as any).free ? ((res as any).provider || "Backup") : "Claude",
+    stop_reason: res.stop_reason, model: res.model, provider: (res as any).paid ? (res as any).provider || "OpenAI" : (res as any).free ? ((res as any).provider || "Backup") : "Claude",
     usage: { input: u.input_tokens || 0, output: u.output_tokens || 0, cache_read: u.cache_read_input_tokens || 0, cache_write: u.cache_creation_input_tokens || 0, usd: Math.round(usd * 1e6) / 1e6 },
     diag: { thinking: thinkingOff ? "off" : "on", key: keyHeader ? "x-api-key" : "bearer", datasets: catalog.n, backup: !!res.free } });
 
