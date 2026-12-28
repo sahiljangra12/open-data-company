@@ -52,3 +52,24 @@ Any other value counts as `all`. The lock is checked again at the two places whe
 `node tests/check_load.mjs [people]` sends the function many requests at the same moment, with stand-in AI services. On 24 December 2026, on a two-core machine: 200 people asking the same question about their own files all got their own answer, half within 0.4 s and 95% within 0.6 s (the stand-in itself takes 0.15 to 0.4 s). With the free services full after 30 calls, 30 were answered, 170 were told plainly to wait, and no paid address was called. Nobody received another person's data in 900 requests.
 
 This measures one instance of this function. It says nothing about the speed or the real limits of the free AI services, or about Netlify, which were not load-tested: that would use up the day's free allowance for real visitors.
+
+## Paid providers, shut by default (28 Dec 2026)
+
+`ai/lib/providers.mts` can call OpenAI, Claude, Grok and a billed Gemini project directly. As shipped, none is ever called. A paid model is asked only when every free service has failed **and** all of these are set in Netlify:
+
+| Variable | Shipped | To open |
+|---|---|---|
+| `ALLOW_PAID_AI` | false | `true` |
+| `ZERO_COST` | studio | `off` (this also reopens the older paid routes above, inside `DATA_AI_DAILY_USD` and `DATA_AI_MONTHLY_USD`) |
+| `MONTHLY_AI_BUDGET_USD`, `DAILY_AI_BUDGET_USD`, `MAX_BILLABLE_REQUEST_USD` | 0 | amounts in dollars |
+| `ALLOW_PROVIDER_FALLBACK` | true | `false` stops the step from free to paid |
+| `ALLOW_RAW_DATA_CLOUD_UPLOAD` | false | `true` lets the model ask for rows of a table |
+
+Keys: `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `XAI_API_KEY`, `GEMINI_PAID_API_KEY`. Model names and prices are variables too (see the top of the file). A model without a known price is never called.
+
+- The most a call can cost is written to the ledger before the call and corrected afterwards. The total is read after writing, so requests at the same moment cannot go over the budget together.
+- A free service that reports a cost above zero is rested for 30 days. Only OpenRouter reports this. **Whether the Gemini, Groq, NVIDIA and Cloudflare accounts are free is set in those accounts, and this code cannot see it.** Check that no billing is attached.
+- Requests the studio marks as private go only to services whose terms rule out training on them (Groq, Cloudflare). Gemini's unpaid quota is left out: its terms say requests are used to improve Google's products and ask for no personal or confidential text.
+- A service that fails three times in a row rests for two minutes.
+
+`GET /api/data-ai` lists each provider, whether it is active and why not. `node tests/check_paid_guard.mjs` checks all of this with stand-ins: no provider here has been tried with a real key.
