@@ -775,7 +775,7 @@ function nextFor(q, P) {                                              // after a
 }
 async function respond(text, opt = {}) {
   const q = String(text).trim(); if (!q || busy) return;
-  const input = $("#q"); busy = true; input.value = ""; input.style.height = ""; $("#ask-go").disabled = true;
+  const input = $("#q"); busy = true; input.value = ""; input.style.height = ""; $("#ask-go").disabled = true; $("#ask-go").dataset.state = "stop";
   const turn = newTurn(q), box = turn.box;
   try {
     const P = parse(q), count = q.split(/\s+/).length, follow = /^(and|what about|how about|same for|for|in|versus|vs|compared (to|with))\b/i.test(q), wantsVis = VIS.test(q);
@@ -841,7 +841,7 @@ async function respond(text, opt = {}) {
       .forEach(([label, ask]) => { const b = el("button", "", label); b.type = "button"; b.onclick = () => respond(ask); picks.append(b); });
     p.append(picks); const more = el("p", "hint"); more.append("Or ", Object.assign(el("a", "", "search the list of every variable"), { href: `datasets.html?q=${encodeURIComponent(P.words.filter(w => !VISFILL.has(w)).join(" "))}` }), "."); p.append(more); box.append(p);
   } catch (e) { console.error(e); turn.done(); box.append(note("Something went wrong while answering. Please ask again.")); }
-  finally { busy = false; AI.stop = null; const go = $("#ask-go"); go.disabled = false; go.textContent = "Send"; go.removeAttribute("aria-label"); turn.settle(); document.dispatchEvent(new CustomEvent("dataai:turn", { detail: { q, root: turn.root } })); if (matchMedia("(pointer:fine)").matches) input.focus({ preventScroll: true }); }
+  finally { busy = false; AI.stop = null; const go = $("#ask-go"); go.disabled = false; go.textContent = "Send"; delete go.dataset.state; go.removeAttribute("aria-label"); turn.settle(); document.dispatchEvent(new CustomEvent("dataai:turn", { detail: { q, root: turn.root } })); if (matchMedia("(pointer:fine)").matches) input.focus({ preventScroll: true }); }
 }
 async function aiBadge() { const on = await aiReady(), b = $("#ai-state"); if (AI.badge) return AI.badge(on, b); b.textContent = on ? "AI answers are on. Figures come from the datasets." : "Answering straight from the datasets. The AI part is resting."; b.classList.toggle("on", on); }
 

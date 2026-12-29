@@ -279,3 +279,6 @@ function picker(root, o) {
   const hero = here === "index.html" && $("#askform");                 // on the home page the big box already asks: show the button once it scrolls away
   if (hero && "IntersectionObserver" in window) { btn.hidden = true; new IntersectionObserver(([e]) => { btn.hidden = e.isIntersecting; if (e.isIntersecting) hide(); }).observe(hero); }
 })();
+
+/* ---------- how things move (its own file, the same on every Sahil Lab site) ---------- */
+(function () { const s = document.createElement("script"); s.src = "assets/lab-motion.js?v=1"; s.defer = true; document.head.append(s); })();
