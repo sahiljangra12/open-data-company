@@ -1,6 +1,15 @@
 {
  "briefs": [
   {
+   "at": "2026-12-29T14:16:59Z",
+   "model": "qwen3:4b-instruct",
+   "tools": [
+    "find_variables",
+    "earthquakes_live"
+   ],
+   "markdown": "**A 5.3-magnitude earthquake struck Tonga on December 29, 2026**\n\n### What changed\n- Earthquakes: 10 events with magnitude ≥4.5 in the past day, including a 5.3-magnitude quake in Tonga at 13:17 UTC. Source: US Geological Survey, Earthquake Hazards Program.\n- Research papers: 14,729,820 works published in 2025 (up from 14,712,870 in 2024). Unit: works. Date: 2025-01-01. Source: OpenAlex.\n- Biodiversity: 308,187,700 records of living things observed in 2025 (up from 308,185,200). Unit: records. Date: 2025-01-01. Source: GBIF.\n\n### Worth a look\n- **earthquakes-past-30-days**: Track daily seismic activity with real-time data.  \n- **biodiversity-records-by-year**: Explore how species observations grow over time.  \n\n[Dataset file: https://sahiljangra12.github.io/open-data-company/earthquakes-past-30-days.csv](https://sahiljangra12.github.io/open-data-company/earthquakes-past-30-days.csv)"
+  },
+  {
    "at": "2026-12-28T15:32:04Z",
    "model": "qwen3:4b-instruct",
    "tools": [
