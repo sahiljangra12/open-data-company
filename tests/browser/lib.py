@@ -33,6 +33,10 @@ def make(browser, ai=True, sr=SR, vp=(1280,900), dark=False):
     def core(route):
         r=route.fetch(); body=r.text().replace('https://open-data-ai.netlify.app/api/data-ai', target); route.fulfill(response=r, body=body)
     c.route("**/assets/core.js*", core)
+    # the shared Sahil Lab strip, from a kept copy, so every run sees the page as visitors do (its logo and visit counter are stand-ins)
+    c.route("**/assets/lab/lab-bar.js", lambda r: r.fulfill(path=os.path.join(os.path.dirname(os.path.abspath(__file__)), "lab-bar.js"), content_type="text/javascript"))
+    c.route("**/assets/lab/visits.js", lambda r: r.fulfill(body="", content_type="text/javascript"))
+    c.route("**/sahil-lab-logo.png", lambda r: r.fulfill(body='<svg xmlns="http://www.w3.org/2000/svg" width="2" height="1"/>', content_type="image/svg+xml", headers={"Access-Control-Allow-Origin": "*"}))
     c.route("https://earthquake.usgs.gov/**", lambda r: r.abort())
     p=c.new_page(); errs=[]
     p.on("console", lambda m: errs.append(m.text) if m.type=="error" and "ERR_CONNECTION_REFUSED" not in m.text and "Failed to load resource" not in m.text else None)
