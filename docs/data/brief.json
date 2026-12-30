@@ -1,13 +1,13 @@
 {
  "briefs": [
   {
-   "at": "2026-12-30T22:02:36Z",
+   "at": "2026-12-30T22:39:47Z",
    "model": "qwen3:4b-instruct",
    "tools": [
     "find_variables",
     "earthquakes_live"
    ],
-   "markdown": "**A 6.0 earthquake struck 50 km WNW of San Antonio de los Cobres, Argentina, on 2026-12-30.**\n\n### What changed\n- 308,220,500 records of living things were observed in 2025 (GBIF), up from 308,187,700.\n- 282,979,400 animal records were observed in 2025 (GBIF), up from 282,955,100.\n- 21,876,320 plant records were observed in 2025 (GBIF), up from 21,867,870.\n- 604 bird species were reported in the U.S. on 2026-12-27 (eBird), up from 602.\n- 36,064 bird checklists were sent from the U.S. on 2026-12-27 (eBird), up from 28,664.\n\n### Worth a look\n- **biodiversity-records-by-year**: Tracks global biodiversity records by year, showing trends in species observation.\n- **bird-observations-daily**: Offers daily bird sightings from around the world, ideal for tracking avian activity over time.\n\n[Dataset file](https://sahiljangra12.github.io/open-data-company/datasets/biodiversity-records-by-year.csv)"
+   "markdown": "**US federal funds rate is 4.14% a year, as of 2026-12-29**\n\n### What changed\n- US federal funds rate: 4.14% a year (2026-12-29), source: us-rates-and-currencies-daily\n- Death rate from earthquakes: 0.03 deaths per 100,000 people (2025), source: natural-disasters\n- Strongest earthquake of past day: magnitude 6.0, 50 km WNW of San Antonio de los Cobres, Argentina (2026-12-30 13:08 UTC)\n\n### Worth a look\n- biodiversity-records-by-year: Shows how many living things have been recorded each year globally, with daily updates.\n- bird-observations-daily: Tracks daily bird sightings, useful for nature and conservation enthusiasts."
   },
   {
    "at": "2026-12-29T14:16:59Z",
