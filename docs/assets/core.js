@@ -34,7 +34,7 @@ const cssVar = name => getComputedStyle(document.documentElement).getPropertyVal
   // the helper that lets the installed app open offline runs only on the public site, never on a developer's machine or in tests
   if ("serviceWorker" in navigator && location.hostname.endsWith("github.io")) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => null));
 })();
-const SITE = "https://sahiljangra12.github.io/open-data-company/";
+const SITE = "https://sahillab.com/open-data-company/";
 const DATA_AI_URL = "https://open-data-ai.netlify.app/api/data-ai";      // the assistant's service (ai/ in the repo). Empty string turns AI answers off.
 
 /* Voice input for a text box. btn: the microphone button; note: where problems are explained; onFinal(text) runs when the visitor stops speaking. */

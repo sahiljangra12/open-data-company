@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
-SITE = "https://sahiljangra12.github.io/open-data-company/"
+SITE = "https://sahillab.com/open-data-company/"
 REPO = "https://github.com/sahiljangra12/open-data-company"
 # The pages of the app, in the order they appear in the side bar. The first four are also the tabs along the foot of a phone screen.
 NAV = [("index.html", "Home", "home"), ("ask.html", "Data AI", "ask"), ("datasets.html", "Datasets", "datasets"), ("explore.html", "Explorer", "explore"),

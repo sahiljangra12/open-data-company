@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "docs" / "data"
-SITE = "https://sahiljangra12.github.io/open-data-company/"
+SITE = "https://sahillab.com/open-data-company/"
 UA = {"User-Agent": "open-data-company-agent (+https://github.com/sahiljangra12/open-data-company)"}
 WORLD = {"OWID_WRL", "WLD"}
 NICK = {"usa": "USA", "us": "USA", "u.s.": "USA", "america": "USA", "united states of america": "USA", "uk": "GBR",

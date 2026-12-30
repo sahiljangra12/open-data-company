@@ -243,6 +243,32 @@ def wgi_label(label, ind):
     return (f"{name}, score out of 100", "score, 0 (weakest) to 100 (strongest)") if "100" in kind else (f"{name}, {kind[:1].lower() + kind[1:]}", "")
 
 
+WB_PLAIN = {  # everyday names for the indicators in the sets added in December 2026
+    "SP.URB.TOTL": ("People living in towns and cities", "people"), "SP.URB.GROW": ("Urban population growth", "% a year"), "SP.RUR.TOTL.ZG": ("Rural population growth", "% a year"),
+    "EN.URB.MCTY": ("People in cities of more than a million", "people"), "EN.URB.MCTY.TL.ZS": ("Share of people in cities of more than a million", "% of population"), "EN.URB.LCTY": ("People in the largest city", "people"),
+    "EN.URB.LCTY.UR.ZS": ("Share of city dwellers in the largest city", "% of urban population"), "EG.ELC.ACCS.UR.ZS": ("Electricity access in towns and cities", "% of urban population"), "SH.H2O.BASW.UR.ZS": ("Basic drinking water, towns and cities", "% of urban population"),
+    "SH.H2O.BASW.RU.ZS": ("Basic drinking water, countryside", "% of rural population"), "SH.STA.BASS.UR.ZS": ("Basic sanitation, towns and cities", "% of urban population"), "SH.STA.BASS.RU.ZS": ("Basic sanitation, countryside", "% of rural population"),
+    "SH.STA.ODFC.ZS": ("People without any toilet (open defecation)", "% of population"), "SH.STA.HYGN.ZS": ("Handwashing with soap and water at home", "% of population"), "SH.STA.WASH.P5": ("Deaths from unsafe water, sanitation and hygiene", "per 100,000 people"),
+    "ER.H2O.FWAG.ZS": ("Freshwater used by farms", "% of all freshwater taken"), "ER.H2O.FWDM.ZS": ("Freshwater used by homes and services", "% of all freshwater taken"), "ER.H2O.FWIN.ZS": ("Freshwater used by industry", "% of all freshwater taken"),
+    "ER.H2O.INTR.K3": ("Renewable freshwater inside the country", "billion cubic metres a year"), "ER.GDP.FWTL.M3.KD": ("Water productivity: GDP per cubic metre of freshwater", "constant 2015 US$"), "DT.DOD.DECT.CD": ("Foreign debt", "current US$"),
+    "DT.TDS.DECT.CD": ("Foreign debt repayments and interest in the year", "current US$"), "DT.TDS.DECT.EX.ZS": ("Foreign debt service as a share of exports", "% of exports and primary income"), "DT.TDS.DECT.GN.ZS": ("Foreign debt service as a share of national income", "% of GNI"),
+    "DT.DOD.DSTC.CD": ("Short-term foreign debt", "current US$"), "DT.DOD.DPPG.CD": ("Government and government-guaranteed foreign debt", "current US$"), "DT.DOD.PVLX.CD": ("Foreign debt, present value", "current US$"),
+    "DT.DOD.MWBG.CD": ("Owed to the World Bank", "current US$"), "DT.DOD.DIMF.CD": ("Owed to the International Monetary Fund", "current US$"), "GC.XPN.INTP.RV.ZS": ("Interest payments as a share of government revenue", "% of revenue"),
+    "DT.ODA.ODAT.CD": ("Development aid received", "current US$"), "DT.ODA.ALLD.CD": ("Development aid and official aid received", "current US$"), "DT.ODA.ODAT.XP.ZS": ("Aid received as a share of government spending", "% of central government expense"),
+    "DC.DAC.TOTL.CD": ("Aid received directly from donor countries", "current US$"), "SH.STA.BRTW.ZS": ("Babies born with low birth weight", "% of births"), "SH.STA.BFED.ZS": ("Babies fed only breast milk", "% of babies under 6 months"),
+    "SH.STA.ANV4.ZS": ("Pregnant women seen at least four times", "% of pregnant women"), "SH.MMR.LEVE": ("Maternity leave", "weeks"), "SP.REG.BRTH.ZS": ("Births officially registered", "% of children under 5"),
+    "SH.VAC.TTNS.ZS": ("Newborns protected against tetanus", "% of newborns"), "SP.DYN.CONM.ZS": ("Women using modern contraception", "% of married women ages 15 to 49"), "SP.DYN.WFRT": ("Number of children women want", "births per woman"),
+    "SP.UWT.TFRT": ("Women with an unmet need for contraception", "% of married women ages 15 to 49"), "IC.BUS.NREG": ("New companies registered", "companies"), "IP.IDS.NRCT": ("Industrial designs filed by people from abroad", "designs"),
+    "SP.POP.TECH.RD.P6": ("Technicians in research and development", "per million people"), "BX.GSR.ROYL.CD": ("Money earned from patents, brands and copyright abroad", "current US$"), "BM.GSR.ROYL.CD": ("Money paid abroad for patents, brands and copyright", "current US$"),
+    "NV.IND.MANF.ZS": ("Manufacturing as a share of the economy", "% of GDP"), "NV.IND.MANF.CD": ("Manufacturing output (value added)", "current US$"), "NV.MNF.TECH.ZS.UN": ("Medium and high-tech share of manufacturing", "% of manufacturing value added"),
+    "CM.MKT.LDOM.NO": ("Companies listed on the stock exchange", "companies"), "CM.MKT.TRNR": ("Share turnover on the stock exchange", "% of the value of listed companies"), "CM.MKT.TRAD.GD.ZS": ("Value of shares traded", "% of GDP"),
+    "NE.GDI.FTOT.ZS": ("Fixed investment as a share of the economy", "% of GDP"), "IC.FRM.OUTG.ZS": ("Sales lost to power cuts", "% of sales of affected companies"), "IC.FRM.TRNG.ZS": ("Companies that train their staff", "% of companies"),
+    "TX.VAL.FUEL.ZS.UN": ("Fuel as a share of goods exports", "% of goods exports"), "TX.VAL.MMTL.ZS.UN": ("Metals and ores as a share of goods exports", "% of goods exports"), "TX.VAL.AGRI.ZS.UN": ("Farm raw materials as a share of goods exports", "% of goods exports"),
+    "TX.VAL.MANF.ZS.UN": ("Factory goods as a share of goods exports", "% of goods exports"), "TM.VAL.FUEL.ZS.UN": ("Fuel as a share of goods imports", "% of goods imports"), "TM.VAL.MANF.ZS.UN": ("Factory goods as a share of goods imports", "% of goods imports"),
+    "BX.GSR.NFSV.CD": ("Exports of services", "current US$"), "BM.GSR.NFSV.CD": ("Imports of services", "current US$"), "TX.VAL.TRVL.ZS.WT": ("Travel as a share of service exports", "% of commercial service exports"),
+    "TX.VAL.TRAN.ZS.WT": ("Transport as a share of service exports", "% of commercial service exports"), "NY.GDP.PETR.RT.ZS": ("Oil earnings above cost (oil rents)", "% of GDP"), "NY.GDP.NGAS.RT.ZS": ("Gas earnings above cost (natural gas rents)", "% of GDP"),
+    "NY.GDP.COAL.RT.ZS": ("Coal earnings above cost (coal rents)", "% of GDP"), "NY.GDP.MINR.RT.ZS": ("Mineral earnings above cost (mineral rents)", "% of GDP"),
+}
 WB_SETS = [
     ("governance-indicators", "Governance: corruption, rule of law, stability and three more",
      "Six measures of how countries are governed, each as an estimate and as a score out of 100, for the years since 1996.",
@@ -310,31 +336,31 @@ WB_SETS = [
     ("cities-and-urban-life", "Cities: how many people live in them, and how fast they grow",
      "Urban life by country and year: people living in towns and cities, in the largest city and in cities of more than a million, how fast that is changing, and electricity in cities.",
      "People and society", "World Bank, World Development Indicators (UN World Urbanization Prospects and others)",
-     ["SP.URB.TOTL", "SP.URB.GROW", "SP.RUR.TOTL.ZG", "EN.URB.MCTY", "EN.URB.MCTY.TL.ZS", "EN.URB.LCTY", "EN.URB.LCTY.UR.ZS", "EG.ELC.ACCS.UR.ZS"], {}),
+     ["SP.URB.TOTL", "SP.URB.GROW", "SP.RUR.TOTL.ZG", "EN.URB.MCTY", "EN.URB.MCTY.TL.ZS", "EN.URB.LCTY", "EN.URB.LCTY.UR.ZS", "EG.ELC.ACCS.UR.ZS"], dict(relabel=lambda label, ind: WB_PLAIN[ind])),
     ("water-and-sanitation", "Water and sanitation: clean water, toilets, handwashing and who uses the water",
      "Who has clean water and a decent toilet, in towns and in the countryside, and how much of the water goes to farms, factories and homes.",
      "Health", "World Bank, World Development Indicators (WHO and UNICEF Joint Monitoring Programme, and FAO AQUASTAT)",
      ["SH.H2O.BASW.UR.ZS", "SH.H2O.BASW.RU.ZS", "SH.STA.BASS.UR.ZS", "SH.STA.BASS.RU.ZS", "SH.STA.ODFC.ZS", "SH.STA.HYGN.ZS", "SH.STA.WASH.P5",
-      "ER.H2O.FWAG.ZS", "ER.H2O.FWDM.ZS", "ER.H2O.FWIN.ZS", "ER.H2O.INTR.K3", "ER.GDP.FWTL.M3.KD"], {}),
+      "ER.H2O.FWAG.ZS", "ER.H2O.FWDM.ZS", "ER.H2O.FWIN.ZS", "ER.H2O.INTR.K3", "ER.GDP.FWTL.M3.KD"], dict(relabel=lambda label, ind: WB_PLAIN[ind])),
     ("debt-and-aid", "Foreign debt and aid: what countries owe, repay, give and receive",
      "Money owed abroad and aid, by country and year: the size of the debt, what it costs to service, who it is owed to, and official aid received and given.",
      "Economy and development", "World Bank, International Debt Statistics, and OECD Development Assistance Committee",
-     ["DT.DOD.DECT.CD", "DT.TDS.DECT.CD", "DT.TDS.DECT.EX.ZS", "DT.TDS.DECT.GN.ZS", "DT.INT.DECT.CD", "DT.DOD.DSTC.CD", "DT.DOD.DPPG.CD", "DT.DOD.PVLX.CD", "DT.DOD.MWBG.CD", "DT.DOD.DIMF.CD",
-      "GC.XPN.INTP.RV.ZS", "DT.ODA.ODAT.CD", "DT.ODA.ALLD.CD", "DT.ODA.ODAT.XP.ZS", "DC.DAC.TOTL.CD"], {}),
+     ["DT.DOD.DECT.CD", "DT.TDS.DECT.CD", "DT.TDS.DECT.EX.ZS", "DT.TDS.DECT.GN.ZS", "DT.DOD.DSTC.CD", "DT.DOD.DPPG.CD", "DT.DOD.PVLX.CD", "DT.DOD.MWBG.CD", "DT.DOD.DIMF.CD",
+      "GC.XPN.INTP.RV.ZS", "DT.ODA.ODAT.CD", "DT.ODA.ALLD.CD", "DT.ODA.ODAT.XP.ZS", "DC.DAC.TOTL.CD"], dict(relabel=lambda label, ind: WB_PLAIN[ind])),
     ("mothers-and-newborns", "Mothers and newborns: care, birth weight, breastfeeding and family planning",
      "The start of life by country and year: care during pregnancy, babies born small, breastfeeding, births registered, and access to family planning.",
      "Health", "World Bank, World Development Indicators (UNICEF, WHO, UN Population Division and household surveys)",
-     ["SH.STA.BRTW.ZS", "SH.STA.BFED.ZS", "SH.STA.ANV4.ZS", "SH.MMR.LEVE", "SP.REG.BRTH.ZS", "SH.VAC.TTNS.ZS", "SP.DYN.CONM.ZS", "SP.DYN.WFRT", "SP.UWT.TFRT"], {}),
-    ("business-and-innovation", "Business, factories, trademarks and investment",
-     "How business works in each country, by year: new companies, factories, trademarks and designs, payments for ideas, investment, and what companies say holds them back.",
-     "Economy and development", "World Bank, World Development Indicators (WIPO, IMF, World Bank Enterprise Surveys and others)",
-     ["IC.BUS.NREG", "IP.TMK.TOTL", "IP.IDS.NRCT", "SP.POP.TECH.RD.P6", "BX.GSR.ROYL.CD", "BM.GSR.ROYL.CD", "NV.IND.MANF.ZS", "NV.IND.MANF.CD", "NV.MNF.TECH.ZS.UN", "CM.MKT.LDOM.NO",
-      "CM.MKT.TRNR", "CM.MKT.TRAD.GD.ZS", "NE.GDI.FTOT.ZS", "IC.FRM.OUTG.ZS", "IC.FRM.TRNG.ZS", "IC.ELC.OUTG"], {}),
+     ["SH.STA.BRTW.ZS", "SH.STA.BFED.ZS", "SH.STA.ANV4.ZS", "SH.MMR.LEVE", "SP.REG.BRTH.ZS", "SH.VAC.TTNS.ZS", "SP.DYN.CONM.ZS", "SP.DYN.WFRT", "SP.UWT.TFRT"], dict(relabel=lambda label, ind: WB_PLAIN[ind])),
+    ("business-and-innovation", "Business, factories, ideas and investment",
+     "How business works in each country, by year: new companies, factories, designs, payments for ideas, investment, and what companies say holds them back.",
+     "Economy and development", "World Bank, World Development Indicators (WIPO, IMF, UNIDO, World Bank Enterprise Surveys and others)",
+     ["IC.BUS.NREG", "IP.IDS.NRCT", "SP.POP.TECH.RD.P6", "BX.GSR.ROYL.CD", "BM.GSR.ROYL.CD", "NV.IND.MANF.ZS", "NV.IND.MANF.CD", "NV.MNF.TECH.ZS.UN", "CM.MKT.LDOM.NO",
+      "CM.MKT.TRNR", "CM.MKT.TRAD.GD.ZS", "NE.GDI.FTOT.ZS", "IC.FRM.OUTG.ZS", "IC.FRM.TRNG.ZS"], dict(relabel=lambda label, ind: WB_PLAIN[ind])),
     ("exports-by-kind", "What countries sell and buy: fuel, metals, food, factory goods and services",
      "The make-up of trade by country and year, and how much of the economy rests on oil, gas, coal and minerals.",
      "Economy and development", "World Bank, World Development Indicators (UN Comtrade, IMF and World Bank estimates)",
      ["TX.VAL.FUEL.ZS.UN", "TX.VAL.MMTL.ZS.UN", "TX.VAL.AGRI.ZS.UN", "TX.VAL.MANF.ZS.UN", "TM.VAL.FUEL.ZS.UN", "TM.VAL.MANF.ZS.UN", "BX.GSR.NFSV.CD", "BM.GSR.NFSV.CD", "TX.VAL.TRVL.ZS.WT", "TX.VAL.TRAN.ZS.WT",
-      "NY.GDP.PETR.RT.ZS", "NY.GDP.NGAS.RT.ZS", "NY.GDP.COAL.RT.ZS", "NY.GDP.MINR.RT.ZS"], {}),
+      "NY.GDP.PETR.RT.ZS", "NY.GDP.NGAS.RT.ZS", "NY.GDP.COAL.RT.ZS", "NY.GDP.MINR.RT.ZS"], dict(relabel=lambda label, ind: WB_PLAIN[ind])),
 ]
 
 
@@ -630,7 +656,7 @@ def owid_charts(id, title, description, domain, source, slugs, licence="CC BY 4.
                     code = {"OWID_WRL": "WLD", "OWID_KOS": "XKX"}.get(r["code"], r["code"]) or "OWID_" + re.sub(r"[^A-Z0-9]+", "_", r["entity"].upper()).strip("_")
                     vals[(code, int(r["year"]))] = v
                     names[code] = r["entity"]
-                if len(vals) < 100:
+                if len(vals) < (30 if ours else 100):
                     continue
                 t = m.get("titleShort") or m.get("titleLong") or f.replace("_", " ").capitalize()
                 col, unit = slug(t), m.get("unit") or m.get("shortUnit") or ""
@@ -1338,13 +1364,12 @@ OWID_SETS = [
     ("trust", "Trust: in other people and in government", "The share of people who say most people can be trusted, and who trust their national government.",
      "People and society", "Integrated Values Surveys and OECD, via Our World in Data",
      [("self-reported-trust-attitudes", {"trust": ("trust_in_others", "People who say most people can be trusted", "% of people")}), ("oecd-average-trust-in-governments", {"trust": ("trust_in_government", "People who trust their national government", "% of people")})]),
-    ("hunger", "Hunger: undernourished people and the Global Hunger Index", "People who do not get enough to eat, by country and year since 2000.",
-     "Health", "Food and Agriculture Organization, and Welthungerhilfe, via Our World in Data",
-     [("prevalence-of-undernourishment", {"undernourishment": ("undernourished_share", "People who are undernourished", "% of population")}), ("number-undernourished", {"undernourished": ("undernourished_people", "Number of undernourished people", "millions")}),
-      ("global-hunger-index", {"hunger": ("global_hunger_index", "Global Hunger Index", "score, 0 (no hunger) to 100")})]),
+    ("hunger", "Hunger: people who do not get enough to eat", "How many people are undernourished, and what share of the population, by country and year since 2000.",
+     "Health", "Food and Agriculture Organization (FAOSTAT), via Our World in Data",
+     [("prevalence-of-undernourishment", {"undernourishment": ("undernourished_share", "People who are undernourished", "% of population")}), ("number-undernourished", {"undernourished": ("undernourished_people", "Number of undernourished people", "people")})]),
     ("battery-minerals", "Battery minerals: lithium, cobalt and graphite mined", "Where the minerals in batteries come from, since 1995.",
      "Energy", "Energy Institute, Statistical Review of World Energy, via Our World in Data",
-     [(f"{m}-production", {f"{m}_production": (f"{m}_production", f"{m.capitalize()} mined", "thousand tonnes")}) for m in ("lithium", "cobalt", "graphite")]),
+     [(f"{m}-production", {f"{m}_production": (f"{m}_production", f"{m.capitalize()} mined", "tonnes")}) for m in ("lithium", "cobalt", "graphite")]),
 ]
 
 # ---------- US National Institutes of Health: research projects funded each year ----------

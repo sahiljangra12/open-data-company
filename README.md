@@ -270,7 +270,7 @@ from the CSVs already on disk, without fetching anything.
 - Every page has a canonical address, a description and share-card tags; `sitemap.xml` lists the pages.
 - `llms.txt` describes every dataset, variable and file address in plain text for AI systems and scripts.
 - Search engines only read `robots.txt` at the root of a host, which for GitHub Pages is the `username.github.io`
-  repository, not this one. To point crawlers here, add `Sitemap: https://sahiljangra12.github.io/open-data-company/sitemap.xml`
+  repository, not this one. To point crawlers here, add `Sitemap: https://sahillab.com/open-data-company/sitemap.xml`
   to that repository's `robots.txt`, and submit the sitemap in Google Search Console.
 
 ## Researcher mode

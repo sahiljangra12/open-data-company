@@ -26,7 +26,7 @@ permissions:
 jobs:
   try:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -67,10 +67,14 @@ jobs:
           python scripts/build_datasets.py
           python scripts/build_catalog.py
           python scripts/build_scorecard.py
+          python scripts/build_topic_art.py
+          if [ -f scripts/build_countries.py ]; then python scripts/build_countries.py; fi
           python scripts/build_site.py
+          node scripts/build_matcher_index.mjs
+          python tools/stamp_assets.py docs/*.html
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data docs/*.html docs/llms.txt docs/sitemap.xml
+          git add docs
           git diff --cached --quiet && echo "No changes" && exit 0
           git commit -q -m "Refresh datasets (branch rehearsal)"
           git pull -q --rebase origin "$GITHUB_REF_NAME"

@@ -2,7 +2,7 @@
 
 Same rules as sources.py: each builder returns one spec or a list of them, and a builder that fails keeps the last good copy.
 """
-import csv, io, re, time
+import csv, html, io, re, time
 from datetime import date, datetime, timedelta
 
 import sys
@@ -230,10 +230,11 @@ def hazel(kind):
 
 
 def volcanoes_and_tsunamis():
+    land = lambda n: {"USA": "United States", "UK": "United Kingdom", "UK TERRITORY": "United Kingdom territory"}.get(n, n.title())
     got = lambda r, *ks: next((r[k] for k in ks if r.get(k) is not None), "")
     who = ("NOAA National Centers for Environmental Information, Hazard Service", "https://www.ngdc.noaa.gov/hazard/", PD)
-    v = [[r["id"], r["year"], got(r, "name"), got(r, "country").title(), got(r, "vei"), got(r, "deathsTotal", "deaths"), num(got(r, "latitude")), num(got(r, "longitude")), got(r, "elevation"), got(r, "morphology")] for r in hazel("volcanoes") if r.get("year") is not None and r["year"] >= 1500]
-    t = [[r["id"], r["year"], got(r, "country").title(), got(r, "locationName").title()[:80], num(got(r, "maxWaterHeight")), num(got(r, "eqMagnitude")), got(r, "deathsTotal", "deaths"), num(got(r, "latitude")), num(got(r, "longitude"))]
+    v = [[r["id"], r["year"], got(r, "name"), land(got(r, "country")), got(r, "vei"), got(r, "deathsTotal", "deaths"), num(got(r, "latitude")), num(got(r, "longitude")), got(r, "elevation"), got(r, "morphology")] for r in hazel("volcanoes") if r.get("year") is not None and r["year"] >= 1500]
+    t = [[r["id"], r["year"], land(got(r, "country")), got(r, "locationName").title()[:80], num(got(r, "maxWaterHeight")), num(got(r, "eqMagnitude")), got(r, "deathsTotal", "deaths"), num(got(r, "latitude")), num(got(r, "longitude"))]
          for r in hazel("tsunamis/events") if r.get("year") is not None and r["year"] >= 1500 and (r.get("eventValidity") or 0) >= 3]
     pos = dict(latitude=M("Latitude", "degrees"), longitude=M("Longitude", "degrees"))
     return [table("volcanic-eruptions-list", "Significant volcanic eruptions since 1500", "Eruptions that killed people, did serious damage, were very large or caused a tsunami.", "World", "Natural hazards", *who, ["id"], "year", "year", None,
@@ -290,7 +291,7 @@ def nobel():
         j = J(f"https://api.nobelprize.org/2.1/laureates?limit=200&offset={at}")
         total = int(j["meta"]["count"])
         for p in j["laureates"]:
-            en = lambda x: (x or {}).get("en", "")
+            en = lambda x: html.unescape((x or {}).get("en", ""))
             place = (p.get("birth") or {}).get("place") or {}
             for n, z in enumerate(p["nobelPrizes"]):
                 name = en(p.get("knownName")) or en(p.get("orgName"))
