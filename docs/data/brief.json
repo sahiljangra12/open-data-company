@@ -1,13 +1,13 @@
 {
  "briefs": [
   {
-   "at": "2026-12-30T13:25:44Z",
+   "at": "2026-12-30T22:02:36Z",
    "model": "qwen3:4b-instruct",
    "tools": [
     "find_variables",
     "earthquakes_live"
    ],
-   "markdown": "**A 5.1-magnitude earthquake struck 88 km S of Lata, Solomon Islands, on 2026-12-30**\n\n### What changed\n- Research works published in 2025: 14,736,350 (unit: works), date: 2025-01-01, source: OpenAlex\n- Animal records observed in 2025: 282,979,400 (unit: records), date: 2025-01-01, source: GBIF\n- Bird checklists from the U.S. on 2026-12-27: 29,087 (unit: checklists), date: 2026-12-27, source: eBird\n\n### Worth a look\n- biodiversity-records-by-year: Tracks global animal and plant records over time, showing trends in species observation.\n- research-papers-by-year: Reveals annual growth in scientific publications, including AI-related research.\n\n[Dataset file](https://sahiljangra12.github.io/open-data-company/datasets/biodiversity-records-by-year.csv)"
+   "markdown": "**A 6.0 earthquake struck 50 km WNW of San Antonio de los Cobres, Argentina, on 2026-12-30.**\n\n### What changed\n- 308,220,500 records of living things were observed in 2025 (GBIF), up from 308,187,700.\n- 282,979,400 animal records were observed in 2025 (GBIF), up from 282,955,100.\n- 21,876,320 plant records were observed in 2025 (GBIF), up from 21,867,870.\n- 604 bird species were reported in the U.S. on 2026-12-27 (eBird), up from 602.\n- 36,064 bird checklists were sent from the U.S. on 2026-12-27 (eBird), up from 28,664.\n\n### Worth a look\n- **biodiversity-records-by-year**: Tracks global biodiversity records by year, showing trends in species observation.\n- **bird-observations-daily**: Offers daily bird sightings from around the world, ideal for tracking avian activity over time.\n\n[Dataset file](https://sahiljangra12.github.io/open-data-company/datasets/biodiversity-records-by-year.csv)"
   },
   {
    "at": "2026-12-29T14:16:59Z",
