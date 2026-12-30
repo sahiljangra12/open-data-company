@@ -307,6 +307,34 @@ WB_SETS = [
      ["AG.YLD.CREL.KG", "AG.PRD.CREL.MT", "AG.PRD.FOOD.XD", "AG.PRD.CROP.XD", "AG.PRD.LVSK.XD", "AG.CON.FERT.ZS", "ER.FSH.PROD.MT", "ER.FSH.AQUA.MT",
       "ER.FSH.CAPT.MT", "AG.LND.IRIG.AG.ZS", "AG.LND.CREL.HA", "SN.ITK.SVFI.ZS", "SN.ITK.MSFI.ZS", "NV.AGR.EMPL.KD", "TM.VAL.FOOD.ZS.UN",
       "TX.VAL.FOOD.ZS.UN", "SP.RUR.TOTL.ZS", "SP.RUR.TOTL"], {}),
+    ("cities-and-urban-life", "Cities: how many people live in them, and how fast they grow",
+     "Urban life by country and year: people living in towns and cities, in the largest city and in cities of more than a million, how fast that is changing, and electricity in cities.",
+     "People and society", "World Bank, World Development Indicators (UN World Urbanization Prospects and others)",
+     ["SP.URB.TOTL", "SP.URB.GROW", "SP.RUR.TOTL.ZG", "EN.URB.MCTY", "EN.URB.MCTY.TL.ZS", "EN.URB.LCTY", "EN.URB.LCTY.UR.ZS", "EG.ELC.ACCS.UR.ZS"], {}),
+    ("water-and-sanitation", "Water and sanitation: clean water, toilets, handwashing and who uses the water",
+     "Who has clean water and a decent toilet, in towns and in the countryside, and how much of the water goes to farms, factories and homes.",
+     "Health", "World Bank, World Development Indicators (WHO and UNICEF Joint Monitoring Programme, and FAO AQUASTAT)",
+     ["SH.H2O.BASW.UR.ZS", "SH.H2O.BASW.RU.ZS", "SH.STA.BASS.UR.ZS", "SH.STA.BASS.RU.ZS", "SH.STA.ODFC.ZS", "SH.STA.HYGN.ZS", "SH.STA.WASH.P5",
+      "ER.H2O.FWAG.ZS", "ER.H2O.FWDM.ZS", "ER.H2O.FWIN.ZS", "ER.H2O.INTR.K3", "ER.GDP.FWTL.M3.KD"], {}),
+    ("debt-and-aid", "Foreign debt and aid: what countries owe, repay, give and receive",
+     "Money owed abroad and aid, by country and year: the size of the debt, what it costs to service, who it is owed to, and official aid received and given.",
+     "Economy and development", "World Bank, International Debt Statistics, and OECD Development Assistance Committee",
+     ["DT.DOD.DECT.CD", "DT.TDS.DECT.CD", "DT.TDS.DECT.EX.ZS", "DT.TDS.DECT.GN.ZS", "DT.INT.DECT.CD", "DT.DOD.DSTC.CD", "DT.DOD.DPPG.CD", "DT.DOD.PVLX.CD", "DT.DOD.MWBG.CD", "DT.DOD.DIMF.CD",
+      "GC.XPN.INTP.RV.ZS", "DT.ODA.ODAT.CD", "DT.ODA.ALLD.CD", "DT.ODA.ODAT.XP.ZS", "DC.DAC.TOTL.CD"], {}),
+    ("mothers-and-newborns", "Mothers and newborns: care, birth weight, breastfeeding and family planning",
+     "The start of life by country and year: care during pregnancy, babies born small, breastfeeding, births registered, and access to family planning.",
+     "Health", "World Bank, World Development Indicators (UNICEF, WHO, UN Population Division and household surveys)",
+     ["SH.STA.BRTW.ZS", "SH.STA.BFED.ZS", "SH.STA.ANV4.ZS", "SH.MMR.LEVE", "SP.REG.BRTH.ZS", "SH.VAC.TTNS.ZS", "SP.DYN.CONM.ZS", "SP.DYN.WFRT", "SP.UWT.TFRT"], {}),
+    ("business-and-innovation", "Business, factories, trademarks and investment",
+     "How business works in each country, by year: new companies, factories, trademarks and designs, payments for ideas, investment, and what companies say holds them back.",
+     "Economy and development", "World Bank, World Development Indicators (WIPO, IMF, World Bank Enterprise Surveys and others)",
+     ["IC.BUS.NREG", "IP.TMK.TOTL", "IP.IDS.NRCT", "SP.POP.TECH.RD.P6", "BX.GSR.ROYL.CD", "BM.GSR.ROYL.CD", "NV.IND.MANF.ZS", "NV.IND.MANF.CD", "NV.MNF.TECH.ZS.UN", "CM.MKT.LDOM.NO",
+      "CM.MKT.TRNR", "CM.MKT.TRAD.GD.ZS", "NE.GDI.FTOT.ZS", "IC.FRM.OUTG.ZS", "IC.FRM.TRNG.ZS", "IC.ELC.OUTG"], {}),
+    ("exports-by-kind", "What countries sell and buy: fuel, metals, food, factory goods and services",
+     "The make-up of trade by country and year, and how much of the economy rests on oil, gas, coal and minerals.",
+     "Economy and development", "World Bank, World Development Indicators (UN Comtrade, IMF and World Bank estimates)",
+     ["TX.VAL.FUEL.ZS.UN", "TX.VAL.MMTL.ZS.UN", "TX.VAL.AGRI.ZS.UN", "TX.VAL.MANF.ZS.UN", "TM.VAL.FUEL.ZS.UN", "TM.VAL.MANF.ZS.UN", "BX.GSR.NFSV.CD", "BM.GSR.NFSV.CD", "TX.VAL.TRVL.ZS.WT", "TX.VAL.TRAN.ZS.WT",
+      "NY.GDP.PETR.RT.ZS", "NY.GDP.NGAS.RT.ZS", "NY.GDP.COAL.RT.ZS", "NY.GDP.MINR.RT.ZS"], {}),
 ]
 
 
@@ -581,12 +609,16 @@ def owid_charts(id, title, description, domain, source, slugs, licence="CC BY 4.
     cell, names, meta, cols = {}, {}, {}, []
     q = "?v=1&csvType=full&useColumnShortNames=true"
     for s in slugs:
+        s, named = s if isinstance(s, tuple) else (s, {})       # (chart, {part of their column name: (our column, title, unit)}) keeps only those columns, under our names
         try:
             rows = [{k.lower() if k.lower() in ("entity", "code", "year") else k: v for k, v in r.items()} for r in csv.DictReader(io.StringIO(text(f"https://ourworldindata.org/grapher/{s}.csv{q}")))]
             info = J(f"https://ourworldindata.org/grapher/{s}.metadata.json{q}").get("columns", {})
             fields = [c for c in rows[0] if c not in ("entity", "code", "year", "owid_region")]
             for f in fields:
                 m = info.get(f, {})
+                ours = next((v for k, v in named.items() if k in f), None)
+                if named and not ours:
+                    continue
                 vals = {}
                 for r in rows:
                     if r[f] in ("", None) or not str(r["year"]).lstrip("-").isdigit():
@@ -615,6 +647,8 @@ def owid_charts(id, title, description, domain, source, slugs, licence="CC BY 4.
                         what = hit.group(1).replace("all disasters", "all natural disasters")
                         col, t, unit = c2 + slug(what), t2.format(what), u2 or unit
                         break
+                if ours:
+                    col, t, unit = ours
                 if id in OWID_KEEP and not OWID_KEEP[id](t):
                     continue
                 n = 2
@@ -1236,6 +1270,81 @@ OWID_SETS = [
      "People and society", "World Inequality Database, via Our World in Data", ["income-share-top-1-before-tax-wid", "income-share-top-10-before-tax-wid"]),
     ("space-and-ai", "Objects launched into space, and AI research", "Satellites and other objects launched each year by country, and research papers on artificial intelligence.",
      "Science and technology", "UN Office for Outer Space Affairs and CSET, via Our World in Data", ["yearly-number-of-objects-launched-into-outer-space", "annual-scholarly-publications-on-artificial-intelligence"]),
+    ("child-vaccination", "Childhood vaccination: measles, polio, diphtheria, hepatitis B and more", "The share of children vaccinated against each disease, by country and year since 1980.",
+     "Health", "World Health Organization and UNICEF, via Our World in Data",
+     [("global-vaccination-coverage", {k: (c, f"Children vaccinated against {n}", "% of one-year-olds") for k, c, n in [
+         ("mcv1", "vaccinated_measles_first_dose", "measles (first dose)"), ("dtpcv3", "vaccinated_dtp3", "diphtheria, tetanus and whooping cough (third dose)"), ("pol3", "vaccinated_polio", "polio (third dose)"),
+         ("hepb3", "vaccinated_hepatitis_b", "hepatitis B (third dose)"), ("hib3", "vaccinated_hib", "Haemophilus influenzae type b"), ("pcvc", "vaccinated_pneumococcal", "pneumococcal disease"),
+         ("rotac", "vaccinated_rotavirus", "rotavirus"), ("rcv1", "vaccinated_rubella", "rubella")]}),
+      ("share-of-children-vaccinated-with-mcv2", {"mcv2": ("vaccinated_measles_second_dose", "Children vaccinated against measles (second dose)", "% of children")})]),
+    ("infectious-diseases", "Infectious diseases: measles, polio, tuberculosis, malaria and HIV treatment", "How much infectious disease each country has, by year: cases of measles and polio, new cases of tuberculosis and malaria, and people with HIV on treatment.",
+     "Health", "World Health Organization and UNAIDS, via Our World in Data",
+     [("reported-cases-of-measles", {"measles": ("measles_cases", "Measles cases reported", "cases")}), ("number-of-estimated-paralytic-polio-cases-by-world-region", {"estimated": ("polio_cases", "Polio cases (estimated)", "cases")}),
+      ("incidence-of-tuberculosis-sdgs", {"e_inc": ("tuberculosis_new_cases_rate", "Tuberculosis: new cases a year", "per 100,000 people")}), ("incidence-of-malaria", {"incd": ("malaria_new_cases_rate", "Malaria: new cases a year", "per 1,000 people at risk")}),
+      ("antiretroviral-therapy-coverage-among-people-living-with-hiv", {"artc": ("hiv_treatment_coverage", "People with HIV who are on treatment", "% of people living with HIV")})]),
+    ("long-run-health", "Health over the centuries: child deaths, deaths in childbirth, life expectancy and births per woman", "The long history of staying alive: some countries go back to the 1700s and 1800s.",
+     "Health", "Gapminder, UN, Human Mortality Database and other historical sources, via Our World in Data",
+     [("child-mortality", {"child_mortality": ("child_mortality_long_run", "Child mortality since the 1700s: children who die before age five", "deaths per 100 live births")}),
+      ("maternal-mortality", {"mmr": ("maternal_mortality_long_run", "Maternal mortality since the 1700s", "deaths per 100,000 live births")}),
+      ("life-expectancy", {"life_expectancy": ("life_expectancy_long_run", "Life expectancy at birth since the 1700s", "years")}),
+      ("children-born-per-woman", {"fertility": ("births_per_woman_long_run", "Births per woman since the 1890s", "live births per woman")}),
+      ("youth-mortality-rate", {"fifteen": ("deaths_before_age_15", "Children who die before age fifteen", "deaths per 100 live births")})]),
+    ("marriage-and-families", "Marriage, divorce, births outside marriage and the age of mothers", "How family life has changed, by country and year. Marriage and divorce figures cover mostly richer countries.",
+     "People and society", "OECD, UN and Human Fertility Database, via Our World in Data",
+     [("marriage-rate-per-1000-inhabitants", {"marriage": ("marriage_rate", "Marriages in the year", "per 1,000 people")}), ("divorces-per-1000-people", {"divorce": ("divorce_rate", "Divorces in the year", "per 1,000 people")}),
+      ("share-of-births-outside-marriage", {"births": ("births_outside_marriage", "Births outside marriage", "% of births")}), ("age-at-marriage-women", {"age": ("age_at_first_marriage_women", "Average age of women at first marriage", "years")}),
+      ("period-average-age-of-mothers", {"age": ("average_age_of_mothers", "Average age of mothers when their children are born", "years")})]),
+    ("migrants", "Migrants: people living outside the country where they were born", "How many immigrants live in each country and what share of the population they are, every five years or so since 1990.",
+     "People and society", "United Nations Department of Economic and Social Affairs, via Our World in Data",
+     [("migrant-stock-total", {"immigrants": ("immigrants", "Immigrants living in the country", "people")}), ("migrant-stock-share", {"immigrant": ("immigrants_share_of_population", "Immigrants as a share of the population", "% of population")})]),
+    ("tourism", "Tourism: visitors from abroad and how long people stay", "Tourists arriving from abroad each year, and nights spent in hotels per stay.",
+     "Economy and development", "UN Tourism, via Our World in Data",
+     [("international-tourist-arrivals", {"arrivals": ("tourist_arrivals", "Tourists arriving from abroad", "arrivals")}), ("average-length-of-stay", {"length": ("length_of_hotel_stay", "Average length of stay in hotels", "days")})]),
+    ("electric-cars", "Electric cars: sold, on the road and share of new cars", "How fast each country is moving to electric cars, battery and plug-in hybrid.",
+     "Energy", "International Energy Agency, Global EV Outlook, via Our World in Data",
+     [("electric-car-sales", {"ev_sales": ("electric_cars_sold", "Electric cars sold in the year", "cars")}), ("electric-car-sales-share", {"share": ("electric_share_of_new_cars", "Share of new cars that are electric", "% of new cars")}),
+      ("electric-car-stocks", {"stock": ("electric_cars_on_the_road", "Electric cars on the road", "cars")})]),
+    ("cost-of-renewables", "What renewable electricity costs: solar, wind, hydro, geothermal and biomass", "The full lifetime cost of electricity from new renewable power plants, by country and year, after inflation.",
+     "Energy", "International Renewable Energy Agency (IRENA), via Our World in Data",
+     [("levelized-cost-of-energy", {k: (f"cost_of_{k}", f"Cost of electricity from {n}", "constant 2025 US$ per kilowatt-hour") for k, n in [("solar_photovoltaic", "solar panels"), ("onshore_wind", "onshore wind"), ("offshore_wind", "offshore wind"),
+        ("hydropower", "hydropower"), ("geothermal", "geothermal"), ("bioenergy", "biomass"), ("concentrated_solar", "concentrated solar power")]})]),
+    ("crops", "Crops: wheat, rice, maize, soybeans, coffee, cocoa and more", "How much of each crop every country grows, and how much a hectare yields, since 1961.",
+     "Economy and development", "Food and Agriculture Organization (FAOSTAT), via Our World in Data",
+     [(f"{g}-production", {"production": (f"{c}_production", f"{n} production", "tonnes")}) for g, c, n in [("wheat", "wheat", "Wheat"), ("rice", "rice", "Rice"), ("maize", "maize", "Maize (corn)"), ("soybean", "soybean", "Soybean"),
+        ("potato", "potato", "Potato"), ("cassava", "cassava", "Cassava"), ("sugar-cane", "sugar_cane", "Sugar cane"), ("banana", "banana", "Banana"), ("tomato", "tomato", "Tomato"), ("coffee-bean", "coffee", "Coffee"),
+        ("cocoa-bean", "cocoa", "Cocoa"), ("palm-oil", "palm_oil", "Palm oil")]] +
+     [(f"{g}-yields", {"yield": (f"{g}_yield", f"{n} yield", "tonnes per hectare")}) for g, n in [("wheat", "Wheat"), ("rice", "Rice"), ("maize", "Maize (corn)")]]),
+    ("livestock-and-pesticides", "Farm animals, meat, milk, eggs and pesticides", "Animals kept and slaughtered, what they produce, and pesticides used on farms, by country and year.",
+     "Economy and development", "Food and Agriculture Organization (FAOSTAT), via Our World in Data",
+     [("cattle-livestock-count-heads", {"cattle": ("cattle", "Cattle kept", "animals")}), ("pig-livestock-count-heads", {"swine": ("pigs", "Pigs kept", "animals")}),
+      ("land-animals-slaughtered-for-meat", {f"animal_{k}": (f"{k}_slaughtered", f"{k.capitalize()} slaughtered for meat", "animals") for k in ("chickens", "pigs", "cattle", "sheep", "goats")}),
+      ("meat-production-tonnes", {"meat": ("meat_production", "Meat production", "tonnes")}), ("milk-production-tonnes", {"milk": ("milk_production", "Milk production", "tonnes")}), ("egg-production-thousand-tonnes", {"eggs": ("egg_production", "Egg production", "tonnes")}),
+      ("pesticide-use-tonnes", {"pesticides": ("pesticide_use", "Pesticides used", "tonnes")}), ("pesticide-use-per-hectare-of-cropland", {"pesticides": ("pesticide_use_per_hectare", "Pesticides used per hectare of cropland", "kilograms per hectare")}),
+      ("antibiotic-use-in-livestock", {"antimicrobial": ("antibiotics_in_livestock", "Antibiotics used on farm animals", "mg per kilogram of animal")})]),
+    ("weather-by-country", "Temperature and rain by country, every year since 1940", "The average temperature of each country, how far it is from the 1991 to 2020 average, and how much rain and snow falls.",
+     "Climate and environment", "Copernicus Climate Change Service (ERA5), via Our World in Data",
+     [("average-annual-surface-temperature", {"temperature": ("average_temperature", "Average temperature in the year", "°C")}), ("annual-temperature-anomalies", {"anomaly": ("temperature_anomaly", "Temperature compared with the 1991 to 2020 average", "°C")}),
+      ("average-precipitation-per-year", {"precipitation": ("precipitation", "Rain and snow in the year", "millimetres")})]),
+    ("wildfires", "Wildfires: area burnt and number of fires by country", "How much land burns each year, seen by satellite since 2012. The current year counts only what has burnt so far.",
+     "Natural hazards", "Global Wildfire Information System, via Our World in Data",
+     [("annual-area-burnt-by-wildfires", {"area": ("area_burnt", "Area burnt by wildfires", "hectares")}), ("share-of-the-total-land-area-burnt-by-wildfires-each-year", {"share": ("share_of_land_burnt", "Share of land burnt by wildfires", "% of land")}),
+      ("annual-number-of-fires", {"events": ("number_of_wildfires", "Number of wildfires", "wildfires")})]),
+    ("school-test-scores", "School test scores: PISA maths and reading at age 15", "How 15-year-olds do in the OECD's international tests, every three years or so.",
+     "People and society", "OECD Programme for International Student Assessment (PISA), via Our World in Data",
+     [("pisa-test-score-mean-performance-on-the-mathematics-scale", {"math": ("pisa_maths_score", "PISA maths score", "score")}), ("pisa-test-score-mean-performance-on-the-reading-scale", {"reading": ("pisa_reading_score", "PISA reading score", "score")})]),
+    ("tax-and-public-spending", "Tax and social spending over the long run", "How much tax governments raise, and what they spend on pensions, health and welfare, as a share of the economy. Social spending goes back to 1880 for some countries.",
+     "Government and finance", "UNU-WIDER Government Revenue Dataset and OECD, via Our World in Data",
+     [("tax-revenues-as-a-share-of-gdp-unu-wider", {"tax": ("tax_share_of_gdp", "Tax collected, including social contributions", "% of GDP")}), ("social-spending-oecd-longrun", {"share_gdp": ("social_spending_share_of_gdp", "Public social spending", "% of GDP")})]),
+    ("trust", "Trust: in other people and in government", "The share of people who say most people can be trusted, and who trust their national government.",
+     "People and society", "Integrated Values Surveys and OECD, via Our World in Data",
+     [("self-reported-trust-attitudes", {"trust": ("trust_in_others", "People who say most people can be trusted", "% of people")}), ("oecd-average-trust-in-governments", {"trust": ("trust_in_government", "People who trust their national government", "% of people")})]),
+    ("hunger", "Hunger: undernourished people and the Global Hunger Index", "People who do not get enough to eat, by country and year since 2000.",
+     "Health", "Food and Agriculture Organization, and Welthungerhilfe, via Our World in Data",
+     [("prevalence-of-undernourishment", {"undernourishment": ("undernourished_share", "People who are undernourished", "% of population")}), ("number-undernourished", {"undernourished": ("undernourished_people", "Number of undernourished people", "millions")}),
+      ("global-hunger-index", {"hunger": ("global_hunger_index", "Global Hunger Index", "score, 0 (no hunger) to 100")})]),
+    ("battery-minerals", "Battery minerals: lithium, cobalt and graphite mined", "Where the minerals in batteries come from, since 1995.",
+     "Energy", "Energy Institute, Statistical Review of World Energy, via Our World in Data",
+     [(f"{m}-production", {f"{m}_production": (f"{m}_production", f"{m.capitalize()} mined", "thousand tonnes")}) for m in ("lithium", "cobalt", "graphite")]),
 ]
 
 # ---------- US National Institutes of Health: research projects funded each year ----------
@@ -2136,7 +2245,13 @@ def us_courts():
 
 
 # ---------- addresses to look at before writing a loader; not part of a normal run ----------
-PROBES = ["https://www.fao.org/fileadmin/templates/worldfood/Reports_and_docs/Food_price_indices_data.csv",
+PROBES = ["https://noaadata.apps.nsidc.org/NOAA/G02135/north/daily/data/", "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt",
+          "https://services.swpc.noaa.gov/json/solar-cycle/observed-solar-cycle-indices.json", "https://www.nhc.noaa.gov/data/hurdat/",
+          "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/volcanoes?page=1&itemsPerPage=3", "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/tsunamis/events?page=1&itemsPerPage=3",
+          "https://api.nobelprize.org/2.1/laureates?limit=1", "https://ssd-api.jpl.nasa.gov/cad.api?dist-max=0.05&date-min=now&date-max=%2B30&fullname=true&diameter=true",
+          "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+top+3+pl_name,hostname,discoverymethod,disc_year,pl_orbper,pl_rade,pl_bmasse,pl_eqt,sy_dist,disc_facility+from+pscomppars&format=csv",
+          "https://www.worldbank.org/en/research/commodity-markets"]
+PROBES_OLD = ["https://www.fao.org/fileadmin/templates/worldfood/Reports_and_docs/Food_price_indices_data.csv",
           "https://www.fao.org/media/docs/worldfoodsituationlibraries/default-document-library/food_price_indices_data.csv",
           "https://data.baltimorecity.gov/api/search/v1/collections/dataset/items?q=part%201%20crime&limit=4",
           "https://api.us.socrata.com/api/catalog/v1?domains=data.transportation.gov&q=monthly%20ridership&limit=5",
@@ -2172,3 +2287,7 @@ BUILDERS = [(lambda s=s: wb_set(s[0], s[1], s[2], s[3], s[4], s[5], **s[6])) for
 NAMES = [s[0] for s in WB_SETS] + [s[0] for s in OWID_SETS] + ["imf", "un_population", "undp", "who", "pwt", "us_monthly", "us_quarterly", "us_daily", "us_debt", "us_climate", "wikipedia", "research", "gbif",
                                     "github_activity", "federal_register", "fda", "clinical_trials", "fema", "fdic", "flu", "chicago", "nyc", "us_spending", "nih", "eurostat", "world_monthly", "usgs_water", "cdc_overdose", "maryland", "uk", "climate_trace", "hmda", "cdc_places", "comtrade",
                                     "eia_grid", "us_lawmaking", "census_states", "us_crops", "us_elections", "us_crime", "us_colleges", "us_ev_charging", "foods", "hud_rents", "us_air_quality", "birds", "us_courts"]
+
+import sources_world                                        # noqa: E402  (needs everything above)
+BUILDERS += sources_world.BUILDERS
+NAMES += sources_world.NAMES

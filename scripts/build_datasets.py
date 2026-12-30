@@ -63,20 +63,30 @@ CADENCE = {  # how often each source itself changes; the site checks all of them
     "chicago-crime-monthly": "Every day, about a week behind", "nyc-traffic-crashes-monthly": "Every day", "us-federal-spending-by-agency": "Once a month",
 }
 WORLD_BANK_SETS = ["governance-indicators", "health-indicators", "education-indicators", "gender-indicators", "poverty-and-inequality", "environment-indicators",
-                   "trade-and-finance", "technology-and-transport", "labour-indicators", "food-and-agriculture"]
+                   "trade-and-finance", "technology-and-transport", "labour-indicators", "food-and-agriculture",
+                   "cities-and-urban-life", "water-and-sanitation", "debt-and-aid", "mothers-and-newborns", "business-and-innovation", "exports-by-kind"]
 OWID_SETS = ["democracy-and-rights", "conflict-and-security", "emissions-by-sector", "wellbeing-and-schooling", "forests-wildlife-and-plastic", "natural-disasters",
-             "food-supply", "top-incomes", "space-and-ai", "renewable-capacity", "climate-and-environment-policy"]
+             "food-supply", "top-incomes", "space-and-ai", "renewable-capacity", "climate-and-environment-policy",
+             "child-vaccination", "infectious-diseases", "long-run-health", "marriage-and-families", "migrants", "tourism", "electric-cars", "cost-of-renewables", "crops", "livestock-and-pesticides",
+             "weather-by-country", "wildfires", "school-test-scores", "tax-and-public-spending", "trust", "hunger", "battery-minerals"]
+CADENCE.update({
+    "commodity-prices-monthly": "A new month at the start of each month", "us-stock-market-monthly": "A new month every month", "gold-price-yearly": "Once a year", "big-mac-index": "Twice a year, in January and July",
+    "power-plants": "Finished: the list was last updated in 2021", "airports": "Every day", "city-populations": "A few times a year", "sea-level-and-glaciers": "About once a year", "sea-ice-monthly": "Every day",
+    "el-nino-and-sunspots-monthly": "A new month every month", "atlantic-hurricanes-by-year": "Once a year, in the spring", "atlantic-hurricanes-list": "Once a year, in the spring", "volcanic-eruptions-list": "Whenever NOAA adds one",
+    "tsunamis-list": "Whenever NOAA adds one", "exoplanets-by-year": "Every week or so", "exoplanets-list": "Every week or so", "asteroids-passing-earth": "Every day", "nobel-prizes": "Once a year, in October",
+    "covid-19": "Finished: the file ended in August 2024",
+})
 CADENCE.update({i: "Revised by the World Bank a few times a year" for i in WORLD_BANK_SETS})
 CADENCE.update({i: "Revised by Our World in Data about once a year" for i in OWID_SETS})
 
 
 # Home page order: the world first, then the United States; within each, the sets people ask about most.
-ORDER = ["co2-and-greenhouse-gases", "energy", "world-bank-development", "global-temperature", "atmospheric-co2", "earthquakes-past-30-days",
-         "imf-world-economic-outlook", "europe-eurostat", "un-population", "health-indicators", "who-health-observatory", "human-development-index", "democracy-and-rights",
-         "governance-indicators", "education-indicators", "poverty-and-inequality", "gender-indicators", "labour-indicators", "wellbeing-and-schooling", "top-incomes",
-         "trade-and-finance", "world-trade-in-goods", "food-and-agriculture", "food-supply", "penn-world-table", "technology-and-transport", "environment-indicators", "emissions-by-sector",
-         "climate-trace-emissions", "forests-wildlife-and-plastic", "natural-disasters", "climate-and-environment-policy", "conflict-and-security", "renewable-capacity", "space-and-ai", "research-papers-by-year", "research-papers-by-country",
-         "wikipedia-pageviews", "github-activity-by-country", "biodiversity-records-by-year", "biodiversity-records-by-country", "bird-observations-daily", "clinical-trials-started",
+ORDER = ["co2-and-greenhouse-gases", "energy", "electric-cars", "world-bank-development", "global-temperature", "atmospheric-co2", "weather-by-country", "earthquakes-past-30-days", "commodity-prices-monthly",
+         "imf-world-economic-outlook", "europe-eurostat", "un-population", "health-indicators", "who-health-observatory", "child-vaccination", "infectious-diseases", "water-and-sanitation", "long-run-health", "mothers-and-newborns", "hunger", "covid-19", "human-development-index", "democracy-and-rights",
+         "governance-indicators", "education-indicators", "school-test-scores", "poverty-and-inequality", "gender-indicators", "labour-indicators", "cities-and-urban-life", "migrants", "marriage-and-families", "trust", "wellbeing-and-schooling", "top-incomes", "tax-and-public-spending",
+         "trade-and-finance", "debt-and-aid", "exports-by-kind", "business-and-innovation", "tourism", "big-mac-index", "world-trade-in-goods", "food-and-agriculture", "food-supply", "crops", "livestock-and-pesticides", "penn-world-table", "technology-and-transport", "environment-indicators", "emissions-by-sector",
+         "climate-trace-emissions", "forests-wildlife-and-plastic", "natural-disasters", "wildfires", "atlantic-hurricanes-by-year", "atlantic-hurricanes-list", "volcanic-eruptions-list", "tsunamis-list", "sea-ice-monthly", "sea-level-and-glaciers", "el-nino-and-sunspots-monthly", "climate-and-environment-policy", "conflict-and-security", "renewable-capacity", "cost-of-renewables", "battery-minerals", "power-plants", "space-and-ai", "asteroids-passing-earth", "exoplanets-by-year", "exoplanets-list", "nobel-prizes", "research-papers-by-year", "research-papers-by-country",
+         "wikipedia-pageviews", "github-activity-by-country", "biodiversity-records-by-year", "biodiversity-records-by-country", "bird-observations-daily", "clinical-trials-started", "city-populations", "airports", "gold-price-yearly", "us-stock-market-monthly",
          "world-leading-indicators-and-exchange-rates", "uk-economy-monthly", "imf-projections", "un-population-projections",
          "crude-oil-prices", "natural-gas-prices", "us-economy-monthly", "us-economy-quarterly", "us-rates-and-currencies-daily", "us-national-debt", "us-mortgage-lending", "us-grid-demand-daily", "us-states-census", "us-states-rents", "us-states-air-quality", "us-crop-production", "us-ev-charging-stations", "us-colleges", "food-nutrients",
          "us-climate-monthly", "us-flu-hospital-admissions", "us-drug-overdose-deaths", "us-states-health", "us-nih-research-projects", "us-river-flow-monthly", "us-fda-reports", "us-disaster-declarations", "us-disaster-declarations-list", "us-federal-register", "us-congress-and-rulemaking", "us-election-candidates", "us-crime-monthly", "us-court-opinions",
