@@ -65,7 +65,7 @@ const raw = v => empty(v) ? "" : v;
 
 function drawPreview() {
   const N = Math.min(R.n, 100), cls = c => c.type === "num" && !c.key ? "num" : "";
-  let h = "<thead><tr>" + R.cols.map(c => `<th class="${cls(c)}" title="${esc(c.title + (c.unit ? " (" + c.unit + ")" : ""))}">${esc(c.name)}</th>`).join("") + "</tr></thead><tbody>";
+  let h = "<thead><tr>" + R.cols.map(c => `<th class="${cls(c)}" title="${esc(c.title + (c.unit ? " (" + c.unit + ")" : ""))}">${esc(c.title.charAt(0).toUpperCase() + c.title.slice(1))}<small>${esc(c.key ? "" : c.unit || "")}</small></th>`).join("") + "</tr></thead><tbody>";
   for (let r = 0; r < N; r++) h += "<tr>" + R.cols.map(c => `<td class="${cls(c)}">${esc(fmt(R.get(r, c), c))}</td>`).join("") + "</tr>";
   $("#preview").innerHTML = R.n ? h + "</tbody>" : `<tbody><tr><td>No rows match. Remove a condition, widen the years, or add a variable.</td></tr></tbody>`;
   $("#preview-note").textContent = R.n > N ? `The first ${N} of ${R.n.toLocaleString()} rows. The download has all of them.` : "";

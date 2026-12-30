@@ -8,7 +8,7 @@ Five things a visitor can do:
 1. **Ask Data AI** in plain words, typed or spoken, and get the answer with its year and its source (`ask.html`).
 2. **Take a dataset**: choose variables, places and years, check the table, download CSV, Excel, JSON or TSV (`datasets.html`, `explore.html`).
 3. **Test an idea** in Researcher mode: a recommended test with reasons, then the result with charts (`research.html`).
-4. **Chat with their own file** in the sister site [Data AI Studio](https://sahiljangra12.github.io/data-ai-studio/).
+4. **Chat with their own file** in the sister site [Data AI Studio](https://studio.sahillab.com/).
 5. **See how fresh the data is** and what each daily check changed (`updates.html`).
 
 | Path | What it is |
@@ -175,6 +175,39 @@ tampered storage, the phone layout, and the on-device loop against a scripted st
 check, Stop, falling back from the hosted model, and "this device only" sending nothing). A real model download is not
 part of the tests: it needs a graphics chip and about 1 GB.
 
+## The look
+
+One system, written as the last layer of `docs/assets/site.css` ("The design system"): Geist for all text, one blue for actions, a
+near-black frame and opening screen, light pages by default with a full dark mode, hairlines and space instead of outlines and tints.
+The home page pictures are the data: `scripts/build_topic_art.py` redraws the warming stripes, the earthquake map and six
+more every day from the CSVs and writes their captions to `docs/data/topic-art.json`. The menu bar and footer are written
+once in `scripts/build_site.py`. After changing any asset, run `python tools/stamp_assets.py docs/*.html`.
+
+## The question matcher: answer when sure, ask when not
+
+When the hosted AI is away, the built-in lookup answers alone. It used to take the nearest keyword, so "oil pumped by Saudi
+Arabia" returned the Brent oil price. Now, when a question has words the lookup cannot account for, the site's own trained
+model (`model/`) reads the whole question in the visitor's browser. If it is clearly ahead of its second choice it answers and
+lists other meanings underneath; otherwise the page asks "Which of these do you mean?".
+
+| 105 hand-written questions, hosted AI off | Before | Now |
+|---|---|---|
+| Right measure answered | 26 | 53 |
+| Right measure offered as a choice | – | 35 |
+| Another measure answered | 50 | 6 (most are the same idea from another source) |
+| Choices without the right one, or no answer | 29 | 11 |
+
+The "before" row for no answer includes replies that offered loose suggestions. The limits for "sure" (score 0.5, lead 0.06) were
+set on the 620 generated questions; the agreement rule was also checked against the hand-written ones, so read the table as a
+good guide, not an independent trial.
+
+| File | What it does |
+|---|---|
+| `model/pack.py` | Packs the trained model from 91 MB to 18 MB (4-bit word table, 8-bit layers) as `docs/assets/matcher/model.bin` |
+| `docs/assets/matcher.js` | Runs it in plain JavaScript, about 0.1 s a question. Fetched only when a question needs it, then kept by the browser; skipped when the visitor has data saving on |
+| `scripts/build_matcher_index.mjs` | Writes `docs/data/matcher-index.json`, one entry for each variable; the daily refresh works out only new or reworded ones |
+| `tests/check_matcher.mjs`, `tests/browser/test_matcher.py` | The model alone, and the 105 questions in the real page (`bash tests/browser/run.sh match`) |
+
 ## Data Agent: the site's own AI system, run on GitHub
 
 `agent/` is a small AI agent that lives in this repository and runs on GitHub Actions. It is separate from Data AI
@@ -213,7 +246,7 @@ that speaks the OpenAI chat protocol, set in `AGENT_API_URL`), then `python agen
 ## Data AI Studio (formerly "Your data")
 
 Chatting with your own table or PDF moved to its own site, inside Sahil's main website, in December 2026:
-[Data AI Studio](https://sahiljangra12.github.io/data-ai-studio/) (part of the main site, `docs/data-ai-studio/` in [sahiljangra12.github.io](https://github.com/sahiljangra12/sahiljangra12.github.io/tree/main/docs/data-ai-studio)). The menu links
+[Data AI Studio](https://studio.sahillab.com/) (part of the main site, `docs/data-ai-studio/` in [sahiljangra12.github.io](https://github.com/sahiljangra12/sahiljangra12.github.io/tree/main/docs/data-ai-studio)). The menu links
 there, and `docs/mydata.html` forwards old links. The studio still uses this repository's Data AI service: the function in
 `ai/` answers its requests in `mode: "file"` (its own instructions and tools, the same budget), and `tests/check_ai_service.mjs`
 keeps checking that mode. Since December 2026 that mode also offers `run_python` (the model writes pandas code, which the
@@ -333,6 +366,6 @@ The Earth photographs in `docs/img/` (the globe textures and the night-lights ba
 Earth Observatory's Blue Marble and Black Marble imagery, which NASA releases without copyright; they were taken from the
 `three-globe` package's examples and cropped. The pictures in the guide (`shot-*.jpg`) are screenshots of the site's own
 pages; the four pictures in "Four ways to use it" on the home page are drawn as inline SVG in `docs/index.html`,
-and the four topic pictures above the dataset list (`topic-*.svg`) are drawn for this site.
+and the eight topic pictures above the dataset list (`topic-*.svg`) are drawn from the site's own data.
 The fallback globe's land outline and the world map's country shapes come from Natural Earth (public domain) through the `world-atlas` package.
-The typefaces are Barlow and Barlow Condensed (SIL Open Font License), served from `docs/fonts/`.
+The typeface is Geist, with Geist Mono for code and Barlow for the few signs Geist lacks (all SIL Open Font License), served from `docs/fonts/`.

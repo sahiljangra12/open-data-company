@@ -42,12 +42,17 @@ jobs:
 
       - run: python scripts/build_catalog.py
       - run: python scripts/build_scorecard.py
+      - run: python scripts/build_topic_art.py    # the eight topic pictures on the home page, drawn from the data
+        continue-on-error: true
       - run: python scripts/build_site.py         # dataset list page, sitemap, plain-text index
+      - run: node scripts/build_matcher_index.mjs   # what the question matcher knows about each variable; only new or reworded ones are worked out
+        continue-on-error: true                    # the last good index stays in place
+      - run: python tools/stamp_assets.py docs/*.html   # version tags on the pages just rewritten
       - name: Commit refreshed data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data docs/*.html docs/llms.txt docs/sitemap.xml
+          git add docs/data docs/img/topic-*.svg docs/*.html docs/llms.txt docs/sitemap.xml
           git diff --cached --quiet && echo "No changes" && exit 0
           git commit -m "Refresh datasets"
           git pull --rebase -X theirs origin main  # if main moved meanwhile, this run's freshly built files win

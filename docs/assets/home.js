@@ -153,20 +153,17 @@ function liveFeed(globe, snapshot) {
   document.addEventListener("visibilitychange", () => { if (!document.hidden) poll(); });
 }
 
-/* ---------- ticker ---------- */
+/* ---------- vital signs: six figures under the opening screen, each a way into its data ---------- */
+const VITAL = ["Global temperature", "CO2 in the air", "World population", "World life expectancy", "Solar share of world electricity", "Brent crude oil"];
 function ticker(items) {
-  const track = $("#track");
-  if (!items.length) { $("#ticker").hidden = true; return; }
-  const one = (t, copy) => {
-    const a = el("a", "tk"); a.href = t.href;
-    if (copy) { a.tabIndex = -1; a.setAttribute("aria-hidden", "true"); }
-    const dir = t.change > 0 ? "▲" : t.change < 0 ? "▼" : "•", amt = Math.abs(t.change).toFixed(2).replace(/\.?0+$/, "") + t.change_unit;
-    a.append(el("span", "l", t.label), el("strong", "", t.display), el("span", "l", t.unit), el("span", "d", `${dir} ${amt} from ${t.versus}`), el("span", "d", t.asof));
-    return a;
-  };
-  items.forEach(t => track.append(one(t, false)));
-  if (!reduce) items.forEach(t => track.append(one(t, true)));
-  requestAnimationFrame(() => track.style.setProperty("--dur", Math.round(track.scrollWidth / 2 / 55) + "s"));
+  const track = $("#track"), pick = VITAL.map(n => items.find(t => t.label === n)).filter(Boolean), list = pick.length >= 4 ? pick : items.slice(0, 6);
+  if (!list.length) { $("#ticker").hidden = true; return; }
+  list.forEach(t => {
+    const a = el("a", "tk"); a.href = t.href; const amt = Math.abs(t.change).toFixed(2).replace(/\.?0+$/, "") + t.change_unit;
+    const big = el("strong", "", t.display); if (t.unit && t.unit.length < 6) big.append(el("small", "", ` ${t.unit}`));
+    a.append(el("span", "l", t.label.replace("Solar share of world electricity", "Solar share of electricity").replace("Brent crude oil", "Brent crude oil, a barrel")), big, el("span", "d", `${t.change > 0 ? "Up" : t.change < 0 ? "Down" : "No change,"} ${amt} from ${t.versus}, ${t.asof}`));
+    track.append(a);
+  });
 }
 
 /* ---------- running counters ---------- */
@@ -228,6 +225,11 @@ function stories(list) {
     const late = [];
     S.forEach((s, i) => {
       const d = s.pts.map((p, j) => (j ? "L" : "M") + sx(p[0]).toFixed(1) + " " + sy(p[1]).toFixed(1)).join("");
+      if (S.length === 1) {
+        const id = "st-fill", df = svg("defs"), g = svg("linearGradient", { id, x1: 0, y1: 0, x2: 0, y2: 1 });
+        g.append(svg("stop", { offset: 0, style: `stop-color:${s.color};stop-opacity:.22` }), svg("stop", { offset: 1, style: `stop-color:${s.color};stop-opacity:0` })); df.append(g);
+        root.append(df, svg("path", { d: `${d}L${sx(s.pts[s.pts.length - 1][0]).toFixed(1)} ${sy(Math.max(0, y0))}L${sx(s.pts[0][0]).toFixed(1)} ${sy(Math.max(0, y0))}Z`, fill: `url(#${id})`, class: "g-area" }));
+      }
       const path = svg("path", { d, class: "g-line", style: `stroke:${s.color}` });
       root.append(path);
       const lastP = s.pts[s.pts.length - 1], ex = sx(lastP[0]), ey = ends[i];
@@ -297,19 +299,16 @@ function stories(list) {
 /* ---------- dataset list ---------- */
 const DOMAIN = { "Economy and development": "var(--s1)", "Energy": "var(--s4)", "Climate and environment": "var(--s3)", "Natural hazards": "var(--s8)",
   "Health": "var(--s6)", "People and society": "var(--s5)", "Government and finance": "var(--s2)", "Science and technology": "var(--s7)" };   // one identity colour per topic
-const TOPIC = { "Climate and environment": ["topic-climate.svg", "Factory chimneys sending smoke into a hot sky"], "Energy": ["topic-energy.svg", "Wind turbines and solar panels on green hills"],
-  "Economy and development": ["topic-economy.svg", "A city skyline with a construction crane and a rising line"], "Health": ["topic-health.svg", "A hospital with an ambulance outside and a heartbeat line across the sky"],
-  "People and society": ["topic-people.svg", "A crowd of people in front of a row of houses at sunset"], "Government and finance": ["topic-government.svg", "A columned government building with a flag, beside stacks of coins"],
-  "Science and technology": ["topic-science.svg", "A rocket, a satellite circling the Earth and a radio dish under a night sky"],
-  "Natural hazards": ["topic-hazards.svg", "An earthquake: waves spreading from a crack in the ground, and the trace it leaves on a seismograph"] };
+const TOPIC = { "Climate and environment": "climate", "Energy": "energy", "Economy and development": "economy", "Health": "health", "People and society": "people",
+  "Government and finance": "government", "Science and technology": "science", "Natural hazards": "hazards" };   // each picture is drawn from the data by scripts/build_topic_art.py
 const FIRST_SHOWN = 9;                                                   // the list opens short; one button shows the rest
-function rows(D, sparks) {
+function rows(D, sparks, ARTS) {
   const box = $("#rows"), topics = $("#topics"); let region = "", topic = "", all = false;
   Object.keys(TOPIC).forEach(name => {
     const mine = D.filter(d => d.domain === name); if (!mine.length) return;
     const b = el("button"), img = new Image(), cap = el("span"); b.type = "button"; b.dataset.t = name; b.setAttribute("aria-pressed", "false");
-    img.src = "img/" + TOPIC[name][0]; img.alt = TOPIC[name][1]; img.loading = "lazy"; img.width = 720; img.height = 480;
-    cap.append(el("b", "", name), el("small", "", `${mine.length} dataset${mine.length > 1 ? "s" : ""}, ${mine.reduce((n, d) => n + d.columns.length, 0)} variables`));
+    const art = ARTS[TOPIC[name]] || {}; img.src = `img/topic-${TOPIC[name]}.svg`; img.alt = art.alt || ""; img.loading = "lazy"; img.width = 720; img.height = 480;
+    cap.append(el("em", "", art.caption || ""), el("b", "", name), el("small", "", `${mine.length} dataset${mine.length > 1 ? "s" : ""}, ${mine.reduce((n, d) => n + d.columns.length, 0)} variables`));
     b.append(img, cap); topics.append(b);
   });
   topics.onclick = e => { const b = e.target.closest("button"); if (!b) return; topic = topic === b.dataset.t ? "" : b.dataset.t; all = false; [...topics.children].forEach(x => x.setAttribute("aria-pressed", x.dataset.t === topic)); draw(); };
@@ -343,7 +342,7 @@ function rows(D, sparks) {
     if (!all && list.length > FIRST_SHOWN) {
       const more = el("p", "morerows"), b = el("button", "btn", `Show all ${list.length} datasets${topic ? " on this topic" : region ? (region === "US" ? " for the United States" : " for the world") : ""}`);
       b.type = "button"; b.onclick = () => { all = true; draw(); const next = box.children[FIRST_SHOWN], a = next && $("a", next); if (a) a.focus({ preventScroll: true }); };
-      more.append(b, el("span", "", `Showing ${FIRST_SHOWN} of ${list.length}.`)); box.append(more);
+      more.append(b, el("span", "", `Showing ${matchMedia("(max-width:700px)").matches ? Math.min(4, FIRST_SHOWN) : FIRST_SHOWN} of ${list.length}.`)); box.append(more);
     }
   }
   $("#regions").onclick = e => { const b = e.target.closest("button"); if (!b) return; region = b.dataset.r; all = false; [...$("#regions").children].forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); };
@@ -443,7 +442,7 @@ function askArt(list) {
   const st = (list || []).find(s => s.id === "life"), india = st && st.series.find(s => s.name === "India");
   if (!india || india.pts.length < 4) return;
   const pts = india.pts.slice(-18), last = pts[pts.length - 1], lo = Math.min(...pts.map(p => p[1])), hi = Math.max(...pts.map(p => p[1]));
-  const xy = pts.map((p, i) => [188 + i / (pts.length - 1) * 108, 136 - (p[1] - lo) / (hi - lo || 1) * 40]);
+  const xy = pts.map((p, i) => [214 + i / (pts.length - 1) * 82, 136 - (p[1] - lo) / (hi - lo || 1) * 40]);
   $("#art-ask-n").textContent = last[1].toFixed(1); $("#art-ask-y").textContent = last[0];
   $("#art-ask-line").setAttribute("points", xy.map(p => p.map(v => v.toFixed(1)).join(",")).join(" "));
   $("#art-ask-dot").setAttribute("cx", xy[xy.length - 1][0]); $("#art-ask-dot").setAttribute("cy", xy[xy.length - 1][1]);
@@ -465,7 +464,7 @@ function fresh(man, log) {
   function tick() {
     const next = nextRun(man.cron), left = Math.max(0, next - Date.now()), h = Math.floor(left / 36e5), m = Math.floor(left % 36e5 / 6e4);
     $("#f-last").textContent = timeAgo(last); $("#f-last-s").textContent = `${local(last)}, your time`;
-    $("#f-next").textContent = h ? `in ${h} h ${m} min` : `in ${m} min`; $("#f-next-s").textContent = `${local(next)}, your time. It can start a few minutes late.`;
+    $("#f-next").textContent = h ? `in ${h} h ${m} min` : `in ${m} min`; $("#f-next-s").textContent = `${local(next)}, your time. GitHub often starts it some hours later.`;
   }
   tick(); setInterval(tick, 30000);
   if (run) {
@@ -479,12 +478,12 @@ function fresh(man, log) {
 /* ---------- start ---------- */
 (async () => {
   const get = getJSON;
-  const [land, pulse, sets, log, shape] = await Promise.all([get("data/land.json"), get("data/pulse.json").catch(() => ({})), get("data/datasets.json"), get("data/changelog.json").catch(() => null), get("data/worldmap.json").catch(() => null)]);
+  const [land, pulse, sets, log, shape, arts] = await Promise.all([get("data/land.json"), get("data/pulse.json").catch(() => ({})), get("data/datasets.json"), get("data/changelog.json").catch(() => null), get("data/worldmap.json").catch(() => null), get("data/topic-art.json").catch(() => ({}))]);
   liveFeed(makeGlobe($("#globe"), land), pulse.quakes);
   ticker(pulse.tickers || []);
   counters(pulse.counters || {});
   stories(pulse.stories || []); askArt(pulse.stories);
-  rows(sets.datasets, pulse.sparks || {});
+  rows(sets.datasets, pulse.sparks || {}, arts || {});
   search(sets.datasets);
   worldMap(shape, pulse.maps || [], sets.datasets);
   band(pulse.band); fresh(sets, log);

@@ -773,12 +773,48 @@ function nextFor(q, P) {                                              // after a
   } else if (!vis) out.push(pick([`Chart ${t}`, `Chart ${T}`]), pick([`Chart ${t} since 2015`, `Chart ${T} since 2015`]));
   return out.filter(Boolean).slice(0, 3);
 }
+/* ---------- which measure is meant ----------
+   The synonyms and titles read plain requests exactly. When they leave words unexplained, or find nothing, the site's own trained
+   matcher (matcher.js, model/) reads the whole question. It answers only when it is clearly ahead of its second choice: on the
+   620 test questions the limits below were set on, those answers were right 97 times in 100. Otherwise the visitor picks. */
+const SURE = { score: 0.5, lead: 0.06 }, NEAR = 0.3, INTENT = new Set("why explain because reason reasons rising falling increasing decreasing growing gone up down".split(" "));
+const stemTitle = id => norm(V.get(id).c.title.split(/[,(]/)[0]);                 // "Life expectancy at birth (UN)" and "Life expectancy at birth" are one idea from two sources
+async function matchMeasure(q, P, turn) {
+  const words = () => ({ sure: false, ids: [...new Set([...P.vars, ...closest(P.words).map(v => v.id)])].slice(0, 5) });
+  if (typeof Matcher === "undefined" || (navigator.connection && navigator.connection.saveData && !Matcher.loaded())) return words();
+  try {
+    const rank = await Matcher.load(p => turn.say(`Getting the question reader, once, about 18 MB: ${Math.round(p * 100)}%`)); turn.say("Finding the right measure"); await new Promise(r => setTimeout(r, 20));
+    const abroad = P.places.some(c => c !== "USA" && c !== "WLD"), seen = new Set();
+    const list = rank(q).filter(r => { const v = V.get(r.id); if (!v || !v.ok || !(isCountry(v) || isSeriesSet(v.d)) || (abroad && !isCountry(v)) || (P.rank && !isCountry(v))) return false; const t = norm(v.c.title); if (seen.has(t)) return false; seen.add(t); return true; }).slice(0, 6);
+    const read = P.vars.filter(id => !(abroad && !isCountry(V.get(id))));                                                // what the words alone suggested, where it can be read for the place named
+    if (!list.length || list[0].score < NEAR) return { sure: false, ids: read };
+    const lead = list[0].score - (list[1] ? list[1].score : 0), agrees = P.vars.length === 1 && stemTitle(P.vars[0]) === stemTitle(list[0].id);
+    if (agrees && P.left.filter(w => !VISFILL.has(w) && !INTENT.has(w)).length <= 1) return { sure: true, ids: [P.vars[0], ...list.slice(1, 4).map(r => r.id)] };   // both ways of reading it name the same measure and at most one word is left over
+    let ids = list.map(r => r.id); if (P.year && P.year > thisYear()) ids = ids.map(id => futureOf(id) || id);
+    return { sure: list[0].score >= SURE.score && lead >= (agrees ? SURE.lead / 2 : SURE.lead), ids: [...new Set([...ids.slice(0, 5), ...read])].slice(0, 6) };
+  } catch (e) { console.warn("the matcher could not be loaded, offering choices from the words instead", e); return words(); }
+  finally { turn.done(); }
+}
+function measureChips(box, q, P, ids, vis, lead) {
+  const w = el("div", "meant"); w.append(el("p", "", lead)); const picks = el("div", "quick");
+  ids.forEach(id => { const v = V.get(id), b = el("button", "", v.c.title); b.type = "button"; b.append(el("small", "", v.d.title));
+    b.onclick = () => respond([vis ? "Chart" : P.rank === "bottom" ? "Lowest 10 countries by" : P.rank ? "Top 10 countries by" : "", v.c.title, P.places.map(placeName).join(", "), P.year || ""].filter(Boolean).join(" "), { pick: id, places: P.places, year: P.year, rank: P.rank }); picks.append(b); });
+  w.append(picks); box.append(w);
+}
+function offerMeasures(box, turn, q, P, ids, vis) {
+  turn.label("");
+  if (!ids.length) { const p = el("p", "aitext", "That is outside the datasets I can read right now. I answer from open data on climate, energy, the economy, health, people, government, science and natural hazards."); box.append(p); const quick = el("div", "quick"); ["World population", "Top 10 CO2 emitters", "US unemployment rate", "Map of life expectancy", "Earthquakes today"].forEach(t => { const b = el("button", "", t); b.type = "button"; b.onclick = () => respond(t); quick.append(b); }); box.append(quick); }
+  else measureChips(box, q, P, ids, vis, `Which of these do you mean${P.places.length ? ` for ${P.places.map(placeName).join(", ")}` : ""}? I would rather ask than show you the wrong number.`);
+  const more = el("p", "hint"); more.append("Or ", Object.assign(el("a", "", "search the list of every variable"), { href: `datasets.html?q=${encodeURIComponent(P.words.filter(w => !VISFILL.has(w)).join(" "))}` }), "."); box.append(more);
+}
+
 async function respond(text, opt = {}) {
   const q = String(text).trim(); if (!q || busy) return;
   const input = $("#q"); busy = true; input.value = ""; input.style.height = ""; $("#ask-go").disabled = true; $("#ask-go").dataset.state = "stop";
   const turn = newTurn(q), box = turn.box;
   try {
-    const P = parse(q), count = q.split(/\s+/).length, follow = /^(and|what about|how about|same for|for|in|versus|vs|compared (to|with))\b/i.test(q), wantsVis = VIS.test(q);
+    const P = parse(q); if (opt.pick && V.has(opt.pick)) { Object.assign(P, { vars: [opt.pick], places: opt.places || [], year: opt.year || null, rank: opt.rank || null, left: [], weak: false, quake: false }); opt.exact = true; }   // a measure chosen from a list is exactly that measure
+    const count = q.split(/\s+/).length, follow = /^(and|what about|how about|same for|for|in|versus|vs|compared (to|with))\b/i.test(q), wantsVis = VIS.test(q);
     const bare = P.left.every(w => VISFILL.has(w));                                                                    // nothing in the words but "chart", "it", "since 2000" and the like
     if (!P.vars.length && !P.quake && last.v && ((wantsVis && bare) || (P.places.length && (count <= 4 || follow)))) { const back = SERIES_BACK[last.v]; P.vars = [back && P.places.some(c => c !== back.code) ? back.id : last.v]; if (!P.places.length && wantsVis) P.places = last.places; }   // "and China?" or "chart it" keeps the measure
     if (P.vars.length && !P.places.length && !P.rank && last.places.length && follow && isCountry(V.get(P.vars[0]))) P.places = last.places;   // "and its population?" keeps the places
@@ -821,10 +857,18 @@ async function respond(text, opt = {}) {
     }
     turn.done(); last.ai = false; turn.label("Read straight from the data");
     if (general || P.weak) { P.vars = []; P.quake = false; }                                                            // without the AI, say so instead of answering a different question
-    const explain = () => { if (!ai || opt.force) return; const b = el("button", "link", "Ask Data AI to explain this"); b.type = "button"; b.onclick = () => respond(q, { force: true, prompt: `${q}\n\nGive the figures, then explain briefly what is behind them.` }); const w = el("p", "more-ai"); w.append(b); box.append(w); };
-    if (plan && P.vars.length) {                                                                                         // a chart was asked for and the data is here
+    let meant = [];                                                                                                      // other measures the words could mean, offered beside the answer
+    const odd = P.left.filter(w => !VISFILL.has(w));                                                                     // words the synonyms could not account for: the match may be about something else
+    if (!general && !P.quake && !opt.exact && P.words.length && (!P.vars.length || odd.length || (P.vars.length > 1 && !/\b(and|vs|versus|against|with|to|or)\b|[,&]/i.test(q))) && !(wantsVis && P.vars.length > 1) && !SMALL.some(([re]) => re.test(q))) {
+      const m = await matchMeasure(q, P, turn);
+      if (m.sure) { P.vars = [m.ids[0]]; meant = m.ids.slice(1, 4); }
+      else { offerMeasures(box, turn, q, P, m.ids, wantsVis); return; }
+    }
+    const explain = () => { if (meant.length) measureChips(box, q, P, meant, wantsVis, "Meant something else?"); if (!ai || opt.force) return; const b = el("button", "link", "Ask Data AI to explain this"); b.type = "button"; b.onclick = () => respond(q, { force: true, prompt: `${q}\n\nGive the figures, then explain briefly what is behind them.` }); const w = el("p", "more-ai"); w.append(b); box.append(w); };
+    const drawPlan = meant.length && wantsVis ? visualPlan(q, P) : plan;
+    if (drawPlan && P.vars.length) {                                                                                         // a chart was asked for and the data is here
       const said = [];
-      for (const spec of plan) { try { const out = await visual(spec, turn.viz); if (out.error) box.append(note(out.error)); else said.push(describe(out, V.get(spec.variable))); } catch (e) { console.error(e); box.append(note("That chart could not be drawn just now. Check the connection and ask again.")); } }
+      for (const spec of drawPlan) { try { const out = await visual(spec, turn.viz); if (out.error) box.append(note(out.error)); else said.push(describe(out, V.get(spec.variable))); } catch (e) { console.error(e); box.append(note("That chart could not be drawn just now. Check the connection and ask again.")); } }
       if (said.length) {
         if (/\bpie\b/i.test(q)) said.push("Shown as bars, which compare sizes more clearly than a pie.");
         box.append(el("p", "aitext", said.filter(Boolean).join(" ")));

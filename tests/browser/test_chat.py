@@ -46,7 +46,7 @@ def app(b, ai=True, standin=True, vp=(1280,900), keep=None):
     return c,p,errs
 def titles(p): return p.locator("#chatlist .t").all_inner_texts()
 def turn_on(p):
-    p.click("#device-go"); p.wait_for_function("LOCAL.ready() && !LOCAL.S.loading && /^On:/.test(document.querySelector('#device-note').textContent)", timeout=9000)
+    p.evaluate("document.querySelector(\"details.brainbox\").open=true"); p.click("#device-go"); p.wait_for_function("LOCAL.ready() && !LOCAL.S.loading && /^On:/.test(document.querySelector('#device-note').textContent)", timeout=9000)
 
 with sync_playwright() as pw:
     b=pw.chromium.launch(args=["--use-gl=swiftshader","--enable-unsafe-swiftshader","--ignore-gpu-blocklist"])
@@ -76,7 +76,7 @@ with sync_playwright() as pw:
     check("the chat carries on: the model is sent the earlier turns", len(mlog())==n0+1 and sent["hasMemory"] and p.locator(".turn").count()==3 and titles(p)[0]=="Who wrote Hamlet?", sent["n"])
     p.locator("#chatlist .open").nth(1).click(); p.wait_for_function("document.querySelectorAll('.turn.saved').length===1")
     check("a saved chart is still shown", p.locator(".turn.saved svg").count()>=1 and p.locator(".turn.saved svg").first.is_visible())
-    p.reload(); p.wait_for_selector("#examples button")
+    p.reload(); p.wait_for_selector("#examples button"); p.evaluate("document.querySelector(\"details.brainbox\").open=true")
     check("chats are still there after a reload", titles(p)==["Who wrote Hamlet?","Chart India's CO2 emissions since 1990"] and p.locator(".turn").count()==0)
     p.locator("#chatlist .open").first.click(); p.wait_for_function("document.querySelectorAll('.turn.saved').length===3")
     p.click("#chatlist li.on .row .link:first-child"); p.fill(".rename input","Hamlet and India"); p.keyboard.press("Enter")
@@ -132,7 +132,7 @@ with sync_playwright() as pw:
     n=p.locator(".turn").count(); p.fill("#q","slowly: which countries emit the most CO2 per person, and why?"); p.click("#ask-go"); p.wait_for_function("document.querySelector('#ask-go').textContent==='Stop' && /Slowly now/.test(document.querySelector('#thread').textContent)", timeout=9000); p.click("#ask-go"); t=settled(p,n)
     check("Stop ends an on-device answer", "Stopped" in t.locator(".msg.ai .stamp").inner_text() and "not complete" in t.inner_text(), t.locator(".msg.ai .stamp").inner_text())
     check("the on-device chat is saved like any other", len(titles(p))==1 and p.evaluate("JSON.parse(localStorage.getItem('odc.chats.v1'))[0].html.includes('on-device')")); shot(p,"chat-device.png")
-    p.reload(); p.wait_for_selector("#examples button"); p.wait_for_function("LOCAL.ready()", timeout=9000)
+    p.reload(); p.wait_for_selector("#examples button"); p.evaluate("document.querySelector(\"details.brainbox\").open=true"); p.wait_for_function("LOCAL.ready()", timeout=9000)
     check("after a reload the downloaded model comes back on by itself", "On:" in p.inner_text("#device-note") and p.evaluate("WEBLLM_STAND_IN.made")==1)
     p.click("#device-off"); p.wait_for_function("!LOCAL.ready()")
     check("Turn off unloads it and keeps the download", "Turn on"==p.text_content("#device-go") and "Downloaded and kept" in p.inner_text("#device-note") and "resting" in p.inner_text("#ai-state") and p.evaluate("JSON.parse(localStorage.getItem('odc.brain.v1')).on")==False)
@@ -154,13 +154,13 @@ with sync_playwright() as pw:
     check("This device only: nothing is sent to the hosted model", len(mlog())==n0 and t.get_attribute("data-brain")=="local" and "stay on this device" in p.inner_text("#ai-state"))
     p.click("#device-off"); p.wait_for_function("!LOCAL.ready()"); n0=len(mlog()); t=ask(p,"Who wrote Hamlet, then?")
     check("This device only, model off: still nothing is sent; the page answers from the data alone", len(mlog())==n0 and "Turn on the on-device model" in p.inner_text("#ai-state") and t.get_attribute("data-brain") is None, t.inner_text()[:160])
-    p.reload(); p.wait_for_selector("#examples button")
+    p.reload(); p.wait_for_selector("#examples button"); p.evaluate("document.querySelector(\"details.brainbox\").open=true")
     check("the choice of who answers is remembered", p.is_checked('input[name="prefer"][value="local"]') and p.evaluate("AI.prefer")=="local")
     check("both brains: no errors", not errs, errs[:3]); c.close()
 
     # ---------------- a browser that cannot run a model ----------------
     c,p,errs=app(b, standin=False)
-    check("without WebGPU the panel says so, and the hosted AI still works", "WebGPU" in p.inner_text("#device-note") and p.locator("#device-go").is_disabled() and "AI answers are on" in p.inner_text("#ai-state"))
+    p.evaluate("document.querySelector(\"details.brainbox\").open=true"); check("without WebGPU the panel says so, and the hosted AI still works", "WebGPU" in p.inner_text("#device-note") and p.locator("#device-go").is_disabled() and "AI answers are on" in p.inner_text("#ai-state"))
     t=ask(p,"Who wrote Hamlet?"); check("no WebGPU: an AI answer from the hosted model, no errors", "Shakespeare" in t.inner_text() and not errs, errs[:3]); c.close()
     c,p,errs=make(b); p.goto(BASE+"chat.html?q=India+life+expectancy"); p.wait_for_url("**/ask.html"); t=settled(p,0)
     check("the short-lived chat.html address forwards to Data AI and still asks its question", p.url.endswith("ask.html") and t.locator(".answer").count()>=1 and p.locator("#side").count()==1, p.url)

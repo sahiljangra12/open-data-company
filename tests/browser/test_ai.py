@@ -158,7 +158,7 @@ with sync_playwright() as pw:
     check("an offered question answers in one click", p.locator(".turn").last.locator(".answer").count()>=1)
     t=ask(p,"India"); check("a place alone, after a question, keeps that question's measure", "India" in t.locator(".readas").inner_text() and t.locator(".answer").count()>=1)
     p.click("#fresh-chat"); t=ask(p,"India"); check("a place alone asks which measure", "which measure" in t.inner_text() and t.locator(".quick button").count()>=3, t.inner_text()[:150])
-    t=ask(p,"people who are poor Kenya"); check("loose wording still finds the measure", t.locator(".answer").count()>=1 and "overty" in t.inner_text(), t.inner_text()[:150])
+    t=ask(p,"people who are poor Kenya"); check("loose wording finds the measure, or offers it", "overty" in t.inner_text() and "Kenya" in t.inner_text(), t.inner_text()[:150])
     t=ask(p,"Why is India's life expectancy rising?"); check("a why question still gets the figures without the AI", t.locator(".answer").count()>=1 and "India" in t.inner_text())
     t=ask(p,"and China?"); check("follow-up keeps the measure", "China" in t.inner_text() and "ife expectancy" in t.inner_text() and t.locator(".answer").count()>=1, t.locator(".readas").inner_text()[:140])
     t=ask(p,"what about its population?"); check("follow-up keeps the place", "China" in t.inner_text() and "opulation" in t.inner_text() and t.locator(".answer").count()>=1, t.locator(".readas").inner_text()[:140])
@@ -256,7 +256,7 @@ with sync_playwright() as pw:
     # ---------------- deep link, home, layout ----------------
     c,p,errs=make(b); p.goto(BASE+"ask.html?q=Top+10+CO2+emitters"); p.wait_for_function("document.querySelectorAll('.turn .answer').length>=1", timeout=20000)
     check("a shared link answers on load", "Top 10 CO2 emitters" in p.locator(".you").inner_text() and p.url.endswith("ask.html") and p.locator("#chatlist .t").all_inner_texts()==["Top 10 CO2 emitters"], p.url)
-    p.goto(BASE+"index.html"); p.wait_for_selector("#quick a"); p.fill("#sq","India life"); p.wait_for_selector("#sres .res")
+    p.goto(BASE+"index.html"); p.wait_for_selector("#quick a", state="attached"); p.fill("#sq","India life"); p.wait_for_selector("#sres .res")
     check("home: first suggestion is Data AI", p.locator("#sres .res").first.inner_text().startswith("Ask Data AI: India life"), p.locator("#sres .res").first.inner_text())
     p.fill("#sq",""); p.click("#hmic"); p.wait_for_url("**/ask.html?q=top+5+wind+power", timeout=8000); p.wait_for_function("document.querySelectorAll('.turn .answer').length>=1", timeout=20000)
     check("home: a spoken question opens Data AI with the answer", True)

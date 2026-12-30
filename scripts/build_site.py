@@ -15,7 +15,7 @@ SITE = "https://sahiljangra12.github.io/open-data-company/"
 REPO = "https://github.com/sahiljangra12/open-data-company"
 # The pages of the app, in the order they appear in the side bar. The first four are also the tabs along the foot of a phone screen.
 NAV = [("index.html", "Home", "home"), ("ask.html", "Data AI", "ask"), ("datasets.html", "Datasets", "datasets"), ("explore.html", "Explorer", "explore"),
-       ("research.html", "Research", "research"), ("https://sahiljangra12.github.io/data-ai-studio/", "Data AI Studio", "studio"), ("updates.html", "Updates", "updates"),
+       ("research.html", "Research", "research"), ("https://studio.sahillab.com/", "Data AI Studio", "studio"), ("updates.html", "Updates", "updates"),
        ("brief.html", "Daily brief", "brief"), ("guide.html", "Guide", "guide")]
 TABS = 4
 ICON = {  # line drawings on a 24 by 24 grid, one path each
@@ -61,13 +61,19 @@ def header(page):
             '<button class="theme" id="theme" type="button">Dark</button></div></div></header>')
 
 
-FOOTER = ('<footer><div class="wrap"><nav aria-label="Footer"><a href="ask.html">Data AI</a><a href="datasets.html">Datasets</a><a href="explore.html">Explorer</a>'
-          '<a href="research.html">Researcher mode</a><a href="https://sahiljangra12.github.io/data-ai-studio/">Data AI Studio</a><a href="updates.html">Updates</a><a href="brief.html">Daily brief</a><a href="guide.html">Guide</a>'
-          '<a href="catalog.html">Sources we are working through</a><a href="scorecard.html">Case study: grid forecast scorecard</a>'
-          f'<a href="llms.txt">Plain-text index for AI systems</a><a href="{REPO}">GitHub</a></nav>'
-          '<p>Open Data Company is a working name. Everything here is free to use. Each dataset keeps its own source and licence, shown beside it.</p>'
-          '<p>Data from Our World in Data, the World Bank, NASA, NOAA, the US Geological Survey, the US Energy Information Administration and PJM. '
-          'Earth imagery from NASA Earth Observatory (Blue Marble and Black Marble). Map outlines from Natural Earth.</p></div></footer>')
+def footer():
+    def col(title, links):
+        return f'<div><h2>{title}</h2>' + "".join(f'<a href="{h}">{t}</a>' for h, t in links) + '</div>'
+    return ('<footer><div class="wrap"><div class="foot-top"><p class="foot-line">The world\'s open data, ready to use.</p><nav aria-label="Footer">'
+            + col("Data", [("datasets.html", "Datasets"), ("explore.html", "Explorer"), ("catalog.html", "Source catalog"), ("updates.html", "Updates")])
+            + col("Analyse", [("ask.html", "Data AI"), ("research.html", "Researcher mode"), ("https://studio.sahillab.com/", "Data AI Studio"), ("scorecard.html", "Grid forecast scorecard")])
+            + col("Read", [("brief.html", "Daily brief"), ("guide.html", "Guide"), ("llms.txt", "Plain-text index"), (REPO, "GitHub")])
+            + '</nav></div><div class="foot-end"><p>Open Data Company is a working name. Everything here is free to use. Each dataset keeps its own source and licence, shown beside it.</p>'
+            '<p>Data from Our World in Data, the World Bank, NASA, NOAA, the US Geological Survey, the US Energy Information Administration and PJM. '
+            'Earth imagery from NASA Earth Observatory (Blue Marble and Black Marble). Map outlines from Natural Earth.</p></div></div></footer>')
+
+
+FOOTER = footer()
 
 
 def write(path, text):
@@ -87,7 +93,7 @@ def stamp(s, name):
            f'<meta property="og:image" content="{SITE}img/share.jpg"><meta name="twitter:card" content="summary_large_image">'
            f'<link rel="alternate" type="text/plain" href="{SITE}llms.txt" title="Plain-text index of the data">'
            '<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/icon-180.png">'
-           '<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">'
+           '<meta name="theme-color" content="#050608" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#050608" media="(prefers-color-scheme: dark)">'
            '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Open Data"><!--/seo-->')
     s = re.sub(r"<!--seo-->.*?<!--/seo-->", "", s, flags=re.S)
     s = re.sub(r'(<meta name="description" content="[^"]*">)', lambda m: m[1] + seo, s, count=1)
@@ -99,7 +105,7 @@ def stamp(s, name):
 def page(name, title, desc, data_page, body, scripts=("assets/core.js",), head=""):
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
             f'<title>{e(title)}</title><meta name="description" content="{e(desc)}">{THEME}\n'
-            '<link rel="preload" href="fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/site.css">'
+            '<link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/site.css">'
             f'{head}</head>\n<body data-page="{data_page}"><header class="top"></header><main>\n{body}\n</main><footer></footer>'
             + "".join(f'<script src="{s}"></script>' for s in scripts) + "</body></html>\n")
 
@@ -190,7 +196,7 @@ df &lt;- read.csv("{url}")</code></pre></details>
 {"".join(parts)}
 </div>
 <p class="empty" id="dnone" hidden>Nothing matches. Try one shorter word, clear the topic, or <a id="dask" href="ask.html">ask Data AI</a>.</p>
-<p class="note">Looking for something that is not here yet? <a href="catalog.html">See the open sources we are working through</a>, or <a href="https://sahiljangra12.github.io/data-ai-studio/">chat with your own file in Data AI Studio</a> and analyse it with the same tools.</p>
+<p class="note">Looking for something that is not here yet? <a href="catalog.html">See the open sources we are working through</a>, or <a href="https://studio.sahillab.com/">chat with your own file in Data AI Studio</a> and analyse it with the same tools.</p>
 </div>'''
     return page("datasets.html", "Datasets: every dataset and variable | Open Data Company",
                 f"The full list: {len(D)} open datasets and {nv} variables on climate, energy, the economy, health, people, government, science and natural hazards, with sources, licences and one-click downloads.",
@@ -223,7 +229,7 @@ def llms(man):
             f"- [Datasets]({SITE}datasets.html): every dataset and variable",
             f"- [Explorer]({SITE}explore.html): choose variables, places and years, then download",
             f"- [Researcher mode]({SITE}research.html): test a hypothesis on the data",
-            f"- [Data AI Studio](https://sahiljangra12.github.io/data-ai-studio/): the sister site for your own table or document (PDF, Word): chat with it and analyse it in the browser",
+            f"- [Data AI Studio](https://studio.sahillab.com/): the sister site for your own table or document (PDF, Word): chat with it and analyse it in the browser",
             f"- [Updates]({SITE}updates.html): refresh times and what changed",
             f"- [Daily brief]({SITE}brief.html): a short note on what changed, written each day by the site's Data Agent (JSON: {SITE}data/brief.json)", ""]
     return "\n".join(out)

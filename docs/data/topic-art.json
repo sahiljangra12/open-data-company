@@ -1,0 +1,34 @@
+{
+ "climate": {
+  "caption": "World temperature, 1880 to 2026",
+  "alt": "One stripe for each year from 1880 to 2026, blue for years cooler than the 1951 to 1980 average and red for warmer: the last decades are all red"
+ },
+ "energy": {
+  "caption": "Hydro, wind and solar power, 1990 to 2025",
+  "alt": "World electricity from hydropower, wind and solar stacked from 1990 to 2025: solar, in yellow, grows fastest at the end"
+ },
+ "economy": {
+  "caption": "Income per person, every country since 1990",
+  "alt": "One line for each country's income per person since 1990 on a log scale, with the world average in white rising steadily"
+ },
+ "health": {
+  "caption": "Life expectancy, every country since 1960",
+  "alt": "One line for each country's life expectancy since 1960, with the world average in white climbing from about 50 to over 70 years"
+ },
+ "people": {
+  "caption": "World population, 1950 to 2100",
+  "alt": "Bars for world population from 1950; filled bars are counted years and outlined bars are United Nations projections to 2100"
+ },
+ "government": {
+  "caption": "US national debt since 1993",
+  "alt": "The US national debt month by month since 1993, reaching 41 trillion dollars"
+ },
+ "science": {
+  "caption": "Research published each year, 1950 to 2025",
+  "alt": "Columns of small squares for the research works published each year from 1950 to 2025, rising steeply after 2000"
+ },
+ "hazards": {
+  "caption": "Earthquakes of magnitude 4 and up, past 30 days",
+  "alt": "A world map of dots with a red circle for each earthquake of magnitude 4 or more in the past 30 days, tracing the edges of the tectonic plates"
+ }
+}

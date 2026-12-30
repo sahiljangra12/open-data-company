@@ -176,7 +176,7 @@ function picker(root, o) {
   const btn = $("#find"); if (!btn) return;
   const PAGES = [["Data AI", "Ask anything about the data, by typing or voice", "ask.html", "ask ai chat question"], ["Datasets", "Every dataset, with search, topics and downloads", "datasets.html", "list catalog download"],
     ["Explorer", "Pick variables, places and years; download the table", "explore.html", "filter shape merge download"], ["Researcher mode", "Test a hypothesis with the right method", "research.html", "test hypothesis regression"],
-    ["Data AI Studio", "Chat with your own table or PDF (a sister site)", "https://sahiljangra12.github.io/data-ai-studio/", "upload file pdf csv excel analyse chat your data"], ["Updates", "When each dataset last changed, and what changed", "updates.html", "fresh changed log"],
+    ["Data AI Studio", "Chat with your own table or PDF (a sister site)", "https://studio.sahillab.com/", "upload file pdf csv excel analyse chat your data"], ["Updates", "When each dataset last changed, and what changed", "updates.html", "fresh changed log"],
     ["Daily brief", "What the data agent noticed today", "brief.html", "news brief today"], ["Guide", "How to use each part of the site", "guide.html", "help how"], ["Sources", "Every open source tracked", "catalog.html", "catalog sources"]];
   let M = null, dlg = null, input, list, items = [], act = 0;
   const norm = s => String(s).toLowerCase();
