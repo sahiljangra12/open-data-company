@@ -1,15 +1,14 @@
 {
  "briefs": [
   {
-   "at": "2026-12-31T00:45:06Z",
+   "at": "2026-12-31T13:59:31Z",
    "model": "qwen3:4b-instruct",
    "tools": [
     "find_variables",
     "get_series",
-    "get_values",
     "earthquakes_live"
    ],
-   "markdown": "**76 million electric cars are now on the road worldwide**\n\n### What changed\n- Electric cars on the road: 76,000,000 cars in 2025 (window: 2020–2025), unit: cars, source: electric-cars dataset  \n- Average temperature in the year: 10.4254 °C in United States, −2.54881 °C in Canada, unit: °C, source: weather-by-country dataset  \n- Strongest earthquake of the past day: magnitude 6 near San Antonio de los Cobres, Argentina, at 13:08 UTC, unit: magnitude, source: earthquakes_live  \n\n### Worth a look\n- Explore *electric-cars* dataset for trends in sales and shares of new cars: shows how electric vehicles are growing globally.  \n- Check *weather-by-country* for long-term temperature trends and climate shifts across nations."
+   "markdown": "**Arctic sea ice extent at 11.0795 million square kilometres on 2026-12-01**\n\n### What changed\n- Arctic sea ice extent: 11.0795 million square kilometres (2026-12-01) — source: sea-ice-monthly dataset (NOAA)\n- Antarctic sea ice extent: 8.879 million square kilometres (2026-12-01) — source: sea-ice-monthly dataset (NOAA)\n- 14 earthquakes with magnitude 4.5 or higher in the past day — strongest: 6.0 magnitude, 144 km S of Boyolangu, Indonesia (2026-12-31 02:17) — source: USGS live feed\n\n### Worth a look\n- sea-ice-monthly: Track Arctic and Antarctic sea ice over decades with daily updates.  \n- research-papers-by-year: 14,746,530 research works published in 2025 (OpenAlex) — source: research-papers-by-year dataset (OpenAlex)"
   },
   {
    "at": "2026-12-30T22:39:47Z",

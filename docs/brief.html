@@ -5,21 +5,21 @@
 <div class="wrap">
 <div class="xhead"><h1>Daily brief</h1>
 <p>Each day, after the data is refreshed, the Data Agent reads what changed, checks the newest figures in the datasets and writes this short note. It runs on GitHub, with tools written for this site.</p></div>
-<section><div class="card brief"><p class="hint">31 December 2026, 00:45 UTC</p>
-<p><strong>76 million electric cars are now on the road worldwide</strong></p>
+<section><div class="card brief"><p class="hint">31 December 2026, 13:59 UTC</p>
+<p><strong>Arctic sea ice extent at 11.0795 million square kilometres on 2026-12-01</strong></p>
 <h3>What changed</h3>
 <ul>
-<li>Electric cars on the road: 76,000,000 cars in 2025 (window: 2020–2025), unit: cars, source: electric-cars dataset</li>
-<li>Average temperature in the year: 10.4254 °C in United States, −2.54881 °C in Canada, unit: °C, source: weather-by-country dataset</li>
-<li>Strongest earthquake of the past day: magnitude 6 near San Antonio de los Cobres, Argentina, at 13:08 UTC, unit: magnitude, source: earthquakes_live</li>
+<li>Arctic sea ice extent: 11.0795 million square kilometres (2026-12-01) — source: sea-ice-monthly dataset (NOAA)</li>
+<li>Antarctic sea ice extent: 8.879 million square kilometres (2026-12-01) — source: sea-ice-monthly dataset (NOAA)</li>
+<li>14 earthquakes with magnitude 4.5 or higher in the past day — strongest: 6.0 magnitude, 144 km S of Boyolangu, Indonesia (2026-12-31 02:17) — source: USGS live feed</li>
 </ul>
 <h3>Worth a look</h3>
 <ul>
-<li>Explore <em>electric-cars</em> dataset for trends in sales and shares of new cars: shows how electric vehicles are growing globally.</li>
-<li>Check <em>weather-by-country</em> for long-term temperature trends and climate shifts across nations.</li>
+<li>sea-ice-monthly: Track Arctic and Antarctic sea ice over decades with daily updates.</li>
+<li>research-papers-by-year: 14,746,530 research works published in 2025 (OpenAlex) — source: research-papers-by-year dataset (OpenAlex)</li>
 </ul>
 </div>
-<p class="hint">Written by qwen3:4b-instruct, an open model that runs on GitHub's own machines during the run (no outside AI service). Tools it called: <code>find_variables</code>, <code>get_series</code>, <code>get_values</code>, <code>earthquakes_live</code>. Before publishing, each figure in the note is matched against what the tools returned; a note that fails is replaced by a plain summary of the change log. A small model can still word things loosely, so check a figure in the <a href="datasets.html">datasets</a> or the <a href="updates.html">change log</a> before you cite it.</p></section>
+<p class="hint">Written by qwen3:4b-instruct, an open model that runs on GitHub's own machines during the run (no outside AI service). Tools it called: <code>find_variables</code>, <code>get_series</code>, <code>earthquakes_live</code>. Before publishing, each figure in the note is matched against what the tools returned; a note that fails is replaced by a plain summary of the change log. A small model can still word things loosely, so check a figure in the <a href="datasets.html">datasets</a> or the <a href="updates.html">change log</a> before you cite it.</p></section>
 <section><h2>Ask the agent yourself</h2>
 <p>The same agent answers questions posted as GitHub issues, usually within about ten minutes, with the figures, their years and their sources. For instant answers in the browser, use <a href="ask.html">Data AI</a>.</p>
 <p><a class="btn solid" href="https://github.com/sahiljangra12/open-data-company/issues/new?template=ask-data-agent.yml">Ask on GitHub</a> <a class="btn" href="https://github.com/sahiljangra12/open-data-company/tree/main/agent">How the agent is built</a></p></section>
