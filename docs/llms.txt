@@ -11,7 +11,7 @@ When you answer a question with these numbers, give the value, its year and the 
 - Newest value of every variable for every country (JSON, country-and-year datasets): https://sahillab.com/open-data-company/data/latest/<dataset id>.json
 - Country list with World Bank region and income group (JSON): https://sahillab.com/open-data-company/data/countries.json
 - Country-and-year files have the columns `code` (ISO alpha-3, or a World Bank or Our World in Data code for a region), `country`, `year`, then one column per variable. Empty cells mean no data.
-- Last checked: 2026-12-31T03:11:47Z. Checked daily at about 05:23 UTC.
+- Last checked: 2026-12-31T13:54:41Z. Checked daily at about 05:23 UTC.
 
 ## Datasets
 
@@ -82,7 +82,7 @@ The average temperature of each country, how far it is from the 1991 to 2020 ave
 
 Every earthquake of magnitude 2.5 or greater recorded worldwide in the past 30 days, with location, depth and magnitude.
 
-- File: https://sahillab.com/open-data-company/data/sets/earthquakes-past-30-days.csv (2,309 rows, 405 KB)
+- File: https://sahillab.com/open-data-company/data/sets/earthquakes-past-30-days.csv (2,295 rows, 403 KB)
 - Keys: id, time. Covers Rolling 30 days.
 - Source: US Geological Survey, Earthquake Hazards Program (https://earthquake.usgs.gov/earthquakes/feed/). Licence: Public domain (US federal data).
 - Variables: `magnitude` Magnitude; `place` Nearest place; `latitude` Latitude (degrees); `longitude` Longitude (degrees); `depth_km` Depth (km); `magnitude_type` Magnitude type; `event_type` Event type; `significance` Significance score (0-1000); `tsunami_flag` Tsunami flag; `felt_reports` Felt reports (reports); `url` USGS event page
@@ -640,7 +640,7 @@ Satellites and other objects launched each year by country, and research papers 
 
 Known asteroids and comets coming within 7.5 million kilometres of Earth, with how close, how fast and roughly how big.
 
-- File: https://sahillab.com/open-data-company/data/sets/asteroids-passing-earth.csv (433 rows, 29 KB)
+- File: https://sahillab.com/open-data-company/data/sets/asteroids-passing-earth.csv (438 rows, 29 KB)
 - Keys: id. Covers 2026 to 2027.
 - Source: NASA Jet Propulsion Laboratory, Center for Near Earth Object Studies (https://cneos.jpl.nasa.gov/ca/). Licence: Public domain (US federal data).
 - Variables: `date` Date; `asteroid` Asteroid; `distance_moons` Closest distance (times the distance to the Moon); `distance_km` Closest distance (kilometres); `speed_km_per_hour` Speed (kilometres per hour); `size_m` Rough size across (metres)
@@ -820,7 +820,7 @@ Where the United Nations expects each country's population, ageing, births and l
 
 Daily spot prices for Brent, the international benchmark, and WTI, the US benchmark.
 
-- File: https://sahillab.com/open-data-company/data/sets/crude-oil-prices.csv (10,493 rows, 247 KB)
+- File: https://sahillab.com/open-data-company/data/sets/crude-oil-prices.csv (10,497 rows, 248 KB)
 - Keys: date. Covers 1986 to 2026.
 - Source: US Energy Information Administration, via DataHub (https://github.com/datasets/oil-prices). Licence: Public domain (US federal data; PDDL packaging).
 - Variables: `brent_usd_per_barrel` Brent spot price (US$ per barrel); `wti_usd_per_barrel` WTI spot price (US$ per barrel)
@@ -829,7 +829,7 @@ Daily spot prices for Brent, the international benchmark, and WTI, the US benchm
 
 Daily Henry Hub natural gas spot price, the US benchmark.
 
-- File: https://sahillab.com/open-data-company/data/sets/natural-gas-prices.csv (7,524 rows, 127 KB)
+- File: https://sahillab.com/open-data-company/data/sets/natural-gas-prices.csv (7,528 rows, 127 KB)
 - Keys: date. Covers 1997 to 2026.
 - Source: US Energy Information Administration, via DataHub (https://github.com/datasets/natural-gas). Licence: Public domain (US federal data; PDDL packaging).
 - Variables: `henry_hub_usd_per_mmbtu` Henry Hub spot price (US$ per million Btu)
@@ -883,10 +883,10 @@ How many home loans US lenders made each year, how much they lent, and how many 
 
 How much electricity the main US power grids deliver each day, from the grid operators' own reports.
 
-- File: https://sahillab.com/open-data-company/data/sets/us-grid-demand-daily.csv (2,920 rows, 151 KB)
+- File: https://sahillab.com/open-data-company/data/sets/us-grid-demand-daily.csv (2,921 rows, 212 KB)
 - Keys: date. Covers 2019 to 2026.
 - Source: US Energy Information Administration, Hourly Electric Grid Monitor (data from PJM, MISO, ERCOT, CAISO, SPP, NYISO and ISO New England) (https://www.eia.gov/electricity/gridmonitor/). Licence: Public domain (US federal data).
-- Variables: `demand_us48` Electricity demand in the lower 48 states, daily (megawatt-hours in the day); `demand_pjm` Electricity demand in PJM (mid-Atlantic and Midwest), daily (megawatt-hours in the day); `demand_miso` Electricity demand in MISO (Midwest and South), daily (megawatt-hours in the day); `demand_erco` Electricity demand in ERCOT (Texas), daily (megawatt-hours in the day); `demand_isne` Electricity demand in ISO New England, daily (megawatt-hours in the day)
+- Variables: `demand_us48` Electricity demand in the lower 48 states, daily (megawatt-hours in the day); `demand_pjm` Electricity demand in PJM (mid-Atlantic and Midwest), daily (megawatt-hours in the day); `demand_miso` Electricity demand in MISO (Midwest and South), daily (megawatt-hours in the day); `demand_erco` Electricity demand in ERCOT (Texas), daily (megawatt-hours in the day); `demand_ciso` Electricity demand in California ISO, daily (megawatt-hours in the day); `demand_swpp` Electricity demand in Southwest Power Pool, daily (megawatt-hours in the day); `demand_nyis` Electricity demand in New York ISO, daily (megawatt-hours in the day); `demand_isne` Electricity demand in ISO New England, daily (megawatt-hours in the day)
 
 ### US states: people, income, housing and business
 
@@ -991,10 +991,10 @@ How many research projects the US National Institutes of Health pays for in each
 
 How much water eight major US rivers carry, month by month, from stream gauges that have run for decades.
 
-- File: https://sahillab.com/open-data-company/data/sets/us-river-flow-monthly.csv (923 rows, 56 KB)
+- File: https://sahillab.com/open-data-company/data/sets/us-river-flow-monthly.csv (923 rows, 46 KB)
 - Keys: date. Covers 1950 to 2026.
 - Source: US Geological Survey, National Water Information System (https://waterdata.usgs.gov). Licence: Public domain (US federal data).
-- Variables: `mississippi_at_st_louis` Flow of the Mississippi River at St. Louis, monthly average (cubic feet per second); `missouri_at_hermann` Flow of the Missouri River at Hermann, monthly average (cubic feet per second); `ohio_at_louisville` Flow of the Ohio River at Louisville, monthly average (cubic feet per second); `columbia_at_the_dalles` Flow of the Columbia River at The Dalles, monthly average (cubic feet per second); `colorado_at_lees_ferry` Flow of the Colorado River at Lees Ferry, monthly average (cubic feet per second); `potomac_near_washington` Flow of the Potomac River near Washington, DC, monthly average (cubic feet per second); `hudson_at_green_island` Flow of the Hudson River at Green Island, monthly average (cubic feet per second); `sacramento_at_freeport` Flow of the Sacramento River at Freeport, monthly average (cubic feet per second)
+- Variables: `mississippi_at_st_louis` Flow of the Mississippi River at St. Louis, monthly average (cubic feet per second); `missouri_at_hermann` Flow of the Missouri River at Hermann, monthly average (cubic feet per second); `ohio_at_louisville` Flow of the Ohio River at Louisville, monthly average (cubic feet per second); `columbia_at_the_dalles` Flow of the Columbia River at The Dalles, monthly average (cubic feet per second); `colorado_at_lees_ferry` Flow of the Colorado River at Lees Ferry, monthly average (cubic feet per second); `potomac_near_washington` Flow of the Potomac River near Washington, DC, monthly average (cubic feet per second)
 
 ### US drug and device safety reports and recalls, monthly
 
@@ -1018,7 +1018,7 @@ How many disasters the US government has declared each year since 1953, and what
 
 One line for each federally declared disaster, with its date, state, type and name.
 
-- File: https://sahillab.com/open-data-company/data/sets/us-disaster-declarations-list.csv (5,299 rows, 298 KB)
+- File: https://sahillab.com/open-data-company/data/sets/us-disaster-declarations-list.csv (5,300 rows, 298 KB)
 - Keys: disaster_number. Covers 1953 to 2026.
 - Source: Federal Emergency Management Agency, OpenFEMA (https://www.fema.gov/about/openfema). Licence: Public domain (US federal data).
 - Variables: `declared` Declared; `state` State or territory; `declaration_type` Declaration type; `incident_type` Cause; `name` Name of the disaster

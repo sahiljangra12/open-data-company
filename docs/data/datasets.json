@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-31T03:11:47Z",
+ "checked": "2026-12-31T13:54:41Z",
  "cron": "23 5 * * *",
  "datasets": [
   {
@@ -6940,11 +6940,11 @@
    "time": {
     "col": "time",
     "type": "date",
-    "min": "2026-12-01T02:42:02Z",
-    "max": "2026-12-31T02:27:49Z"
+    "min": "2026-12-01T13:19:30Z",
+    "max": "2026-12-31T12:09:00Z"
    },
    "entity": null,
-   "rows": 2309,
+   "rows": 2295,
    "columns": [
     {
      "name": "magnitude",
@@ -6952,7 +6952,7 @@
      "unit": "",
      "description": "",
      "type": "num",
-     "filled": 2309
+     "filled": 2295
     },
     {
      "name": "place",
@@ -6960,7 +6960,7 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 2308
+     "filled": 2294
     },
     {
      "name": "latitude",
@@ -6968,7 +6968,7 @@
      "unit": "degrees",
      "description": "",
      "type": "num",
-     "filled": 2309
+     "filled": 2295
     },
     {
      "name": "longitude",
@@ -6976,7 +6976,7 @@
      "unit": "degrees",
      "description": "",
      "type": "num",
-     "filled": 2309
+     "filled": 2295
     },
     {
      "name": "depth_km",
@@ -6984,7 +6984,7 @@
      "unit": "km",
      "description": "",
      "type": "num",
-     "filled": 2309
+     "filled": 2295
     },
     {
      "name": "magnitude_type",
@@ -6992,7 +6992,7 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 2309
+     "filled": 2295
     },
     {
      "name": "event_type",
@@ -7000,7 +7000,7 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 2309
+     "filled": 2295
     },
     {
      "name": "significance",
@@ -7008,7 +7008,7 @@
      "unit": "0-1000",
      "description": "USGS score combining magnitude, felt reports and estimated impact.",
      "type": "num",
-     "filled": 2309
+     "filled": 2295
     },
     {
      "name": "tsunami_flag",
@@ -7016,7 +7016,7 @@
      "unit": "",
      "description": "1 if the event was in an oceanic region and may warrant tsunami information; not a warning.",
      "type": "num",
-     "filled": 2309
+     "filled": 2295
     },
     {
      "name": "felt_reports",
@@ -7024,7 +7024,7 @@
      "unit": "reports",
      "description": "",
      "type": "num",
-     "filled": 222
+     "filled": 219
     },
     {
      "name": "url",
@@ -7032,10 +7032,10 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 2309
+     "filled": 2295
     }
    ],
-   "bytes": 405144,
+   "bytes": 402668,
    "built": "2026-12-31",
    "coverage": "Rolling 30 days",
    "default_vars": [
@@ -55069,7 +55069,7 @@
      "filled": 577
     }
    ],
-   "bytes": 17004,
+   "bytes": 17001,
    "built": "2026-12-31",
    "coverage": "1978 to 2026",
    "step": "month",
@@ -60337,7 +60337,7 @@
     "max": "2027-04-29"
    },
    "entity": null,
-   "rows": 433,
+   "rows": 438,
    "columns": [
     {
      "name": "date",
@@ -60345,7 +60345,7 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 433
+     "filled": 438
     },
     {
      "name": "asteroid",
@@ -60353,7 +60353,7 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 433
+     "filled": 438
     },
     {
      "name": "distance_moons",
@@ -60361,7 +60361,7 @@
      "unit": "times the distance to the Moon",
      "description": "",
      "type": "num",
-     "filled": 433
+     "filled": 438
     },
     {
      "name": "distance_km",
@@ -60369,7 +60369,7 @@
      "unit": "kilometres",
      "description": "",
      "type": "num",
-     "filled": 433
+     "filled": 438
     },
     {
      "name": "speed_km_per_hour",
@@ -60377,7 +60377,7 @@
      "unit": "kilometres per hour",
      "description": "",
      "type": "num",
-     "filled": 433
+     "filled": 438
     },
     {
      "name": "size_m",
@@ -60385,10 +60385,10 @@
      "unit": "metres",
      "description": "Measured where known, otherwise worked out from brightness, which can be off by a factor of two.",
      "type": "num",
-     "filled": 433
+     "filled": 438
     }
    ],
-   "bytes": 28685,
+   "bytes": 29014,
    "built": "2026-12-31",
    "coverage": "2026 to 2027",
    "cadence": "Every day"
@@ -60686,8 +60686,8 @@
      "filled": 35
     }
    ],
-   "bytes": 3070,
-   "built": "2026-12-29",
+   "bytes": 3068,
+   "built": "2026-12-31",
    "coverage": "1950 to 2025",
    "step": "year",
    "cadence": "Counts grow every day as papers are indexed"
@@ -66730,10 +66730,10 @@
     "col": "date",
     "type": "date",
     "min": "1986-01-02",
-    "max": "2026-12-22"
+    "max": "2026-12-29"
    },
    "entity": null,
-   "rows": 10493,
+   "rows": 10497,
    "columns": [
     {
      "name": "brent_usd_per_barrel",
@@ -66741,7 +66741,7 @@
      "unit": "US$ per barrel",
      "description": "",
      "type": "num",
-     "filled": 10047
+     "filled": 10050
     },
     {
      "name": "wti_usd_per_barrel",
@@ -66749,11 +66749,11 @@
      "unit": "US$ per barrel",
      "description": "",
      "type": "num",
-     "filled": 10314
+     "filled": 10318
     }
    ],
-   "bytes": 247484,
-   "built": "2026-12-27",
+   "bytes": 247574,
+   "built": "2026-12-31",
    "coverage": "1986 to 2026",
    "cadence": "New trading days about once a week"
   },
@@ -66774,10 +66774,10 @@
     "col": "date",
     "type": "date",
     "min": "1997-01-07",
-    "max": "2026-12-22"
+    "max": "2026-12-29"
    },
    "entity": null,
-   "rows": 7524,
+   "rows": 7528,
    "columns": [
     {
      "name": "henry_hub_usd_per_mmbtu",
@@ -66785,11 +66785,11 @@
      "unit": "US$ per million Btu",
      "description": "",
      "type": "num",
-     "filled": 7524
+     "filled": 7528
     }
    ],
-   "bytes": 127232,
-   "built": "2026-12-24",
+   "bytes": 127298,
+   "built": "2026-12-31",
    "coverage": "1997 to 2026",
    "cadence": "New trading days about once a week"
   },
@@ -67355,10 +67355,10 @@
     "col": "date",
     "type": "date",
     "min": "2019-01-01",
-    "max": "2026-12-29"
+    "max": "2026-12-30"
    },
    "entity": null,
-   "rows": 2920,
+   "rows": 2921,
    "columns": [
     {
      "name": "demand_us48",
@@ -67366,7 +67366,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority US48.",
      "type": "num",
-     "filled": 2920
+     "filled": 2921
     },
     {
      "name": "demand_pjm",
@@ -67374,7 +67374,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority PJM.",
      "type": "num",
-     "filled": 2919
+     "filled": 2920
     },
     {
      "name": "demand_miso",
@@ -67382,7 +67382,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority MISO.",
      "type": "num",
-     "filled": 2920
+     "filled": 2921
     },
     {
      "name": "demand_erco",
@@ -67390,7 +67390,31 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority ERCO.",
      "type": "num",
-     "filled": 2920
+     "filled": 2921
+    },
+    {
+     "name": "demand_ciso",
+     "title": "Electricity demand in California ISO, daily",
+     "unit": "megawatt-hours in the day",
+     "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority CISO.",
+     "type": "num",
+     "filled": 2921
+    },
+    {
+     "name": "demand_swpp",
+     "title": "Electricity demand in Southwest Power Pool, daily",
+     "unit": "megawatt-hours in the day",
+     "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority SWPP.",
+     "type": "num",
+     "filled": 2921
+    },
+    {
+     "name": "demand_nyis",
+     "title": "Electricity demand in New York ISO, daily",
+     "unit": "megawatt-hours in the day",
+     "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority NYIS.",
+     "type": "num",
+     "filled": 2921
     },
     {
      "name": "demand_isne",
@@ -67398,10 +67422,10 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority ISNE.",
      "type": "num",
-     "filled": 2920
+     "filled": 2921
     }
    ],
-   "bytes": 150728,
+   "bytes": 212306,
    "built": "2026-12-31",
    "coverage": "2019 to 2026",
    "step": "day",
@@ -75087,25 +75111,9 @@
      "description": "US Geological Survey stream gauge 01646500: the average of the daily mean flow in each month with at least 25 days recorded.",
      "type": "num",
      "filled": 923
-    },
-    {
-     "name": "hudson_at_green_island",
-     "title": "Flow of the Hudson River at Green Island, monthly average",
-     "unit": "cubic feet per second",
-     "description": "US Geological Survey stream gauge 01358000: the average of the daily mean flow in each month with at least 25 days recorded.",
-     "type": "num",
-     "filled": 888
-    },
-    {
-     "name": "sacramento_at_freeport",
-     "title": "Flow of the Sacramento River at Freeport, monthly average",
-     "unit": "cubic feet per second",
-     "description": "US Geological Survey stream gauge 11447650: the average of the daily mean flow in each month with at least 25 days recorded.",
-     "type": "num",
-     "filled": 789
     }
    ],
-   "bytes": 55767,
+   "bytes": 45955,
    "built": "2026-12-31",
    "coverage": "1950 to 2026",
    "step": "month",
@@ -75339,10 +75347,10 @@
     "col": "declared",
     "type": "date",
     "min": "1953-05-02",
-    "max": "2026-12-02"
+    "max": "2026-12-29"
    },
    "entity": null,
-   "rows": 5299,
+   "rows": 5300,
    "columns": [
     {
      "name": "declared",
@@ -75350,7 +75358,7 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 5299
+     "filled": 5300
     },
     {
      "name": "state",
@@ -75358,7 +75366,7 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 5299
+     "filled": 5300
     },
     {
      "name": "declaration_type",
@@ -75366,7 +75374,7 @@
      "unit": "",
      "description": "DR major disaster, EM emergency, FM fire management.",
      "type": "str",
-     "filled": 5299
+     "filled": 5300
     },
     {
      "name": "incident_type",
@@ -75374,7 +75382,7 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 5299
+     "filled": 5300
     },
     {
      "name": "name",
@@ -75382,11 +75390,11 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 5299
+     "filled": 5300
     }
    ],
-   "bytes": 297903,
-   "built": "2026-12-05",
+   "bytes": 297941,
+   "built": "2026-12-31",
    "coverage": "1953 to 2026",
    "cadence": "Whenever a disaster is declared"
   },
