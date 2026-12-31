@@ -1,4 +1,4 @@
-code,country,year,people_living_in_towns_and_cities,urban_population_growth,rural_population_growth,people_in_cities_of_more_than_a_million,share_of_people_in_cities_of_more_than_a_million,people_in_the_largest_city,share_of_city_dwellers_in_the_largest_city,electricity_access_in_towns_and_cities
+code,country,year,urban_population_number_of_people,urban_population_growth,rural_population_growth,people_in_cities_of_more_than_a_million,share_of_people_in_cities_of_more_than_a_million,people_in_the_largest_city,share_of_city_dwellers_in_the_largest_city,electricity_access_in_urban_areas
 ABW,Aruba,1960,32417,,,,,,,
 ABW,Aruba,1961,32831,1.269021,1.069576,,,,,
 ABW,Aruba,1962,33348,1.562461,0.9842814,,,,,

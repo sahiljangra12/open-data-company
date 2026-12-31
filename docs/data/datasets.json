@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-31T00:26:30Z",
+ "checked": "2026-12-31T00:57:34Z",
  "cron": "23 5 * * *",
  "datasets": [
   {
@@ -6940,8 +6940,8 @@
    "time": {
     "col": "time",
     "type": "date",
-    "min": "2026-12-01T00:25:28Z",
-    "max": "2026-12-30T22:17:47Z"
+    "min": "2026-12-01T00:42:38Z",
+    "max": "2026-12-31T00:17:48Z"
    },
    "entity": null,
    "rows": 2313,
@@ -7035,8 +7035,8 @@
      "filled": 2313
     }
    ],
-   "bytes": 405847,
-   "built": "2026-12-30",
+   "bytes": 405851,
+   "built": "2026-12-31",
    "coverage": "Rolling 30 days",
    "default_vars": [
     "magnitude",
@@ -27809,7 +27809,7 @@
    "rows": 17226,
    "columns": [
     {
-     "name": "people_living_in_towns_and_cities",
+     "name": "urban_population_number_of_people",
      "title": "Urban population, number of people",
      "unit": "people",
      "description": "World Bank indicator SP.URB.TOTL: Urban population.",
@@ -27865,7 +27865,7 @@
      "filled": 12708
     },
     {
-     "name": "electricity_access_in_towns_and_cities",
+     "name": "electricity_access_in_urban_areas",
      "title": "Electricity access in urban areas",
      "unit": "% of urban population",
      "description": "World Bank indicator EG.ELC.ACCS.UR.ZS: Access to electricity, urban (% of urban population).",
@@ -27873,8 +27873,8 @@
      "filled": 7976
     }
    ],
-   "bytes": 1285246,
-   "built": "2026-12-30",
+   "bytes": 1285241,
+   "built": "2026-12-31",
    "coverage": "1960 to 2025",
    "entities": 261,
    "chart_entities": [
@@ -67398,7 +67398,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority CISO.",
      "type": "num",
-     "filled": 2899
+     "filled": 2920
     },
     {
      "name": "demand_swpp",
@@ -67406,7 +67406,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority SWPP.",
      "type": "num",
-     "filled": 2904
+     "filled": 2920
     },
     {
      "name": "demand_nyis",
@@ -67425,7 +67425,7 @@
      "filled": 2920
     }
    ],
-   "bytes": 211744,
+   "bytes": 211966,
    "built": "2026-12-31",
    "coverage": "2019 to 2026",
    "step": "day",
@@ -69520,11 +69520,11 @@
      "Germanna Community College"
     ],
     [
-     "115001",
+     "104708",
      "Glendale Community College"
     ],
     [
-     "104708",
+     "115001",
      "Glendale Community College"
     ],
     [
@@ -75119,17 +75119,9 @@
      "description": "US Geological Survey stream gauge 01358000: the average of the daily mean flow in each month with at least 25 days recorded.",
      "type": "num",
      "filled": 888
-    },
-    {
-     "name": "sacramento_at_freeport",
-     "title": "Flow of the Sacramento River at Freeport, monthly average",
-     "unit": "cubic feet per second",
-     "description": "US Geological Survey stream gauge 11447650: the average of the daily mean flow in each month with at least 25 days recorded.",
-     "type": "num",
-     "filled": 789
     }
    ],
-   "bytes": 55767,
+   "bytes": 50980,
    "built": "2026-12-31",
    "coverage": "1950 to 2026",
    "step": "month",
