@@ -5,8 +5,25 @@
 <div class="wrap">
 <div class="xhead"><h1>Daily brief</h1>
 <p>Each day, after the data is refreshed, the Data Agent reads what changed, checks the newest figures in the datasets and writes this short note. It runs on GitHub, with tools written for this site.</p></div>
-<section><div class="card brief"><p class="hint">30 December 2026, 22:39 UTC</p>
-<p><strong>US federal funds rate is 4.14% a year, as of 2026-12-29</strong></p>
+<section><div class="card brief"><p class="hint">31 December 2026, 00:45 UTC</p>
+<p><strong>76 million electric cars are now on the road worldwide</strong></p>
+<h3>What changed</h3>
+<ul>
+<li>Electric cars on the road: 76,000,000 cars in 2025 (window: 2020–2025), unit: cars, source: electric-cars dataset</li>
+<li>Average temperature in the year: 10.4254 °C in United States, −2.54881 °C in Canada, unit: °C, source: weather-by-country dataset</li>
+<li>Strongest earthquake of the past day: magnitude 6 near San Antonio de los Cobres, Argentina, at 13:08 UTC, unit: magnitude, source: earthquakes_live</li>
+</ul>
+<h3>Worth a look</h3>
+<ul>
+<li>Explore <em>electric-cars</em> dataset for trends in sales and shares of new cars: shows how electric vehicles are growing globally.</li>
+<li>Check <em>weather-by-country</em> for long-term temperature trends and climate shifts across nations.</li>
+</ul>
+</div>
+<p class="hint">Written by qwen3:4b-instruct, an open model that runs on GitHub's own machines during the run (no outside AI service). Tools it called: <code>find_variables</code>, <code>get_series</code>, <code>get_values</code>, <code>earthquakes_live</code>. Before publishing, each figure in the note is matched against what the tools returned; a note that fails is replaced by a plain summary of the change log. A small model can still word things loosely, so check a figure in the <a href="datasets.html">datasets</a> or the <a href="updates.html">change log</a> before you cite it.</p></section>
+<section><h2>Ask the agent yourself</h2>
+<p>The same agent answers questions posted as GitHub issues, usually within about ten minutes, with the figures, their years and their sources. For instant answers in the browser, use <a href="ask.html">Data AI</a>.</p>
+<p><a class="btn solid" href="https://github.com/sahiljangra12/open-data-company/issues/new?template=ask-data-agent.yml">Ask on GitHub</a> <a class="btn" href="https://github.com/sahiljangra12/open-data-company/tree/main/agent">How the agent is built</a></p></section>
+<section><h2>Earlier briefs</h2><div class="faq" style="margin-top:18px"><details><summary>2026-12-30</summary><p><strong>US federal funds rate is 4.14% a year, as of 2026-12-29</strong></p>
 <h3>What changed</h3>
 <ul>
 <li>US federal funds rate: 4.14% a year (2026-12-29), source: us-rates-and-currencies-daily</li>
@@ -17,13 +34,7 @@
 <ul>
 <li>biodiversity-records-by-year: Shows how many living things have been recorded each year globally, with daily updates.</li>
 <li>bird-observations-daily: Tracks daily bird sightings, useful for nature and conservation enthusiasts.</li>
-</ul>
-</div>
-<p class="hint">Written by qwen3:4b-instruct, an open model that runs on GitHub's own machines during the run (no outside AI service). Tools it called: <code>find_variables</code>, <code>earthquakes_live</code>. Before publishing, each figure in the note is matched against what the tools returned; a note that fails is replaced by a plain summary of the change log. A small model can still word things loosely, so check a figure in the <a href="datasets.html">datasets</a> or the <a href="updates.html">change log</a> before you cite it.</p></section>
-<section><h2>Ask the agent yourself</h2>
-<p>The same agent answers questions posted as GitHub issues, usually within about ten minutes, with the figures, their years and their sources. For instant answers in the browser, use <a href="ask.html">Data AI</a>.</p>
-<p><a class="btn solid" href="https://github.com/sahiljangra12/open-data-company/issues/new?template=ask-data-agent.yml">Ask on GitHub</a> <a class="btn" href="https://github.com/sahiljangra12/open-data-company/tree/main/agent">How the agent is built</a></p></section>
-<section><h2>Earlier briefs</h2><div class="faq" style="margin-top:18px"><details><summary>2026-12-29</summary><p><strong>A 5.3-magnitude earthquake struck Tonga on December 29, 2026</strong></p>
+</ul></details><details><summary>2026-12-29</summary><p><strong>A 5.3-magnitude earthquake struck Tonga on December 29, 2026</strong></p>
 <h3>What changed</h3>
 <ul>
 <li>Earthquakes: 10 events with magnitude ≥4.5 in the past day, including a 5.3-magnitude quake in Tonga at 13:17 UTC. Source: US Geological Survey, Earthquake Hazards Program.</li>
@@ -35,7 +46,7 @@
 <li><strong>earthquakes-past-30-days</strong>: Track daily seismic activity with real-time data.</li>
 <li><strong>biodiversity-records-by-year</strong>: Explore how species observations grow over time.</li>
 </ul>
-<p><a href="https://sahillab.com/open-data-company/earthquakes-past-30-days.csv">Dataset file: https://sahillab.com/open-data-company/earthquakes-past-30-days.csv</a></p></details><details><summary>2026-12-28</summary><p><strong>A 5.8-magnitude earthquake struck 216 km SE of Lorengau, Papua New Guinea, on 2026-12-27</strong></p>
+<p><a href="https://sahiljangra12.github.io/open-data-company/earthquakes-past-30-days.csv">Dataset file: https://sahiljangra12.github.io/open-data-company/earthquakes-past-30-days.csv</a></p></details><details><summary>2026-12-28</summary><p><strong>A 5.8-magnitude earthquake struck 216 km SE of Lorengau, Papua New Guinea, on 2026-12-27</strong></p>
 <h3>What changed</h3>
 <ul>
 <li>Earthquakes: 16 events recorded in the past day, with the strongest at magnitude 5.8. Unit: magnitude. Period: past day. Source: US Geological Survey (live feed)</li>
@@ -47,7 +58,7 @@
 <li><strong>earthquakes-past-30-days</strong>: See all recent quakes with location and magnitude.</li>
 <li><strong>biodiversity-records-by-year</strong>: Explore how species records grow over time.</li>
 </ul>
-<p><a href="https://sahillab.com/open-data-company/earthquakes-past-30-days.csv">Dataset file</a></p></details><details><summary>2026-12-27</summary><p><strong>Global temperature was 1.4057°C above the 20th-century average in October 2026 (source: NOAA)</strong></p>
+<p><a href="https://sahiljangra12.github.io/open-data-company/earthquakes-past-30-days.csv">Dataset file</a></p></details><details><summary>2026-12-27</summary><p><strong>Global temperature was 1.4057°C above the 20th-century average in October 2026 (source: NOAA)</strong></p>
 <h3>What changed</h3>
 <ul>
 <li>Global temperature against the 20th-century average (NOAA): 1.4057°C on 2026-10-01 (source: NASA GISTEMP and NOAA Climate at a Glance)</li>
@@ -80,7 +91,7 @@
 <li>Earthquakes-past-30-days: Track real-time seismic events with magnitude and location.</li>
 <li>Research-papers-by-year: Explore global research output and open-access trends over time.</li>
 </ul>
-<p><a href="https://sahillab.com/open-data-company/earthquakes-past-30-days">Full dataset: https://sahillab.com/open-data-company/earthquakes-past-30-days</a></p></details><details><summary>2026-12-24</summary><p><strong>Bhutan and Solomon Islands increased education spending to 22.2% and 23.3% of government budget in 2025</strong></p>
+<p><a href="https://sahiljangra12.github.io/open-data-company/earthquakes-past-30-days">Full dataset: https://sahiljangra12.github.io/open-data-company/earthquakes-past-30-days</a></p></details><details><summary>2026-12-24</summary><p><strong>Bhutan and Solomon Islands increased education spending to 22.2% and 23.3% of government budget in 2025</strong></p>
 <h3>What changed</h3>
 <ul>
 <li>Bhutan: government expenditure on education at 22.2166% of total budget in 2025 (source: education-indicators)</li>
@@ -139,7 +150,7 @@
 <li>Explore <em>education-indicators</em> for global trends in education duration and teacher ratios.</li>
 <li>Check <em>earthquakes-past-30-days</em> for real-time seismic activity and regional risks.</li>
 </ul>
-<p><a href="https://sahillab.com/open-data-company/data/sets/education-indicators.csv">Full dataset: https://sahillab.com/open-data-company/data/sets/education-indicators.csv</a></p></details><details><summary>2026-12-16</summary><p><strong>A 5.7-magnitude earthquake struck the Bonin Islands, Japan region, on 2026-12-16</strong></p>
+<p><a href="https://sahiljangra12.github.io/open-data-company/data/sets/education-indicators.csv">Full dataset: https://sahiljangra12.github.io/open-data-company/data/sets/education-indicators.csv</a></p></details><details><summary>2026-12-16</summary><p><strong>A 5.7-magnitude earthquake struck the Bonin Islands, Japan region, on 2026-12-16</strong></p>
 <h3>What changed</h3>
 <ul>
 <li>5.7-magnitude earthquake in Bonin Islands, Japan region, at 01:00 UTC on 2026-12-16. Source: US Geological Survey.</li>
@@ -162,7 +173,7 @@
 <li><strong>biodiversity-records-by-year</strong>: Tracks global animal and plant records over time, showing trends in species observation.</li>
 <li><strong>world-trade-in-goods</strong>: Details exports and imports by country, useful for understanding global trade flows.</li>
 </ul>
-<p><a href="https://sahillab.com/open-data-company/dataset/world-trade-in-goods">Full dataset: https://sahillab.com/open-data-company/dataset/world-trade-in-goods</a></p></details><details><summary>2026-12-13</summary><p><strong>12 datasets changed in the latest check</strong></p>
+<p><a href="https://sahiljangra12.github.io/open-data-company/dataset/world-trade-in-goods">Full dataset: https://sahiljangra12.github.io/open-data-company/dataset/world-trade-in-goods</a></p></details><details><summary>2026-12-13</summary><p><strong>12 datasets changed in the latest check</strong></p>
 <h3>What changed</h3>
 <ul>
 <li><strong>Global temperature, monthly</strong>: 4 rows added, 7 values revised. For example, 2026-11-01: Global temperature against the 1951-1980 average (NASA) 1.72.</li>
@@ -171,16 +182,6 @@
 <li><strong>Research papers by country and year</strong>: 490 values revised. For example, Afghanistan, 2025: Research works with an author in the country 3556.</li>
 <li><strong>Biodiversity records by year observed (GBIF)</strong>: 431 values revised. For example, 2025-01-01: Records of living things, by year observed (GBIF) 307,720,800.</li>
 <li><strong>Biodiversity records by country (GBIF)</strong>: 317 values revised. For example, Afghanistan, 2026: Records of living things located in the country (GBIF) 760,613.</li>
-</ul>
-<p><em>Written from the change log alone; the model's draft did not pass the figure check.</em></p></details><details><summary>2026-12-12</summary><p><strong>12 datasets changed in the latest check</strong></p>
-<h3>What changed</h3>
-<ul>
-<li><strong>Earthquakes, past 30 days</strong>: 234 rows added, 104 values revised. For example, 41 km WSW of Panguna, Papua New Guinea, 2026-12-12 20:37 UTC: Magnitude 4.9.</li>
-<li><strong>Europe: jobs, prices, income, energy and population</strong>: 82 values revised. For example, Iceland, 2025: Unemployment rate (Eurostat) 4.</li>
-<li><strong>World trade in goods: exports and imports by country</strong>: 3 values revised. For example, Benin, 2024: Goods exported (UN Comtrade) 1,130,001,000.</li>
-<li><strong>Research papers published each year, worldwide</strong>: 213 values revised. For example, 2025-01-01: Research works published in the year (OpenAlex) 14,737,470.</li>
-<li><strong>Research papers by country and year</strong>: 557 values revised. For example, Afghanistan, 2025: Research works with an author in the country 3560.</li>
-<li><strong>Biodiversity records by year observed (GBIF)</strong>: 478 values revised. For example, 2025-01-01: Records of living things, by year observed (GBIF) 307,720,100.</li>
 </ul>
 <p><em>Written from the change log alone; the model's draft did not pass the figure check.</em></p></details></div></section>
 <p class="hint">The briefs are also available to programs as <a href="data/brief.json">data/brief.json</a>.</p>
