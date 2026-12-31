@@ -1,0 +1,822 @@
+id,year,volcano,country,explosivity,deaths,latitude,longitude,elevation_m,kind_of_volcano
+3,1883,Karthala,Comoros,2,,-11.75,43.38,2350,Shield volcano
+4,1888,Ritter Island,Papua New Guinea,2,,-5.519,148.115,75,Stratovolcano
+5,1850,Rabaul,Papua New Guinea,2,,-4.246,152.194,688,Pyroclastic shield
+6,1832,Etna,Italy,2,,37.748,14.999,3357,Stratovolcano
+7,1977,Nyiragongo,"Congo, Drc",1,,-1.52,29.25,3470,Stratovolcano
+9,1779,Vesuvius,Italy,3,,40.821,14.426,1281,Complex volcano
+11,1907,Alayta,Ethiopia,2,,12.888,40.573,1496,Shield volcano
+12,1905,Vesuvius,Italy,2,1,40.821,14.426,1281,Complex volcano
+13,1986,Stromboli,Italy,2,1,38.789,15.213,924,Stratovolcano
+14,1536,Etna,Italy,3,1,37.748,14.999,3357,Stratovolcano
+15,1904,Karthala,Comoros,2,1,-11.75,43.38,2350,Shield volcano
+16,1878,Rabaul,Papua New Guinea,3,1,-4.246,152.194,688,Pyroclastic shield
+17,1737,Vesuvius,Italy,3,2,40.821,14.426,1281,Complex volcano
+18,1917,Okataina,New Zealand,1,2,-38.157,176.507,1111,Lava dome
+19,1899,Manam,Papua New Guinea,2,2,-4.08,145.037,1807,Stratovolcano
+20,1979,Karkar,Papua New Guinea,2,2,-4.647,145.976,1839,Stratovolcano
+21,1970,Campi Flegrei,Italy,,3,40.827,14.139,458,Caldera
+22,1972,"Fournaise, Piton de la",Reunion,2,3,-21.244,55.708,2632,Shield volcano
+23,1682,Vesuvius,Italy,3,4,40.821,14.426,1281,Complex volcano
+24,1805,Vesuvius,Italy,2,4,40.821,14.426,1281,Complex volcano
+25,1919,Stromboli,Italy,3,4,38.789,15.213,924,Stratovolcano
+26,1930,Stromboli,Italy,3,6,38.789,15.213,924,Stratovolcano
+27,1903,Okataina,New Zealand,1,4,-38.157,176.507,1111,Lava dome
+28,1928,Etna,Italy,1,5,37.748,14.999,3357,Stratovolcano
+29,1872,Vesuvius,Italy,3,9,40.821,14.426,1281,Complex volcano
+30,1979,Etna,Italy,3,9,37.748,14.999,3357,Stratovolcano
+31,1987,Etna,Italy,2,2,37.748,14.999,3357,Stratovolcano
+32,1914,Whakaari/White Island,New Zealand,,11,-37.52,177.18,294,Stratovolcano
+33,1886,Niuafo'ou,Tonga,4,,-15.6,-175.63,260,Shield volcano
+34,1912,Nyamulagira,"Congo, Drc",3,20,-1.408,29.2,3058,Shield volcano
+35,1895,Karkar,Papua New Guinea,2,21,-4.647,145.976,1839,Stratovolcano
+36,1538,Campi Flegrei,Italy,3,24,40.827,14.139,458,Caldera
+37,1853,Niuafo'ou,Tonga,0,25,-15.6,-175.63,260,Shield volcano
+38,1954,Bam,Papua New Guinea,2,25,-3.613,144.818,685,Stratovolcano
+39,1944,Vesuvius,Italy,3,27,40.821,14.426,1281,Complex volcano
+40,1984,Oku Volcanic Field,Cameroon,,37,6.25,10.5,3011,Maar
+42,1926,Santorini,Greece,2,48,36.404,25.396,367,Shield volcano
+43,1631,Dama Ali,Ethiopia,,50,11.28,41.63,1068,Shield volcano
+44,1843,Etna,Italy,2,59,37.748,14.999,3357,Stratovolcano
+45,1944,Dieng Volcanic Complex,Indonesia,2,117,-7.2,109.879,2565,Complex volcano
+49,1979,Dieng Volcanic Complex,Indonesia,1,149,-7.2,109.879,2565,Complex volcano
+61,1587,Merapi,Indonesia,4,,-7.54,110.446,2910,Stratovolcano
+64,1672,Merapi,Indonesia,3,3000,-7.54,110.446,2910,Stratovolcano
+69,1822,Merapi,Indonesia,3,100,-7.54,110.446,2910,Stratovolcano
+71,1832,Merapi,Indonesia,2,32,-7.54,110.446,2910,Stratovolcano
+81,1872,Merapi,Indonesia,4,30,-7.54,110.446,2910,Stratovolcano
+82,1872,Merapi,Indonesia,4,200,-7.54,110.446,2910,Stratovolcano
+87,1902,Merapi,Indonesia,2,16,-7.54,110.446,2910,Stratovolcano
+92,1920,Merapi,Indonesia,2,35,-7.54,110.446,2910,Stratovolcano
+94,1930,Merapi,Indonesia,3,1369,-7.54,110.446,2910,Stratovolcano
+100,1954,Merapi,Indonesia,2,64,-7.54,110.446,2910,Stratovolcano
+104,1961,Merapi,Indonesia,3,6,-7.54,110.446,2910,Stratovolcano
+105,1969,Merapi,Indonesia,2,3,-7.54,110.446,2910,Stratovolcano
+111,1986,Merapi,Indonesia,2,1,-7.54,110.446,2910,Stratovolcano
+112,1994,Merapi,Indonesia,3,66,-7.54,110.446,2910,Stratovolcano
+126,1586,Kelud,Indonesia,5,10000,-7.935,112.314,1730,Stratovolcano
+128,1716,Kelud,Indonesia,2,,-7.935,112.314,1730,Stratovolcano
+132,1826,Kelud,Indonesia,4,,-7.935,112.314,1730,Stratovolcano
+133,1848,Kelud,Indonesia,3,22,-7.935,112.314,1730,Stratovolcano
+135,1864,Kelud,Indonesia,2,54,-7.935,112.314,1730,Stratovolcano
+136,1875,Kelud,Indonesia,,,-7.935,112.314,1730,Stratovolcano
+137,1901,Kelud,Indonesia,3,,-7.935,112.314,1730,Stratovolcano
+138,1919,Kelud,Indonesia,4,5110,-7.935,112.314,1730,Stratovolcano
+140,1951,Kelud,Indonesia,4,7,-7.935,112.314,1730,Stratovolcano
+141,1966,Kelud,Indonesia,4,215,-7.935,112.314,1730,Stratovolcano
+144,1990,Kelud,Indonesia,4,35,-7.935,112.314,1730,Stratovolcano
+159,1860,Semeru,Indonesia,2,,-8.108,112.922,3657,Stratovolcano
+167,1885,Semeru,Indonesia,2,74,-8.108,112.922,3657,Stratovolcano
+176,1895,Semeru,Indonesia,2,80,-8.108,112.922,3657,Stratovolcano
+191,1909,Semeru,Indonesia,2,221,-8.108,112.922,3657,Stratovolcano
+193,1911,Semeru,Indonesia,3,,-8.108,112.922,3657,Stratovolcano
+195,1913,Semeru,Indonesia,2,,-8.108,112.922,3657,Stratovolcano
+196,1941,Semeru,Indonesia,2,,-8.108,112.922,3657,Stratovolcano
+198,1946,Semeru,Indonesia,2,6,-8.108,112.922,3657,Stratovolcano
+199,1946,Semeru,Indonesia,2,,-8.108,112.922,3657,Stratovolcano
+200,1950,Semeru,Indonesia,1,6,-8.108,112.922,3657,Stratovolcano
+201,1963,Semeru,Indonesia,2,1,-8.108,112.922,3657,Stratovolcano
+202,1967,Semeru,Indonesia,3,3,-8.108,112.922,3657,Stratovolcano
+203,1985,Semeru,Indonesia,3,70,-8.108,112.922,3657,Stratovolcano
+204,1978,Semeru,Indonesia,3,12,-8.108,112.922,3657,Stratovolcano
+205,1976,Semeru,Indonesia,2,119,-8.108,112.922,3657,Stratovolcano
+206,1981,Semeru,Indonesia,3,1,-8.108,112.922,3657,Stratovolcano
+261,1843,Lamongan,Indonesia,2,4,-7.981,113.341,1641,Stratovolcano
+269,1869,Lamongan,Indonesia,2,8,-7.981,113.341,1641,Stratovolcano
+294,1593,Raung,Indonesia,5,,-8.119,114.056,3260,Stratovolcano
+295,1597,Raung,Indonesia,3,,-8.119,114.056,3260,Stratovolcano
+296,1638,Raung,Indonesia,4,1001,-8.119,114.056,3260,Stratovolcano
+297,1730,Raung,Indonesia,3,,-8.119,114.056,3260,Stratovolcano
+298,1817,Raung,Indonesia,4,,-8.119,114.056,3260,Stratovolcano
+333,1817,Ijen,Indonesia,2,,-8.058,114.242,2769,Stratovolcano
+345,1963,Batur,Indonesia,2,2,-8.24,115.378,1711,Caldera
+351,1963,Agung,Indonesia,5,1028,-8.343,115.508,2997,Stratovolcano
+353,1963,Agung,Indonesia,3,120,-8.343,115.508,2997,Stratovolcano
+367,1815,Tambora,Indonesia,7,60000,-8.25,118,2850,Stratovolcano
+389,1969,Iya,Indonesia,3,2,-8.891,121.641,618,Stratovolcano
+394,1928,Paluweh,Indonesia,3,226,-8.32,121.708,875,Stratovolcano
+395,1964,Paluweh,Indonesia,2,1,-8.32,121.708,875,Stratovolcano
+397,1973,Paluweh,Indonesia,3,,-8.32,121.708,875,Stratovolcano
+398,1981,Paluweh,Indonesia,2,,-8.32,121.708,875,Stratovolcano
+410,1869,Lewotobi,Indonesia,2,2,-8.542,122.775,1703,Stratovolcano
+411,1907,Lewotobi,Indonesia,2,1,-8.542,122.775,1703,Stratovolcano
+439,1870,Iliwerung,Indonesia,3,,-8.532,123.573,583,Complex volcano
+441,1948,Iliwerung,Indonesia,2,,-8.532,123.573,583,Complex volcano
+445,1973,Iliwerung,Indonesia,2,2,-8.532,123.573,583,Complex volcano
+447,1983,Iliwerung,Indonesia,1,,-8.532,123.573,583,Complex volcano
+450,1953,Sirung,Indonesia,0,5,-8.497,124.131,1347,Complex volcano
+457,1659,Teon,Pacific Ocean,4,,-6.976,129.144,728,Stratovolcano
+458,1660,Teon,Pacific Ocean,4,3,-6.976,129.144,728,Stratovolcano
+466,1692,Serua,Pacific Ocean,4,,-6.312,130.017,608,Stratovolcano
+472,1598,Banda Api,Pacific Ocean,3,,-4.523,129.881,596,Caldera
+474,1615,Banda Api,Pacific Ocean,3,,-4.523,129.881,596,Caldera
+477,1694,Banda Api,Pacific Ocean,3,,-4.523,129.881,596,Caldera
+482,1820,Banda Api,Pacific Ocean,2,,-4.523,129.881,596,Caldera
+486,1988,Banda Api,Pacific Ocean,3,4,-4.523,129.881,596,Caldera
+488,1983,Colo,Indonesia,4,,-0.162,121.601,404,Stratovolcano
+489,1845,Soputan,Indonesia,2,118,1.112,124.737,1785,Stratovolcano
+525,1958,Mahawu,Indonesia,2,1,1.352,124.865,1299,Stratovolcano
+530,1870,Ruang,Indonesia,2,,2.3,125.37,703,Stratovolcano
+533,1871,Ruang,Indonesia,2,400,2.3,125.37,703,Stratovolcano
+552,1940,Karangetang,Indonesia,2,1,2.781,125.407,1797,Stratovolcano
+561,1974,Karangetang,Indonesia,3,4,2.781,125.407,1797,Stratovolcano
+562,1976,Karangetang,Indonesia,2,1,2.781,125.407,1797,Stratovolcano
+569,1889,Banua Wuhu,Indonesia,2,,3.138,125.491,-5,Submarine volcano
+578,1711,Awu,Indonesia,3,3000,3.689,125.447,1318,Stratovolcano
+580,1812,Awu,Indonesia,3,953,3.689,125.447,1318,Stratovolcano
+581,1856,Awu,Indonesia,3,2806,3.689,125.447,1318,Stratovolcano
+584,1892,Awu,Indonesia,3,1532,3.689,125.447,1318,Stratovolcano
+585,1913,Awu,Indonesia,2,138,3.689,125.447,1318,Stratovolcano
+589,1966,Awu,Indonesia,4,39,3.689,125.447,1318,Stratovolcano
+594,1550,Dukono,Indonesia,3,,1.699,127.878,1273,Complex volcano
+599,1673,Gamkonora,Indonesia,5,,1.38,127.53,1635,Stratovolcano
+607,1608,Gamalama,Indonesia,3,,0.81,127.332,1714,Stratovolcano
+617,1772,Gamalama,Indonesia,3,35,0.81,127.332,1714,Stratovolcano
+618,1773,Gamalama,Indonesia,2,,0.81,127.332,1714,Stratovolcano
+619,1775,Gamalama,Indonesia,3,1300,0.81,127.332,1714,Stratovolcano
+627,1838,Gamalama,Indonesia,2,4,0.81,127.332,1714,Stratovolcano
+629,1840,Gamalama,Indonesia,3,,0.81,127.332,1714,Stratovolcano
+643,1871,Gamalama,Indonesia,2,1,0.81,127.332,1714,Stratovolcano
+657,1962,Gamalama,Indonesia,2,5,0.81,127.332,1714,Stratovolcano
+663,1550,Kie Besi,Indonesia,3,,0.32,127.4,1357,Stratovolcano
+664,1646,Kie Besi,Indonesia,4,,0.32,127.4,1357,Stratovolcano
+665,1760,Kie Besi,Indonesia,4,2000,0.32,127.4,1357,Stratovolcano
+666,1861,Kie Besi,Indonesia,4,326,0.32,127.4,1357,Stratovolcano
+669,1890,Kie Besi,Indonesia,2,,0.32,127.4,1357,Stratovolcano
+677,1873,Ragang,Philippines,2,,7.691,124.507,2790,Stratovolcano
+679,1871,Camiguin,Philippines,2,,9.203,124.673,1552,Stratovolcano
+680,1950,Camiguin,Philippines,3,68,9.203,124.673,1552,Stratovolcano
+693,1996,Kanlaon,Philippines,2,3,10.41,123.13,2422,Stratovolcano
+697,1933,Bulusan,Philippines,2,9,12.769,124.056,1535,Stratovolcano
+698,1978,Bulusan,Philippines,2,,12.769,124.056,1535,Stratovolcano
+704,1766,Mayon,Philippines,3,49,13.257,123.685,2462,Stratovolcano
+706,1800,Mayon,Philippines,2,,13.257,123.685,2462,Stratovolcano
+707,1814,Mayon,Philippines,4,1200,13.257,123.685,2462,Stratovolcano
+712,1853,Mayon,Philippines,3,34,13.257,123.685,2462,Stratovolcano
+714,1858,Mayon,Philippines,2,,13.257,123.685,2462,Stratovolcano
+716,1871,Mayon,Philippines,3,3,13.257,123.685,2462,Stratovolcano
+724,1887,Mayon,Philippines,3,15,13.257,123.685,2462,Stratovolcano
+730,1897,Mayon,Philippines,3,350,13.257,123.685,2462,Stratovolcano
+732,1928,Mayon,Philippines,3,,13.257,123.685,2462,Stratovolcano
+733,1938,Mayon,Philippines,2,,13.257,123.685,2462,Stratovolcano
+735,1947,Mayon,Philippines,2,,13.257,123.685,2462,Stratovolcano
+736,1968,Mayon,Philippines,3,6,13.257,123.685,2462,Stratovolcano
+739,1984,Mayon,Philippines,3,1,13.257,123.685,2462,Stratovolcano
+745,1572,Taal,Philippines,3,,14.011,120.998,311,Stratovolcano
+752,1716,Taal,Philippines,4,,14.011,120.998,311,Stratovolcano
+753,1749,Taal,Philippines,3,,14.011,120.998,311,Stratovolcano
+754,1754,Taal,Philippines,4,12,14.011,120.998,311,Stratovolcano
+756,1874,Taal,Philippines,2,,14.011,120.998,311,Stratovolcano
+761,1911,Taal,Philippines,3,1335,14.011,120.998,311,Stratovolcano
+762,1965,Taal,Philippines,4,355,14.011,120.998,311,Stratovolcano
+777,1969,Didicas,Philippines,2,3,19.077,122.202,228,Compound volcano
+787,1853,Unnamed,Taiwan,2,,24,121.83,0,Submarine volcano
+821,1841,Kuchinoerabujima,Japan,2,,30.443,130.217,657,Stratovolcano
+823,1933,Kuchinoerabujima,Japan,4,8,30.443,130.217,657,Stratovolcano
+858,1779,Aira,Japan,4,153,31.577,130.659,1117,Stratovolcano
+859,1781,Aira,Japan,4,38,31.577,130.659,1117,Stratovolcano
+867,1914,Aira,Japan,4,63,31.577,130.659,1117,Stratovolcano
+874,1946,Aira,Japan,2,1,31.577,130.659,1117,Stratovolcano
+878,1955,Aira,Japan,3,,31.577,130.659,1117,Stratovolcano
+904,1566,Kirishimayama,Japan,3,,31.934,130.862,1700,Shield volcano
+915,1716,Kirishimayama,Japan,3,1,31.934,130.862,1700,Shield volcano
+916,1717,Kirishimayama,Japan,3,1,31.934,130.862,1700,Shield volcano
+932,1792,Unzendake,Japan,2,15000,32.761,130.299,1483,Complex volcano
+933,1991,Unzendake,Japan,1,43,32.761,130.299,1483,Complex volcano
+990,1826,Asosan,Japan,2,,32.885,131.085,1592,Caldera
+994,1854,Asosan,Japan,2,3,32.885,131.085,1592,Caldera
+995,1872,Asosan,Japan,3,4,32.885,131.085,1592,Caldera
+1012,1953,Asosan,Japan,2,6,32.885,131.085,1592,Caldera
+1019,1957,Asosan,Japan,2,12,32.885,131.085,1592,Caldera
+1065,1707,Fujisan,Japan,4,,35.361,138.728,3776,Stratovolcano
+1100,1974,Niigata-Yakeyama,Japan,2,3,36.921,138.036,2400,Lava dome
+1106,1596,Asamayama,Japan,2,,36.406,138.523,2568,Complex volcano
+1133,1721,Asamayama,Japan,1,15,36.406,138.523,2568,Complex volcano
+1145,1783,Asamayama,Japan,4,1491,36.406,138.523,2568,Complex volcano
+1146,1803,Asamayama,Japan,2,,36.406,138.523,2568,Complex volcano
+1147,1803,Asamayama,Japan,2,,36.406,138.523,2568,Complex volcano
+1158,1900,Asamayama,Japan,2,25,36.406,138.523,2568,Complex volcano
+1163,1936,Asamayama,Japan,3,2,36.406,138.523,2568,Complex volcano
+1166,1947,Asamayama,Japan,2,11,36.406,138.523,2568,Complex volcano
+1168,1950,Asamayama,Japan,2,1,36.406,138.523,2568,Complex volcano
+1176,1961,Asamayama,Japan,2,1,36.406,138.523,2568,Complex volcano
+1190,1932,Kusatsu-Shiranesan,Japan,3,2,36.618,138.528,2165,Stratovolcano
+1211,1888,Bandaisan,Japan,4,461,37.601,140.072,1816,Stratovolcano
+1213,1900,Adatarayama,Japan,2,72,37.647,140.281,1728,Stratovolcano
+1215,1893,Azumayama,Japan,2,2,37.735,140.244,1949,Stratovolcano
+1232,1867,Zaozan [Zaosan],Japan,2,3,38.144,140.44,1841,Complex volcano
+1246,1801,Chokaisan,Japan,2,8,39.099,140.049,2236,Stratovolcano
+1315,1953,Izu-Oshima,Japan,1,1,34.724,139.394,758,Stratovolcano
+1318,1957,Izu-Oshima,Japan,2,1,34.724,139.394,758,Stratovolcano
+1332,1986,Izu-Oshima,Japan,3,1,34.724,139.394,758,Stratovolcano
+1342,1861,Dubbi,Eritrea,3,106,13.579,41.809,1625,Stratovolcano
+1343,1886,Okataina,New Zealand,5,153,-38.157,176.507,1111,Lava dome
+1344,1906,Vesuvius,Italy,3,350,40.821,14.426,1281,Complex volcano
+1345,1794,Vesuvius,Italy,3,400,40.821,14.426,1281,Complex volcano
+1346,1937,Rabaul,Papua New Guinea,4,507,-4.246,152.194,688,Pyroclastic shield
+1349,1631,Vesuvius,Italy,5,4000,40.821,14.426,1281,Complex volcano
+1350,1669,Etna,Italy,3,,37.748,14.999,3357,Stratovolcano
+1353,1895,Dakataua,Papua New Guinea,2,,-5.046,150.1,408,Caldera
+1354,1914,Witori,Papua New Guinea,3,,-5.575,150.516,724,Caldera
+1355,1800,Kyejo,Tanzania,2,,-9.229,33.792,2176,Stratovolcano
+1356,1650,Kolumbo,Greece,4,120,36.524,25.483,-18,Volcanic complex
+1357,1660,Long Island,Papua New Guinea,6,2000,-5.358,147.12,1263,Complex volcano
+1380,1698,Vesuvius,Italy,3,,40.821,14.426,1281,Complex volcano
+1405,1813,Vesuvius,Italy,2,,40.821,14.426,1281,Complex volcano
+1440,1879,Stromboli,Italy,2,,38.789,15.213,924,Stratovolcano
+1476,1944,Stromboli,Italy,2,,38.789,15.213,924,Stratovolcano
+1581,1929,Etna,Italy,1,2,37.748,14.999,3357,Stratovolcano
+1628,1985,Etna,Italy,1,1,37.748,14.999,3357,Stratovolcano
+1650,1866,Santorini,Greece,2,1,36.404,25.396,367,Shield volcano
+1666,1917,"Lengai, Ol Doinyo",Tanzania,3,,-2.764,35.914,2962,Stratovolcano
+1668,1940,"Lengai, Ol Doinyo",Tanzania,2,,-2.764,35.914,2962,Stratovolcano
+1671,1966,"Lengai, Ol Doinyo",Tanzania,4,,-2.764,35.914,2962,Stratovolcano
+1672,1967,"Lengai, Ol Doinyo",Tanzania,3,,-2.764,35.914,2962,Stratovolcano
+1682,1938,Nyamulagira,"Congo, Drc",1,,-1.408,29.2,3058,Shield volcano
+1713,1909,Cameroon,Cameroon,2,,4.203,9.17,4095,Stratovolcano
+1719,1986,Oku Volcanic Field,Cameroon,3,1700,6.25,10.5,3011,Maar
+1731,1977,Karthala,Comoros,1,1,-11.75,43.38,2350,Shield volcano
+2029,1907,Tofua Arc at 21.3°S,Tonga,0,,-21.338,-175.65,-68,Submarine volcano
+2065,1866,Ofu-Olosega,United States,2,,-14.175,-169.618,639,Shield volcano
+2068,1905,Savaii,Samoa,2,,-13.612,-172.525,1858,Shield volcano
+2071,1953,St. Andrew Strait,Papua New Guinea,0,,-2.38,147.35,270,Complex volcano
+2125,1996,Manam,Papua New Guinea,3,13,-4.08,145.037,1807,Stratovolcano
+2180,1994,Rabaul,Papua New Guinea,3,5,-4.246,152.194,688,Pyroclastic shield
+2188,1951,Lamington,Papua New Guinea,4,2942,-8.95,148.15,1680,Stratovolcano
+2190,1883,Bagana,Papua New Guinea,3,,-6.137,155.196,1855,Lava cone
+2208,1951,Kavachi,Solomon Is.,2,,-8.991,157.979,-20,Submarine volcano
+2227,1568,Savo,Solomon Is.,3,1001,-9.13,159.82,455,Stratovolcano
+2234,1966,Tinakula,Solomon Is.,3,,-10.386,165.804,796,Stratovolcano
+2235,1971,Tinakula,Solomon Is.,2,,-10.386,165.804,796,Stratovolcano
+2250,1894,Ambrym,Vanuatu,3,10,-16.25,168.12,1334,Pyroclastic shield
+2251,1913,Ambrym,Vanuatu,3,21,-16.25,168.12,1334,Pyroclastic shield
+2308,1994,Yasur,Vanuatu,3,1,-19.532,169.447,361,Stratovolcano
+2367,1975,Marapi,Indonesia,2,80,-0.38,100.474,2885,Complex volcano
+2372,1992,Marapi,Indonesia,2,1,-0.38,100.474,2885,Complex volcano
+2429,1883,Krakatau,Indonesia,6,36417,-6.101,105.423,285,Caldera
+2431,1928,Krakatau,Indonesia,2,,-6.101,105.423,285,Caldera
+2433,1930,Krakatau,Indonesia,2,,-6.101,105.423,285,Caldera
+2496,1846,Tangkuban Parahu,Indonesia,2,,-6.77,107.6,2084,Stratovolcano
+2504,1924,Papandayan,Indonesia,1,1,-7.32,107.73,2643,Stratovolcano
+2505,1690,Guntur,Indonesia,3,,-7.143,107.841,2251,Complex volcano
+2521,1822,Galunggung,Indonesia,5,4011,-7.25,108.058,2168,Stratovolcano
+2524,1982,Galunggung,Indonesia,4,68,-7.25,108.058,2168,Stratovolcano
+2527,1698,Ciremai,Indonesia,3,,-6.895,108.408,3039,Stratovolcano
+2571,1826,Dieng Volcanic Complex,Indonesia,2,,-7.2,109.879,2565,Complex volcano
+2572,1847,Dieng Volcanic Complex,Indonesia,2,,-7.2,109.879,2565,Complex volcano
+2573,1928,Dieng Volcanic Complex,Indonesia,2,40,-7.2,109.879,2565,Complex volcano
+2574,1939,Dieng Volcanic Complex,Indonesia,1,10,-7.2,109.879,2565,Complex volcano
+2582,1874,Miyakejima,Japan,3,1,34.094,139.526,775,Stratovolcano
+2583,1940,Miyakejima,Japan,2,11,34.094,139.526,775,Stratovolcano
+2585,1983,Miyakejima,Japan,3,,34.094,139.526,775,Stratovolcano
+2589,1606,Hachijojima,Japan,2,,33.137,139.766,854,Stratovolcano
+2591,1780,Aogashima,Japan,3,7,32.458,139.759,423,Stratovolcano
+2592,1785,Aogashima,Japan,3,135,32.458,139.759,423,Stratovolcano
+2594,1915,Myojinsho,Japan,0,,31.888,139.918,11,Submarine volcano
+2608,1902,Izu-Torishima,Japan,3,125,30.484,140.303,394,Stratovolcano
+2609,1939,Izu-Torishima,Japan,2,2,30.484,140.303,394,Stratovolcano
+2673,1741,Oshima-Oshima,Japan,4,2000,41.51,139.367,732,Stratovolcano
+2676,1640,Hokkaido-Komagatake,Japan,5,700,42.063,140.677,1131,Stratovolcano
+2679,1856,Hokkaido-Komagatake,Japan,4,25,42.063,140.677,1131,Stratovolcano
+2686,1929,Hokkaido-Komagatake,Japan,4,2,42.063,140.677,1131,Stratovolcano
+2693,1663,Toya,Japan,5,5,42.544,140.839,733,Stratovolcano
+2695,1822,Toya,Japan,4,50,42.544,140.839,733,Stratovolcano
+2696,1910,Toya,Japan,2,1,42.544,140.839,733,Stratovolcano
+2697,1944,Toya,Japan,2,1,42.544,140.839,733,Stratovolcano
+2699,1978,Toya,Japan,3,3,42.544,140.839,733,Stratovolcano
+2740,1926,Tokachidake,Japan,3,144,43.418,142.686,2077,Stratovolcano
+2746,1962,Tokachidake,Japan,3,5,43.418,142.686,2077,Stratovolcano
+2813,1778,Raikoke,Russia,4,15,48.292,153.25,551,Stratovolcano
+2818,1872,Sinarka,Russia,4,,48.873,154.182,911,Stratovolcano
+2822,1933,Kharimkotan,Russia,5,2,49.12,154.508,1145,Stratovolcano
+2840,1854,Alaid,Russia,3,,50.861,155.565,2285,Stratovolcano
+2844,1981,Alaid,Russia,2,,50.861,155.565,2285,Stratovolcano
+2882,1827,Avachinsky,Russia,2,,53.256,158.836,2717,Stratovolcano
+2921,1996,Karymsky,Russia,2,,54.049,159.443,1513,Stratovolcano
+2952,1956,Bezymianny,Russia,5,,55.972,160.595,2882,Stratovolcano
+3046,1977,Klyuchevskoy,Russia,3,1,56.056,160.642,4754,Stratovolcano
+3050,1983,Klyuchevskoy,Russia,2,1,56.056,160.642,4754,Stratovolcano
+3060,1854,Sheveluch,Russia,5,,56.653,161.36,3283,Stratovolcano
+3067,1990,Sheveluch,Russia,3,,56.653,161.36,3283,Stratovolcano
+3105,1944,Cleveland,United States,3,1,52.825,-169.944,1730,Stratovolcano
+3117,1957,Vsevidof,United States,2,,53.13,-168.693,2160,Stratovolcano
+3164,1825,Shishaldin,United States,3,,54.756,-163.97,2857,Stratovolcano
+3248,1912,Novarupta,United States,6,2,58.266,-155.159,841,Caldera
+3268,1883,Augustine,United States,4,8,59.363,-153.435,1218,Lava dome
+3294,1992,Spurr,United States,4,1,61.299,-152.251,3374,Stratovolcano
+3304,1800,St. Helens,United States,5,,46.2,-122.18,2549,Stratovolcano
+3314,1980,St. Helens,United States,5,61,46.2,-122.18,2549,Stratovolcano
+3343,1790,Kilauea,United States,4,5405,19.421,-155.287,1222,Shield volcano
+3344,1823,Kilauea,United States,0,,19.421,-155.287,1222,Shield volcano
+3347,1840,Kilauea,United States,0,,19.421,-155.287,1222,Shield volcano
+3372,1924,Kilauea,United States,2,1,19.421,-155.287,1222,Shield volcano
+3407,1975,Kilauea,United States,0,2,19.421,-155.287,1222,Shield volcano
+3423,1868,Mauna Loa,United States,2,77,19.475,-155.608,4170,Shield volcano
+3432,1877,Mauna Loa,United States,0,,19.475,-155.608,4170,Shield volcano
+3443,1919,Mauna Loa,United States,0,,19.475,-155.608,4170,Shield volcano
+3473,1576,Colima,Mexico,3,,19.514,-103.62,3850,Stratovolcano
+3477,1818,Colima,Mexico,4,,19.514,-103.62,3850,Stratovolcano
+3479,1913,Colima,Mexico,4,13,19.514,-103.62,3850,Stratovolcano
+3502,1996,Popocatepetl,Mexico,3,5,19.023,-98.622,5393,Stratovolcano
+3518,1982,"Chichon, El",Mexico,5,1879,17.36,-93.23,1150,Tuff cone
+3519,1982,"Chichon, El",Mexico,5,33,17.36,-93.23,1150,Tuff cone
+3521,1902,Santa Maria,Guatemala,6,10000,14.757,-91.552,3745,Stratovolcano
+3523,1929,Santa Maria,Guatemala,3,200,14.757,-91.552,3745,Stratovolcano
+3543,1581,Fuego,Guatemala,4,,14.473,-90.88,3799,Stratovolcano
+3546,1617,Fuego,Guatemala,3,,14.473,-90.88,3799,Stratovolcano
+3551,1717,Fuego,Guatemala,4,,14.473,-90.88,3799,Stratovolcano
+3559,1860,Fuego,Guatemala,2,,14.473,-90.88,3799,Stratovolcano
+3562,1932,Fuego,Guatemala,4,,14.473,-90.88,3799,Stratovolcano
+3569,1963,Fuego,Guatemala,3,7,14.473,-90.88,3799,Stratovolcano
+3573,1971,Fuego,Guatemala,3,10,14.473,-90.88,3799,Stratovolcano
+3574,1974,Fuego,Guatemala,4,,14.473,-90.88,3799,Stratovolcano
+3578,1999,Fuego,Guatemala,2,,14.473,-90.88,3799,Stratovolcano
+3580,1565,Pacaya,Guatemala,3,,14.382,-90.601,2569,Complex volcano
+3608,1995,Pacaya,Guatemala,3,1,14.382,-90.601,2569,Complex volcano
+3651,1920,Izalco,El Salvador,3,,13.813,-89.633,1950,Stratovolcano
+3662,1659,San Salvador,El Salvador,3,,13.734,-89.294,1893,Stratovolcano
+3664,1917,San Salvador,El Salvador,3,325,13.734,-89.294,1893,Stratovolcano
+3688,1835,Cosiguina,Nicaragua,5,,12.98,-87.57,872,Stratovolcano
+3726,1992,"Negro, Cerro",Nicaragua,3,11,12.506,-86.702,728,Cinder cone
+3763,1996,Maderas,Nicaragua,,6,11.446,-85.515,1394,Stratovolcano
+3766,1966,Rincon de la Vieja,Costa Rica,3,,10.83,-85.324,1729,Complex volcano
+3821,1963,Irazu,Costa Rica,3,40,9.979,-83.852,3436,Stratovolcano
+3830,1595,"Ruiz, Nevado del",Colombia,4,636,4.892,-75.324,5279,Stratovolcano
+3833,1845,"Ruiz, Nevado del",Colombia,3,1000,4.892,-75.324,5279,Stratovolcano
+3835,1985,"Ruiz, Nevado del",Colombia,3,23080,4.892,-75.324,5279,Stratovolcano
+3846,1885,Purace,Colombia,3,,2.32,-76.4,4650,Stratovolcano
+3851,1949,Purace,Colombia,2,17,2.32,-76.4,4650,Stratovolcano
+3855,1899,Dona Juana,Colombia,4,55,1.5,-76.936,4137,Stratovolcano
+3900,1660,Guagua Pichincha,Ecuador,4,,-0.171,-78.598,4784,Stratovolcano
+3906,1999,Guagua Pichincha,Ecuador,3,2,-0.171,-78.598,4784,Stratovolcano
+3918,1742,Cotopaxi,Ecuador,3,,-0.677,-78.436,5911,Stratovolcano
+3919,1742,Cotopaxi,Ecuador,3,,-0.677,-78.436,5911,Stratovolcano
+3927,1768,Cotopaxi,Ecuador,4,,-0.677,-78.436,5911,Stratovolcano
+3944,1877,Cotopaxi,Ecuador,4,340,-0.677,-78.436,5911,Stratovolcano
+3959,1640,Tungurahua,Ecuador,3,5000,-1.467,-78.442,5023,Stratovolcano
+3965,1886,Tungurahua,Ecuador,4,2,-1.467,-78.442,5023,Stratovolcano
+3966,1916,Tungurahua,Ecuador,4,,-1.467,-78.442,5023,Stratovolcano
+3970,1999,Tungurahua,Ecuador,3,1,-1.467,-78.442,5023,Stratovolcano
+4033,1943,"Azul, Cerro",Ecuador,3,1,-0.92,-91.408,1640,Shield volcano
+4052,1600,Huaynaputina,Peru,6,1500,-16.614,-70.854,4679,Stratovolcano
+4078,1839,Unnamed,Chile,2,,-33.62,-76.83,-642,Submarine volcano
+4118,1988,Lonquimay,Chile,3,1,-38.379,-71.586,2832,Stratovolcano
+4139,1949,Villarrica,Chile,3,54,-39.42,-71.93,2847,Stratovolcano
+4140,1964,Villarrica,Chile,2,25,-39.42,-71.93,2847,Stratovolcano
+4141,1971,Villarrica,Chile,2,15,-39.42,-71.93,2847,Stratovolcano
+4150,1955,Carran-Los Venados,Chile,4,2,-40.35,-72.07,1114,Pyroclastic cone
+4153,1960,Puyehue-Cordon Caulle,Chile,3,,-40.59,-72.117,2236,Stratovolcano
+4160,1917,Calbuco,Chile,3,,-41.33,-72.618,1974,Stratovolcano
+4161,1929,Calbuco,Chile,3,,-41.33,-72.618,1974,Stratovolcano
+4172,1843,Liamuiga,St. Kitts & Nevis,0,,17.37,-62.8,1156,Stratovolcano
+4175,1997,Soufriere Hills,Montserrat,3,2,16.72,-62.18,915,Stratovolcano
+4187,1843,Soufriere Guadeloupe,Guadeloupe,,,16.044,-61.664,1467,Stratovolcano
+4193,1902,Pelee,Martinique,4,28000,14.809,-61.166,1372,Stratovolcano
+4197,1812,Soufriere St. Vincent,St. Vincent & The Grenadines,4,56,13.33,-61.18,1220,Stratovolcano
+4199,1902,Soufriere St. Vincent,St. Vincent & The Grenadines,4,1680,13.33,-61.18,1220,Stratovolcano
+4202,1979,Soufriere St. Vincent,St. Vincent & The Grenadines,3,2,13.33,-61.18,1220,Stratovolcano
+4205,1965,Kick 'em Jenny,Netherlands,0,,12.3,-61.64,-185,Submarine volcano
+4229,1580,Katla,Iceland,4,,63.633,-19.083,1490,Subglacial volcano
+4231,1625,Katla,Iceland,5,,63.633,-19.083,1490,Subglacial volcano
+4232,1660,Katla,Iceland,4,,63.633,-19.083,1490,Subglacial volcano
+4233,1721,Katla,Iceland,5,,63.633,-19.083,1490,Subglacial volcano
+4234,1755,Katla,Iceland,4,2,63.633,-19.083,1490,Subglacial volcano
+4238,1918,Katla,Iceland,4,,63.633,-19.083,1490,Subglacial volcano
+4248,1510,Hekla,Iceland,4,1,63.983,-19.666,1490,Stratovolcano
+4249,1597,Hekla,Iceland,4,,63.983,-19.666,1490,Stratovolcano
+4250,1636,Hekla,Iceland,3,,63.983,-19.666,1490,Stratovolcano
+4251,1693,Hekla,Iceland,4,,63.983,-19.666,1490,Stratovolcano
+4252,1766,Hekla,Iceland,4,,63.983,-19.666,1490,Stratovolcano
+4253,1845,Hekla,Iceland,4,,63.983,-19.666,1490,Stratovolcano
+4254,1970,Hekla,Iceland,3,,63.983,-19.666,1490,Stratovolcano
+4255,1980,Hekla,Iceland,3,,63.983,-19.666,1490,Stratovolcano
+4275,1684,Grimsvotn,Iceland,2,1,64.416,-17.316,1719,Caldera
+4280,1784,Grimsvotn,Iceland,4,9350,64.416,-17.316,1719,Caldera
+4283,1861,Grimsvotn,Iceland,2,,64.416,-17.316,1719,Caldera
+4291,1996,Grimsvotn,Iceland,3,,64.416,-17.316,1719,Caldera
+4305,1875,Askja,Iceland,5,,65.033,-16.783,1080,Stratovolcano
+4316,1729,Krafla,Iceland,2,,65.715,-16.728,800,Caldera
+4319,1977,Krafla,Iceland,1,,65.715,-16.728,800,Caldera
+4327,1727,Oraefajokull,Iceland,4,3,64,-16.65,2010,Stratovolcano
+4339,1672,Fayal,Portugal,2,3,38.576,-28.713,1041,Stratovolcano
+4342,1718,Pico,Portugal,2,2,38.47,-28.4,2351,Stratovolcano
+4345,1580,Sao Jorge,Portugal,3,10,38.65,-28.08,1053,Fissure vent
+4346,1808,Sao Jorge,Portugal,1,9,38.65,-28.08,1053,Fissure vent
+4362,1630,Furnas,Portugal,4,200,37.77,-25.32,805,Stratovolcano
+4367,1677,La Palma,Spain,2,1,28.57,-17.83,2426,Stratovolcano
+4371,1971,La Palma,Spain,2,,28.57,-17.83,2426,Stratovolcano
+4374,1706,Tenerife,Spain,2,,28.271,-16.641,3715,Stratovolcano
+4377,1730,Lanzarote,Spain,2,,29.03,-13.63,670,Fissure vent
+4383,1847,Fogo,Cape Verde,2,,14.95,-24.35,2829,Stratovolcano
+4388,1995,Fogo,Cape Verde,2,,14.95,-24.35,2829,Stratovolcano
+4412,1967,Deception Island,Antarctica,3,,-62.957,-60.637,602,Caldera
+4428,1991,Pinatubo,Philippines,6,800,15.13,120.35,1486,Stratovolcano
+4439,1990,Coropuna,Peru,3,,-15.52,-72.65,6377,Stratovolcano
+4442,1991,"Hudson, Cerro",Chile,5,,-45.9,-72.97,1905,Stratovolcano
+4443,1890,Victory,Papua New Guinea,2,,-9.2,149.072,1832,Stratovolcano
+4444,1825,Balbi,Papua New Guinea,,,-5.916,155.001,2715,Stratovolcano
+4445,1840,Savo,Solomon Is.,3,100,-9.13,159.82,455,Stratovolcano
+4446,1840,Tinakula,Solomon Is.,3,,-10.386,165.804,796,Stratovolcano
+4447,1670,Ambae,Vanuatu,2,,-15.389,167.835,1496,Shield volcano
+4448,1870,Ambae,Vanuatu,2,100,-15.389,167.835,1496,Shield volcano
+4450,1892,Sorikmarapi,Indonesia,2,180,0.686,99.539,2145,Stratovolcano
+4451,1833,Kaba,Indonesia,2,126,-3.522,102.615,1962,Stratovolcano
+4452,1993,Krakatau,Indonesia,1,1,-6.101,105.423,285,Caldera
+4453,1772,Papandayan,Indonesia,3,2957,-7.32,107.73,2643,Stratovolcano
+4454,1800,Guntur,Indonesia,,,-7.143,107.841,2251,Complex volcano
+4455,1829,Guntur,Indonesia,2,,-7.143,107.841,2251,Complex volcano
+4456,1786,Dieng Volcanic Complex,Indonesia,2,38,-7.2,109.879,2565,Complex volcano
+4457,1964,Dieng Volcanic Complex,Indonesia,1,114,-7.2,109.879,2565,Complex volcano
+4458,1991,Lokon-Empung,Indonesia,1,1,1.358,124.792,1580,Stratovolcano
+4459,1992,Karangetang,Indonesia,1,6,2.781,125.407,1797,Stratovolcano
+4460,1564,Gamkonora,Indonesia,3,,1.38,127.53,1635,Stratovolcano
+4461,1954,Camiguin,Philippines,,2,9.203,124.673,1552,Stratovolcano
+4462,1993,Mayon,Philippines,2,75,13.257,123.685,2462,Stratovolcano
+4464,1992,Pinatubo,Philippines,1,6,15.13,120.35,1486,Stratovolcano
+4465,1952,Ambalatungan Group,Philippines,1,12,17.32,121.1,2329,Compound volcano
+4466,1609,Tengchong,China,,,25.23,98.5,2865,Pyroclastic cone
+4467,1664,Io-Torishima,Japan,,,27.881,128.223,212,Complex volcano
+4469,1780,Aira,Japan,4,,31.577,130.659,1117,Stratovolcano
+4470,1974,Aira,Japan,3,3,31.577,130.659,1117,Stratovolcano
+4471,1974,Aira,Japan,3,5,31.577,130.659,1117,Stratovolcano
+4472,1895,Kirishimayama,Japan,2,4,31.934,130.862,1700,Shield volcano
+4473,1896,Kirishimayama,Japan,2,1,31.934,130.862,1700,Shield volcano
+4474,1900,Kirishimayama,Japan,2,2,31.934,130.862,1700,Shield volcano
+4475,1923,Kirishimayama,Japan,2,1,31.934,130.862,1700,Shield volcano
+4476,1664,Unzendake,Japan,2,30,32.761,130.299,1483,Complex volcano
+4477,1993,Unzendake,Japan,1,1,32.761,130.299,1483,Complex volcano
+4478,1816,Asosan,Japan,2,1,32.885,131.085,1592,Caldera
+4479,1979,Asosan,Japan,2,3,32.885,131.085,1592,Caldera
+4480,1598,Asamayama,Japan,2,800,36.406,138.523,2568,Complex volcano
+4481,1911,Asamayama,Japan,2,1,36.406,138.523,2568,Complex volcano
+4482,1911,Asamayama,Japan,2,2,36.406,138.523,2568,Complex volcano
+4483,1930,Asamayama,Japan,3,6,36.406,138.523,2568,Complex volcano
+4484,1931,Asamayama,Japan,3,3,36.406,138.523,2568,Complex volcano
+4485,1941,Asamayama,Japan,2,1,36.406,138.523,2568,Complex volcano
+4486,1789,Izu-Oshima,Japan,2,,34.724,139.394,758,Stratovolcano
+4487,1846,Esan,Japan,1,,41.805,141.166,617,Stratovolcano
+4488,1804,Shikotsu,Japan,3,,42.688,141.38,1320,Caldera
+4489,1762,Klyuchevskoy,Russia,2,,56.056,160.642,4754,Stratovolcano
+4490,1730,Tseax River Cone,Canada,,,55.111,-128.899,612,Pyroclastic cone
+4491,1993,Kilauea,United States,,1,19.421,-155.287,1222,Shield volcano
+4492,1800,Hualalai,United States,0,2,19.692,-155.87,2523,Shield volcano
+4493,1943,Michoacan-Guanajuato,Mexico,4,103,19.85,-101.75,3860,Cinder cone
+4494,1982,"Chichon, El",Mexico,5,1,17.36,-93.23,1150,Tuff cone
+4495,1978,Santa Maria,Guatemala,3,1,14.757,-91.552,3745,Stratovolcano
+4496,1990,Santa Maria,Guatemala,3,4,14.757,-91.552,3745,Stratovolcano
+4498,1570,Mombacho,Nicaragua,,400,11.826,-85.968,1344,Stratovolcano
+4499,1968,Arenal,Costa Rica,3,80,10.463,-84.703,1670,Stratovolcano
+4500,1975,Arenal,Costa Rica,3,2,10.463,-84.703,1670,Stratovolcano
+4501,1988,Arenal,Costa Rica,3,1,10.463,-84.703,1670,Stratovolcano
+4502,1993,Galeras,Colombia,2,9,1.22,-77.37,4276,Complex volcano
+4503,1698,Cotopaxi,Ecuador,3,,-0.677,-78.436,5911,Stratovolcano
+4504,1976,Sangay,Ecuador,3,2,-2.005,-78.341,5286,Stratovolcano
+4505,1937,Llaima,Chile,2,3,-38.692,-71.729,3125,Stratovolcano
+4506,1963,Villarrica,Chile,2,,-39.42,-71.93,2847,Stratovolcano
+4507,1971,"Hudson, Cerro",Chile,3,3,-45.9,-72.97,1905,Stratovolcano
+4508,1902,Pelee,Martinique,4,1500,14.809,-61.166,1372,Stratovolcano
+4509,1973,Vestmannaeyjar,Iceland,3,1,63.416,-20.266,283,Submarine volcano
+4510,1947,Hekla,Iceland,4,1,63.983,-19.666,1490,Stratovolcano
+4511,1629,Grimsvotn,Iceland,2,4,64.416,-17.316,1719,Caldera
+4512,1757,Sao Jorge,Portugal,0,1053,38.65,-28.08,1053,Fissure vent
+4513,1878,Yasur,Vanuatu,3,,-19.532,169.447,361,Stratovolcano
+4515,1827,Avachinsky,Russia,2,,53.256,158.836,2717,Stratovolcano
+4518,1953,Myojinsho,Japan,2,,31.888,139.918,11,Submarine volcano
+4520,1775,Lokon-Empung,Indonesia,3,,1.358,124.792,1580,Stratovolcano
+4521,2006,Raoul Island,New Zealand,1,1,-29.27,-177.92,516,Stratovolcano
+4522,1878,Okmok,United States,2,,53.43,-168.13,1073,Shield volcano
+4523,1780,Aira,Japan,4,,31.577,130.659,1117,Stratovolcano
+4542,2003,Soufriere Hills,Montserrat,3,,16.72,-62.18,915,Stratovolcano
+4582,1819,Asuncion,United States,,,19.671,145.406,857,Stratovolcano
+4583,1540,Augustine,United States,4,,59.363,-153.435,1218,Lava dome
+4603,1979,Iliwerung,Indonesia,,1239,-8.532,123.573,583,Complex volcano
+4623,2006,Soufriere Hills,Montserrat,3,,16.72,-62.18,915,Stratovolcano
+4643,2006,Tungurahua,Ecuador,3,6,-1.467,-78.442,5023,Stratovolcano
+4663,1987,Sirung,Indonesia,,125,-8.497,124.131,1347,Complex volcano
+4683,1974,Ritter Island,Papua New Guinea,1,,-5.519,148.115,75,Stratovolcano
+4703,2002,Stromboli,Italy,2,,38.789,15.213,924,Stratovolcano
+4704,1972,Ritter Island,Papua New Guinea,1,,-5.519,148.115,75,Stratovolcano
+4705,2007,"Huila, Nevado del",Colombia,3,,2.93,-76.03,5364,Stratovolcano
+4707,1902,Pelee,Martinique,4,23,14.809,-61.166,1372,Stratovolcano
+4708,1999,Soufriere Hills,Montserrat,3,,16.72,-62.18,915,Stratovolcano
+4724,1693,Etna,Italy,,,37.748,14.999,3357,Stratovolcano
+4743,1916,Stromboli,Italy,3,,38.789,15.213,924,Stratovolcano
+4744,1997,Karangetang,Indonesia,1,3,2.781,125.407,1797,Stratovolcano
+4764,2007,"Tair, Jebel at",Yemen,3,7,15.55,41.83,244,Stratovolcano
+4784,1918,Banua Wuhu,Indonesia,3,,3.138,125.491,-5,Submarine volcano
+4805,1902,Pelee,Martinique,4,,14.809,-61.166,1372,Stratovolcano
+4807,1911,Piparo,Trinidad,,,10,-61,140,Mud volcano
+4808,1997,Soufriere Hills,Montserrat,,,16.72,-62.18,915,Stratovolcano
+4824,1951,Cosiguina,Nicaragua,,,12.98,-87.57,872,Stratovolcano
+4844,1954,Stromboli,Italy,,,38.789,15.213,924,Stratovolcano
+4847,1690,Vesuvius,Italy,3,,40.821,14.426,1281,Complex volcano
+4848,1707,Santorini,Greece,3,,36.404,25.396,367,Shield volcano
+4849,1714,Vesuvius,Italy,,,40.821,14.426,1281,Complex volcano
+4850,1952,Myojinsho,Japan,2,,31.888,139.918,11,Submarine volcano
+4851,1952,Myojinsho,Japan,2,,31.888,139.918,11,Submarine volcano
+4852,1952,Myojinsho,Japan,2,31,31.888,139.918,11,Submarine volcano
+4853,1952,Myojinsho,Japan,2,,31.888,139.918,11,Submarine volcano
+4864,1919,Banua Wuhu,Indonesia,3,,3.138,125.491,-5,Submarine volcano
+4884,2008,Chaiten,Chile,4,1,-42.835,-72.651,1122,Caldera
+4905,1837,Peuet Sague,Indonesia,,,4.903,96.289,2785,Complex volcano
+4906,1857,Umboi,Papua New Guinea,,,-5.592,147.892,1335,Complex volcano
+4907,1868,Etna,Italy,,,37.748,14.999,3357,Stratovolcano
+4924,2008,Kasatochi,United States,4,,52.177,-175.508,314,Stratovolcano
+4944,2008,"Huila, Nevado del",Colombia,3,10,2.93,-76.03,5364,Stratovolcano
+4964,2002,Nyiragongo,"Congo, Drc",1,100,-1.52,29.25,3470,Stratovolcano
+4965,1900,Bora-Bericha-Tullu Moye,Ethiopia,,,8.211,39.081,2345,Pumice cone
+4969,1679,Zukur,Yemen,,,14.02,42.75,624,Shield volcano
+4984,1907,Savaii,Samoa,,,-13.612,-172.525,1858,Shield volcano
+5004,2005,Karthala,Comoros,3,1,-11.75,43.38,2350,Shield volcano
+5005,1991,Karthala,Comoros,2,,-11.75,43.38,2350,Shield volcano
+5026,2009,Redoubt,United States,3,,60.485,-152.742,3108,Stratovolcano
+5044,1820,Westdahl,United States,2,,54.516,-164.65,1563,Stratovolcano
+5064,1901,East Epi,Vanuatu,,,-16.68,168.389,833,Stratovolcano
+5084,2006,Mayon,Philippines,1,1266,13.257,123.685,2462,Stratovolcano
+5104,2000,Miyakejima,Japan,3,1,34.094,139.526,775,Stratovolcano
+5124,2010,Eyjafjallajokull,Iceland,2,2,63.633,-19.633,1651,Stratovolcano
+5145,1753,Grimsvotn,Iceland,2,,64.416,-17.316,1719,Caldera
+5148,1500,Katla,Iceland,4,,63.633,-19.083,1490,Subglacial volcano
+5151,1712,Bardarbunga,Iceland,2,,64.633,-17.516,2000,Stratovolcano
+5152,1716,Bardarbunga,Iceland,2,,64.633,-17.516,2000,Stratovolcano
+5153,1717,Bardarbunga,Iceland,3,,64.633,-17.516,2000,Stratovolcano
+5154,1726,Bardarbunga,Iceland,1,,64.633,-17.516,2000,Stratovolcano
+5155,1729,Bardarbunga,Iceland,1,,64.633,-17.516,2000,Stratovolcano
+5164,2010,Pacaya,Guatemala,3,1,14.382,-90.601,2569,Complex volcano
+5184,2010,Zealandia Bank,United States,,,16.88,145.85,0,Stratovolcano
+5244,2010,Sinabung,Indonesia,3,2,3.17,98.392,2460,Stratovolcano
+5264,1883,Krakatau,Indonesia,,,-6.101,105.423,285,Caldera
+5285,1884,Krakatau,Indonesia,,,-6.101,105.423,285,Caldera
+5304,2010,Merapi,Indonesia,4,367,-7.54,110.446,2910,Stratovolcano
+5305,2006,Merapi,Indonesia,1,2,-7.54,110.446,2910,Stratovolcano
+5344,2010,Tengger Caldera,Indonesia,3,,-7.942,112.95,2329,Stratovolcano
+5364,2011,Kirishimayama,Japan,3,,31.934,130.862,1700,Shield volcano
+5384,2006,Bulusan,Philippines,2,1,12.769,124.056,1535,Stratovolcano
+5404,2011,Bulusan,Philippines,2,1,12.769,124.056,1535,Stratovolcano
+5424,2010,Karangetang,Indonesia,3,4,2.781,125.407,1797,Stratovolcano
+5444,2011,Puyehue-Cordon Caulle,Chile,4,,-40.59,-72.117,2236,Stratovolcano
+5445,2011,Gamalama,Indonesia,2,4,0.81,127.332,1714,Stratovolcano
+5464,2011,Lokon-Empung,Indonesia,2,1,1.358,124.792,1580,Stratovolcano
+5484,1999,Sheveluch,Russia,4,,56.653,161.36,3283,Stratovolcano
+5485,2001,Etna,Italy,3,1,37.748,14.999,3357,Stratovolcano
+5486,2001,Etna,Italy,2,,37.748,14.999,3357,Stratovolcano
+5487,2002,Etna,Italy,3,,37.748,14.999,3357,Stratovolcano
+5488,1991,Etna,Italy,2,,37.748,14.999,3357,Stratovolcano
+5489,1981,Etna,Italy,2,,37.748,14.999,3357,Stratovolcano
+5504,2011,Karangetang,Indonesia,2,,2.781,125.407,1797,Stratovolcano
+5505,2002,Karangetang,Indonesia,3,,2.781,125.407,1797,Stratovolcano
+5524,2011,Nabro,Eritrea,4,31,13.37,41.7,2218,Stratovolcano
+5525,2011,Merapi,Indonesia,,1,-7.54,110.446,2910,Stratovolcano
+5526,2008,Tungurahua,Ecuador,3,2,-1.467,-78.442,5023,Stratovolcano
+5527,2006,Tungurahua,Ecuador,3,1,-1.467,-78.442,5023,Stratovolcano
+5528,1987,Pacaya,Guatemala,3,,14.382,-90.601,2569,Complex volcano
+5544,1919,Popocatepetl,Mexico,1,,19.023,-98.622,5393,Stratovolcano
+5545,1981,Mayon,Philippines,,200,13.257,123.685,2462,Stratovolcano
+5546,1997,Soufriere Hills,Montserrat,3,22,16.72,-62.18,915,Stratovolcano
+5547,2004,Tengger Caldera,Indonesia,2,2,-7.942,112.95,2329,Stratovolcano
+5564,2011,Katla,Iceland,,,63.633,-19.083,1490,Subglacial volcano
+5565,1927,Esjufjoll,Iceland,1,1,64.25,-16.583,1620,Stratovolcano
+5584,2009,Kilauea,United States,,,19.421,-155.287,1222,Shield volcano
+5585,2012,Kilauea,United States,,,19.421,-155.287,1222,Shield volcano
+5605,1835,Banda Api,Pacific Ocean,,,-4.523,129.881,596,Caldera
+5624,1863,Yasur,Vanuatu,,,-19.532,169.447,361,Stratovolcano
+5644,1958,Kuwae,Vanuatu,2,,-16.83,168.523,-2,Caldera
+5664,1878,Yasur,Vanuatu,,,-19.532,169.447,361,Stratovolcano
+5704,2010,Tungurahua,Ecuador,3,,-1.467,-78.442,5023,Stratovolcano
+5705,2010,Tungurahua,Ecuador,3,,-1.467,-78.442,5023,Stratovolcano
+5706,2011,Tungurahua,Ecuador,3,,-1.467,-78.442,5023,Stratovolcano
+5724,2012,Tolbachik,Russia,3,,55.832,160.326,3611,Shield volcano
+5744,1998,Kilauea,United States,,1,19.421,-155.287,1222,Shield volcano
+5745,2000,Kilauea,United States,3,2,19.421,-155.287,1222,Shield volcano
+5746,2012,Kilauea,United States,,,19.421,-155.287,1222,Shield volcano
+5784,2013,Merapi,Indonesia,,1,-7.54,110.446,2910,Stratovolcano
+5804,1784,Coropuna,Peru,,,-15.52,-72.65,6377,Stratovolcano
+5824,2013,Paluweh,Indonesia,3,,-8.32,121.708,875,Stratovolcano
+5864,2013,Mayon,Philippines,1,5,13.257,123.685,2462,Stratovolcano
+5884,1856,Shishaldin,United States,,,54.756,-163.97,2857,Stratovolcano
+5904,1780,Aira,Japan,,,31.577,130.659,1117,Stratovolcano
+5924,2013,Aira,Japan,,,31.577,130.659,1117,Stratovolcano
+5944,2013,Paluweh,Indonesia,3,5,-8.32,121.708,875,Stratovolcano
+5964,2013,Ubinas,Peru,2,,-16.345,-70.897,5608,Stratovolcano
+5984,2013,Sinabung,Indonesia,2,,3.17,98.392,2460,Stratovolcano
+6004,2014,Sinabung,Indonesia,,17,3.17,98.392,2460,Stratovolcano
+6024,2014,Kelud,Indonesia,4,7,-7.935,112.314,1730,Stratovolcano
+6044,1953,Myojinsho,Japan,2,,31.888,139.918,11,Submarine volcano
+6064,2014,Ontakesan,Japan,3,55,35.893,137.48,3067,Complex volcano
+6084,2014,Fogo,Cape Verde,2,,14.95,-24.35,2829,Stratovolcano
+6104,2014,Kilauea,United States,,,19.421,-155.287,1222,Shield volcano
+6124,1961,Calbuco,Chile,3,,-41.33,-72.618,1974,Stratovolcano
+6125,1893,Calbuco,Chile,4,,-41.33,-72.618,1974,Stratovolcano
+6126,2015,Calbuco,Chile,4,,-41.33,-72.618,1974,Stratovolcano
+6144,2015,Karangetang,Indonesia,2,,2.781,125.407,1797,Stratovolcano
+6164,2015,Sinabung,Indonesia,3,,3.17,98.392,2460,Stratovolcano
+6165,2014,Gamalama,Indonesia,2,1,0.81,127.332,1714,Stratovolcano
+6184,2004,Manam,Papua New Guinea,4,5,-4.08,145.037,1807,Stratovolcano
+6185,2005,Manam,Papua New Guinea,4,1,-4.08,145.037,1807,Stratovolcano
+6186,2007,Manam,Papua New Guinea,4,4,-4.08,145.037,1807,Stratovolcano
+6187,2015,Manam,Papua New Guinea,4,,-4.08,145.037,1807,Stratovolcano
+6204,2015,Sinabung,Indonesia,,1,3.17,98.392,2460,Stratovolcano
+6224,1973,"Hudson, Cerro",Chile,,2,-45.9,-72.97,1905,Stratovolcano
+6244,1873,Vesuvius,Italy,,9,40.821,14.426,1281,Complex volcano
+6245,2001,Stromboli,Italy,2,1,38.789,15.213,924,Stratovolcano
+6246,1669,Etna,Italy,3,2,37.748,14.999,3357,Stratovolcano
+6264,1984,Etna,Italy,3,1,37.748,14.999,3357,Stratovolcano
+6265,1840,Ararat,Turkey,3,1900,39.7,44.3,5165,Stratovolcano
+6266,1990,Nyiragongo,"Congo, Drc",,1,-1.52,29.25,3470,Stratovolcano
+6267,1903,Karthala,Comoros,,17,-11.75,43.38,2350,Shield volcano
+6268,1846,Taupo,New Zealand,,63,-38.781,175.893,760,Caldera
+6269,1910,Taupo,New Zealand,,1,-38.781,175.893,760,Caldera
+6270,1953,Ruapehu,New Zealand,,151,-39.28,175.57,2797,Stratovolcano
+6284,1990,Rabaul,Papua New Guinea,,6,-4.246,152.194,688,Pyroclastic shield
+6304,1914,Ambae,Vanuatu,,100,-15.389,167.835,1496,Shield volcano
+6305,1995,Yasur,Vanuatu,3,2,-19.532,169.447,361,Stratovolcano
+6324,2007,Salak,Indonesia,,6,-6.716,106.733,2218,Stratovolcano
+6325,1923,Tangkuban Parahu,Indonesia,,3,-6.77,107.6,2084,Stratovolcano
+6326,1978,Tangkuban Parahu,Indonesia,,3,-6.77,107.6,2084,Stratovolcano
+6327,1992,Dieng Volcanic Complex,Indonesia,,1,-7.2,109.879,2565,Complex volcano
+6328,1872,Merapi,Indonesia,4,170,-7.54,110.446,2910,Stratovolcano
+6329,1932,Merapi,Indonesia,,,-7.54,110.446,2910,Stratovolcano
+6344,1962,Merapi,Indonesia,,2,-7.54,110.446,2910,Stratovolcano
+6345,1974,Merapi,Indonesia,2,9,-7.54,110.446,2910,Stratovolcano
+6346,1976,Merapi,Indonesia,2,29,-7.54,110.446,2910,Stratovolcano
+6347,1997,Merapi,Indonesia,2,6,-7.54,110.446,2910,Stratovolcano
+6348,2000,Merapi,Indonesia,2,1,-7.54,110.446,2910,Stratovolcano
+6349,2001,Merapi,Indonesia,2,2,-7.54,110.446,2910,Stratovolcano
+6364,1990,Kelud,Indonesia,,4,-7.935,112.314,1730,Stratovolcano
+6365,1998,Kelud,Indonesia,,10,-7.935,112.314,1730,Stratovolcano
+6366,1981,Semeru,Indonesia,3,372,-8.108,112.922,3657,Stratovolcano
+6367,1988,Semeru,Indonesia,3,1,-8.108,112.922,3657,Stratovolcano
+6368,1992,Semeru,Indonesia,3,3,-8.108,112.922,3657,Stratovolcano
+6369,1994,Semeru,Indonesia,3,6,-8.108,112.922,3657,Stratovolcano
+6370,1997,Semeru,Indonesia,3,2,-8.108,112.922,3657,Stratovolcano
+6371,2000,Semeru,Indonesia,3,2,-8.108,112.922,3657,Stratovolcano
+6372,2002,Semeru,Indonesia,3,3,-8.108,112.922,3657,Stratovolcano
+6384,1994,Rinjani,Indonesia,3,31,-8.42,116.47,3726,Stratovolcano
+6404,1995,Kelimutu,Indonesia,,1,-8.77,121.82,1639,Complex volcano
+6405,2004,Egon,Indonesia,1,1,-8.676,122.455,1661,Stratovolcano
+6408,1993,Wurlali,Indonesia,,1,-7.125,128.675,868,Stratovolcano
+6409,1992,Karangetang,Indonesia,2,2,2.781,125.407,1797,Stratovolcano
+6424,1995,Melebingoy,Philippines,,60,6.113,124.892,1824,Stratovolcano
+6425,1949,Camiguin,Philippines,3,2,9.203,124.673,1552,Stratovolcano
+6426,1951,Camiguin,Philippines,3,500,9.203,124.673,1552,Stratovolcano
+6427,1875,Mayon,Philippines,,1500,13.257,123.685,2462,Stratovolcano
+6428,1993,Pinatubo,Philippines,1,4,15.13,120.35,1486,Stratovolcano
+6429,1993,Pinatubo,Philippines,,14,15.13,120.35,1486,Stratovolcano
+6444,1989,Kirishimayama,Japan,,2,31.934,130.862,1700,Shield volcano
+6445,1957,Unzendake,Japan,,13,32.761,130.299,1483,Complex volcano
+6446,1989,Asosan,Japan,,1,32.885,131.085,1592,Caldera
+6447,1990,Asosan,Japan,2,1,32.885,131.085,1592,Caldera
+6464,1990,Asosan,Japan,2,1,32.885,131.085,1592,Caldera
+6465,1990,Asosan,Japan,2,1,32.885,131.085,1592,Caldera
+6466,1994,Asosan,Japan,1,1,32.885,131.085,1592,Caldera
+6467,1997,Asosan,Japan,,2,32.885,131.085,1592,Caldera
+6468,1933,Hakoneyama,Japan,,1,35.233,139.021,1438,Complex volcano
+6469,1951,Hakoneyama,Japan,,2,35.233,139.021,1438,Complex volcano
+6470,1952,Hakoneyama,Japan,,1,35.233,139.021,1438,Complex volcano
+6471,1953,Hakoneyama,Japan,,10,35.233,139.021,1438,Complex volcano
+6472,1972,Hakoneyama,Japan,,2,35.233,139.021,1438,Complex volcano
+6473,1984,Ontakesan,Japan,,29,35.893,137.48,3067,Complex volcano
+6474,1995,Yakedake,Japan,1,4,36.227,137.587,2455,Stratovolcano
+6484,1858,Midagahara,Japan,,,36.571,137.59,2621,Stratovolcano
+6485,1858,Midagahara,Japan,,,36.571,137.59,2621,Stratovolcano
+6486,1954,Midagahara,Japan,,1,36.571,137.59,2621,Stratovolcano
+6487,1961,Midagahara,Japan,,1,36.571,137.59,2621,Stratovolcano
+6504,1913,Asamayama,Japan,1,1,36.406,138.523,2568,Complex volcano
+6505,1938,Asamayama,Japan,1,,36.406,138.523,2568,Complex volcano
+6506,1971,Kusatsu-Shiranesan,Japan,,6,36.618,138.528,2165,Stratovolcano
+6507,1976,Kusatsu-Shiranesan,Japan,,3,36.618,138.528,2165,Stratovolcano
+6508,1947,Akagisan,Japan,,699,36.56,139.193,1828,Stratovolcano
+6509,1919,Nasudake,Japan,,2,37.125,139.963,1915,Stratovolcano
+6510,1921,Nasudake,Japan,,1,37.125,139.963,1915,Stratovolcano
+6511,1938,Bandaisan,Japan,,2,37.601,140.072,1816,Stratovolcano
+6524,1997,Adatarayama,Japan,,4,37.647,140.281,1728,Stratovolcano
+6525,1969,Naruko,Japan,,1,38.729,140.734,470,Caldera
+6544,1986,Akita-Yakeyama,Japan,,1,39.964,140.757,1366,Complex volcano
+6545,1988,Akita-Yakeyama,Japan,,3,39.964,140.757,1366,Complex volcano
+6546,1997,Hakkodasan,Japan,,3,40.659,140.877,1584,Stratovolcano
+6547,1944,Toya,Japan,2,1,42.544,140.839,733,Stratovolcano
+6548,1977,Toya,Japan,3,3,42.544,140.839,733,Stratovolcano
+6549,1958,Taisetsuzan,Japan,,2,43.664,142.854,2291,Stratovolcano
+6550,1961,Taisetsuzan,Japan,,2,43.664,142.854,2291,Stratovolcano
+6564,1991,Mutnovsky,Russia,,1,52.449,158.196,2288,Complex volcano
+6565,1981,Vilyuchinsky,Russia,,,52.7,158.28,2173,Stratovolcano
+6566,2016,Sinabung,Indonesia,,1,3.17,98.392,2460,Stratovolcano
+6567,2016,Sinabung,Indonesia,,7,3.17,98.392,2460,Stratovolcano
+6568,1934,Hood,United States,,1,45.374,-121.695,3426,Stratovolcano
+6569,1980,Hood,United States,,1,45.374,-121.695,3426,Stratovolcano
+6570,1784,Hualalai,United States,0,,19.692,-155.87,2523,Shield volcano
+6584,1590,Colima,Mexico,3,,19.514,-103.62,3850,Stratovolcano
+6604,2005,Santa Ana,El Salvador,3,2,13.853,-89.63,2381,Stratovolcano
+6605,1998,San Cristobal,Nicaragua,,1620,12.702,-87.004,1745,Stratovolcano
+6606,2000,Arenal,Costa Rica,3,2,10.463,-84.703,1670,Stratovolcano
+6607,1963,Irazu,Costa Rica,3,15,9.979,-83.852,3436,Stratovolcano
+6624,1994,"Huila, Nevado del",Colombia,,650,2.93,-76.03,5364,Stratovolcano
+6625,2002,Reventador,Ecuador,4,,-0.077,-77.656,3562,Stratovolcano
+6626,1993,Guagua Pichincha,Ecuador,1,2,-0.171,-78.598,4784,Stratovolcano
+6644,1510,Hekla,Iceland,4,,63.983,-19.666,1490,Stratovolcano
+6645,1860,Grimsvotn,Iceland,,1,64.416,-17.316,1719,Caldera
+6664,1892,Tofua,Tonga,2,,-19.75,-175.07,515,Caldera
+6684,1897,Tinakula,Solomon Is.,2,,-10.386,165.804,796,Stratovolcano
+6704,2016,Rinjani,Indonesia,2,,-8.42,116.47,3726,Stratovolcano
+6724,2016,Yellowstone,United States,,1,44.43,-110.67,2805,Caldera
+6744,2016,Asosan,Japan,3,,32.885,131.085,1592,Caldera
+6764,2017,Sinabung,Indonesia,3,,3.17,98.392,2460,Stratovolcano
+6784,2017,Dieng Volcanic Complex,Indonesia,1,8,-7.2,109.879,2565,Complex volcano
+6804,2017,Campi Flegrei,Italy,,3,40.827,14.139,458,Caldera
+6824,2017,Ambae,Vanuatu,3,,-15.389,167.835,1496,Shield volcano
+6844,2015,Okataina,New Zealand,,1,-38.157,176.507,1111,Lava dome
+6845,2013,Okataina,New Zealand,,1,-38.157,176.507,1111,Lava dome
+6864,2018,Kilauea,United States,1,,19.421,-155.287,1222,Shield volcano
+6884,2017,Merapi,Indonesia,,8,-7.54,110.446,2910,Stratovolcano
+6904,2018,Kadovar,Papua New Guinea,2,,-3.608,144.588,365,Stratovolcano
+6924,2018,Kusatsu-Shiranesan,Japan,1,1,36.618,138.528,2165,Stratovolcano
+6944,2018,Mayon,Philippines,3,,13.257,123.685,2462,Stratovolcano
+6964,2017,Sinabung,Indonesia,,,3.17,98.392,2460,Stratovolcano
+6965,2017,Etna,Italy,,,37.748,14.999,3357,Stratovolcano
+6984,1580,Billy Mitchell,Papua New Guinea,6,,-6.09,155.225,1544,Pyroclastic shield
+7004,2018,Kilauea,United States,1,1,19.421,-155.287,1222,Shield volcano
+7044,1946,Sarychev Peak,Russia,4,,48.092,153.2,1496,Stratovolcano
+7084,2017,Fuego,Guatemala,2,,14.473,-90.88,3799,Stratovolcano
+7104,2018,Kadovar,Papua New Guinea,2,,-3.608,144.588,365,Stratovolcano
+7124,2018,Ijen,Indonesia,,,-8.058,114.242,2769,Stratovolcano
+7144,2018,Ambae,Vanuatu,3,4,-15.389,167.835,1496,Shield volcano
+7164,2018,Fuego,Guatemala,2,201,14.473,-90.88,3799,Stratovolcano
+7184,2018,Kilauea,United States,,,19.421,-155.287,1222,Shield volcano
+7204,2018,Manam,Papua New Guinea,4,,-4.08,145.037,1807,Stratovolcano
+7224,1939,Kick 'em Jenny,Netherlands,1,,12.3,-61.64,-185,Submarine volcano
+7244,2018,Ambrym,Vanuatu,2,,-16.25,168.12,1334,Pyroclastic shield
+7264,2018,Krakatau,Indonesia,4,437,-6.101,105.423,285,Caldera
+7284,2018,Etna,Italy,2,,37.748,14.999,3357,Stratovolcano
+7304,2019,Manam,Papua New Guinea,4,,-4.08,145.037,1807,Stratovolcano
+7324,2019,Sinabung,Indonesia,4,,3.17,98.392,2460,Stratovolcano
+7344,2019,Ulawun,Papua New Guinea,4,,-5.05,151.33,2334,Stratovolcano
+7345,2019,Manam,Papua New Guinea,4,,-4.08,145.037,1807,Stratovolcano
+7364,2019,Stromboli,Italy,2,1,38.789,15.213,924,Stratovolcano
+7424,2019,Stromboli,Italy,2,,38.789,15.213,924,Stratovolcano
+7444,1923,"Cendres, Ile des",Vietnam,2,,10.158,109.014,-20,Submarine volcanoes
+7464,2019,Whakaari/White Island,New Zealand,2,22,-37.52,177.18,294,Stratovolcano
+7484,2020,Taal,Philippines,4,39,14.011,120.998,311,Stratovolcano
+7504,2020,Ijen,Indonesia,,1,-8.058,114.242,2769,Stratovolcano
+7524,2007,Ritter Island,Papua New Guinea,1,,-5.519,148.115,75,Stratovolcano
+7525,1981,Krakatau,Indonesia,1,,-6.101,105.423,285,Caldera
+7526,1936,Dona Juana,Colombia,,18,1.5,-76.936,4137,Stratovolcano
+7527,2021,Sangay,Ecuador,2,,-2.005,-78.341,5286,Stratovolcano
+7528,2021,Soufriere St. Vincent,St. Vincent & The Grenadines,4,,13.33,-61.18,1220,Stratovolcano
+7529,1906,Savaii,Samoa,2,,-13.612,-172.525,1858,Shield volcano
+7530,1907,Savaii,Samoa,2,,-13.612,-172.525,1858,Shield volcano
+7531,1907,Savaii,Samoa,2,,-13.612,-172.525,1858,Shield volcano
+7532,1907,Savaii,Samoa,2,,-13.612,-172.525,1858,Shield volcano
+7533,1907,Savaii,Samoa,2,,-13.612,-172.525,1858,Shield volcano
+7534,1907,Savaii,Samoa,2,,-13.612,-172.525,1858,Shield volcano
+7535,1797,Aira,Japan,2,,31.577,130.659,1117,Stratovolcano
+7536,2021,Nyiragongo,"Congo, Drc",2,32,-1.52,29.25,3470,Stratovolcano
+7537,2015,Sumisujima,Japan,,,31.44,140.051,136,Submarine volcano
+7538,1984,Sumisujima,Japan,,,31.44,140.051,136,Submarine volcano
+7539,1996,Sumisujima,Japan,,,31.44,140.051,136,Submarine volcano
+7540,2006,Sumisujima,Japan,,,31.44,140.051,136,Submarine volcano
+7541,2018,Sumisujima,Japan,,,31.44,140.051,136,Submarine volcano
+7542,1770,Dempo,Indonesia,,,-4.016,103.121,3142,Stratovolcano
+7543,2021,Pacaya,Guatemala,1,,14.382,-90.601,2569,Complex volcano
+7544,1926,Tokachidake,Japan,3,,43.418,142.686,2077,Stratovolcano
+7546,1944,Toya,Japan,,1,42.544,140.839,733,Stratovolcano
+7547,2021,La Palma,Spain,3,1,28.57,-17.83,2426,Stratovolcano
+7548,1967,Midagahara,Japan,,2,36.571,137.59,2621,Stratovolcano
+7549,1783,Aogashima,Japan,3,7,32.458,139.759,423,Stratovolcano
+7550,2021,Semeru,Indonesia,4,45,-8.108,112.922,3657,Stratovolcano
+7551,2022,Hunga Tonga-Hunga Ha'apai,Tonga,6,6,-20.553,-175.384,114,Submarine volcano
+7555,2022,Popocatepetl,Mexico,2,1,19.023,-98.622,5393,Stratovolcano
+7557,2022,Stromboli,Italy,2,,38.789,15.213,924,Stratovolcano
+7558,2022,Stromboli,Italy,2,,38.789,15.213,924,Stratovolcano
+7559,2022,Semeru,Indonesia,4,,-8.108,112.922,3657,Stratovolcano
+7560,2023,Bagana,Papua New Guinea,2,,-6.137,155.196,1855,Lava cone
+7561,2023,Marapi,Indonesia,,23,-0.38,100.474,2885,Complex volcano
+7562,2023,East Epi,Vanuatu,1,,-16.68,168.389,833,Stratovolcano
+7563,2023,Reykjanes,Iceland,,1,63.817,-22.717,140,Crater rows
+7564,1902,Pelee,Martinique,4,,14.809,-61.166,1372,Stratovolcano
+7565,1902,Pelee,Martinique,4,,14.809,-61.166,1372,Stratovolcano
+7566,2021,Stromboli,Italy,2,,38.789,15.213,924,Stratovolcano
+7567,2024,Ruang,Indonesia,,,2.3,125.37,703,Stratovolcano
+7568,2024,Ijen,Indonesia,,1,-8.058,114.242,2769,Stratovolcano
+7569,2024,Marapi,Indonesia,2,67,-0.38,100.474,2885,Complex volcano
+7570,2024,Kanlaon,Philippines,3,,10.41,123.13,2422,Stratovolcano
+7571,2024,Sheveluch,Russia,4,,56.653,161.36,3283,Stratovolcano
+7572,1994,Kilauea,United States,3,,19.421,-155.287,1222,Shield volcano
+7573,1994,Rabaul,Papua New Guinea,,,-4.246,152.194,688,Pyroclastic shield
+7574,1952,Myojinsho,Japan,2,,31.888,139.918,11,Submarine volcano
+7575,2019,Irazu,Costa Rica,,,9.979,-83.852,3436,Stratovolcano
+7576,2024,Lewotobi,Indonesia,2,9,-8.542,122.775,1703,Stratovolcano
+7577,2024,Kanlaon,Philippines,2,,10.41,123.13,2422,Stratovolcano
+7578,1979,Marapi,Indonesia,2,80,-0.38,100.474,2885,Complex volcano
+7579,1541,Agua,Guatemala,,1300,14.465,-90.743,3760,Stratovolcano
+7580,1978,Dieng Volcanic Complex,Indonesia,,3,-7.2,109.879,2565,Complex volcano
+7581,1904,Merapi,Indonesia,2,16,-7.54,110.446,2910,Stratovolcano
+7582,2025,Klyuchevskoy,Russia,,,56.056,160.642,4754,Stratovolcano
+7583,2025,Hayli Gubbi,Ethiopia,,,13.51,40.722,493,Shield volcano
+7584,2023,Sofugan,Japan,,,29.794,140.342,99,Submarine volcano
+7585,2024,Stromboli,Italy,2,,38.789,15.213,924,Stratovolcano
+7586,2025,Lewotobi,Indonesia,2,1,-8.542,122.775,1703,Stratovolcano
+7587,2000,Altar,Ecuador,,13,-1.67,-78.42,5321,Stratovolcano
+7588,2026,Dukono,Indonesia,,3,1.699,127.878,1273,Complex volcano
+7589,1650,Kolumbo,Greece,4,,36.524,25.483,-18,Volcanic complex
+7590,1650,Kolumbo,Greece,4,20,36.524,25.483,-18,Volcanic complex
+7591,1650,Kolumbo,Greece,4,,36.524,25.483,-18,Volcanic complex

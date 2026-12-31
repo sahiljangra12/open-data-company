@@ -1,0 +1,1633 @@
+id,year,country,place,highest_water_m,earthquake_magnitude,deaths,latitude,longitude
+152,1509,Turkey,Marmara Sea,6,7.7,5000,40.8,28.1
+154,1510,Japan,Osaka Bay,2,6.7,,34.6,135.4
+160,1520,Japan,"Kii, Kumananonada",2,7,,33.6,136.3
+163,1530,Venezuela,Cumana,7.3,,4,10.7,-64.1
+165,1531,Portugal,"Tagus River, Lisbon",,7.7,30000,38.7,-9.1
+173,1546,Israel,Gaza - Jaffa,,6.5,,32,35.5
+179,1570,Chile,Central Chile,,8.3,2000,-36.75,-73
+185,1575,Chile,Southern Chile,,8.5,1321,-39.8,-73.2
+191,1586,Japan,Ise Bay,,8.2,8000,35,136.8
+194,1586,Peru,Central Peru,26,8.5,22,-12.3,-77.7
+197,1589,Japan,"Suruga, Japan",,6.7,,34.8,138.2
+203,1596,Japan,"Beppu Bay, Kyushu",8,6.9,708,33.3,131.7
+204,1597,Japan,"Beppu Bay, Japan",,6.4,40,33.3,131.6
+207,1602,Japan,"Boso, Japan",,7.2,,35.1,140.5
+212,1604,Peru,S. Peru,5,8.5,174,-17.88,-70.94
+216,1605,Japan,Nankaido,10,7.9,5000,33,134.9
+219,1606,Japan,Chichijima-Tokaido,,,,31.9,140
+222,1608,Indonesia,"Gamalama, Ternate Island",,,,0.8,127.325
+226,1611,Japan,Sanriku,25,8.1,5000,39,144.5
+228,1614,Japan,Niigata Prefecture,,7.7,,37.5,138
+231,1616,Japan,Miyagi Prefecture,,7,,38.1,142
+235,1619,Japan,"Yatsushiro, Japan",,6.4,,32.5,130.6
+238,1627,Philippines,W. Luzon Island,,7.5,,18.7,121.8
+242,1630,Greece,Islands Of Cythera & Crete,,7,,36,24
+243,1629,Indonesia,Banda Sea,16,,5,-4.6,129.9
+245,1633,Japan,Sagami Bay,,7.1,150,35.2,139.2
+246,1633,Chile,Southern Chile,,,,-41.8,-73.8
+248,1633,Greece,Island Of Zakynthos,,6.9,,37.6,21
+253,1640,Japan,Se. Hokkaido Island,8,6.5,700,42.07,140.68
+254,1640,China,South China Sea,,,,23,117
+255,1641,Portugal,Azores,9,,,38.4,-28.1
+256,1642,Japan,"Boso, Japan",,6.7,,35.2,140.6
+258,1643,South Korea,Sea Of Japan,,6.5,,35.5,129.5
+259,1644,Japan,"Honjo, Akita",,6.9,117,39.4,140.1
+268,1649,South Korea,Yellow Sea,,6.5,,35.5,126
+269,1650,Greece,Thera Island (Santorini),30,6.3,120,36.524,25.483
+276,1652,Iceland,Iceland,,,,,
+281,1657,Chile,Central Chile,,8,40,-36.83,-73.03
+291,1662,Japan,Hiuganada,5,7.9,200,31.7,132
+293,1664,Japan,"Torishima, Ryukyu Islands",,,,27.85,128.25
+294,1666,Japan,Aichi Prefecture,,6.4,,35,136.8
+295,1667,Japan,"Miyakojima, Japan",,6.7,,25,125.5
+299,1668,Turkey,"Smyrna, W. Turkey",,6.6,,38.4,27.1
+300,1668,China,"Tancheng, Shandong Province",,8.5,42578,35.3,118.6
+304,1670,China,East China Sea,,6.8,,33,122.5
+307,1670,Japan,"Boso, Japan",2,6.4,,35.5,141
+312,1673,Indonesia,N. Moluccas Islands,,,,1.375,127.52
+315,1674,Indonesia,Banda Sea,100,6.8,2330,-3.75,127.75
+316,1674,Indonesia,Banda Sea,,6,,-3.7,128.2
+321,1677,Japan,Sanriku,6,8.1,,40,144
+322,1677,Japan,Off Se. Boso Peninsula,8,7.4,500,35,141.5
+325,1678,Peru,Central Peru,,8.4,,-9,-79
+337,1687,Peru,S. Peru,,8.5,5000,-13.5,-76.5
+345,1690,Antigua And Barbuda,Antigua; Saint Kitts And Nevis,,7,,17.02,-62.28
+346,1692,Jamaica,Port Royal,1.8,7.7,3000,17.8,-76.7
+355,1698,Japan,Seikaido-Nankaido,,6.4,,33.3,131.7
+361,1700,United States,Cascadia Subduction Zone,,9,2,45,-125
+365,1700,South Korea,Yellow Sea,,6.5,,36.5,126.5
+367,1703,Japan,Off Sw Boso Peninsula,11.7,8.2,5233,34.7,139.8
+375,1706,Spain,"Tenerife, Canary Islands",,,,28.271,-16.641
+377,1707,Japan,Nankaido,25.7,8.4,5000,33.2,134.8
+379,1708,Japan,Tokaido,,7,,34,137
+380,1708,Indonesia,Banda Sea,,,,-3.69,128.15
+381,1710,Indonesia,Banda Sea,,,,-4.53,129.9
+383,1711,Indonesia,Banda Sea,1.2,7,2,-4,129
+384,1711,Japan,"Seionaikai, Japan",2,6.7,1000,34.3,134
+385,1715,Peru,Peru,,7.5,,-17.3,-70.8
+386,1715,Japan,Seikaido,,6.6,,33.3,131.7
+387,1716,Philippines,"Taal, Luzon Island",,,,14.002,120.993
+399,1726,Japan,Katsuyama,,6.6,,36.3,136
+400,1730,Chile,Central Chile,8,9.1,5,-32.5,-71.5
+404,1732,Mexico,S. Mexico,3,,,16.8,-99.9
+406,1732,Japan,"Kujukuri Beach, Japan",2,6.5,,35.2,140.8
+412,1737,Russia,Kamchatka,15.24,,100,51.1,158
+419,1741,Japan,W. Hokkaido Island,90,6.9,2000,41.5,139.37
+421,1742,Russia,N. Kuril Islands,,7,,51.5,157
+424,1746,Peru,Central Peru,24,8,5941,-11.996,-77.198
+429,1748,Greece,Corinthos-Patras Gulf,,6.8,,38.3,22.1
+431,1749,Philippines,"Taal, Luzon Island",,,,14.002,120.993
+439,1751,Japan,Nw. Honshu Island,,6.6,2100,37.2,138.1
+440,1751,Chile,Central Chile,3.5,8.5,65,-37,-73
+443,1751,Dominican Republic,Azua  De Compostela,,7.3,,18.5,-70.7
+449,1754,Indonesia,Banda Sea,,6.5,4,-3.5,128.5
+452,1754,Mexico,S. Mexico,4,,,16.8,-99.2
+456,1755,Portugal,Lisbon,18.3,8.5,50000,37,-10
+462,1757,Portugal,Azores,,,1053,38.65,-28.08
+466,1759,Israel,Akko,8,6.6,2000,33,35.5
+468,1761,Portugal,Sw Portugal,2.4,8.5,25,34.5,-13
+471,1762,Bangladesh,Northern Bay Of Bengal,1.83,,,22,92
+474,1762,Japan,Nw. Honshu Island,,6.6,,38.1,138.7
+475,1763,Japan,Sanriku,5,7.4,,40.8,142
+476,1763,Japan,N. Sanriku,,7.8,,41,142.5
+477,1763,Japan,"Sanriku, Hachionhe",,7.1,,40.7,142
+479,1763,Indonesia,Banda Sea,9,,7,-6,130
+487,1766,Japan,Sanriku,,6.9,1700,40.9,140.7
+492,1767,Martinique (French Territory),Martinique & Barbados,,,,14.4,-61
+496,1768,Papua New Guinea,"Cape Saint George, New Ireland",,7.5,,-4.85,152.8
+497,1768,Japan,Ryukyu Islands,1.2,6.5,,26.2,127.5
+499,1769,Japan,Sw. Kyushu Island,2.5,7.4,,32.3,132
+500,1770,Indonesia,Sw. Sumatra,,7,,-5,102
+501,1770,Haiti,Port-Au-Prince,,7.5,200,18.5,-72.3
+503,1771,Japan,Ryukyu Islands,85.4,7.4,13486,24,124.3
+513,1775,Indonesia,Ambon Island,,,,-3.7,128.2
+524,1780,Russia,S. Kuril Islands,12,7.5,12,45.3,151.2
+525,1780,Japan,Sw. Kyushu Island,6,,,31.6,130.7
+528,1780,Japan,Sw. Kyushu Island,,,,31.6,130.7
+529,1781,Japan,Sw. Kyushu Island,,,38,31.58,130.67
+534,1782,Japan,"Odawara, Sagami Bay",,7.3,,35.1,139.7
+544,1787,Mexico,San Marcos,2,8.6,11,16.5,-98.5
+549,1788,United States,"Alaska Peninsula, Ak",30,8,,57,-153
+551,1788,United States,"Shumagin Islands, Ak",88,8,,55,-161
+558,1791,Japan,Oasaka Bay,,6.5,,34.5,135.4
+568,1792,Japan,"Shimabara Bay, Kyushu Island",55,6.4,15000,32.75,130.3
+569,1792,Japan,W. Hokkaido Island,,6.9,,43.5,140.6
+572,1793,Japan,W. Off Aomori,1.8,6.9,12,40.85,139.95
+573,1793,Japan,Sanriku,4.5,8.3,745,38.5,144
+576,1797,Indonesia,Sw. Sumatra,,8,300,0.001,99
+579,1798,Costa Rica,Matina,,,,10.2,-82.9
+583,1799,Japan,Sw. Honshu Island,,6.4,,36.6,136.6
+588,1802,Japan,Nw. Honshu Island,,6.6,19,37.7,138.3
+593,1804,Japan,Nw. Honshu Island,1,7.3,450,39.05,139.95
+596,1806,Peru,Central Peru,1,7.5,,-12.1,-77.1
+599,1808,Japan,"E. Awa, Tokushima Prefecture",1.5,6.5,,33.9,134.8
+603,1810,Japan,Nw. Honshu Island,1,6.6,57,39.9,139.9
+609,1812,United States,S. California,3.4,7.5,1,34.2,-119.9
+613,1815,Indonesia,Tambora,4,,60000,-8.2,118
+615,1815,Indonesia,Bali Sea,3,7.3,11453,-8.1,114.9
+619,1817,Greece,Corinthos-Patras Gulf,12,6.6,128,38.3,22.1
+621,1818,Indonesia,"Bengkulu, Sumatra",,7,,-4,101.5
+626,1819,Chile,Northern Chile,4,8.5,,-27,-71.5
+629,1819,India,Kutch,,7.7,1543,23,71
+630,1819,Norway,Norway:  Rana Region: Luroy,,5.8,,66.416,12.85
+633,1820,Mexico,S. Mexico,4,7.6,,17.2,-99.6
+635,1820,Indonesia,Flores Sea,25,7.5,500,-7,119
+640,1822,Costa Rica,Matina,,7.6,,9.5,-83
+641,1822,Chile,Central Chile,3.6,8.5,72,-33,-72
+644,1823,Martinique (French Territory),Saint Pierre,,,,14.4,-61
+663,1827,Russia,Kamchatka,,,,53,158.5
+667,1828,Japan,Amakusa Sea,,6.4,,32.6,129.9
+680,1833,Mexico,S. Mexico,,,,16.8,-99.9
+681,1833,Indonesia,Sw. Sumatra,,8.3,,-2.5,100.5
+682,1833,Japan,Nw. Honshu Island,9,7.4,85,38.9,139.15
+684,1834,Japan,W. Hokkaido Island,,6.4,,43.3,141.4
+689,1835,Chile,Central Chile,24,8.2,53,-36.83,-73.03
+691,1835,Japan,Sanriku,5,7.6,,37.9,141.9
+702,1837,Israel,Israel And Syrian Coasts,,6.4,6000,33,35.5
+708,1837,Chile,Southern Chile,6,8.5,16,-42.5,-74
+723,1841,Russia,Kamchatka,15,8.4,,52,158
+724,1841,Indonesia,Moluccas Islands,3,,,-5,130
+725,1841,Indonesia,Banda Sea,1.5,6,,-4,127.5
+726,1842,Haiti,Cap-Haitian,5,8.1,5300,19.75,-72.2
+728,1843,Indonesia,Sw. Sumatra,,7.3,,1.5,98
+730,1843,Guadeloupe (French Territory),Pointe-A-Pitre,1.2,8.5,5000,16.73,-61.17
+732,1843,Japan,Se. Hokkaido Island,4.5,8.4,45,42,146
+740,1845,United States,"Se. Alaska, Ak",,,100,,
+741,1845,Indonesia,Celebes Sea,,7,118,1.5,124.85
+742,1845,Mexico,S. Mexico,,8.3,,17,-100.6
+743,1845,India,Rann Of Kutch,,6.3,,23.583,68.367
+745,1845,Croatia,Dubrovnik,,,,,
+749,1846,Indonesia,"Ternate Island, N. Moluccas Islands",1.2,7.3,,2,126.5
+750,1846,Japan,Sanriku,2,6.9,,39.5,142.5
+757,1847,India,Little Nicobar Island,,,,7.333,93.667
+763,1849,Usa Territory,"Guam, Mariana Islands",6.1,7.5,,14,143.3
+767,1849,Russia,Kamchatka,,,,55,166
+772,1849,Chile,Central Chile,5,7.5,,-29.95,-71.37
+775,1851,Turkey,"Fetiye, Asia Minor",0.6,7.1,,36.5,29
+778,1851,Turkey,Asia Minor,1.8,,,36.4,28.7
+780,1851,Indonesia,Lampung Bay,1.5,,,-5,105
+799,1852,Indonesia,Banda Sea,8,8.3,60,-5.25,129.75
+805,1853,United States,"Lituya Bay, Ak",120,,,58.63,-137.57
+807,1853,Venezuela,Cumana,5,6.7,1000,10.5,-64.2
+808,1853,Greece,Central Greece (Evoikos Gulf),,,17,38.25,23.5
+818,1854,United States,"Kodiak Island, Ak",2.4,,,57,-152
+821,1854,Russia,N. Kuril Islands,,,,50.9,155.5
+824,1854,Costa Rica,Costa Rica-Panama,,7.3,,8.5,-83
+827,1854,Indonesia,N. Moluccas Islands,,,,0.8,127.4
+828,1854,United States,N. California,0.03,,,,
+835,1854,Japan,Enshunada Sea,21,8.3,1000,34,137.9
+837,1854,Japan,Nankaido,28,8.4,3000,33.1,135
+839,1855,New Zealand,Northern Island,11,8,,-41.25,175
+845,1855,Indonesia,Flores Island,,,,-9,121
+846,1855,United States,S. California,,6,,34.1,-118.1
+850,1855,Japan,Enshunada,3,7,,34.5,137.6
+851,1855,Japan,Tokaido,,7,6757,35.65,139.8
+856,1856,United States,N. California,0.6,5.5,,37.5,-122.3
+858,1856,New Zealand,"S Canterbury Province, South Island",1,,,-44,172
+859,1856,Indonesia,Sangihe Island,,,2806,3.67,125.5
+864,1856,Japan,Se. Hokkaido Island,6,8,26,40.5,143.5
+867,1856,Greece,"Chios Island, Aegean Islands",,6.6,,38.5,26.25
+869,1857,Papua New Guinea,Bismarck Sea,,8,,-5.5,147
+870,1857,Indonesia,Bali Sea,3.4,7,36,-8,115.5
+871,1857,Japan,Tokaido,,6.4,,34.8,138.3
+872,1857,Indonesia,"Kema, Sulawesi I, N. Moluccas Is",,,,1.35,125.2
+880,1859,Indonesia,N. Moluccas Islands,10,7,,1,126.5
+881,1859,Indonesia,"Lontor Island, Banda Sea",,,,-4.6,129.9
+882,1859,Indonesia,N. Moluccas Islands,1,7.3,,0.009,125.5
+884,1859,El Salvador,El Salvador,,6.2,,13.33,-87.81
+888,1859,Chile,Northern Chile,6,7.6,10,-27.35,-70.35
+894,1859,El Salvador,El Salvador,,7,,13.7,-89.8
+896,1859,Indonesia,N. Moluccas Islands,,,,1.37,125.1
+897,1860,Haiti,Anse-A-Veau,,7.5,,18.52,-73.35
+900,1860,Peru,Central Peru,,,,-12.1,-77.1
+902,1860,Indonesia,Ceram Sea,,,,-1.25,128.5
+904,1861,Indonesia,Sw. Sumatra,7,8.5,1105,-1,97.5
+907,1861,Indonesia,Sw. Sumatra,,7,950,0.009,98
+909,1861,Indonesia,Sw. Sumatra,,7,,1,97.5
+913,1861,Indonesia,Sw. Sumatra,,6.8,,1,97.5
+914,1861,Indonesia,Sw. Sumatra,,6.5,,-1.5,100
+915,1861,Japan,Off Miyagi,3.9,7.4,,38.5,142
+918,1861,Greece,Corinth Gulf,2.1,7.3,,38.2,22.2
+922,1862,United States,S. California,1.2,5.9,,32.7,-117.2
+930,1863,Japan,Nw. Hokkaido Island,,6.4,,44.6,141.5
+934,1864,Indonesia,Nw. Irian Jaya,3,7.8,250,-1,135
+935,1865,Peru,Central Peru,2,,5,-12,-77.1
+940,1865,United States,N. California,,6.3,,37.2,-121.9
+943,1865,Tonga,Tonga Islands,1.25,8,,-19.5,-173.5
+945,1866,Albania,Albanian Coasts,,6.6,60,40.3,19.4
+946,1866,Albania,Albanian Coasts,,,,,
+951,1866,Greece,"S. Coasts Peloponnesus, Greece",8.6,6.8,,36,23
+953,1866,Albania,Bay Of Vlore,,6.3,,40.4,19.4
+965,1867,Greece,"Peloponnesus, Greece",6,7.1,,36.4,22.2
+966,1867,Usa Territory,Virgin Islands,15.2,7.3,24,18.2,-65
+967,1867,Taiwan,E. China Sea,15,7,580,25.34,121.91
+969,1868,Usa Territory,Virgin Islands,1.5,,,18.1,-65.1
+971,1868,United States,Hawaii,13.7,7.9,77,19,-155.5
+981,1868,Mexico,S. Mexico,,,,16.8,-99.9
+983,1868,Chile,Northern Chile,18,8.5,25000,-18.6,-71
+988,1868,India,Andaman Islands,4,,,11.67,92.73
+993,1868,United States,N. California,4.5,6.8,30,37.7,-122.1
+1000,1869,United States,N. California,,,,,
+1003,1869,United States,Off Coast Of Hawaii,8.2,,,20,-155
+1004,1869,Chile,Central Chile,3,,,-30,-71.4
+1010,1869,Chile,Northern Chile,2,7.5,,-19.6,-70.23
+1013,1870,Egypt,Alexandria,,,,36,26
+1022,1871,Indonesia,Ruang,25,,400,2.28,125.425
+1032,1872,Iceland,Iceland,,,,,
+1037,1872,Philippines,Philippines,,6,,16,119
+1038,1872,Japan,Sw. Honshu Island,3,7.4,804,34.9,132
+1040,1872,United States,"Fox Islands, Aleutian Islands, Ak",1.3,,,52.2,-168.5
+1043,1872,United States,"San Francisco, N. California",0.1,,,,
+1049,1873,Papua New Guinea,Maclay Coast,,8,,-5.5,146
+1055,1873,United States,N. California,3.05,6.7,,42,-124
+1062,1875,New Caledonia,"Lifou Island, Loyalty Islands",4,8.1,26,-20,168.5
+1064,1876,Indonesia,Ceram Sea,0.3,6.8,,-3,127.25
+1075,1877,Chile,Northern Chile,18,8.3,2385,-21.5,-70.5
+1081,1877,Chile,Northern Chile,1,,,-20.2,-70.1
+1086,1878,Vanuatu,Tanna Island,12,7.5,,-19,168.5
+1089,1878,United States,"Aleutian Islands, Ak",3.6,,,,
+1091,1878,Peru,Central Peru,,,5,-12,-77
+1095,1878,Papua New Guinea,Bismarck Sea,,,1,-4.25,152.25
+1096,1878,Vanuatu,Tanna Island,,8,,-19,168.5
+1112,1878,United States,S. California,1,,1,35.18,-120.731
+1117,1880,Philippines,E. Luzon Island,,7.5,20,16,121.85
+1119,1880,United States,"Chirikof Island, Ak",,6.3,,55.8,-155.6
+1120,1880,United States,"Sitka, Ak",1.8,6.3,,57,-136
+1123,1881,Chile,Northern Chile,1.4,,,-20.2,-70.1
+1128,1881,India,Bay Of Bengal: W Of Car Nicobar Is,1.22,7.9,,8.52,92.43
+1130,1882,Sri Lanka,Sri Lanka,,,,8.567,81.233
+1132,1882,Panama,San Blas Archipelago,3,7.9,100,10,-79
+1135,1882,Indonesia,Banda Sea,,7.5,,-4.5,129.9
+1136,1883,Mexico,S. Mexico,,,,,
+1139,1883,Greece,Ionian Islands,,,,39.5,20
+1142,1883,Indonesia,Krakatau,41,,36417,-6.102,105.423
+1143,1883,United States,"Cook Inlet, Ak",9.14,,8,59.4,-153.4
+1146,1884,Uruguay,Montevideo,,,,-34.917,-56.167
+1153,1885,Indonesia,Moluccas Islands,1.2,7.3,,-2.5,127.5
+1155,1885,Indonesia,Sulawesi Island,,,,1.1,124.3
+1156,1885,Chile,Northern Chile,1,,,-20.2,-70.1
+1164,1886,Greece,Ionian Sea,,6.8,326,37.1,21.7
+1170,1887,Haiti,Mole Saint-Nicolas,,,,19.7,-74.4
+1172,1887,Greece,"Peloponnesus, Greece",,6.2,,38.3,22.8
+1175,1888,Papua New Guinea,Ritter Island,15,,,-5.52,148.121
+1178,1889,Philippines,Mindoro Island,0.1,6.8,,13.5,121
+1181,1889,Indonesia,N. Moluccas Islands,4,8,,1,126.25
+1186,1891,Indonesia,N. Moluccas Islands,,,,-0.5,127.5
+1187,1891,Indonesia,Banda Sea,,,,-4,129
+1190,1891,Indonesia,Timor Sea,,7,,-9,124
+1192,1891,United States,Washington,2.44,,,48,-123.5
+1195,1892,Usa Territory,"Guam, Mariana Islands",,7.5,,14,143.3
+1196,1892,Indonesia,Northeast Sumatra,,,,2.5,99.5
+1197,1892,Indonesia,"Awu Volcano, Sangihe Island",0.75,,1532,3.67,125.5
+1199,1892,Indonesia,Seram Island,,7,,-3,127.75
+1200,1892,Japan,Sw. Honshu Island,,6.5,1,37,136.8
+1202,1893,Greece,Samothrace,1,6.5,1,40.5,25.5
+1203,1893,Russia,S. Kuril Islands,2.5,7,,43.3,147.5
+1204,1893,Japan,"Nemuro, Japan",,6.9,,42.5,145.5
+1208,1894,Japan,Se. Hokkaido Island,4,7.9,1,42.5,146
+1210,1893,Greece,Ionian Sea,,6.5,,37.68,20.81
+1212,1894,Greece,North Evoikos Gulf,3,7,30,38.7,23.1
+1213,1894,Turkey,Marmara Sea,4.5,6.7,1349,40.6,28.7
+1214,1894,Japan,"Yamagata, Japan",,7,726,38.9,139.8
+1219,1895,Papua New Guinea,Solomon Sea,6,7.3,,-8.4,150.1
+1230,1896,Iceland,Iceland,,,,,
+1231,1896,Japan,"Kashima, Japan",0.25,7.6,,36.5,141
+1234,1896,Japan,Sanriku,38.2,8.3,27122,39.5,144
+1237,1897,Japan,Sanriku,1,7.4,,38.1,141.9
+1241,1897,Japan,Sanriku,3.6,7.7,,38,143.7
+1244,1897,Philippines,Sulu Sea,7,8.7,13,6,122
+1249,1898,Japan,Honshu Island,0.1,7.2,,38.6,142
+1251,1898,Greece,Ionian Islands,0.4,,,37.75,21
+1254,1899,Greece,Ionian Sea,1,6.5,,37.25,21.75
+1255,1899,Papua New Guinea,"East Coast, New Ireland",,,,-3,152
+1258,1899,United States,"Cape Yakataga, Ak",3.1,8.2,,60,-142
+1260,1899,United States,"Yakutat Bay, Ak",60.96,8.2,,60,-140
+1266,1899,Indonesia,Banda Sea,12,7.8,2460,-3,128.5
+1268,1899,Japan,Seikaido,0.3,7.1,,31.9,132
+1269,1899,Japan,Seikaido,,6.9,,32.7,132.3
+1272,1900,Papua New Guinea,Bismarck Sea,,6.8,,-4,152
+1274,1900,Papua New Guinea,Rabaul Harbor,3,7.1,,-5,148
+1275,1900,Indonesia,Bismarck Sea,,6.9,5,-4,140
+1276,1900,Venezuela,Mancuto,10,7.7,25,11,-66
+1277,1901,United States,"Monterey Bay, N. California",,6.7,,36,-120.5
+1278,1901,Japan,"Iwate, Japan",,6,,39,143
+1279,1901,Japan,Ryukyu Islands,0.25,7.5,,28,130.3
+1280,1901,New Caledonia,Loyalty Islands,1.2,7.9,,-22,170
+1281,1901,Japan,Off Northeast Coast Honshu,0.6,7.2,,40.5,142.5
+1282,1901,Japan,Off Northeast Coast Honshu,0.25,7.4,18,40.6,142.3
+1283,1901,Japan,Off Northeast Coast Honshu,0.02,6.3,,40.5,142.5
+1287,1902,El Salvador,El Salvador-Guatemala,2,7,185,13.5,-89.5
+1289,1902,Greece,Aegean Sea,,6.5,5,40.75,23.25
+1291,1902,Martinique (French Territory),Mount Pelee,3,,1500,14.82,-61.17
+1305,1903,United States,Hawaii,,,,,
+1307,1903,Chile,Northern Chile,,6.5,,-28.5,-71
+1312,1904,Russia,"Kamchatka Peninsula, Russia",,8.3,,52,159
+1313,1904,Russia,"Kamchatka Peninsula, Russia",,8.1,,52,159
+1322,1905,India,"Kangra, India",,7.9,19000,32.597,76.916
+1323,1905,United States,"Disenchantment Bay, Ak",33.53,,,60,-139.58
+1324,1905,Japan,Japan:  Off Fukushima,,7,57,37.4,142.6
+1331,1906,Ecuador,Off Coast,5,8.8,1000,0.955,-79.369
+1332,1906,Ecuador,Colombia-Ecuador,0.25,,,1,-81
+1333,1906,United States,N. California,0.1,7.9,,37.7,-122.5
+1339,1906,Chile,Central Chile,3.5,8.2,4000,-33,-72
+1340,1906,Papua New Guinea,Solomon Sea,1.5,8,,-7,149
+1344,1906,Papua New Guinea,Bismarck Sea,1.2,7.2,,-4,149
+1349,1907,Indonesia,Nw. Sumatra,15,8.2,2188,2.681,95.53
+1350,1907,Jamaica,Jamaica,2.5,6.2,1000,18.667,-76.237
+1353,1907,Mexico,S. Mexico,2,8.1,8,17,-100
+1362,1907,United States,"Skagway, Ak",0.7,5.5,,59.5,-135.5
+1363,1907,Samoa,Matavanu Volcano,3.6,,,-13.612,-172.525
+1367,1908,Indonesia,Sw. Sumatra,1.4,7.5,,-2,100
+1371,1908,United States,Hawaii,1.2,6.8,,19,-155
+1373,1908,Italy,"Messina Strait, Ionian Sea",13,7,80000,38.17,15.58
+1374,1909,Japan,Off Boso Peninsula,,6.7,,34.5,141.5
+1375,1909,Japan,Off Boso Peninsula,,7.5,,34.5,141.5
+1384,1909,Japan,"Anegawa, Japan",1.8,6.9,41,35.4,136.3
+1386,1909,Usa Territory,"Guam, Mariana Islands",,8,,12.5,145
+1389,1910,United States,"San Francisco, Ca",0.3,,,,
+1392,1911,Philippines,"Taal, Luzon Island",3,,1335,14.002,120.993
+1396,1911,Japan,Ryukyu Islands,,8,12,28,130
+1400,1911,Trinidad And Tobago,Trinidad,,,,10.5,-61.2
+1401,1912,Japan,Sanriku,0.5,6.6,,40.5,142
+1405,1913,New Zealand,Tasman Sea,1.5,6.8,,-41.8,171.5
+1410,1913,Papua New Guinea,Solomon Sea,0.1,7,,-7,148
+1412,1914,Japan,Seikaido,3,7.1,63,31.58,130.67
+1416,1914,Indonesia,Nw. Irian Jaya,0.1,8.1,,-1.829,136.943
+1429,1915,Japan,Sanriku,1,7.8,,38.3,142.9
+1431,1915,Philippines,W. Luzon Island,,6.4,,18,119.5
+1432,1916,Papua New Guinea,Bismarck Sea,,7.9,,-4.739,152.548
+1434,1916,Panama,Bocas Del Toro,1.3,7,,9.6,-82
+1439,1917,Indonesia,Bali Sea,2,6.6,1500,-7,116
+1440,1917,China,South China Sea,,6.5,,24.47,118.08
+1442,1917,Philippines,Celebes Sea,1.5,6.4,7,6,125
+1444,1917,New Zealand,Kermadec Islands,0.3,8,,-29.2,-177
+1445,1917,Taiwan,Taiwan,0.5,5.8,,23.2,121.6
+1446,1917,Samoa,Samoa Islands,12.2,8.3,2,-15.5,-173
+1451,1918,China,Guangdong Province,,7.5,2000,23.5,117.2
+1456,1918,Philippines,Celebes Sea,7.2,8.3,52,5.538,123.994
+1457,1918,Russia,S. Kuril Islands,12,8.2,23,45.5,151.5
+1458,1918,Usa Territory,Puerto Rico: Mona Passage,6.1,7.1,144,18.7,-67.189
+1459,1918,Usa Territory,Puerto Rico,,6.4,,18.441,-67.214
+1460,1918,Russia,S. Kuril Islands,0.5,7.8,,44.5,151.5
+1461,1918,Chile,Northern Chile,5,7.8,,-26,-71
+1472,1919,Tonga,Tonga Islands,2.5,8.1,,-18.352,-172.515
+1474,1919,Papua New Guinea,Solomon Sea,,8.2,,-4.806,153.859
+1476,1919,Italy,Stromboli Island,0.75,,4,38.789,15.213
+1478,1919,United States,"Alika, Hawaii",4.3,,,19.23,-155.9
+1485,1920,Chile,Central Chile,1.4,7,,-38,-73.5
+1486,1920,Vanuatu,Vanuatu Islands,,8.1,,-19.982,168.478
+1490,1921,Indonesia,Java,0.1,7.5,,-11,111
+1491,1921,Philippines,Philippine Trench,,7.5,,8,127
+1495,1922,Papua New Guinea,Bismarck Sea,1.8,6.9,,-7.111,143.53
+1505,1922,Chile,Northern Chile,5.5,8.5,700,-28.293,-69.852
+1506,1922,New Zealand,Se. New Zealand,0.4,6.3,,-43,173
+1508,1923,Russia,Kamchatka,8,8.4,3,54.486,160.472
+1509,1923,Chile,Central Chile,1.5,,,-35.33,-72.42
+1512,1923,Philippines,"Mindanao Island, Philippines",,7.2,,6.5,124
+1517,1923,Russia,Kamchatka,20,7.2,18,56.5,162.5
+1521,1923,Japan,"Kashima, Japan",0.4,7.3,,35.4,141.8
+1526,1923,Japan,Sagami Bay,13,7.9,105385,35.1,139.5
+1527,1923,Japan,Ryukyu Islands,0.3,7.7,,34.9,140.2
+1528,1923,Papua New Guinea,Bismarck Sea,,7.1,,-4.653,154.232
+1536,1924,Philippines,E. Mindanao Island,,8.3,,6.5,126.5
+1538,1924,Philippines,Philippines,,6.5,,16,118
+1543,1924,Australia,Macquarie Island,,7.8,,-56,157.5
+1550,1925,United States,"Gulf Of Alaska, Ak",1.4,6,,60,-146
+1558,1925,United States,California,0.34,,,,
+1559,1925,Philippines,Philippine Sea,,7.3,,13,125
+1563,1926,Solomon Islands,Solomon Sea,,7.5,,-10.061,159.215
+1572,1926,Solomon Islands,Solomon Islands,2,6.9,,-9.674,159.519
+1576,1927,Japan,Sw. Honshu Island,11.3,7.6,3022,35.6,135.1
+1578,1927,Japan,Sanriku,0.1,6.9,,37.9,142
+1579,1927,Japan,"Kashima, Japan",0.4,6.4,,34.2,142
+1584,1927,United States,"Se. Alaska, Ak",,7.1,,57.69,-136.07
+1585,1927,United States,S. California,1.8,7.3,,34.813,-120.774
+1586,1927,Chile,Southern Chile,,7.1,,-44.6,-73
+1587,1927,Indonesia,Sulawesi,15,6.2,50,-0.881,120.751
+1589,1927,Russia,Kamchatka,2,7.5,,55.663,160.039
+1592,1928,Mexico,Mexico,,7.7,,15.67,-96.1
+1593,1928,Indonesia,Krakatau,4,,,-6.102,105.423
+1597,1928,Greece,Corinthos-Patras Gulf,0.6,6,20,38,23
+1602,1928,Japan,Sanriku,0.45,7,,40,143.2
+1603,1928,Philippines,Sulu Sea,,7,,12.4,120.9
+1605,1928,Mexico,S. Mexico,0.2,7.7,4,16.028,-97.036
+1607,1928,Indonesia,Flores Sea,10,,226,-8.32,121.708
+1609,1928,Chile,Central Chile,1.5,7.6,279,-35,-72
+1611,1928,Philippines,Celebes Sea,,7.4,97,6.707,124.245
+1612,1929,Venezuela,Cumana,6,6.9,50,10.6,-65.6
+1613,1929,United States,"Fox Islands, Aleutian Islands, Ak",1,7.8,,50.88,-169.71
+1614,1929,Japan,Hyuganada Sea,0.7,7.1,,31.7,132.2
+1616,1929,Canada,British Columbia,1.5,7,,51,-131
+1617,1929,Philippines,E. Mindanao Island,2,7.2,,8.5,127
+1622,1929,Canada,"Grand Banks, Newfoundland",13,7.2,28,44.426,-56.03
+1625,1930,Indonesia,South Of Java,1.5,6,,-5.6,105.3
+1627,1930,United States,S. California,3.05,5.2,1,34.03,-118.643
+1630,1930,Papua New Guinea,Bismarck Sea,,6.6,,-4.423,145.46
+1632,1930,Papua New Guinea,Bismarck Sea,12,6.5,27,-1.3,144.3
+1636,1931,New Zealand,N. New Zealand,15,7.7,261,-39.772,176.025
+1639,1931,Japan,Sanriku,0.4,7.6,,41.2,142.5
+1644,1931,Indonesia,Sw. Sumatra,1,7.4,,-5,102.75
+1645,1931,Solomon Islands,San Cristobal Island,9,7.8,50,-10.932,161.016
+1646,1931,Japan,Seikaido,0.8,7.1,1,32.2,132.1
+1649,1932,Mexico,Central Mexico,10,8.1,400,19.623,-103.919
+1651,1932,Mexico,Central Mexico,1,7.8,,19.081,-103.631
+1652,1932,Mexico,Central Mexico,10,7.7,75,19.242,-104.383
+1655,1932,Greece,North Aegean,2,6.9,161,40.5,23.9
+1657,1933,Russia,"Kharimkotan, N. Kuril Islands",9,6,2,49.12,154.508
+1661,1933,Japan,Sanriku,29,8.4,3022,39.209,144.59
+1664,1933,Japan,Sanriku,0.2,7.1,,38.1,142.4
+1665,1933,Ecuador,Ecuador,,6.9,,-2,-81
+1668,1934,Nepal,"Bihar-Nepal, Ganges River",,8,10600,26.773,86.76
+1669,1934,Philippines,South China Sea,,7.9,,17.5,119
+1671,1934,Panama,Costa Rica-Panama,0.3,7.7,,8,-82.5
+1673,1934,Solomon Islands,Solomon Islands,0.65,7.8,,-11.907,166.731
+1674,1934,Solomon Islands,Solomon Islands,,7.2,,-11.139,165.503
+1678,1935,Japan,Japan,0.2,6.5,,36.6,141.4
+1683,1935,Papua New Guinea,Bismarck Sea,,7.8,,-3.824,141.416
+1684,1935,Japan,Sanriku,0.3,7.2,,39.9,143.7
+1685,1935,Japan,Sanriku,0.2,7,,40.7,144.3
+1690,1936,Indonesia,Sulawesi,3,7.7,,4.5,126.5
+1691,1936,Chile,Northern Chile,1,7.3,1,-24.5,-70
+1694,1936,United States,"Lituya Bay, Ak",149.35,,,58.6,-137.1
+1695,1936,Japan,Sanriku,0.7,7.7,,38.2,142.2
+1698,1937,Papua New Guinea,Rabaul,2.5,,507,-4.271,152.203
+1699,1937,Philippines,W. Luzon Island,,7.5,1,14.5,121.5
+1701,1937,Russia,Kamchatka,,5.7,,56,162.5
+1704,1938,Indonesia,Banda Sea,1,8.6,,-5.045,131.614
+1708,1938,Papua New Guinea,Solomon Sea,,7.5,,-6,147.8
+1710,1938,Indonesia,Makassar Strait,3,7.7,17,-0.045,120.537
+1711,1938,Japan,Japan Trench,0.83,7.1,,36.7,141.4
+1714,1938,Japan,E. Hokkaido Island,0.9,6.1,1,43.6,144.3
+1715,1938,Japan,Ryukyu Islands,1.5,7.6,,25.321,125.115
+1716,1938,Japan,Sanriku,0.57,7.7,1,37.1,141.7
+1717,1938,Japan,Sanriku,0.56,7.6,,37.2,141.7
+1718,1938,Japan,Off Fukushima Prefecture,1.26,7.5,,37.5,141.8
+1719,1938,Japan,Off Fukushima Prefecture,1.25,7.1,,37,141.7
+1722,1938,United States,"Shumagin Islands, Ak",0.3,8.2,,55.48,-158.37
+1725,1938,Japan,Sanriku,0.75,6,,37,141.5
+1727,1938,Japan,Sanriku,0.3,6.9,,36.7,142.1
+1728,1938,Japan,Sanriku,0.2,7,,37,142.2
+1731,1939,Japan,Seikaido,0.8,6.6,1,32.3,132
+1733,1939,Solomon Islands,Solomon Islands,10.5,7.9,12,-9.295,159.234
+1734,1939,Japan,Nw. Honshu Island,1.2,7,27,40.1,139.5
+1738,1939,Indonesia,N. Moluccas Islands,,8,,0,123
+1741,1940,Japan,W. Hokkaido Island,5,7.5,10,44.2,139.5
+1744,1941,Papua New Guinea,Bismarck Sea,0.15,7.4,4,-4.175,152.071
+1746,1941,India,"Andaman Sea, E. Coast India",1.5,8,,11.94,92.626
+1747,1941,Japan,Seikaido,1.2,7.4,2,32,132.1
+1748,1941,Costa Rica,Costa Rica-Panama,0.21,7.6,6,8.7,-83.2
+1749,1941,Costa Rica,Costa Rica-Panama,0.12,6.9,,8.5,-84
+1751,1942,Peru,S. Peru,2,8.2,30,-15,-76
+1752,1943,Chile,Central Chile,1,8.2,11,-30.75,-72
+1753,1943,Japan,Se. Hokkaido Island,0.6,7.1,,41.2,143.3
+1754,1944,United States,"Columbia River Valley, Wa",9.14,,,48.57,-118.15
+1756,1944,Japan,Off Southeast Coast Kii Peninsula,10,8.1,1223,34,137.1
+1759,1945,Japan,Tokaido,1,7.1,2306,34.7,137.2
+1760,1945,Japan,Sanriku,0.4,7.3,2,40.9,142.1
+1761,1945,Pakistan,Makran Coast,17,8,300,24.5,63
+1762,1946,United States,"Unimak Island, Ak",42,8.6,168,53.492,-162.832
+1763,1946,Canada,British Columbia,9,7.3,1,49.87,-124.92
+1765,1946,Dominican Republic,Northeastern Coast,5,7.9,1790,19.25,-69
+1766,1946,Dominican Republic,Northeastern Coast,0.6,7.5,75,19.5,-69.5
+1769,1946,Russia,N. Kuril Islands,,,,48.092,153.2
+1770,1946,Japan,Honshu: S Coast,6.6,8.3,1362,33.123,135.905
+1772,1947,New Zealand,Off Coast Of North Island,10,7.1,,-38.85,178.87
+1774,1947,New Zealand,Off Coast Of North Island,6,6.9,,-38.42,178.88
+1775,1947,Greece,"Peloponnesus, Greece",1,7.3,3,36.808,21.916
+1776,1947,Japan,W. Hokkaido Island,2,7,,43.8,141
+1777,1948,Philippines,Sulu Sea,,7.8,74,10.714,122.235
+1779,1948,Greece,"Dodecanese, Karpathos Is.",7.3,7.3,,35.64,27.158
+1781,1948,Japan,Tokaido,0.6,7.2,,33.1,135.6
+1782,1948,Greece,Ionian Sea,1,6.5,7,38.532,20.427
+1783,1948,Indonesia,Off Northwest Coast,,6.3,,6,95
+1784,1948,Tonga,Tonga Trench,0.1,7.8,,-21,-174
+1785,1948,Mexico,Mexico,,6.6,4,21.182,-106.818
+1786,1948,Chile,Northern Chile,,7,,-22.5,-69
+1787,1949,Greece,"Chios Island, Aegean Islands",2,6.5,7,38.718,26.482
+1788,1949,Russia,Kamchatka,,5.9,,54.6,163.5
+1790,1949,United States,"Puget Sound, Wa",,7,8,47.167,-122.617
+1791,1949,United States,"Puget Sound, Wa",2.4,,,47.3,-122.533
+1794,1949,United States,"Columbia River Valley, Wa",19.81,,,47.82,-118.36
+1795,1949,Canada,British Columbia,0.61,8.1,,53.6,-133.3
+1799,1949,Papua New Guinea,Solomon Sea,0.3,7.5,,-5.5,154
+1808,1950,Costa Rica,Costa Rica-Nicaragua,2,7.7,,11,-85
+1809,1950,Indonesia,Banda Sea,,7.6,1,-3.8,128.3
+1810,1950,Guatemala,Guatemala,0.2,7.5,,14.31,-91.917
+1811,1950,Solomon Islands,Solomon Sea,1.2,7.3,,-10,159.5
+1813,1950,Mexico,S. Mexico,0.3,7.5,,16.48,-98.22
+1814,1951,United States,"Columbia River Valley, Wa",3,,,,
+1815,1951,United States,Hawaii,3.6,6.9,,19.5,-156
+1816,1951,Solomon Islands,Kavachi,,,,-9.02,157.95
+1817,1952,Japan,Se. Hokkaido Island,6.54,8.1,33,42.15,143.85
+1818,1952,Japan,Se. Hokkaido Island,0.3,7,,41.7,143.6
+1819,1952,United States,Hawaii,3,4.5,,19.1,-155
+1820,1952,Philippines,"E. Of Mindano, Philippines",0.33,7.8,,9.5,127.25
+1821,1952,United States,"Columbia River Valley, Wa",19.81,,,48.57,-118.15
+1822,1952,Costa Rica,Costa Rica-Panama,0.07,6.4,,10.088,-85.211
+1824,1952,Japan,Myojinsho Submarine Volcano,0.28,,,31.888,139.918
+1826,1952,Japan,Myojinsho Submarine Volcano,0.46,,31,31.888,139.918
+1827,1952,Japan,Myojinsho Submarine Volcano,0.36,,,31.888,139.918
+1828,1952,United States,"Columbia River Valley, Wa",,,,48.57,-118.15
+1829,1952,Russia,Kamchatka,23,9,10000,52.755,160.057
+1830,1953,United States,"Columbia River Valley, Wa",,,,48.57,-118.15
+1832,1953,United States,"Columbia River Valley, Wa",4.8,,,48.57,-118.15
+1833,1953,Japan,Myojinsho Submarine Volcano,6,,,31.888,139.918
+1835,1953,Russia,N. Kuril Islands,3,5.8,,50,156.5
+1838,1953,Papua New Guinea,Bismarck Sea,,,,-2.4,147.4
+1839,1953,United States,"Columbia River Valley, Wa",,,,,
+1840,1953,Fiji,Fiji Islands,15,6.4,8,-18.3,178.2
+1841,1953,Japan,"Kashima, Japan",3,7.4,1,34,141.7
+1842,1953,Peru,N. Peru,1,7.4,6,-3.4,-80.6
+1847,1954,Japan,"Miyagi, Japan",,6.1,,38.9,142.2
+1849,1955,Chile,Central Chile,1,7.1,1,-30,-72
+1852,1955,Papua New Guinea,Solomon Sea,,6.5,,-6.9,155.7
+1853,1955,Papua New Guinea,Bismarck Sea,,7.3,,-5.1,152.924
+1855,1956,Japan,Ne. Hokkaido Island,0.4,6.3,,44.3,144.1
+1859,1956,Greece,Cyclades,20,7.7,56,36.664,25.957
+1867,1957,United States,"Andreanof Islands, Ak",32,8.6,2,51.499,-175.626
+1869,1957,Indonesia,Nw. Irian Jaya,1.8,7.3,,-1.5,137
+1870,1957,Mexico,S. Mexico,1.3,7.9,65,16.5,-99.1
+1872,1957,Indonesia,South Of Java,0.7,5.5,,-8.2,107.3
+1877,1958,Ecuador,Colombia-Ecuador,,7.6,115,1.5,-79.5
+1880,1958,United States,"Se. Alaska, Ak",524.6,7.8,5,58.37,-136.665
+1884,1958,Russia,S. Kuril Islands,5,8.3,,44.53,148.54
+1886,1959,Japan,Sanriku,0.8,6.8,,37.5,142.2
+1890,1959,Russia,Kamchatka,0.2,8.2,,52.5,159.5
+1892,1959,Solomon Islands,Solomon Islands,1,7.3,,-7.5,156
+1893,1959,Japan,Sanriku,0.11,6.7,,37.5,143.2
+1898,1960,Japan,Sanriku,1,7.5,,39.8,143.4
+1899,1960,Japan,Sanriku,0.75,6.7,,39.4,143.7
+1901,1960,Chile,Central Chile,0.5,8.2,,-37.872,-73.243
+1902,1960,Chile,Southern Chile,25,9.5,2226,-38.143,-73.407
+1904,1960,Papua New Guinea,Solomon Sea,,6.6,,-9.4,152.3
+1905,1960,Japan,Sanriku,0.3,6.7,,40.3,142.5
+1907,1960,Peru,N. Peru,9,7.6,66,-6.828,-81.034
+1910,1961,Japan,"Kashima, Japan",0.4,6.8,,36,142.3
+1911,1961,Japan,"Kashima, Japan",0.4,6.4,,36,141.9
+1912,1961,Japan,"Kashima, Japan",0.4,6.5,,36.2,141.9
+1913,1961,Russia,S. Kuril Islands,1,6.6,,43.2,147.9
+1914,1961,Japan,Seikaido,0.65,7.6,2,31.6,131.8
+1920,1961,Japan,Ryukyu Islands,0.2,6.6,,29.6,131.8
+1921,1961,Vanuatu,Vanuatu Islands,0.9,7.3,,-18.421,168.411
+1924,1961,Japan,Se. Hokkaido Island,0.1,7,,42.9,145.6
+1927,1961,Japan,Se. Hokkaido Island,0.1,6.9,,42.7,145.7
+1928,1962,Panama,Costa Rica-Panama,0.1,6.8,,8.008,-82.757
+1929,1962,Japan,Sanriku,1,7.2,,38.073,142.741
+1930,1962,Japan,Se. Hokkaido Island,0.1,7,,42.2,143.9
+1931,1962,Mexico,S. Mexico,0.81,7,4,17.2,-99.6
+1932,1962,Mexico,S. Mexico,0.34,7.2,3,17.2,-99.5
+1939,1963,Greece,Corinth Gulf,6,,2,38.31,22.02
+1940,1963,Taiwan,E. Taiwan-Ryukyu Islands,0.2,7.3,15,24.4,122.1
+1946,1963,Russia,S. Kuril Islands,0.12,7.1,,44.426,149.272
+1947,1963,Russia,S. Kuril Islands,4.5,8.5,,44.772,149.798
+1948,1963,Russia,S. Kuril Islands,15,7.9,,44.772,150.563
+1954,1964,United States,"Prince William Sound, Ak",51.8,9.2,139,60.908,-147.339
+1956,1964,Indonesia,Off Northwest Coast Of Indonesia,,7,,5.8,95.4
+1957,1964,Japan,Nw. Honshu Island,0.6,6.9,,40.3,139
+1959,1964,Japan,Nw. Honshu Island,5.8,7.6,36,38.384,139.232
+1960,1964,Russia,S. Kuril Islands,0.08,6.8,,47.159,153.876
+1961,1964,Papua New Guinea,New Britain,0.05,7.6,,-5.7,150.7
+1962,1964,Japan,Nw. Honshu Island,0.1,6.3,,40.4,138.9
+1963,1965,Indonesia,Sanana Island,,7.6,71,-2.4,126.1
+1964,1965,United States,"Rat Islands, Aleutian Islands, Ak",10.7,8.7,,51.251,178.715
+1967,1965,United States,"Rat Islands, Aleutian Islands, Ak",0.1,7.6,,50.32,177.93
+1970,1965,Russia,S. Kuril Islands,0.1,7.2,,44.7,148.7
+1971,1965,United States,"Fox Islands, Aleutian Islands, Ak",0.08,6.5,,53.03,-167.55
+1972,1965,Greece,North Corinth Gulf,3,6.1,2,38.384,22.545
+1973,1965,Vanuatu,Vanuatu Islands,7,7,,-15.8,167.2
+1974,1965,Vanuatu,Vanuatu Islands,2,7.4,,-15.9,166.8
+1975,1965,Mexico,Mexico,0.4,7.8,6,16.3,-95.8
+1977,1965,Philippines,"Taal, Luzon Island",4.7,,355,14.002,120.993
+1980,1966,Taiwan,E. Taiwan-Ryukyu Islands,0.1,7.6,7,24.1,122.6
+1981,1966,Solomon Islands,Solomon Islands,0.2,7.1,,-10.343,160.883
+1982,1966,Peru,Central Peru,3,8.1,110,-10.748,-78.638
+1984,1966,Chile,Northern Chile,0.42,7.8,3,-25.5,-70.7
+1987,1967,Indonesia,Makassar Strait,,5.5,71,-3.7,119.3
+1988,1967,Indonesia,Northeast Sumatra,,6.1,14,5.5,97.3
+1989,1967,Papua New Guinea,Bismarck Sea,0.1,6.4,,-4.4,152.5
+1994,1967,Chile,Northern Chile,,7.5,1,-21.7,-69.5
+1996,1968,Russia,S. Kuril Islands,0.18,7.3,,43.586,146.701
+1997,1968,Greece,"Lemnos Island, North Aegean Sea",1.2,7.2,22,39.368,24.957
+1998,1968,Japan,Seikaido,3.07,7.5,1,32.3,132.5
+2000,1968,Japan,Off East Coast Of Honshu Island,6,8.2,52,40.8,143.2
+2001,1968,Japan,Sanriku,0.95,7.2,,39.4,143.1
+2003,1968,Philippines,E. Luzon Island,0.16,7.3,270,16.5,122.2
+2006,1968,Indonesia,N. Moluccas Islands,0.4,7.6,,1.4,126.2
+2007,1968,Indonesia,Banda Sea,10,7.8,200,0.2,119.8
+2011,1969,Indonesia,Makassar Strait,4,7,664,-3.201,118.904
+2012,1969,Portugal,Portugal,0.9,7.8,25,36.017,-10.95
+2013,1969,Japan,Ryukyu Islands,0.1,6.5,,32.2,132.1
+2014,1969,Papua New Guinea,Bismarck Sea,,5.4,,-6.6,146.9
+2015,1969,Russia,S. Kuril Islands,5,8.2,,43.6,147.9
+2016,1969,Russia,Kamchatka,15,7.7,,57.7,163.6
+2018,1969,Guadeloupe (French Territory),Grand Bourg,0.23,7.2,,15.8,-59.7
+2019,1970,Philippines,Philippine Trench,0.06,7.6,,6.8,126.7
+2020,1970,Philippines,Philippine Sea,4.27,7.3,15,15.78,121.71
+2021,1970,Peru,N. Peru,0.46,7.9,66794,-9.2,-78.8
+2025,1970,Japan,Seikaido,0.32,7,,32.2,131.7
+2027,1970,Philippines,Philippine Trench,,6,,20.675,122.009
+2028,1970,Papua New Guinea,Papua New Guinea,3,7.3,18,-4.907,145.471
+2031,1971,United States,"Andreanof Islands, Ak",0.04,7.1,,51.228,-177.173
+2033,1971,Chile,Central Chile,0.6,7.8,83,-32.5,-71.2
+2034,1971,Papua New Guinea,Solomon Sea,6,7.9,3,-5.5,153.9
+2035,1971,Papua New Guinea,Solomon Sea,10,8.1,,-4.868,153.182
+2036,1971,Japan,Japan Trench,0.51,7.3,,41.4,143.5
+2038,1971,Russia,Tatar Strait,0.09,6.6,,46.4,141.1
+2039,1971,Russia,Tatar Strait,0.07,6.2,,46.3,140.9
+2041,1971,Russia,Tatar Strait,0.03,6,,46.4,141.1
+2043,1971,Solomon Islands,"Tinakula, Santa Cruz Islands",,,,-10.38,165.8
+2044,1971,Russia,Kamchatka,0.47,7.8,,56,163.3
+2045,1972,Taiwan,E. Taiwan,0.05,7.5,1,22.5,122.3
+2046,1972,Japan,East Off Hachijo Island,0.42,7.4,,33.3,140.8
+2049,1972,United States,"Se. Alaska, Ak",0.1,7.6,,56.82,-135.685
+2051,1972,Papua New Guinea,Solomon Sea,0.6,7.1,,-6,152.9
+2052,1972,Papua New Guinea,Solomon Sea,1.5,,,-6.7,147
+2056,1972,Japan,Chichi Jima,0.5,7.4,,33.3,140.7
+2058,1973,Mexico,S. Mexico,1.13,7.5,56,18.48,-103
+2059,1973,Russia,N. Kuril Islands,1.5,7.2,,50.5,156.6
+2060,1973,Japan,Hokkaido Island,5.96,7.7,,43.2,145.8
+2061,1973,Russia,S. Kuril Islands,0.64,7.1,,43.3,146.4
+2062,1973,Chile,Central Chile,0.2,6.7,,-32.5,-71.5
+2063,1974,Solomon Islands,Solomon Islands,1.5,7,,-7.5,155.9
+2064,1974,Solomon Islands,Solomon Islands,2.3,7.1,,-7.4,155.6
+2065,1974,Japan,Tokaido,0.2,6.7,30,34.6,138.7
+2067,1974,Russia,S. Kuril Islands,0.37,6.7,,43.2,146.7
+2068,1974,Peru,Central Peru,0.92,8.1,78,-12.27,-77.79
+2069,1974,Papua New Guinea,"Ritter Island, Papua New Guinea",0.5,,,-5.52,148.121
+2075,1975,Russia,S. Kuril Islands,5.5,7,,43.024,147.734
+2076,1975,Papua New Guinea,Solomon Sea,2,7.9,,-6.59,155.054
+2079,1975,Philippines,Philippine Trench,3,7.6,1,12.54,125.993
+2080,1975,United States,Hawaii,14.3,7.7,2,19.451,-155.033
+2081,1975,Samoa,Samoa Islands,0.38,7.8,,-16.265,-172.467
+2083,1976,New Zealand,Kermadec Islands,0.9,7.9,,-29.19,-177.443
+2084,1976,Russia,S. Kuril Islands,0.38,7,,44.915,149.123
+2085,1976,Guatemala,Guatemala,0.12,7.5,23000,15.324,-89.101
+2086,1976,Philippines,Moro Gulf,9,8,8000,6.292,124.09
+2088,1977,Samoa,Samoa Islands,0.08,7.6,,-16.696,-172.095
+2089,1977,Solomon Islands,Solomon Islands,0.15,6.8,34,-9.828,163.323
+2090,1977,Solomon Islands,Solomon Islands,0.04,8.1,18,-9.965,160.731
+2091,1977,Tonga,Tonga Trench,0.4,7.2,1,-22.878,-175.9
+2092,1977,Indonesia,Sunda Islands,15,8.3,189,-11.164,118.378
+2096,1978,Japan,Tokaido,0.35,6.6,25,34.809,139.259
+2097,1978,Russia,S. Kuril Islands,0.07,6.7,,44.026,149.002
+2099,1978,Russia,S. Kuril Islands,0.17,6.8,,44.209,148.971
+2101,1978,Russia,S. Kuril Islands,0.3,7.5,,44.932,148.439
+2103,1978,Russia,S. Kuril Islands,0.65,7.6,,44.244,148.862
+2105,1978,Japan,Sanriku,0.6,7.7,28,38.19,142.03
+2106,1978,Philippines,"Mindanao Island, Philippines",0.03,6.9,,8.249,122.403
+2108,1978,Taiwan,Taiwan,0.05,7.4,,22.282,121.512
+2110,1979,Japan,"Iwate, Japan",0.12,6.4,,40.232,143.703
+2111,1979,United States,"Se. Alaska, Ak",0.15,7.5,,60.691,-141.671
+2112,1979,Mexico,S. Mexico,1.3,7.6,5,17.813,-101.276
+2113,1979,Montenegro,Montenegro,3,6.9,131,42.096,19.209
+2115,1979,Indonesia,Lomblen Island [Lembata],9,,1239,-8.6,123.5
+2119,1979,Indonesia,Irian Jaya,2,7.9,115,-1.679,136.04
+2120,1979,France,French Riviera (Ligurian Sea),10,,9,43.7,7.25
+2122,1979,Colombia,"Colombia: Off Shore, Pacific Ocean",6,8.1,600,1.555,-79.276
+2123,1980,Russia,S. Kuril Islands,0.16,7,,43.53,146.753
+2124,1980,Japan,Honshu Island,0.56,6.2,,34.808,139.181
+2125,1980,Solomon Islands,Solomon Islands,0.14,7.9,,-12.525,165.916
+2126,1981,Japan,E. Honshu Island,0.37,6.9,,38.64,142.75
+2128,1981,Greece,Athens-Eastern Gulf Of Corinth,1,6.7,22,38.222,22.934
+2130,1981,New Zealand,New Zealand,0.3,7.6,,-48.786,164.357
+2131,1981,Samoa,Samoa Islands,1,7.7,,-14.96,-173.085
+2132,1981,Mexico,Mexico,0.09,7.3,3,18.084,-102.084
+2135,1982,Japan,Hokkaido Island,1.3,6.9,110,42.158,142.361
+2136,1982,Japan,"Ibaraki, Japan",0.4,7.2,,36.194,141.702
+2137,1982,Tonga,Kermadec Islands,0.2,7.5,,-24.133,-175.864
+2139,1982,Japan,S. Of Honshu Island,0.19,6.4,,33.826,139.434
+2140,1983,Indonesia,Banda Sea,3,6.9,,-4.056,127.924
+2141,1983,Papua New Guinea,New Britain,0.13,7.9,,-4.883,153.581
+2142,1983,Japan,"Noshiro, Japan",14.93,7.8,104,40.462,139.102
+2144,1983,Japan,"Noshiro, Japan",0.6,5.9,,40.249,138.948
+2145,1983,Japan,N. Honshu Island,1,6.9,,41.346,139.099
+2147,1983,Russia,"Kamchatka Bay, Russia",0.1,7.1,,55.867,161.287
+2148,1983,Philippines,Luzon Island,,6.6,16,18.231,120.86
+2149,1983,Chile,Northern Chile,0.2,7.7,5,-26.535,-70.563
+2150,1983,United Kingdom territory,Chagos Archipelago Region,1.5,7.7,,-6.852,72.11
+2152,1984,Greece,"Corinthos Gulf, Greece",,5.6,,38.308,22.11
+2153,1984,Russia,S. Kuril Islands,0.2,7.2,,44.117,148.192
+2154,1984,Japan,"Tori Shima, Okinawa",0.5,5.5,,31.448,140.036
+2155,1984,Japan,"Kyushu, Japan",0.2,7,,32.386,131.945
+2156,1984,Japan,Honshu Island,0.13,6.9,,34.006,141.5
+2157,1984,Russia,Kamchatka,0.2,6.8,,56.194,163.46
+2158,1985,Chile,Central Chile,3.5,8,180,-33.132,-71.708
+2159,1985,Guadeloupe (French Territory),Guadeloupe,0.12,6.3,,17.02,-62.28
+2161,1985,Papua New Guinea,New Ireland,1.3,7.3,,-4.439,152.828
+2162,1985,Mexico,Mexico,3,8,9500,18.19,-102.533
+2163,1985,Mexico,Mexico,1.2,7.6,,17.802,-101.647
+2164,1986,United States,"Andreanof Islands, Ak",0.9,8,,51.52,-174.776
+2166,1986,New Zealand,Kermadec Islands,0.22,7.8,,-28.117,-176.367
+2167,1987,Japan,E. Honshu Island,0.1,6.7,,36.988,141.689
+2168,1987,Papua New Guinea,Solomon Sea,1.5,7.4,3,-6.088,147.689
+2169,1987,Chile,Northern Chile,0.2,7.6,1,-24.388,-70.161
+2170,1987,Japan,Kyushu Island,0.04,6.7,2,32.034,131.837
+2171,1987,Japan,Honshu Island,0.16,5.1,,37.447,137.865
+2173,1987,Vanuatu,Vanuatu Islands,0.1,6.7,,-14.074,167.828
+2174,1987,Tonga,Tonga Islands,0.25,7.3,,-17.94,-172.225
+2175,1987,Papua New Guinea,Solomon Sea,0.04,7,,-7.288,154.371
+2176,1987,Papua New Guinea,Solomon Sea,0.07,7.4,,-6.266,149.06
+2177,1987,United States,"Gulf Of Alaska, Ak",0.06,7.2,,58.586,-143.27
+2179,1987,United States,"Gulf Of Alaska, Ak",0.43,7.9,,58.679,-142.786
+2180,1988,Chile,Northern Chile,0.1,7.2,,-24.753,-70.433
+2181,1988,United States,"Gulf Of Alaska, Ak",0.19,7.8,,57.262,-142.747
+2182,1988,Philippines,North Of Luzon Island,1.03,5.4,,18.606,121.013
+2183,1988,Papua New Guinea,Papua New Guinea,,6.8,,-5.964,148.78
+2184,1988,Solomon Islands,Solomon Islands,0.09,7.6,1,-10.258,160.896
+2185,1989,Australia,Macquarie Island,0.15,8.1,,-52.341,160.568
+2186,1989,United States,Hawaii,0.29,6.5,,19.362,-155.083
+2187,1989,United States,"Semidi Islands, Ak",0.1,7.1,,55.543,-156.835
+2188,1989,United States,N. California,1,6.9,62,37.036,-121.883
+2189,1989,Japan,N. Honshu Island,0.11,6.5,,39.571,143.333
+2190,1989,Japan,Japan,0.9,7.4,,39.837,142.76
+2191,1990,Japan,Japan,0.16,6.4,,34.706,139.252
+2192,1990,Costa Rica,Costa Rica,1,7.3,,9.907,-84.753
+2194,1990,Usa Territory,"Mariana Trench, N. Mariana Islands",1.8,7.5,,15.125,147.596
+2196,1990,Japan,"W. Of Bonin Islands, Izu Is., Japan",0.2,6.5,,33.267,138.643
+2197,1990,Italy,Eastern Sicily,,5.3,19,37.3,15.438
+2198,1990,Taiwan,Taiwan,0.04,6.3,,23.722,121.627
+2199,1991,Solomon Islands,Solomon Islands,0.02,6.9,,-9.929,159.139
+2200,1991,Russia,N. Kuril Islands,0.1,5.7,,48.268,154.328
+2201,1991,United States,"Bering Sea, Ak",0.15,6.7,,58.427,-175.45
+2202,1991,Costa Rica,"Limon, Pandora",3,7.6,90,9.685,-83.073
+2205,1991,Solomon Islands,Solomon Islands,0.15,7.2,,-9.094,158.442
+2207,1992,China,South China Sea,0.8,3.7,,18,108
+2208,1992,United States,"Cape Mendocino, N. California",1.8,7.2,,40.368,-124.316
+2209,1992,Philippines,Philippines,6,7.3,,7.191,126.762
+2210,1992,Solomon Islands,Santa Cruz Islands,,7.1,,-11.122,165.239
+2211,1992,Japan,Honshu Island,0.3,7,,39.419,143.33
+2213,1992,Nicaragua,Nicaragua,9.9,7.6,170,11.5,-87.609
+2214,1992,Indonesia,Flores Sea,26.2,7.8,2500,-8.48,121.896
+2215,1993,Japan,Honshu Island,0.5,6.3,,37.634,137.245
+2218,1993,Russia,Kamchatka,0.1,7.5,,51.218,157.829
+2219,1993,Japan,Sea Of Japan,32,7.7,231,42.851,139.197
+2220,1993,Japan,Japan,0.16,6.3,,41.985,139.839
+2221,1993,Usa Territory,"Guam, Mariana Islands",2.4,7.8,,12.982,144.801
+2222,1993,Russia,Kamchatka,0.05,7,,51.934,158.647
+2223,1994,United States,"West Coast, Usa",0.1,6.7,57,34.213,-118.537
+2224,1994,Indonesia,Halmahera,2,7,9,1.015,127.733
+2226,1994,Japan,Hokkaido Island,0.11,6.4,,40.608,143.683
+2227,1994,Indonesia,South Of Java,13.9,7.8,238,-10.477,112.835
+2228,1994,United States,N. California,0.07,7,,40.402,-125.68
+2229,1994,Papua New Guinea,Papua New Guinea,3,,4,-4.238,152.214
+2230,1994,Russia,S. Kuril Islands,10.4,8.3,11,43.773,147.321
+2231,1994,Indonesia,Halmahera,3,6.8,1,-1.258,127.98
+2232,1994,Russia,S. Kuril Islands,0.2,7.3,,43.905,147.916
+2233,1994,United States,"Skagway, Ak",9,,1,59.5,-135.3
+2234,1994,Philippines,Philippine Islands,7.3,7.1,81,13.525,121.067
+2235,1994,Japan,"Tohuku, Japan",0.53,7.8,3,40.525,143.419
+2236,1995,Japan,"Kobe, Japan",0.34,6.9,6434,34.59,135.069
+2240,1995,Samoa,Samoa Islands,0.09,7.4,,-15.199,-173.529
+2241,1995,Philippines,Samar Island,2,7.2,,12.059,125.58
+2242,1995,Philippines,Samar Island,0.1,6.8,,12.047,125.92
+2245,1995,Indonesia,Timor Sea,4,6.9,11,-8.452,125.049
+2246,1995,New Caledonia,Loyalty Islands,8,7.7,,-23.008,169.9
+2247,1995,Russia,Sakhalin Island,0.1,7.1,1989,52.629,142.827
+2248,1995,Greece,Gulf Of Corinth: Aiyion,1,6.5,26,38.401,22.283
+2249,1995,Chile,Northern Chile,3,8,3,-23.34,-70.294
+2250,1995,Papua New Guinea,Solomon Sea,0.28,7.7,,-5.799,154.178
+2251,1995,Mexico,S. Mexico,0.4,7.4,3,16.779,-98.597
+2252,1995,Mexico,S. Mexico,5.1,8,50,19.055,-104.205
+2253,1995,Japan,Ryukyu Islands,2.59,7.1,,27.929,130.175
+2254,1995,Japan,Ryukyu Islands,1.5,6.8,,28.094,130.148
+2255,1995,Chile,Northern Chile,0.07,6.7,,-28.906,-71.417
+2256,1995,Egypt,Gulf Of Elat-Aqaba,4,7.2,11,28.826,34.799
+2257,1995,Russia,S. Kuril Islands,1.1,7.9,,44.663,149.3
+2258,1996,Greece,W. Corinth Gulf,2,,,38.367,22.083
+2259,1996,Indonesia,Sulawesi,3.43,7.9,9,0.729,119.931
+2260,1996,Indonesia,Irian Jaya,7.7,8.2,164,-0.891,136.952
+2261,1996,Peru,N. Peru,5.04,7.5,12,-9.593,-79.587
+2262,1996,Mexico,Mexico,0.1,7.1,,15.978,-98.07
+2263,1996,United States,"Andreanof Islands, Ak",0.51,7.9,,51.564,-177.632
+2264,1996,United States,"Andreanof Islands, Ak",0.18,7.3,,51.478,-176.847
+2265,1996,Japan,Honshu Island,0.3,5.7,,31.555,139.931
+2266,1996,Chile,Easter Island Region,0.09,6.9,,-22.118,-113.436
+2267,1996,Japan,Kyushu Island,0.2,6.6,,30.568,131.093
+2268,1996,Japan,Kyushu Island,0.55,6.7,,31.885,131.468
+2269,1996,Peru,S. Peru,0.4,7.7,14,-14.993,-75.675
+2270,1996,Japan,Sea Of Japan,0.2,6.7,,31.789,131.314
+2273,1997,Solomon Islands,Santa Cruz Is. Vanuatu,3,7.7,,-12.584,166.676
+2274,1997,Venezuela,Cariaco-Cumana,1,7,81,10.598,-63.486
+2275,1997,Tonga,Tonga Islands,0.1,7.7,,-22.1,-176.77
+2277,1997,Russia,Kamchatka,8,7.8,,54.841,162.035
+2278,1997,Russia,Kamchatka,8,,,54.841,162.035
+2279,1997,Montserrat,White River Valley,3,,,16.72,-62.18
+2280,1998,Taiwan,Taiwan:  Southeast Of,0.13,7.5,,22.306,125.308
+2281,1998,Papua New Guinea,Papua New Guinea,15.03,7,1636,-2.943,142.582
+2289,1615,Ukraine,Black Sea,1,5.7,,44.9,35.5
+2290,1650,Ukraine,Azov And Black Seas,,7,,44.7,33.3
+2294,1869,Ukraine,Black Sea,1,5.6,,44.75,35
+2296,1905,Russia,Black Sea,0.5,5.1,,44.5,37.5
+2298,1927,Ukraine,"Crimea, Black Sea",0.7,6,,44.4,34.4
+2299,1927,Ukraine,"Crimea, Black Sea",1,6.8,11,44.4,34.5
+2301,1939,Turkey,South Black Sea,0.5,7.8,32700,39.907,39.586
+2302,1966,Russia,Black Sea,0.21,5.5,,44.75,37
+2303,1970,Russia,Black Sea,0.8,5.1,,43.84,39.34
+2321,1867,Greece,Lesbos,,7,563,39.2,26.4
+2325,1912,Turkey,Marmara Sea,2.7,7.2,2800,40.73,27.121
+2326,1999,Turkey,"Kocaeli, Turkey",2.52,7.6,17118,40.76,29.97
+2330,1870,Mexico,"Puerto Angel, Mexico",,7.9,24,15.4,-96.3
+2338,2000,Indonesia,Sulawesi,6,7.6,54,-1.105,123.573
+2339,1999,Vanuatu,Vanuatu Islands,6.6,7.5,10,-16.423,168.214
+2340,2000,Japan,"Kozu-Shima Island, Honshu",0.07,6.1,1,34.221,139.131
+2341,2000,Australia,South Indian Ocean,0.3,7.9,,-13.802,97.453
+2352,2000,Papua New Guinea,Bismarck Sea,3,8,2,-4.001,152.327
+2355,1840,United States,"Philadelphia, Pennsylvania",,5.2,,39.8,-75.2
+2360,1886,United States,"Charleston, Sc",,7.3,,32.9,-80
+2368,1964,United States,"Long Island, Ny",0.28,,,40.8,-73.1
+2369,1989,Usa Territory,Puerto Rico,0.1,4.4,,18.986,-68.833
+2373,2001,Peru,S. Peru,8.8,8.4,103,-16.265,-73.641
+2376,1802,Venezuela,Cumana,,,,10.3,-64.5
+2377,1856,Honduras,Bay Of Honduras,5,7.5,,16,-88
+2385,1961,Colombia,Ne Colombia; W Venezuela,,6.5,,8.9,-73.4
+2392,1996,Russia,"Karymskoye, Kamchatka, Russia",30,,,54.05,159.43
+2394,2002,Philippines,"Mindanao Island, Philippines",3,7.5,15,6.033,124.249
+2395,2002,Japan,Japan,0.05,6.4,,23.346,124.09
+2396,2002,Taiwan,Taiwan,0.2,7.1,5,24.279,122.179
+2397,2002,Vanuatu,Vanuatu Islands,3,7.2,,-17.6,167.856
+2398,2002,Papua New Guinea,Bismarck Sea,5.5,7.6,4,-3.26,142.94
+2399,2002,India,"Andaman Islands, India",,6.5,2,13.036,93.068
+2401,2003,Solomon Islands,Solomon Islands,2,7.3,,-10.491,160.77
+2402,2003,Mexico,S. Mexico,0.61,7.5,29,18.77,-104.104
+2403,2003,Algeria,N. Algeria,3,6.8,2287,36.964,3.634
+2404,2001,Taiwan,Taiwan,0.16,6.8,,23.954,122.734
+2406,2003,Japan,Hokkaido Island,4.4,8.3,2,41.815,143.91
+2425,1966,Solomon Islands,Santa Cruz Islands,2,7.8,,-11.893,166.445
+2428,2003,Japan,E. Honshu Island,0.32,7,,37.812,142.619
+2429,2003,United States,"Rat Islands, Aleutian Islands, Ak",0.33,7.8,,51.146,178.65
+2430,1971,Russia,Tatar Strait,0.07,5.5,,46.7,141.4
+2431,1971,Russia,Tatar Strait,2,7.3,,46.529,141.185
+2433,1902,Martinique (French Territory),Mount Pelee,4,,,14.82,-61.17
+2434,2004,Indonesia,Seram Island,,6.7,,-3.12,127.4
+2436,2004,Japan,South Coast Honshu Island,0.63,7.2,,33.07,136.618
+2437,2004,Japan,South Coast Honshu Island,0.93,7.4,,33.184,137.071
+2438,1968,Japan,Off Coast Of Honshu Island,0.58,7.5,,41.5,142.7
+2439,2004,Indonesia,Off W. Coast Of Sumatra,50.9,9.1,227899,3.295,95.982
+2442,1811,United States,Ar: Ne -  New Madrid Earthquakes,,8.5,,35.6,-90.4
+2448,1823,Canada,Lake Erie,2.74,,,42.29,-81
+2452,1895,United States,"High Bridge, Nj",,4.3,,40.667,-74.883
+2460,1952,United States,"Lake Huron, Mi",1.52,,,43.1,-82.4
+2461,1954,United States,"Michigan City, In (Lake Michigan)",3,,7,41.7,-86.883
+2466,2005,Japan,E. Honshu Island,0.39,6.6,,34.064,141.491
+2487,2005,Indonesia,Indonesia,4.2,8.6,1319,2.085,97.108
+2507,2005,Indonesia,Kepulauan Mentawai,0.4,6.7,,-1.644,99.607
+2547,2005,United States,N. California,0.1,7.2,,41.301,-125.97
+2548,2005,Japan,E. Coast Honshu Island,0.05,7.2,,38.276,142.039
+2567,1975,Atlantic Ocean,Azores Gibraltar Fracture Zone,0.5,7.8,,35.962,-17.576
+2568,1977,Solomon Islands,Solomon Islands,,7.6,,-9.89,160.348
+2569,1978,Russia,S. Kuril Islands,0.05,6.6,,44.14,149.029
+2587,1998,Antarctica,Balleny Islands,0.08,8.1,,-62.877,149.527
+2590,2005,Japan,E. Coast Honshu Island,0.42,7,,38.107,144.896
+2591,1988,Italy,"La Fossa Volcano, Vulcano Is.",2,,,38.4,14.967
+2592,1994,Indonesia,South Of Java,3.7,6.6,,-10.362,112.892
+2593,1994,Indonesia,South Of Java,3,6.1,,-10.341,113.369
+2607,1874,United States,"Lituya Bay, Ak",24.38,,,58.64,-137.57
+2693,2004,Guadeloupe (French Territory),"Basse-Terre, Les Saintes",2,6.3,1,15.679,-61.706
+2694,2003,Montserrat,Soufriere Hills Volcano,4,,,16.722,-62.18
+2749,2006,Tonga,Tonga,0.27,8,,-20.187,-174.123
+2768,1775,Cuba,Santiago De Cuba,,,,19.9,-76
+2769,1783,Italy,Tyrrhenian Calabria,,6.9,30000,38.3,15.967
+2792,1917,Canada,"Halifax, Nova Scotia",7,,2000,44.633,-63.583
+2793,1848,Canada,"Fishing Ships Harbour, Newfoundland",,,,52.616,-55.766
+2794,1864,Canada,"Sw Avalon Peninsula, Newfoundland",,,,46.5,-53.7
+2812,1900,United States,"Lituya Bay, Ak",,,5,58.6,-137.5
+2832,2006,Indonesia,South Of Java,20.9,7.7,802,-9.284,107.419
+2873,1902,Saint Vincent And The Grenadines,Soufriere Volcano,1,,1680,13.33,-61.18
+2875,2006,Indonesia,Seram Island,3.5,6.7,4,-3.595,127.214
+2877,2006,Montserrat,Soufriere Hills Volcano,1,,,16.722,-62.18
+2878,1968,Chile,Easter Island Region,,,,-27.15,-109.45
+2879,1975,Canada,"Kitimat Inlet, British Columbia",4.1,,,53.98,-128.68
+2880,1999,Montserrat,Soufriere Hills Volcano,2,,,16.722,-62.18
+2881,1902,Martinique (French Territory),Mount Pelee,5,,23,14.82,-61.17
+2892,1906,Colombia,Buenaventura,,,,3.9,-77.033
+2913,1978,Italy,"Eastern Italy, Adriatic Sea",3,,,,
+2916,1980,Algeria,El Asnam,0.7,7.1,5000,36.199,1.374
+2917,1983,Greece,Ionian Sea,,7.2,,38.026,20.228
+2921,2004,Japan,Hokkaido Island,0.12,7,,43.006,145.119
+2922,2000,Greece,Crete,0.5,5.5,,34.22,25.69
+2923,2002,Italy,Stromboli Island,10.9,,,38.789,15.213
+2952,1707,Japan,Enshunada,11,8.4,2000,34.1,137.8
+2953,2003,New Zealand,South Island,4,7.2,,-45.104,167.144
+2954,1605,Japan,Enshunada,,7.9,1001,33.5,138.5
+2972,2006,Samoa,Samoa Islands,0.08,6.9,,-16.592,-172.033
+3012,2004,Canada,Vancouver Island,0.06,6.6,,49.277,-128.772
+3013,2004,Indonesia,Kepulauan Alor,2,7.5,34,-8.152,124.868
+3014,2004,Australia,Macquarie Island,0.3,8.1,,-49.312,161.345
+3015,2003,New Caledonia,Loyalty Islands,0.15,7.3,,-22.015,169.766
+3016,2006,Russia,S. Kuril Islands,21.9,8.3,,46.592,153.266
+3017,2006,United States,Hawaii,0.1,6.7,,19.878,-155.935
+3018,1980,United States,Washington,250,,61,46.2,-122.18
+3019,2007,Russia,S. Kuril Islands,0.4,8.1,,46.243,154.524
+3033,1966,Solomon Islands,Santa Cruz Islands,0.8,7.2,,-12.334,166.684
+3034,1997,Japan,S. Of Honshu Island,0.03,6.2,,31.959,141.878
+3035,2007,Japan,Honshu: W Coast,0.1,6.7,1,37.336,136.588
+3036,1894,United States,"Puyallup River Delta, Tacoma, Wa",3,,2,47.286,-122.445
+3037,2007,Solomon Islands,Solomon Islands,12.1,8.1,52,-8.46,157.044
+3038,2007,Vanuatu,Vanuatu Islands,0.08,7.1,,-20.617,169.357
+3042,1965,Greece,Aegean Sea,,6.3,38,39.4,24
+3044,2007,Chile,Southern Chile,50,6.2,10,-45.285,-72.606
+3052,1930,Myanmar (Burma),Myanmar Coast,1.06,7.4,500,17.733,96.406
+3073,1970,Russia,Caspian Sea,,6.7,31,43.191,47.14
+3075,1790,Algeria,Oran,1.8,,3000,35.7,-0.6
+3104,2007,Japan,Honshu: W Coast,,6.6,15,37.57,138.478
+3121,1562,Italy,Reggio Di Calabria,,,,40.5,15.5
+3122,1564,France,Liguria-Cote D'Azur,,5.8,650,44.017,7.283
+3127,1624,Italy,Delta Of The Po,,,,44.6,11.8
+3128,1627,Italy,Gargano Peninsula,,6.7,5000,41.733,15.35
+3129,1631,Italy,Bay Of Naples,5,,4000,40.821,14.426
+3133,1646,Italy,Livorno,,5.2,,43.55,10.317
+3135,1661,Italy,Gulf Of Venice,,,,,
+3136,1672,Italy,Central Adriatic,,5.6,1500,43.933,12.583
+3137,1682,Italy,Bay Of Naples,,,,,
+3139,1693,Italy,Island Of Sicily,12,7.4,54000,37.133,15.017
+3147,1916,Italy,Stromboli Island,10,5.1,,38.817,15.233
+3149,1707,Italy,Bay Of Naples,,,,,
+3154,1726,Italy,Northern Sicily,,5.8,250,38.117,13.35
+3155,2007,Russia,Tatar Strait,3.2,6.2,2,47.116,141.798
+3156,2007,United States,"Aleutian Islands, Ak",0.03,6.7,,51.307,-179.971
+3159,1731,Italy,Tyrrhenian Sea,,6.3,3600,41.5,15.5
+3160,1741,Greece,Island Of Rhodes,,7.3,,36.2,28.5
+3161,1742,Italy,Livorno,,,,43.5,10.2
+3168,2007,Peru,S. Peru,10.05,8,596,-13.386,-76.603
+3209,1783,Italy,Messina Straits,16,5.9,1500,38.217,15.633
+3210,1783,Italy,Tyrrhenian Calabria,,5.9,,38.767,16.3
+3211,1783,Italy,Tyrrhenian Calabria,,6.9,,38.783,16.467
+3212,1784,Italy,Ionian Calabria,,4.1,,38.317,16.4
+3215,1802,Algeria,Harbour Of Algiers,,,,36.5,2.9
+3217,1805,Italy,Campania,,6.6,,41.5,14.467
+3223,1818,Italy,Eastern Sicily,,6,72,37.6,15.133
+3226,1973,Philippines,Quezon,1.3,7.5,15,13.4,122.8
+3228,2007,Indonesia,Sumatra,5,8.4,25,-4.438,101.367
+3229,1999,French Polynesia,Fatu Hiva,8,,,-10.52,-138.67
+3248,2007,New Zealand,Auckland Islands,0.35,7.4,,-49.418,163.954
+3290,1828,Italy,Liguria-Cote D'Azur,,5.7,15,44.821,9.047
+3293,2007,Chile,Northern Chile,0.28,7.7,2,-22.247,-69.89
+3295,1836,Italy,Rossano,,,589,39.6,16.6
+3297,1968,Turkey,Black Sea,3,6.6,24,41.8,32.3
+3309,1970,United States,"Andreanof Islands, Ak",0.03,6,,57.5,-153.9
+3310,1951,Taiwan,Taiwan,0.3,7.3,68,23.8,121.7
+3313,1846,Italy,Livorno,,6.1,56,43.4,10.6
+3314,1846,Italy,Tuscany,,,,43.5,10.5
+3316,1846,Italy,Tuscany,,,,,
+3317,1846,Italy,Tuscany,,,,,
+3318,1846,Italy,Tuscany,,,,,
+3319,1846,Italy,Tuscany,,,,,
+3320,1846,Italy,Tuscany,,,,,
+3321,1846,Italy,Tuscany,,,,,
+3322,1846,Italy,Tuscany,,,,,
+3323,1846,Italy,Tuscany,,,,,
+3325,1847,Italy,Livorno,,,,,
+3326,1847,Italy,Livorno,,,,,
+3327,1847,Italy,Livorno,,,,,
+3348,2007,Canada,"Chehalis Lake, Chilliwack",38,,,49.467,-122.01
+3349,1967,Venezuela,Caracas,0.08,6.6,300,10.559,-67.33
+3350,1969,Sweden,Norsalv River,5,,,59.4,13.5
+3380,1856,Algeria,Sea Of Alboran,5,,8,37.1,5.7
+3382,2008,Indonesia,Sumatra,0.12,6.5,,-2.486,99.972
+3392,1956,Greece,"Amorgos Island, Aegean Islands",10,6.8,,36.8,25.5
+3393,1955,Greece,Volos Gulf,,6.2,8,39.4,23.1
+3394,1954,Algeria,Sea Of Alboran,0.33,6.7,1243,36.274,1.594
+3395,1954,Italy,Stromboli Island,,,,38.789,15.213
+3396,1953,Cyprus,Levantian Sea,,6.3,40,34.741,32.335
+3398,1953,Greece,Ionian Sea,,7.2,476,38.3,20.8
+3411,1905,Italy,Tyrrhenian Calabria,1.3,7.1,557,38.67,16.07
+3413,1906,Italy,Tyrrhenian Sea,0.4,,350,40.821,14.426
+3415,1907,Italy,Ionian Calabria,,5.9,158,38.133,16.017
+3422,1870,Italy,Tyrrhenian Sea,,,,39.28,16.28
+3432,1794,Greece,Corinth Gulf,,5.5,,38.3,22.3
+3438,1856,Algeria,Sea Of Alboran,3.75,,5,37.1,5.7
+3442,1862,Greece,Ionian Sea,,,,38.25,22.25
+3446,1867,Greece,Ionian Sea,,7.4,223,38.233,20.424
+3450,1868,Italy,Lake Garda,,,,45.7,10.7
+3453,1875,Italy,Adriatic Sea,,,,44.2,12.4
+3454,1876,Italy,Ligurian Sea,,,,,
+3461,1885,France,Ligurian Sea,,,,,
+3464,1888,Greece,Gulf Of Corinth,,6.1,,38.2,22.1
+3466,1891,Algeria,Sea Of Alboran,,,36,36.5,1.8
+3487,1672,Greece,Aegean Sea,,6.8,,,
+3489,1742,Greece,Corinth Gulf,,,,,
+3490,2014,Norway,Statland,8.2,,,64.495,11.153
+3493,1769,Greece,Corinth Gulf,,6.5,,38.4,12.2
+3495,1778,Greece,Aegean Sea,,,,,
+3497,1896,Greece,Ionian Sea,,,,,
+3500,1911,Albania,Ochrida Lake,,6.7,,40.9,20.8
+3504,1926,Greece,Argolikos Gulf,,7.2,,36.5,23.3
+3505,2008,New Caledonia,Loyalty Islands,0.16,7.3,,-20.071,168.892
+3506,1973,Russia,S. Kuril Islands,0.21,6.6,,43.2,146.6
+3507,1986,Taiwan,Taiwan,0.3,7.8,15,23.901,121.574
+3508,2000,Japan,Honshu: S Coast,0.07,6.1,,34.319,139.26
+3509,2000,Japan,Honshu: S Coast,0.14,6.5,,33.901,139.376
+3535,2000,Greenland,"Paatuut, Greenland",50,,,70.25,-52.75
+3536,1895,Turkmenistan,Caspian Sea,,8.2,,39.5,53.7
+3537,1921,China,"Xiaosi, Dandong, Liaoning",,,,40.13,124.38
+3540,1858,United Kingdom,North Sea,6,,,51.03,1.61
+3542,1905,Norway,Loen,40.5,,61,61.866,6.85
+3543,1936,Norway,Loen,74,,73,61.87,6.851
+3544,1934,Norway,Tafjord,62.3,,41,62.267,7.4
+3548,1604,China,South China Sea,,8,,25,119.5
+3558,2008,Japan,Off East Coast Of Honshu Island,0.2,6.9,,37.552,142.214
+3559,1906,Ghana,Gold Coast,,5,,6.5,0.3
+3563,1608,Iran,Caspian Sea,,7.6,3000,36.4,50.5
+3564,1890,Iran,Caspian Sea,,7.2,171,36.6,54.6
+3569,1930,China,Jiangsu Province,,5.5,,32.2,119.4
+3571,1951,China,China: Gansu And Shanxi Provinces,2,6.3,,26.7,100
+3572,1954,China,China: Gansu And Shanxi Provinces,,7.3,,,
+3573,1955,China,"Jinsha River, Yunnan Province",1,6.8,,26.6,101.8
+3574,1958,China,Sichuan Province,,6.2,,31.5,105
+3578,1833,China,Yunnan Province,,8,6700,25.2,103
+3579,1918,China,Yunnan Province,,5.5,,26.9,103
+3580,1935,China,Sichuan Province,,6,100,28.7,103.6
+3587,2008,United States,"Kasatochi Volcano, Aleutian Is, Ak",0.19,,,52.18,-175.5
+3588,2008,South Africa,Southern Atlantic Ocean,2.55,,,-28.5,13.2
+3589,2008,Japan,Hokkaido Island,0.09,6.8,6,41.892,143.754
+3598,2007,Solomon Islands,Santa Cruz Islands,0.05,7.2,,-11.61,165.762
+3599,2007,Kermadec Islands,Kermadec Islands,0.03,7.8,,-25.996,-177.514
+3603,1933,Togo,Gold Coast,,,,6.9,0.6
+3618,2003,Algeria,Algiers,0.08,5.7,9,36.939,3.578
+3620,1930,Kenya,Mombasa,6,,,-4.05,39.667
+3621,2008,United States,Maine,3.6,,,43.8,-69.7
+3622,2006,Taiwan,Taiwan,0.12,7,2,21.799,120.547
+3623,2008,Indonesia,Sulawesi,0.13,7.3,6,1.271,122.091
+3638,1938,Congo,Nyamuragira,,,,-1.408,29.2
+3644,1879,Egypt,Gulf Of Suez,,5.9,,29,33
+3645,1884,Eritrea,Offshore Massawa,,6.2,,15.7,39.6
+3646,1969,Egypt,Gulf Of Suez,,7,2,27.7,34
+3647,2009,Indonesia,Near North Coast,0.39,7.6,5,-0.414,132.885
+3649,2009,Indonesia,Near North Coast,,7.3,,-0.691,133.305
+3690,1783,Italy,Messina Straits,,,1,38.25,15.717
+3691,2009,Russia,Kamchatka,0.11,7.4,,46.857,155.154
+3692,2009,Indonesia,Celebes Sea,0.13,7.2,,3.884,126.397
+3724,1941,Atlantic Ocean,Azores Gibraltar Fracture Zone,0.23,7.8,,37.301,-18.966
+3725,1901,Bulgaria,Black Sea,3,7.2,4,43.4,28.5
+3735,1953,Greece,Ionian Sea,1,6.8,,38.1,20.6
+3746,1924,Costa Rica,Costa Rica,,6.7,,9.587,-84.515
+3798,1968,Italy,Liguria-Cote D'Azur,3,4.6,,44.08,8
+3811,1916,Italy,Central Adriatic,,6,4,44.035,13.009
+4218,1930,Italy,Stromboli Island,2.5,,6,38.789,15.213
+4223,1930,Italy,Central Adriatic,,6,18,43.89,13.483
+4227,1944,Italy,Stromboli Island,,,,38.789,15.213
+4237,1987,Norway,Western Norway,3,,,62.2,6.65
+4239,1952,Norway,Mid-Norway,2,,,64.883,12.417
+4240,1940,Norway,Northern Norway,,,,65.883,13.167
+4241,1867,Norway,Western Norway,,,,58.667,6.167
+4242,1966,Norway,Eastern Norway,6,,,59.6,10.633
+4243,1880,Norway,Western Norway,,,,62.083,7.117
+4244,1930,Norway,Mid-Norway,,,,63.317,9.85
+4245,1888,Norway,Mid-Norway,7,,1,63.433,10.383
+4246,1979,Norway,Northern Norway,2,,,65.117,12.333
+4247,1998,Norway,Western Norway,6,,,61.183,5.267
+4248,1983,Norway,Western Norway,7,,,61.233,7.717
+4249,1994,Norway,Western Norway,4,,,61.267,6.583
+4250,1959,Norway,Northern Norway,4,,9,69.817,20.917
+4252,1731,Norway,Western Norway,,,17,62.333,6.967
+4253,1756,Norway,Western Norway,38,,32,62.767,7.9
+4254,1810,Norway,Northern Norway,,,14,69.433,20.15
+4258,1939,Portugal,Azores,0.2,6.7,,37.198,-24.356
+4259,1980,Portugal,Azores,0.41,6.9,69,38.727,-27.75
+4265,1522,Spain,Alboran Sea,,,1000,36.97,-2.66
+4277,1978,Spain,Cadiz,0.12,4.4,,36.37,-6.98
+4278,1804,Spain,Alboran Sea,,6.7,2,36.083,-3.583
+4279,1680,Spain,Alboran Sea,5,6.8,70,36.8,-4.6
+4290,1963,Turkey,Marmara Sea,1,6.2,1,40.698,29.159
+4312,2009,Tonga,Tonga,0.15,7.6,,-23.046,-174.659
+4336,2009,United States,"Columbia River Valley, Wa",9,,,47.805,-118.035
+4356,2009,Honduras,Off Coast Of Honduras,4,7.3,7,16.72,-86.236
+4376,2009,New Zealand,Off West Coast Of South Island,0.47,7.8,,-45.762,166.562
+4418,2009,Japan,Honshu: S Coast,0.6,6.4,1,34.743,138.264
+4419,2009,India,Andaman Islands,0.01,7.5,,14.099,92.888
+4440,2009,Samoa,Samoa Islands,22.35,8.1,192,-15.489,-172.095
+4441,2009,Indonesia,Sumatra,0.27,7.5,1117,-0.72,99.867
+4442,2009,Vanuatu,Vanuatu Islands,0.29,7.6,,-13.006,166.51
+4443,2009,United States,"Columbia River Valley, Wa",3.6,,,47.896,-118.156
+4482,2009,Indonesia,Sumatra,0.18,6.7,,-1.479,99.49
+4522,2010,Solomon Islands,Solomon Islands,0.01,6.6,,-8.743,157.477
+4523,2010,Solomon Islands,Solomon Islands,7.52,7.1,,-8.799,157.346
+4542,2010,Solomon Islands,Solomon Islands,0.03,6.8,,-9.019,157.551
+4562,2004,Jordan,Dead Sea,1,5.3,,31.675,35.551
+4602,1826,New Zealand,Dusky Sound,,,,-45.78,166.48
+4622,2010,Haiti,Haiti & Dominican Republic,3.21,7,316000,18.457,-72.533
+4682,2010,Chile,Central Chile,29,8.8,558,-36.122,-72.898
+4722,2010,Chile,Central Chile,0.14,6.9,,-34.29,-71.891
+4762,2010,Peru,"513 Lake, Hualcan Glacier",23,,1,-9.282,-77.645
+4763,2010,Indonesia,Sumatra,0.44,7.8,,2.383,97.048
+4782,2010,Japan,Ryukyu Islands,0.1,7,,25.93,128.425
+4802,2005,Guadeloupe (French Territory),Dominica Passage,,5.8,,15.775,-61.744
+4822,2010,Usa Territory,"South Of Sarigan Is, N. Mariana Is",0.04,,,16.708,145.97
+4902,2010,India,Little Nicobar Island,0.03,7.5,,7.881,91.936
+4922,1910,Vanuatu,Vanuatu Islands,,7.2,,-14,166.5
+5162,1901,Nicaragua,Nicaragua,1.5,7,,11,-86.5
+5222,2010,Vanuatu,Vanuatu Islands,0.23,7.2,,-17.541,168.069
+5242,1996,Switzerland,Lake Brienz,0.5,,,46.73,7.97
+5262,1897,India,Assam,3,8,1542,26,90.7
+5342,2010,Indonesia,Sumatra,16.9,7.8,431,-3.487,100.082
+5343,2010,Usa Territory,"Guam, Mariana Islands",0.07,6.9,,12.484,141.476
+5402,2010,Japan,Bonin Islands,0.15,7.4,,26.901,143.698
+5403,2010,Vanuatu,Vanuatu Islands,4.1,7.3,,-19.702,167.947
+5406,2011,Chile,Central Chile,0.15,6.8,,-36.474,-73.125
+5412,2011,Japan,Honshu Island,0.6,7.3,,38.435,142.842
+5413,2011,Japan,Honshu Island,39.26,9.1,18423,38.297,142.373
+5415,1872,Japan,Bonin Islands [Chichijima Island],,,,27.07,142.21
+5417,1981,Greece,Gulf Of Corinth,1.3,6.4,,38.209,23.288
+5419,2011,Vanuatu,Vanuatu Islands,0.03,6.5,,-19.157,168.311
+5422,1964,Japan,Nw. Honshu Island,,6.6,,40.4,139
+5429,2011,Japan,E. Coast Honshu Island,0.08,7.1,3,38.276,141.588
+5430,2011,New Zealand,Kermadec Islands,1.2,7.6,,-29.539,-176.34
+5431,2011,Japan,Off East Coast Of Honshu Island,0.09,7,,38.034,143.264
+5432,2011,United States,"Atka, Aleutian Islands, Ak",0.1,7.3,,52.05,-171.836
+5433,2011,United Kingdom,"Plymouth, England",0.4,,,50.5,-3
+5434,2011,Norway,"Lysefjoren, Western Norway",,,,59.05,6.64
+5435,2011,Norway,"Lysefjoren, Western Norway",1.5,,,59.05,6.64
+5436,2011,Vanuatu,Vanuatu Islands,0.15,7,,-18.311,168.218
+5437,2011,Vanuatu,Vanuatu Islands,0.19,7.1,,-18.365,168.143
+5438,2011,United States,"Fox Islands, Aleutian Islands, Ak",0.06,6.8,,52.171,-171.708
+5439,2011,New Zealand,Kermadec Islands,0.14,7.4,,-28.993,-176.238
+5440,1990,Philippines,Philippines,2.1,6.6,6,9.755,124.694
+5442,2012,Vanuatu,Vanuatu Islands,0.08,7,,-17.827,167.133
+5444,2001,El Salvador,El Salvador,0.25,7.7,844,13.049,-88.66
+5445,1826,Japan,Chichi Jima,,,,27.07,142.21
+5446,2012,Japan,Hokkaido Island,0.2,6.9,,40.887,144.944
+5447,2012,Mexico,S. Mexico,0.2,7.4,2,16.493,-98.231
+5449,2012,Indonesia,Off W. Coast Of N Sumatra,1.08,8.6,10,2.327,93.063
+5450,2012,Indonesia,Off W. Coast Of N Sumatra,,8.2,,0.802,92.463
+5451,2012,Vanuatu,Vanuatu Islands,,6.3,,-18.972,168.741
+5453,1963,Canada,"Graham Island, British Columbia",5.5,,1,54,-132.25
+5454,1852,Indonesia,Java,,6.5,,-6.5,105.5
+5456,1897,Philippines,Samar Island,,8.1,,12,126
+5460,2012,Greenland,"Ilulissat Icefjord, Greenland",,,,69.2,-51.3
+5462,2012,El Salvador,El Salvador-Nicaragua,6.3,7.3,,12.139,-88.59
+5463,2012,Philippines,Philippine Islands,0.15,7.6,1,10.811,126.638
+5464,2012,Costa Rica,Costa Rica,0.16,7.6,2,10.085,-85.315
+5466,1919,Nicaragua,Gulf Of Fonseca,,6.7,,12.32,-88.301
+5467,2012,Canada,British Columbia,12.98,7.7,1,52.788,-132.101
+5468,2012,Guatemala,Guatemala,0.35,7.3,48,13.988,-91.895
+5469,2012,Japan,Off East Coast Of Honshu Island,1,7.2,,37.89,143.949
+5470,1965,Chile,Southern Chile,60,,27,-41.755,-72.396
+5471,2012,China,"Zhaojun Bridge, Hubei Province",5.2,,,31.255,110.733
+5472,2013,United States,"Se. Alaska, Ak",1.5,7.5,,55.228,-134.859
+5476,2013,Solomon Islands,Santa Cruz Islands,11,7.9,10,-10.766,165.114
+5477,2013,Solomon Islands,Santa Cruz Islands,0.09,7,,-10.928,166.018
+5478,1966,Solomon Islands,"Tinakula, Santa Cruz Islands",,,,-10.38,165.8
+5483,2013,United States,Northwest Atlantic Ocean,1.8,,,,
+5484,1868,Chile,Northern Chile,0.17,8.5,,-18.6,-71
+5491,2013,New Zealand,Cook Strait,0.07,6.5,,-41.704,174.337
+5506,2013,Pakistan,Off Coast Gwadar,0.57,7.7,825,25.18,62.26
+5508,1868,New Zealand,New Zealand,3,7.6,,-40.2,173
+5509,1869,New Zealand,New Zealand,0.6,,,-42.719,170.961
+5511,1880,New Zealand,Gisborne,,7,,-38.85,178.85
+5512,1895,New Zealand,"Lake Taupo, North Island",,6,,-38.8,176
+5513,1978,New Zealand,Off East Coast Of South Island,,,,-43.08,172.97
+5514,1987,New Zealand,Deep Cove,,,,-45.46,167.15
+5517,2004,New Zealand,Puysegur Trench,,7.1,,-46.676,164.721
+5519,2013,New Zealand,Wellington,0.08,6.5,,-41.734,174.152
+5520,1839,New Zealand,"Waikawa, Southland",,,,-46.627,169.126
+5523,1855,New Zealand,Wharanui,,,,-41.93,174.09
+5527,1881,New Zealand,Pigeon Bay (Banks Peninsula),3,,,-43.69,172.9
+5532,2002,New Zealand,Albert Town,,,,-44.7,169.2
+5533,2013,Japan,E. Coast Honshu Island,0.4,7.1,,37.156,144.661
+5534,2013,Antarctica,Scotia Sea,0.15,7.7,,-60.274,-46.401
+5535,1971,Peru,Chungar,30,,600,-11.13,-76.53
+5540,1956,New Zealand,"Lake Taupo, North Island",0.9,5.3,,-38.9,175.8
+5542,1914,New Zealand,"Tolaga Bay, North Island",,,1,-37.8,178.2
+5543,1910,New Zealand,"Lake Taupo, North Island",1.5,,1,-38.96,175.73
+5545,1886,New Zealand,"Jackson Bay, South Island",,,,-43.957,168.616
+5551,1846,New Zealand,"Lake Taupo, North Island",,,,-38.96,175.73
+5552,1831,New Zealand,"Poverty Bay, North Island",,,,-38.7,178
+5555,2014,Chile,Northern Chile,0.26,6.7,,-19.981,-70.702
+5557,2014,Chile,Northern Chile,4.63,8.2,7,-19.61,-70.769
+5558,2014,Chile,Northern Chile,0.74,7.7,,-20.571,-70.493
+5559,2014,Solomon Islands,Solomon Islands,0.05,7.6,,-11.27,162.148
+5560,2014,Solomon Islands,Solomon Islands,0.16,7.4,,-11.463,162.051
+5563,2014,Mexico,S. Mexico,0.43,7.2,,17.397,-100.972
+5564,2014,Papua New Guinea,Solomon Sea,0.11,7.5,,-6.755,155.024
+5565,1601,Switzerland,Lake Lucerne,4,6.2,8,46.8,8.5
+5566,1953,Japan,Myojinsho Submarine Volcano,0.05,,,31.888,139.918
+5568,1974,Canada,"Kitimat Inlet, British Colombia",2.8,,,54,-128.7
+5569,1963,Italy,"Vajont Dam, Vajont River",235,,2000,46.267,12.329
+5571,2014,United States,"Aleutian Islands, Ak",0.17,7.9,,51.849,178.735
+5572,2014,New Zealand,"S Of Raoul Island, Kermadec Islands",0.13,6.9,,-29.977,-177.725
+5574,2014,Japan,Sanriku,0.2,6.5,,37.005,142.453
+5575,2014,United States,"Palma Bay, Ak",0.08,6,,58.335,-136.971
+5577,2014,Chile,Easter Island Region,0.47,7,,-32.108,-110.811
+5578,2014,Indonesia,N. Moluccas Islands,0.09,7.1,,1.893,126.522
+5580,2015,Japan,Honshu,0.27,6.7,,39.856,142.881
+5581,2015,Papua New Guinea,Bismarck Sea,0.5,7.5,,-4.729,152.562
+5582,2015,Vanuatu,Vanuatu Islands,8,6.4,,-16.431,168.148
+5583,2015,Papua New Guinea,New Britain,1,7.5,,-5.462,151.875
+5584,2015,Japan,S. Of Honshu Island,0.6,5.7,,31.529,140.213
+5585,1795,Trinidad And Tobago,Port-Of-Spain,,,,10.7,-61.7
+5587,1905,Costa Rica,Gulf Of Nicoya,,6.8,,9.85,-84.68
+5588,2015,Solomon Islands,Santa Cruz Islands,0.09,7,,-10.401,165.141
+5589,2015,Solomon Islands,Solomon Islands,0.01,6.7,,-9.307,158.403
+5590,2015,Chile,Central Chile,13.6,8.3,15,-31.573,-71.674
+5591,2015,United States,"Fox Islands, Aleutian Islands, Ak",0.08,6.9,,52.376,-169.446
+5592,2015,Chile,Central Chile,0.55,6.9,,-29.507,-72.007
+5593,2015,Japan,Japan,0.3,6.7,,31.001,128.873
+5594,2015,Greece,Ionian Sea,0.15,6.5,2,38.67,20.6
+5596,2015,United States,"Taan Fjord, Ak",193,,,60.18,-141.18
+5598,2016,Indonesia,Sw. Sumatra,0.21,7.8,,-4.952,94.33
+5599,2016,Ecuador,Off Coast,0.6,7.8,663,0.382,-79.922
+5600,2016,Vanuatu,Vanuatu Islands,0.02,7,,-16.043,167.379
+5602,1993,Wallis And Futuna (French Territory),Futuna,,6.4,5,-14.385,-178.252
+5603,2015,Scotland,North Sea,0.18,,,,
+5604,2016,New Caledonia,Loyalty Islands,0.19,7.2,,-22.477,173.117
+5605,2016,United Kingdom territory,Southern Atlantic Ocean,0.1,7.4,,-55.285,-31.877
+5606,2016,New Zealand,Gisborne,0.21,7,,-37.359,179.146
+5607,2014,El Salvador,Gulf Of Fonseca,0.02,7.3,1,12.526,-88.123
+5608,1892,Tonga,Tofua,,,,-19.75,-175.07
+5609,2001,Canada,Queen Charlotte Islands,0.11,6.1,,52.63,-132.2
+5610,1805,Australia,Norfolk Island,5,,,-29.06,167.95
+5611,2005,Canada,British Columbia,0.08,,,,
+5613,2016,New Zealand,Off East Coast Of South Island,6.5,7.8,2,-42.737,173.054
+5614,1917,United States,"Taku Inlet, Juneau, Ak",2.4,,1,58.204,-134.147
+5618,2016,Japan,E. Coast Honshu Island,1.44,6.9,,37.393,141.387
+5620,2016,Nicaragua,Nicaragua,0.08,6.9,,11.91,-88.897
+5627,1895,New Zealand,Piegon Bay,5,,,-43.688,172.9
+5628,1895,Chile,Northern Chile,,,,-18,-71
+5629,1897,Solomon Islands,"Tinakula, Santa Cruz Islands",,,,-10.38,165.8
+5630,2016,Solomon Islands,Solomon Islands,0.43,7.8,1,-10.681,161.327
+5631,1962,Croatia,Dalmatian Coasts,0.04,6.1,1,43.3,17.1
+5632,2016,Solomon Islands,Solomon Islands,0.05,6.9,,-10.749,161.132
+5636,2016,Papua New Guinea,Solomon Sea,0.08,7.9,,-4.505,153.522
+5637,2016,Chile,Southern Chile,0.44,7.6,,-43.406,-73.941
+5639,2017,Fiji,Fiji Islands,0.07,6.9,,-19.373,176.052
+5640,1781,Taiwan,Kaohsiung,30,,1,24,121
+5641,1996,Taiwan,Taiwan Region,0.11,6.8,,21.898,121.498
+5642,2017,Papua New Guinea,Bougainville Island,0.04,7.9,3,-6.246,155.172
+5643,2017,Iran,Persian Gulf,3,,5,27.835,51.94
+5644,1967,United States,"Grewingk, Ak",60,,,59.621,-151.106
+5647,2017,Chile,Central Chile,0.16,6.9,,-33.038,-72.062
+5648,2017,Philippines,"Soccsksargen, Philippines",0.2,6.9,,5.504,125.066
+5649,2017,United States,"Skagway, Ak",0.06,6.2,,59.821,-136.711
+5650,2017,Netherlands,North Sea,2,,,,
+5651,2017,Greenland,"Karrat Fjord, Greenland",90,,4,71.813,-52.569
+5652,2017,Greece,Lesbos,0.2,6.3,1,38.93,26.365
+5653,1903,Canada,"Blacklead Island, Cumberland Sound",,,,64.98,-66.2
+5654,2017,Russia,Bering Island,0.1,7.7,,54.443,168.857
+5655,2017,Turkey,Gulf Of Gökova,1.9,6.6,2,36.929,27.414
+5656,2017,Colombia,Off The Coast Near Santa Marta,8,,,11,-74.3
+5658,2017,Mexico,S. Mexico,2.7,8.2,98,15.022,-93.899
+5660,1950,Vanuatu,Vanuatu Islands,2.5,7.8,,-18.25,167.5
+5661,1975,Fiji,Fiji Islands,0.25,4.9,,-18.672,178.464
+5662,1908,Canada,Notre Dame De La Salette,15,,33,45.77,-75.6
+5663,2017,New Caledonia,Loyalty Islands,0.15,6.7,,-21.697,169.149
+5664,2017,New Caledonia,Loyalty Islands,0.1,6.6,,-21.648,168.859
+5666,1820,United States,"Camano Island, Wa",,,,48.06,-122.36
+5670,2017,New Caledonia,Loyalty Islands,0.37,7,,-21.325,168.672
+5671,2017,Kermadec Islands,Kermadec Islands,0.5,,,-30,-179
+5672,2018,Honduras,Off Coast Of Honduras,0.4,7.5,,17.483,-83.52
+5673,2018,United States,"Kodiak Island, Ak",0.25,7.9,,56.004,-149.166
+5674,2015,Norway,Northern Norway,,,,69.8,20.92
+5675,2018,Peru,S. Peru,0.15,7.1,,-15.768,-74.709
+5676,2018,Papua New Guinea,"Kadovar Island, Papua New Guinea",1,,,-3.608,144.588
+5678,2018,United States,Hawaii,0.4,6.9,,19.318,-155
+5679,2014,Spain,Mediterranean And Black Seas,2.5,,,,
+5683,2018,United States,Northeast U.S.A.,0.22,,,,
+5684,2018,Spain,Balearic Islands,0.75,,1,,
+5685,2018,Indonesia,Bali Sea,2,6.9,560,-8.258,116.438
+5686,2018,Fiji,Fiji Islands,,8.2,,-18.113,-178.153
+5688,2018,New Caledonia,Loyalty Islands,0.27,7.1,,-22.03,170.126
+5689,2018,Indonesia,Sulawesi,10.73,7.5,4340,-0.256,119.846
+5690,2018,Greece,Ionian Sea,1.5,6.8,,37.52,20.557
+5691,1994,Russia,Kerch Strait,0.5,,,45.22,36.72
+5692,2000,Russia,Kerch Strait,0.5,,,45.12,36.7
+5693,2014,Ukraine,Odessa,2,,,46.32,30.67
+5696,1902,Martinique (French Territory),Fort-De-France,1,,,14.602,-61.065
+5697,1902,Martinique (French Territory),Martinique,0.6,,,14.553,-61.009
+5698,2018,New Caledonia,Loyalty Islands,4,7.5,,-21.95,169.427
+5699,2018,Indonesia,Krakatau,85,,437,-6.102,105.423
+5700,2015,China,"Wushan, Chongqing",6.2,,2,31.077,109.896
+5701,2008,China,"Wu Gorge, Wushan County",13.1,,,31.065,109.92
+5702,1810,Mexico,Mexico,,7.4,,26,-111.35
+5703,1990,Iran,Caspian Sea,2,7.3,40000,36.957,49.409
+5706,2012,Vanuatu,Off East Coast Of Vanuatu,0.05,6.7,,-19.125,169.613
+5707,1997,New Caledonia,New Caledonia,2,,,-21.7,168
+5708,1936,New Caledonia,New Caledonia,2.2,,,-20.5,165
+5709,1942,New Caledonia,New Caledonia,3,,,-20.6,165
+5710,2019,Chile,Central Chile,0.07,6.4,,-30.056,-72.082
+5711,2019,New Zealand,"S Of Raoul Island, Kermadec Islands",0.14,7.2,,-30.805,-178.095
+5712,2019,Japan,Niigata,0.11,6.4,,38.646,139.472
+5713,2009,Greece,Crete,0.3,6.4,,34.164,25.471
+5714,2018,Russia,"Bureya, Far Eastern Russia",90,,,50.559,131.472
+5715,1969,South Africa,South Africa,2.9,,,,
+5716,2019,Italy,Stromboli Island,0.3,,,38.789,15.213
+5717,2002,Greece,Dodecanese Islands,4,,,36.45,28.2
+5719,1899,Vietnam,North Central Vietnam,3,,,19,106
+5721,2011,New Caledonia,Loyalty Islands,0.03,6.8,,-20.244,168.226
+5722,2015,Solomon Islands,Solomon Islands,0.1,6.8,,-8.899,158.422
+5723,2017,New Caledonia,Loyalty Islands,0.05,6.3,,-21.638,168.673
+5724,2017,New Caledonia,Loyalty Islands,0.08,6.6,,-21.503,168.598
+5725,2018,New Caledonia,Loyalty Islands,0.05,6.5,,-21.743,169.522
+5727,2006,Spain,"Ciutadella, Menorca Island",5,,,40,3.83
+5729,2007,South Korea,Yellow Sea,1.65,,4,,
+5730,2008,South Korea,Yellow Sea,1.3,,9,,
+5732,1979,Japan,"Nagasaki, Japan",4.8,,3,,
+5733,2019,Indonesia,N. Moluccas Islands,0.11,7.1,1,1.6,126.416
+5734,2009,Indonesia,Java Sea,0.4,7,81,-7.782,107.297
+5736,2020,Usa Territory,Puerto Rico,0.06,6.4,4,17.958,-66.811
+5737,1909,United States,Utah,3.6,6,,41.8,-112.7
+5738,1952,Greenland,"South Coast Of Nuussuaq, Greenland",2.5,,1,70.35,-53.24
+5740,2020,Cuba,Off Se Coast Of Cuba,0.11,7.7,,19.419,-78.756
+5741,2016,Japan,Sanriku,0.01,6,,40.394,143.68
+5742,1998,Japan,Sanriku,0.01,6.2,,39.027,143.441
+5743,2014,Iceland,Askja Lake,60,,,65.02,-16.7
+5744,1905,Greece,North Aegean Sea,3,7.2,11,40.092,24.627
+5745,1585,Greece,North Aegean Sea,,7,,40.2,24.5
+5746,2020,Russia,N. Kuril Islands,0.25,7.5,,48.964,157.696
+5747,2020,Greece,Crete,0.95,6.6,,34.182,25.71
+5750,2020,New Zealand,"S Of Raoul Island, Kermadec Islands",0.11,7.4,,-33.293,-177.857
+5751,2020,Mexico,Off Coast Of Oaxaca,1.57,7.4,10,15.886,-96.008
+5752,2013,Mexico,Mexico,0.13,6,,18.081,-102.182
+5753,2020,United States,"Shumagin Islands, Ak",0.24,7.8,,55.072,-158.596
+5755,2020,United States,"Shumagin Islands, Ak",0.76,7.6,,54.602,-159.626
+5756,2019,United States,Lake Erie,1.2,,,,
+5757,2020,Turkey,Aegean Sea,5.3,7,118,37.897,26.784
+5758,2007,Papua New Guinea,"Ritter Island, Papua New Guinea",10,,,-5.52,148.121
+5759,1981,Indonesia,Krakatau,2,,,-6.102,105.423
+5760,2020,Chile,Central Chile,0.16,6.7,,-39.34,-74.985
+5762,2021,Antarctica,Scotia Sea,0.04,6.9,,-61.825,-55.494
+5763,2021,New Caledonia,Loyalty Islands,0.78,7.7,,-23.054,171.601
+5764,2020,United States,Gulf Of Mexico,0.5,,,,
+5765,2020,United States,Gulf Of Mexico,0.5,,,,
+5769,2021,New Zealand,Gisborne,0.28,7.3,,-37.563,179.444
+5770,2021,New Zealand,"S Of Raoul Island, Kermadec Islands",0.31,7.4,,-29.613,-177.843
+5771,2021,New Zealand,"S Of Raoul Island, Kermadec Islands",1,8.1,,-29.74,-177.267
+5773,1954,Argentina,Mar Del Plata,1,,,-38,-57
+5774,2003,Antarctica,Scotia Sea,,7.6,,-60.532,-43.411
+5776,2021,Algeria,N. Algeria,0.05,6,,36.915,5.199
+5778,2018,Indonesia,Bali Sea,2.5,6.4,17,-8.24,116.508
+5779,2017,Vietnam,Quang Nam,8.5,,1,15.317,108.249
+5781,1746,Costa Rica,Matina,,,,10.2,-82.9
+5782,2007,China,"Dayantang, Enshi",50,,8,30.394,110.16
+5783,1941,Spain,"Tenerife, Canary Islands",6,,,28.48,-16.25
+5784,1969,Atlantic Ocean,Southwest Iberian,0.06,,,28.45,-16.26
+5785,2020,Spain,"Valle Gran Rey, La Gomera Island",0.5,,,28.08,-17.325
+5786,1930,Portugal,Madeira Island,5,,19,32.617,-16.967
+5788,2021,Indonesia,Banda Sea,1.5,5.8,,-3.593,129.503
+5789,2019,Japan,"Nagasaki, Japan",2.9,,,,
+5790,2014,Greece,North Aegean Sea,0.16,6.9,3,40.289,25.389
+5791,2003,Greece,Ionian Sea,0.5,6.3,,39.16,20.605
+5792,2016,Morocco,Morocco,0.02,6.3,1,35.649,-3.682
+5793,2013,Greece,Crete,0.01,6.2,,34.4,25.02
+5794,2013,Greece,Crete,0.01,6.6,,35.514,23.252
+5795,2006,Japan,S. Of Honshu Island,,5.6,,31.394,140.131
+5796,2018,Japan,S. Of Honshu Island,0.15,5.4,,31.444,140.193
+5799,2021,United States,"Kodiak Island, Ak",0.42,8.2,,55.325,-157.841
+5800,1969,China,Bohai Sea,0.1,7.4,10,38.2,119.4
+5801,2021,Philippines,"Mindanao Island, Philippines",0.05,7.1,1,6.455,126.742
+5802,2021,United Kingdom territory,Southern Atlantic Ocean,0.64,8.1,,-58.416,-25.321
+5803,2021,Haiti,Port-Au-Prince,,7.2,2248,18.408,-73.475
+5804,1994,Taiwan,Taiwan Strait,0.24,6.7,1,22.528,118.711
+5805,2006,Taiwan,South China Sea,0.15,5.2,,20.656,119.997
+5806,2021,Mexico,S. Mexico,0.48,7,3,16.982,-99.773
+5807,1984,Cameroon,Lake Monoun,5,,37,6.25,10.5
+5808,1986,Cameroon,Lake Nyos,75,,1700,6.25,10.5
+5810,1847,Portugal,Azores,7,,10,39.483,-31.233
+5812,1614,Portugal,Azores,3,6.3,200,38.4,-24.1
+5813,1980,Portugal,Azores,,,,39.374,-31.229
+5816,2018,Indonesia,Bali Sea,,6.3,2,-8.337,116.599
+5818,1944,Turkey,"Edremit Gulf, Aegean Sea",,6.7,30,39.509,26.587
+5820,1935,Turkey,Marmara Sea,,6.4,5,40.62,27.451
+5821,1872,Turkey,Samandag (Suaidiya),,7.3,1800,36.2,36.2
+5822,2021,Indonesia,Flores Sea,0.6,7.3,,-7.603,122.2
+5823,2021,Japan,Off Fukushima Prefecture,0.1,7.1,1,37.745,141.749
+5824,2022,Tonga,Tonga Islands,22,,6,-20.536,-175.382
+5825,2022,Tonga,Tonga Islands,0.36,,,-20.536,-175.382
+5827,2022,Tonga,Tonga Islands,0.15,,,-20.536,-175.382
+5828,2022,New Zealand,Kermadec Islands,0.1,6.5,,-29.564,-176.722
+5829,1965,United States,"Columbia River Valley, Wa",,,1,,
+5830,1916,Dominican Republic,Santo Domingo,,,43,,
+5831,2020,Canada,"Elliot Creek, Bc",,,,50.97,-124.6
+5832,2022,Japan,Off Fukushima Prefecture,0.31,7.3,4,37.713,141.579
+5833,2022,New Caledonia,Loyalty Islands,0.07,6.9,,-22.666,170.366
+5834,2022,New Caledonia,Loyalty Islands,0.05,7,,-22.586,170.374
+5837,1597,Russia,Volga River,,,,56.27,44.14
+5844,1598,Turkey,South Black Sea,,,60000,40.4,35.4
+5845,2004,France,Marseilles,,,,43.3,5.37
+5847,1968,Mexico,Acapulco,,7.3,18,16.519,-97.739
+5849,1780,Montenegro,Bay Of Kotor,1.7,,,42.4,18.8
+5850,2022,Mexico,S. Mexico,0.24,5.5,,16.169,-95.958
+5851,1978,Norway,Norway: Rissa,6.8,,1,63.56,9.94
+5852,1905,Canada,Thompson River,6,,15,50.42,-121.35
+5854,1860,Haiti,Petit Trou Nippes,,,,18.55,-73.5
+5855,2022,Philippines,N. Luzon Island,0.08,7,11,17.521,120.818
+5856,2011,Norway,Svalbard,0.3,,,78.37,16.62
+5858,2014,Greenland,"Ilulissat Icefjord, Greenland",10,,,69.8,-50.217
+5859,2022,Mexico,Mexico,0.79,7.6,2,18.455,-102.956
+5860,2009,East China Sea,E. China Sea-S.Japan,1.45,,,,
+5862,1991,China,Aoshan,3,,,29.95,122.14
+5864,1839,Martinique (French Territory),Martinique,,8,390,14.9,-60.6
+5865,2022,Italy,Stromboli Island,0.04,,,38.789,15.213
+5866,2022,Tonga,Tonga Islands,0.12,7.3,,-19.288,-172.147
+5867,2022,Solomon Islands,Solomon Islands,0.03,7,,-9.82,159.603
+5868,2022,Italy,Stromboli Island,0.75,,,38.789,15.213
+5869,2022,New Zealand,"Lake Taupo, North Island",1,5.3,,-38.81,175.915
+5871,2023,Indonesia,South Maluku,0.09,7.6,1,-7.049,130.038
+5872,2022,Chile,Todos Los Santos Lake,0.8,,,-41.142,-72.396
+5873,2023,Turkey,Gulf Of Iskenderun,0.3,7.8,56697,37.166,37.042
+5876,2023,Kermadec Islands,"Se Raoul Island, Kermadec Islands",0.11,7,,-30.115,-176.112
+5877,1983,Costa Rica,Costa Rica,0.13,7.5,6,8.677,-83.098
+5878,2023,Indonesia,Sw. Sumatra,0.11,7.1,,-0.799,98.524
+5879,2023,New Zealand,"S Of Raoul Island, Kermadec Islands",0.11,7.1,,-29.968,-177.826
+5880,2023,Japan,"Noto Peninsula, Japan",0.1,6.2,1,37.54,137.305
+5881,2023,New Caledonia,Loyalty Islands,0.61,7.7,,-23.229,170.694
+5882,2023,New Caledonia,Loyalty Islands,0.14,7.1,,-23.062,170.456
+5883,2023,United States,"Sand Point, Ak",0.15,7.2,1,54.46,-160.76
+5885,1938,United States,"Holland, Michigan",,,5,,
+5886,2003,United States,"Warren Dunes, Michigan",0.3,,7,,
+5888,2008,Japan,"Aratozawa, Japan",2.5,6.9,23,39.03,140.881
+5890,2023,Japan,"Izu Islands, Japan",0.2,6.1,,29.94,139.95
+5891,2023,Japan,"Izu Islands, Japan",0.6,4.9,,29.7,139.9
+5892,1958,Canada,"Ripple Rock, Bc",0.46,,,50.08,-125.3
+5893,1816,Mexico,Central Mexico,25,,,,
+5894,1818,Mexico,Central Mexico,13.9,8.2,2000,19.1,-103.94
+5896,1900,Mexico,Mexico,,7.3,,20,-105
+5897,1900,Mexico,Mexico,,6.9,,20,-105
+5899,1933,Mexico,Mexico,1.13,4,,18.68,-104.82
+5900,1933,Mexico,Mexico,,6.7,,17.404,-100.908
+5901,1941,Mexico,Mexico,,7.6,84,18.68,-102.989
+5902,2023,Vanuatu,Vanuatu Islands,0.06,6.7,,-14.985,167.983
+5903,2023,Philippines,E. Mindanao Island,0.32,7.6,3,8.527,126.449
+5904,2023,Vanuatu,Vanuatu Islands,0.08,7.1,,-20.659,169.206
+5905,2021,Saint Vincent And The Grenadines,Soufriere Volcano,0.1,,,13.33,-61.18
+5906,2023,Vanuatu,East Epi Volcano,0.05,,,-16.68,168.37
+5907,2024,Japan,Honshu: W Coast,11.34,7.5,549,37.487,137.271
+5908,1967,Iceland,Iceland: Central-South,75,,,63.67,-19.56
+5909,2022,United States,"Resurrection Bay, Ak",0.06,,,60.092,-149.444
+5910,2006,Japan,"Izu Islands, Japan",0.16,6.4,,29.351,140.27
+5911,2023,Greenland,"Dickson Fjord, Greenland",200,,,72.81,-26.95
+5912,2021,Italy,Stromboli Island,0.36,,,38.789,15.213
+5913,2019,Italy,Stromboli Island,1.3,,1,38.789,15.213
+5914,2022,Philippines,"Abuyog, Leyte",12,,170,10.715,125.04
+5915,2009,China,"Xiaowan Reservoir, Yunnan Province",30,,2,24.75,100
+5916,2003,China,"Qinggan River, Hubei Province",39,,24,30.97,110.605
+5917,1985,China,"Quyuan, Zigui County",54,,10,30.945,110.795
+5918,2023,United States,Gulf Of Mexico,0.6,,,,
+5919,2024,Taiwan,E. Taiwan-Ryukyu Islands,1,7.4,18,23.836,121.598
+5921,2024,Peru,S. Peru,0.2,7.2,,-15.811,-74.445
+5922,2024,Japan,Hyuganada Sea,0.5,7.1,,31.719,131.527
+5923,2024,Russia,Kamchatka,0,7,,52.924,160.141
+5927,1994,Papua New Guinea,Rabaul Harbor,0.3,4.6,,-4.166,152.429
+5928,1952,Japan,Myojinsho Submarine Volcano,,,,31.888,139.918
+5929,2024,United States,"Pedersen Lagoon, Ak",62,,,59.904,-149.825
+5930,2019,Costa Rica,Irazu Volcano,,,,9.979,-83.852
+5931,2011,Japan,Off Sanriku,0.06,6.3,,38.296,142.808
+5938,2024,Japan,"Izu Islands, Japan",0.5,5.6,,31.546,140.064
+5939,2024,United States,"Columbia River Valley, Wa",14.33,,,48.572,-118.141
+5940,2024,United States,"Cape Mendocino, N. California",0.09,7,,40.374,-125.022
+5942,2024,Vanuatu,Vanuatu Islands,0.25,7.3,14,-17.686,168.034
+5947,2024,Canada,"Whitehorse, Yukon",2.5,,,60.862,-135.418
+5948,2025,Japan,Hyuganada Sea,0.23,6.8,,31.806,131.565
+5950,1883,Vanuatu,Vanuatu Islands,1,,,,
+5951,2020,Kermadec Islands,Kermadec Islands,0.02,6.4,,-27.367,-175.61
+5952,2017,Papua New Guinea,Solomon Sea,0.04,6.4,,-4.779,153.211
+5953,2016,Vanuatu,Vanuatu Islands,0.03,6.9,,-14.324,166.855
+5954,2013,New Zealand,"S Of Raoul Island, Kermadec Islands",0.07,6.5,,-30.926,-178.323
+5955,2012,New Caledonia,Loyalty Islands,0.04,6.6,,-22.141,170.34
+5956,2012,Solomon Islands,Santa Cruz Islands,0.03,6.4,,-10.617,165.16
+5957,2011,Vanuatu,Vanuatu Islands,0.04,7,,-20.628,168.471
+5958,2010,Papua New Guinea,Solomon Sea,0.06,7.3,,-5.931,150.59
+5959,2010,Vanuatu,Vanuatu Islands,0.04,7.2,,-13.698,166.643
+5960,2009,Papua New Guinea,Solomon Sea,,6.7,,-5.157,153.782
+5961,2004,New Caledonia,Loyalty Islands,0.07,7.1,,-22.253,169.683
+5962,1994,Vanuatu,Vanuatu Islands,0.08,7.2,,-16.62,167.518
+5963,1994,Vanuatu,Vanuatu Islands,0.03,7,,-20.553,169.361
+5964,1980,Vanuatu,Santa Cruz Is. Vanuatu,,7.5,,-12.41,166.381
+5965,1980,Vanuatu,Vanuatu Islands,,6.1,,-14.464,167.902
+5966,1933,Vanuatu,Vanuatu Islands,,6.4,,-16.895,167.776
+5968,1875,Vanuatu,Vanuatu Islands,,,,,
+5969,2025,Honduras,North Of Honduras,0.04,7.6,,17.702,-82.456
+5970,2019,Antarctica,Dalk Glacier,0.58,,,-69.417,76.45
+5971,2025,Antarctica,Dalk Glacier,1,,,-69.417,76.45
+5972,1915,Japan,Myojinsho Submarine Volcano,,,,31.888,139.918
+5976,2022,Indonesia,Sw. Sumatra,0.25,6.9,,-4.904,100.786
+5977,1975,Indonesia,Sanana Island,1.2,6.6,,-2.444,126.145
+5979,2013,Argentina,Lago Argentino,2,,,-49.967,-73.267
+5980,1977,Brazil,"Cassino Beach, Rio Grande Do Sul",,,1,,
+5981,2009,Brazil,"Pantano Do Sul, Santa Catarina",3,,,,
+5982,2002,Brazil,Arraial Do Cabo,0.7,,,,
+5983,2014,Brazil,"Cassino Beach, Rio Grande Do Sul",1,,,,
+5984,2016,Brazil,Ararangua,,,1,,
+5985,2019,Brazil,"Imbituba, Santa Catarina",0.59,,,,
+5986,2020,Brazil,"Ubatuba, Sao Paulo",,,,,
+5987,2020,Brazil,"Cassino Beach, Rio Grande Do Sul",,,,,
+5988,2022,Argentina,Mar Del Plata,0.46,,,,
+5989,1936,Norway,Lake Lovatnet,40,,,61.85,6.9
+5990,1936,Norway,Lake Lovatnet,74,,,61.85,6.9
+5991,2007,Mexico,"Juan De Grijalva, Chiapas",50,,19,16.85,-93.1
+5992,2018,China,Baige (Jinsha River),,,,31.081,98.717
+5993,2012,Philippines,Tanon Strait,5,6.7,51,9.999,123.206
+5994,2000,Philippines,Philippine Trench,0.4,6.4,,20.253,122.043
+5995,2003,Philippines,Samar Sea,1,6.3,,12.168,124.079
+5996,2025,New Zealand,Puysegur Trench,0.1,6.7,,-46.708,165.933
+5997,1990,Philippines,W. Luzon Island,2,7.8,2412,15.679,121.172
+5998,1999,Philippines,Luzon Island,1.5,7.3,5,15.766,119.74
+6000,2025,Tonga,Tonga,0.05,7,,-20.329,-173.907
+6007,2023,Japan,"Izu Islands, Japan",0.08,6.1,,30.141,139.968
+6008,2023,Canada,Vancouver Island,0.15,,,,
+6014,2025,Turkey,Marmara Sea,0.06,6.2,,40.84,28.142
+6015,1953,Greece,Ithaki Island,,6.3,,38.216,20.83
+6016,1968,Greece,Island Of Kos,1.2,6.1,,36.52,26.946
+6017,1992,Greece,Corinth Gulf,,5.9,,38.364,22.596
+6019,2025,Ecuador,Ecuador,0.42,6.3,,1.105,-79.535
+6020,2008,Greece,Sw. Corinth Gulf,2,,,38.2,22.2
+6021,2018,Greece,Island Of Zakynthos,,,,37.86,20.625
+6024,2025,Chile,Southern Chile,0.14,7.4,,-56.782,-68.209
+6025,1542,Uruguay,Rio San Juan,,,14,-34.26,-57.97
+6026,2018,Russia,S. Kuril Islands,0.94,,,,
+6027,2010,Russia,Severo-Kurilsk,0.45,,,,
+6028,1932,Indonesia,North Sulawesi,,7.7,7,0.386,125.884
+6029,2025,Greece,Island Of Crete,0.05,6.2,,35.811,25.858
+6030,2023,Greenland,"Dickson Fjord, Greenland",60,,,72.81,-26.95
+6033,2002,Mexico,S. Mexico,,6.7,,16.985,-100.865
+6035,2005,Guatemala,Lago De Atitlan,4,,,14.65,-91.24
+6036,1999,Papua New Guinea,Kasu Cone,15,,1,-5.876,143.568
+6037,2025,United States,"Sand Point, Ak",0.1,7.3,,54.549,-160.472
+6038,1987,Italy,Valtellina,95,,27,46.38,10.34
+6041,1789,Brazil,Cananeia,,3.7,,-25.01,-47.94
+6044,2025,Russia,"Kamchatka Peninsula, Russia",17,8.8,1,52.512,160.324
+6045,2025,United States,"Tracy Arm, Ak",481,,,57.85,-133.07
+6046,2025,Indonesia,Sulawesi,0.02,5.8,2,-1.282,120.727
+6047,2025,Antarctica,Drake Passage,0.17,7.5,,-60.186,-61.821
+6055,2017,Japan,Bonin Islands,,5.1,,25.437,141.383
+6056,2019,Japan,Bonin Islands,,5.2,,25.6,141.462
+6058,1924,Finland,Gulf Of Finland,1.5,,,,
+6061,2025,Russia,"Kamchatka Peninsula, Russia",0.31,7.8,,53.193,160.513
+6062,2025,Russia,"Kamchatka Peninsula, Russia",1.53,7.4,,52.83,160.682
+6064,2009,Australia,Southwest Australia,0.48,,,,
+6065,2010,Australia,Southwest Australia,0.28,,,,
+6066,2012,Australia,Southwest Australia,0.55,,,,
+6067,2025,Philippines,"Mindanao Island, Philippines",0.3,7.4,10,7.287,126.69
+6068,2025,Japan,Sanriku,0.2,6.8,,39.396,143.411
+6069,2025,Russia,"Kamchatka Peninsula, Russia",0.1,7.4,,53.19,160.143
+6070,2013,Australia,Southwest Australia,0.41,,,,
+6071,2008,Australia,Southwest Australia,0.35,,,,
+6072,2006,Australia,Southwest Australia,0.3,,,,
+6073,2006,Australia,Southwest Australia,0.35,,,,
+6074,2005,Australia,Southwest Australia,0.21,,,,
+6075,2002,Australia,Southwest Australia,0.36,,,,
+6076,2002,Australia,Southwest Australia,0.45,,,,
+6077,2023,India,"South Lhonak Lak, Sikkim",15,,55,27.95,88.333
+6078,2025,Japan,Off Northeast Coast Honshu,0.7,7.6,,41.003,142.171
+6079,2025,Japan,Off Northeast Coast Honshu,0.2,6.7,,40.918,142.745
+6082,2025,Mexico,Off Coast Of Oaxaca,0.15,4.1,,15.789,-95.055
+6083,2025,Mexico,Yucatan Peninsula,0.47,,,,
+6084,2024,Italy,Stromboli Island,,,,38.789,15.213
+6085,1970,Argentina,Mar Del Plata,0.81,,,,
+6086,2026,Argentina,Buenos Aires Province,0.4,,1,,
+6087,2022,Argentina,Rio De La Plata Estuary,0.19,,,,
+6088,2026,Mexico,Acapulco,0.05,6.5,2,16.902,-99.303
+6089,2025,New Zealand,North Island,0.25,,,,
+6094,1929,United Kingdom,South England,6,,2,,
+6095,1966,United Kingdom,Sw Great Britain,3,,,,
+6099,1846,United Kingdom,"Cornwall, England",,,,,
+6108,1938,United Kingdom,"Yorkshire, England",4.7,,,,
+6110,1957,United Kingdom,Isle Of Wight,4.4,,,,
+6111,2008,United Kingdom,East Scotland,,,,,
+6112,2016,France,English Channel,0.39,,,,
+6113,2007,Algeria,Mostaganem,7,,12,,
+6114,2018,Japan,Southern Japan,1.29,,,,
+6115,2014,Australia,Sw Australia,0.5,,,,
+6117,2007,Croatia,North Adriatic,4,,,,
+6118,2003,Croatia,Adriatic Sea,3.5,,,,
+6119,2008,Croatia,North Adriatic,2,,,,
+6131,1879,Australia,Sydney Harbor,0.03,,,,
+6132,1881,Australia,Tasmania,1.2,,,,
+6136,1895,Australia,Newcastle,0.33,,,,
+6137,1953,Vanuatu,Coral Sea,,7.5,,-13.189,166.516
+6139,1912,Australia,Northwest Australia,0.9,,,,
+6140,1910,Australia,Northern Australia,2.1,,,-10.15,132.45
+6145,1902,Australia,Kangaroo Island,,6,,-35,138
+6148,1843,Canada,Nova Scotia,3,,,,
+6149,1855,Canada,"Owen Sound, Lake Huron",2.7,,,45,-81
+6150,1985,Greenland,Ubekendt Island,,3,,71.317,-52.25
+6151,1911,United Kingdom,"Folkstone, England",0.9,,,51.1,1.24
+6155,2011,Russia,S. Kuril Islands,0.37,,,,
+6156,2013,Peru,S. Peru,0.09,7.1,,-15.839,-74.511
+6158,2026,Indonesia,Molucca Sea,0.75,7.4,1,1.117,126.297
+6159,2026,Japan,Off Northeast Coast Honshu,0.8,7.4,,39.953,143.046
+6167,2000,Ecuador,Altar Volcano,125,,13,-1.67,-78.42
+6168,2022,Canada,"Ecstall River, Bc",170,,,53.98,-129.3
+6173,2026,Philippines,"Mindanao Island, Philippines",2.5,7.8,107,5.592,125.047
+6174,1927,Vanuatu,Vanuatu Islands,,7.1,,-18.284,167.756
+6175,1979,French Polynesia,Mururoa Atoll,1.5,,,-21.87,-138.91
+6176,1985,"Micronesia, Fed. States Of","Kosrae Islands, Caroline Islands",,,,5.145,162.85
+6178,2026,Venezuela,Northwest Venezuela,0.04,7.5,6509,10.509,-68.504
+6179,2026,Mexico,S. Mexico,0.34,7.3,,14.604,-92.952
+6183,2026,Philippines,Celebes Sea,0.1,6.3,,5.181,125.276
+6184,2026,Indonesia,Flores Sea,2.92,7.7,156,-8.31,121.352
+6185,2024,United States,"Surprise Inlet, Ak",0.04,,,61.064,-148.43
+6186,2026,Spain,Balearic Islands,0.72,,,,
+6187,2026,United States,Lake Michigan,0.41,,,,
+6188,2026,Brazil,Santa Catarina,,,,,
+6189,1650,Greece,Thera Island (Santorini),,,,36.524,25.483
+6190,1650,Greece,Thera Island (Santorini),,,20,36.524,25.483
+6191,1650,Greece,Thera Island (Santorini),,,,36.524,25.483
+6193,2026,Panama,"Isla Cañas, Panama",,7.7,2,7.587,-80.769
+6195,1996,Greenland,"Paatuut, Greenland",15,,,70.25,-52.75
+6196,2026,Vanuatu,Vanuatu Islands,0.06,6.9,,-14.056,165.546
+6197,2026,New Zealand,Off E. Coast Of North Island,,,,-39,179
+6198,2026,Croatia,North Adriatic,0.95,,,,
+6200,2022,Ireland,South Coast Of Ireland,0.5,,,,
+6201,2017,Ukraine,Northwest Sea Of Azov,1.5,,,,
+6202,2026,United States,"Rat Islands, Aleutian Islands, Ak",,7.4,,51.769,177.149
