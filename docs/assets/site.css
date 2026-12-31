@@ -451,9 +451,9 @@ figure{margin:0}
 /* the four pictures are drawn, not photographed: each shows the tool at work, in the theme's own colours */
 .art{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
 .art text{font-family:var(--body);fill:var(--ink)}
-.art .t10{font-size:10px}.art .t11{font-size:11px}.art .t13{font-size:13px}.art .t16{font-size:16px}
+.art .t10{font-size:11.5px}.art .t11{font-size:11.5px}.art .t13{font-size:13px}.art .t16{font-size:16px}
 .art .soft{fill:var(--ink2)}.art .inv{fill:var(--bg);font-weight:600}
-.art .tag{font:600 10.5px var(--display);}.art .tag.on{fill:#fff;font-size:12px}.art .tag.c{fill:var(--accent-text)}.art .tag.big2{font-size:17px}
+.art .tag{font:600 11.5px var(--display);}.art .tag.on{fill:#fff;font-size:12px}.art .tag.c{fill:var(--accent-text)}.art .tag.big2{font-size:17px}
 .art .big{font:600 60px var(--display);letter-spacing:.01em}
 .art .paper{fill:var(--bg)}.art .hair{stroke:var(--line2);stroke-width:1}.art .edge{stroke:var(--ink);stroke-width:2}
 .art .edgeline{fill:none;stroke:var(--ink);stroke-width:2}.art .hairline{fill:none;stroke:var(--line);stroke-width:1}
@@ -477,7 +477,7 @@ figure{margin:0}
 .topics button{position:relative;padding:0;border:2px solid transparent;background:#000;cursor:pointer;overflow:hidden;text-align:left;color:#fff;font:inherit;aspect-ratio:3/2}
 .topics img{display:block;width:100%;height:100%;object-fit:cover;opacity:.86;transition:opacity .3s,transform .5s}
 .topics button:hover img{opacity:1;transform:scale(1.04)}
-.topics span{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+.topics span{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(rgba(0,0,0,0) 0%,rgba(0,0,0,0.085) 20%,rgba(0,0,0,0.231) 35%,rgba(0,0,0,0.41) 50%,rgba(0,0,0,0.589) 65%,rgba(0,0,0,0.735) 80%,rgba(0,0,0,0.82) 100%)}
 .topics b{display:block;font:600 19px var(--display);}
 .topics small{font-size:13.5px;color:#d5d8e0}
 .topics button[aria-pressed=true]{border-color:var(--accent)}
@@ -1016,7 +1016,7 @@ html.pal-open{overflow:hidden}
 .pal-list a{display:grid;grid-template-columns:104px minmax(0,1fr);gap:1px 12px;align-items:baseline;padding:10px 12px;border-radius:var(--r-s);text-decoration:none;color:var(--ink)}
 .pal-list a.act{background:var(--accent-soft)}
 .pal-list a.act b{color:var(--accent-text)}
-.pal-k{grid-row:1/3;align-self:center;justify-self:start;font:600 11px/1 var(--body);padding:5px 8px;border-radius:999px;background:var(--wash);color:var(--ink2);white-space:nowrap}
+.pal-k{grid-row:1/3;align-self:center;justify-self:start;font:600 11.5px/1 var(--body);padding:5px 8px;border-radius:999px;background:var(--wash);color:var(--ink2);white-space:nowrap}
 .pal-list a[data-k=ask] .pal-k{background:var(--accent);color:#fff}
 .pal-list a[data-k=dataset] .pal-k{background:color-mix(in srgb,var(--s3) 18%,transparent);color:var(--ink)}
 .pal-list a[data-k=variable] .pal-k{background:color-mix(in srgb,var(--s4) 20%,transparent);color:var(--ink)}
@@ -1117,7 +1117,7 @@ div#rows .ds .go .btn{padding:9px 14px;font-size:12.5px;border-width:1.5px}
 header.top nav a.ai{position:relative;background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 55%,var(--s7)));color:#fff;font-weight:600;margin:2px 0}
 header.top nav a.ai:hover{filter:brightness(1.08);color:#fff;background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 55%,var(--s7)))}
 header.top nav a.ai.on{color:#fff;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent)}
-header.top nav a.ai::after{content:"AI";margin-left:auto;font:700 10.5px/1 var(--body);padding:4px 6px;border-radius:6px;background:rgba(255,255,255,.22)}
+header.top nav a.ai::after{content:"AI";margin-left:auto;font:700 11.5px/1 var(--body);padding:4px 6px;border-radius:6px;background:rgba(255,255,255,.22)}
 @media(max-width:1060px){
   header.top nav a.ai{background:none;color:var(--accent-text);margin:0}
   header.top nav a.ai:hover{background:none;filter:none;color:var(--accent-text)}
@@ -1128,7 +1128,7 @@ header.top nav a.ai::after{content:"AI";margin-left:auto;font:700 10.5px/1 var(-
 
 /* the home page opens on Data AI */
 .kicker{display:inline-flex;align-items:center;gap:10px;margin:0 0 14px;padding:6px 14px 6px 6px;border-radius:999px;background:color-mix(in srgb,var(--bg) 78%,transparent);border:1px solid var(--line2);font:600 14px/1 var(--body);color:var(--ink)}
-.ai-mark{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 55%,var(--s7)));color:#fff;font:700 11px/1 var(--body);}
+.ai-mark{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 55%,var(--s7)));color:#fff;font:700 11.5px/1 var(--body);}
 .hero .search{box-shadow:0 14px 40px rgba(11,11,15,.12);border-radius:var(--r-l)}
 .hero .search input{border-radius:var(--r-l) 0 0 var(--r-l)}
 .hero .search .btn{border-radius:0 var(--r-l) var(--r-l) 0}
@@ -1341,7 +1341,7 @@ body>footer .foot-end p{font-size:13.5px;line-height:1.55;color:var(--ink3);max-
 .way .btn,.way .btn.solid,.way .btn.get{padding:0;border:0;background:none;color:var(--accent-text);font-weight:500}
 .way .btn::after{content:"";display:inline-block;width:6px;height:6px;margin:0 0 2px 9px;border:solid currentColor;border-width:1.6px 1.6px 0 0;transform:rotate(45deg);transition:margin .16s}
 .way:hover .btn::after{margin-left:13px}
-.art .big{font-size:52px;font-weight:550;letter-spacing:-2px}.art .tag{font-size:9.5px;letter-spacing:0}
+.art .big{font-size:52px;font-weight:550;letter-spacing:-2px}.art .tag{font-size:11.5px;letter-spacing:0}
 .art .edge{stroke:var(--line2);stroke-width:1.5}.art .edgeline{stroke:var(--line2)}
 .topics{gap:12px;margin-bottom:36px}
 .topics button{display:flex;flex-direction:column;border:0;border-radius:var(--r-l);background:#0b0d12;aspect-ratio:auto;isolation:isolate}
@@ -1618,3 +1618,8 @@ html body header a.brand > *{position:absolute!important;width:1px!important;hei
 html body header a.brand::before{content:"";display:block;position:static;flex:1 1 auto;width:100%;height:auto;max-height:none;min-width:0;aspect-ratio:699 / 150;border:0;border-radius:0;background:currentColor var(--sl-color) left center/var(--sl-size) 100% no-repeat;-webkit-mask:var(--sl-letters) center/100% 100% no-repeat;mask:var(--sl-letters) center/100% 100% no-repeat;box-shadow:none;animation:none;transform:none}
 @media(max-width:540px){html body header a.brand{max-width:46vw!important}}
 @media(max-width:359px){html body header a.brand{flex-basis:auto;width:36px;max-width:36px!important}html body header a.brand::before{aspect-ratio:1;background:transparent var(--sl-icon) center/contain no-repeat;-webkit-mask:var(--sl-cut) center/contain no-repeat;mask:var(--sl-cut) center/contain no-repeat;border:0;border-radius:0;box-sizing:border-box}}
+/* Polish: slashed zeros in code, hanging quote marks, highlights that stick out past the text, a focus ring on every control */
+code,kbd,samp,pre{font-variant-numeric:slashed-zero tabular-nums}
+blockquote,q,.quote{hanging-punctuation:first last}
+mark{padding:.06em .22em;margin-inline:-.22em;border-radius:.22em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+:where(a,button,input,select,textarea,summary,[tabindex]):where(:focus-visible){outline:2px solid currentColor;outline-offset:3px}
