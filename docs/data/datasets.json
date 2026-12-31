@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-31T00:57:34Z",
+ "checked": "2026-12-31T03:11:47Z",
  "cron": "23 5 * * *",
  "datasets": [
   {
@@ -6940,11 +6940,11 @@
    "time": {
     "col": "time",
     "type": "date",
-    "min": "2026-12-01T00:42:38Z",
-    "max": "2026-12-31T00:17:48Z"
+    "min": "2026-12-01T02:42:02Z",
+    "max": "2026-12-31T02:27:49Z"
    },
    "entity": null,
-   "rows": 2313,
+   "rows": 2309,
    "columns": [
     {
      "name": "magnitude",
@@ -6952,7 +6952,7 @@
      "unit": "",
      "description": "",
      "type": "num",
-     "filled": 2313
+     "filled": 2309
     },
     {
      "name": "place",
@@ -6960,7 +6960,7 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 2312
+     "filled": 2308
     },
     {
      "name": "latitude",
@@ -6968,7 +6968,7 @@
      "unit": "degrees",
      "description": "",
      "type": "num",
-     "filled": 2313
+     "filled": 2309
     },
     {
      "name": "longitude",
@@ -6976,7 +6976,7 @@
      "unit": "degrees",
      "description": "",
      "type": "num",
-     "filled": 2313
+     "filled": 2309
     },
     {
      "name": "depth_km",
@@ -6984,7 +6984,7 @@
      "unit": "km",
      "description": "",
      "type": "num",
-     "filled": 2313
+     "filled": 2309
     },
     {
      "name": "magnitude_type",
@@ -6992,7 +6992,7 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 2313
+     "filled": 2309
     },
     {
      "name": "event_type",
@@ -7000,7 +7000,7 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 2313
+     "filled": 2309
     },
     {
      "name": "significance",
@@ -7008,7 +7008,7 @@
      "unit": "0-1000",
      "description": "USGS score combining magnitude, felt reports and estimated impact.",
      "type": "num",
-     "filled": 2313
+     "filled": 2309
     },
     {
      "name": "tsunami_flag",
@@ -7016,7 +7016,7 @@
      "unit": "",
      "description": "1 if the event was in an oceanic region and may warrant tsunami information; not a warning.",
      "type": "num",
-     "filled": 2313
+     "filled": 2309
     },
     {
      "name": "felt_reports",
@@ -7024,7 +7024,7 @@
      "unit": "reports",
      "description": "",
      "type": "num",
-     "filled": 218
+     "filled": 222
     },
     {
      "name": "url",
@@ -7032,10 +7032,10 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 2313
+     "filled": 2309
     }
    ],
-   "bytes": 405851,
+   "bytes": 405144,
    "built": "2026-12-31",
    "coverage": "Rolling 30 days",
    "default_vars": [
@@ -64137,7 +64137,7 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 4137
+     "filled": 4138
     },
     {
      "name": "city",
@@ -64196,7 +64196,7 @@
      "filled": 4335
     }
    ],
-   "bytes": 385458,
+   "bytes": 385449,
    "built": "2026-12-31",
    "coverage": "2026",
    "cadence": "Every day"
@@ -67366,7 +67366,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority US48.",
      "type": "num",
-     "filled": 2905
+     "filled": 2920
     },
     {
      "name": "demand_pjm",
@@ -67382,37 +67382,13 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority MISO.",
      "type": "num",
-     "filled": 2899
+     "filled": 2920
     },
     {
      "name": "demand_erco",
      "title": "Electricity demand in ERCOT (Texas), daily",
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority ERCO.",
-     "type": "num",
-     "filled": 2920
-    },
-    {
-     "name": "demand_ciso",
-     "title": "Electricity demand in California ISO, daily",
-     "unit": "megawatt-hours in the day",
-     "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority CISO.",
-     "type": "num",
-     "filled": 2920
-    },
-    {
-     "name": "demand_swpp",
-     "title": "Electricity demand in Southwest Power Pool, daily",
-     "unit": "megawatt-hours in the day",
-     "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority SWPP.",
-     "type": "num",
-     "filled": 2920
-    },
-    {
-     "name": "demand_nyis",
-     "title": "Electricity demand in New York ISO, daily",
-     "unit": "megawatt-hours in the day",
-     "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority NYIS.",
      "type": "num",
      "filled": 2920
     },
@@ -67425,7 +67401,7 @@
      "filled": 2920
     }
    ],
-   "bytes": 211966,
+   "bytes": 150728,
    "built": "2026-12-31",
    "coverage": "2019 to 2026",
    "step": "day",
@@ -69520,11 +69496,11 @@
      "Germanna Community College"
     ],
     [
-     "104708",
+     "115001",
      "Glendale Community College"
     ],
     [
-     "115001",
+     "104708",
      "Glendale Community College"
     ],
     [
@@ -75119,9 +75095,17 @@
      "description": "US Geological Survey stream gauge 01358000: the average of the daily mean flow in each month with at least 25 days recorded.",
      "type": "num",
      "filled": 888
+    },
+    {
+     "name": "sacramento_at_freeport",
+     "title": "Flow of the Sacramento River at Freeport, monthly average",
+     "unit": "cubic feet per second",
+     "description": "US Geological Survey stream gauge 11447650: the average of the daily mean flow in each month with at least 25 days recorded.",
+     "type": "num",
+     "filled": 789
     }
    ],
-   "bytes": 50980,
+   "bytes": 55767,
    "built": "2026-12-31",
    "coverage": "1950 to 2026",
    "step": "month",
