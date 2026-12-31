@@ -253,7 +253,7 @@ def standout(code, R):
             if not r or code not in r[1] or r[2] < 50:
                 continue
             x, y, up, down, ties = r[1][code]
-            if ties > 1 or v in ("temperature_anomaly", "population_growth_rate", "share_of_land_burnt", "gdp_per_capita_ppp", "co2", "gini_index", "poverty_headcount_ratio_at_usd_4_20_a_day_2021_ppp") or (kind == "size" and up > 5):
+            if ties > 1 or v in ("temperature_anomaly", "population_growth_rate", "share_of_land_burnt", "gdp_per_capita_ppp", "co2", "gini_index", "agricultural_land_share", "poverty_headcount_ratio_at_usd_4_20_a_day_2021_ppp") or (kind == "size" and up > 5):
                 continue
             place, end = (up, "highest") if kind == "size" or up <= down else (down, "lowest")
             got.append((place, 0 if kind != "size" else .5, t, label, say(x, unit), y, end, r[2], d, v))
@@ -279,7 +279,7 @@ def country(code, c, data, R, wm, near, S):
     pop, gdp, life = val(("un-population", "population")), val(("world-bank-development", "gdp_per_capita")), val(("un-population", "life_expectancy"))
     bits = []
     if pop:
-        bits.append(f"{The} has {big(pop[0])} people ({pop[1]}, UN projection), the {nth(pop[2]) + ' ' if pop[2] > 1 else ''}largest population of {R[('un-population', 'population')][2]} countries and territories.")
+        bits.append(f"{The} has {big(pop[0])} people ({pop[1]}, UN projection), the {'smallest' if pop[3] == 1 else (nth(pop[2]) + ' ' if pop[2] > 1 else '') + 'largest'} population of {R[('un-population', 'population')][2]} countries and territories.")
     if life:
         bits.append(f"People live {life[0]:.1f} years on average")
         if gdp:

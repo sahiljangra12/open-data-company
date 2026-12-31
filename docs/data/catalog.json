@@ -1,12 +1,12 @@
 {
- "count": 136,
+ "count": 150,
  "tally": {
-  "live": 48,
-  "via": 35,
+  "live": 60,
+  "via": 38,
   "key": 15,
   "images": 7,
   "bulk": 11,
-  "terms": 2,
+  "terms": 1,
   "later": 18
  },
  "labels": {
@@ -1361,9 +1361,33 @@
     {
      "id": "food-and-agriculture",
      "title": "Food and farming: yields, production, fisheries, hunger"
+    },
+    {
+     "id": "cities-and-urban-life",
+     "title": "Cities: how many people live in them, and how fast they grow"
+    },
+    {
+     "id": "water-and-sanitation",
+     "title": "Water and sanitation: clean water, toilets, handwashing and who uses the water"
+    },
+    {
+     "id": "debt-and-aid",
+     "title": "Foreign debt and aid: what countries owe, repay, give and receive"
+    },
+    {
+     "id": "mothers-and-newborns",
+     "title": "Mothers and newborns: care, birth weight, breastfeeding and family planning"
+    },
+    {
+     "id": "business-and-innovation",
+     "title": "Business, factories, ideas and investment"
+    },
+    {
+     "id": "exports-by-kind",
+     "title": "What countries sell and buy: fuel, metals, food, factory goods and services"
     }
    ],
-   "note": "About 250 indicators in ten sets."
+   "note": "About 320 indicators in sixteen sets."
   },
   {
    "name": "UN Data",
@@ -1453,6 +1477,74 @@
     {
      "id": "space-and-ai",
      "title": "Objects launched into space, and AI research"
+    },
+    {
+     "id": "child-vaccination",
+     "title": "Childhood vaccination: measles, polio, diphtheria, hepatitis B and more"
+    },
+    {
+     "id": "infectious-diseases",
+     "title": "Infectious diseases: measles, polio, tuberculosis, malaria and HIV treatment"
+    },
+    {
+     "id": "long-run-health",
+     "title": "Health over the centuries: child deaths, deaths in childbirth, life expectancy and births per woman"
+    },
+    {
+     "id": "marriage-and-families",
+     "title": "Marriage, divorce, births outside marriage and the age of mothers"
+    },
+    {
+     "id": "migrants",
+     "title": "Migrants: people living outside the country where they were born"
+    },
+    {
+     "id": "tourism",
+     "title": "Tourism: visitors from abroad and how long people stay"
+    },
+    {
+     "id": "electric-cars",
+     "title": "Electric cars: sold, on the road and share of new cars"
+    },
+    {
+     "id": "cost-of-renewables",
+     "title": "What renewable electricity costs: solar, wind, hydro, geothermal and biomass"
+    },
+    {
+     "id": "crops",
+     "title": "Crops: wheat, rice, maize, soybeans, coffee, cocoa and more"
+    },
+    {
+     "id": "livestock-and-pesticides",
+     "title": "Farm animals, meat, milk, eggs and pesticides"
+    },
+    {
+     "id": "wildfires",
+     "title": "Wildfires: area burnt and number of fires by country"
+    },
+    {
+     "id": "school-test-scores",
+     "title": "School test scores: PISA maths and reading at age 15"
+    },
+    {
+     "id": "tax-and-public-spending",
+     "title": "Tax and social spending over the long run"
+    },
+    {
+     "id": "trust",
+     "title": "Trust: in other people and in government"
+    },
+    {
+     "id": "hunger",
+     "title": "Hunger: people who do not get enough to eat"
+    },
+    {
+     "id": "battery-minerals",
+     "title": "Battery minerals: lithium, cobalt and graphite mined"
+    },
+    {
+     "id": "covid-19",
+     "title": "COVID-19: cases, deaths and vaccination by country, 2020 to 2024"
     }
    ],
    "note": "Its emissions and energy files, and charts from many original sources."
@@ -1848,6 +1940,14 @@
     {
      "id": "health-indicators",
      "title": "Health: spending, disease, mothers and children, causes of death"
+    },
+    {
+     "id": "mothers-and-newborns",
+     "title": "Mothers and newborns: care, birth weight, breastfeeding and family planning"
+    },
+    {
+     "id": "child-vaccination",
+     "title": "Childhood vaccination: measles, polio, diphtheria, hepatitis B and more"
     }
    ],
    "note": "Child health and nutrition, through the World Bank."
@@ -1912,6 +2012,10 @@
     {
      "id": "energy",
      "title": "Energy production, consumption and electricity mix"
+    },
+    {
+     "id": "battery-minerals",
+     "title": "Battery minerals: lithium, cobalt and graphite mined"
     }
    ],
    "note": "Through Our World in Data."
@@ -1932,9 +2036,13 @@
     {
      "id": "renewable-capacity",
      "title": "Solar and wind power capacity installed"
+    },
+    {
+     "id": "cost-of-renewables",
+     "title": "What renewable electricity costs: solar, wind, hydro, geothermal and biomass"
     }
    ],
-   "note": "Solar and wind capacity, through Our World in Data."
+   "note": "Solar and wind capacity and costs, through Our World in Data."
   },
   {
    "name": "Global Energy Monitor trackers",
@@ -1976,10 +2084,15 @@
    "update": "annual",
    "api": true,
    "buyers": "Energy analysts",
-   "status": "terms",
-   "status_label": "Licence does not allow it",
-   "datasets": [],
-   "note": "Most of it is sold. A few IEA figures reach the site through the World Bank."
+   "status": "via",
+   "status_label": "On the site, through another publisher",
+   "datasets": [
+    {
+     "id": "electric-cars",
+     "title": "Electric cars: sold, on the road and share of new cars"
+    }
+   ],
+   "note": "Most of it is sold. Its Global EV Outlook is open (CC BY 4.0) and comes through Our World in Data."
   },
   {
    "name": "Global Carbon Project",
@@ -2241,6 +2354,18 @@
     {
      "id": "food-and-agriculture",
      "title": "Food and farming: yields, production, fisheries, hunger"
+    },
+    {
+     "id": "crops",
+     "title": "Crops: wheat, rice, maize, soybeans, coffee, cocoa and more"
+    },
+    {
+     "id": "livestock-and-pesticides",
+     "title": "Farm animals, meat, milk, eggs and pesticides"
+    },
+    {
+     "id": "hunger",
+     "title": "Hunger: people who do not get enough to eat"
     }
    ],
    "note": "Through Our World in Data and the World Bank."
@@ -2374,6 +2499,10 @@
     {
      "id": "environment-indicators",
      "title": "Environment: protected land and sea, water, threatened species, land"
+    },
+    {
+     "id": "water-and-sanitation",
+     "title": "Water and sanitation: clean water, toilets, handwashing and who uses the water"
     }
    ],
    "note": "Freshwater withdrawals, through the World Bank."
@@ -2651,6 +2780,302 @@
     }
    ],
    "note": "Monthly views for nine languages and all projects."
+  },
+  {
+   "name": "World Bank Commodity Markets (Pink Sheet)",
+   "region": "World",
+   "domain": "Economy",
+   "url": "https://www.worldbank.org/en/research/commodity-markets",
+   "licence": "CC BY 4.0",
+   "commercial": "yes",
+   "update": "monthly",
+   "api": true,
+   "buyers": "Traders, farmers, economists",
+   "status": "live",
+   "status_label": "On the site",
+   "datasets": [
+    {
+     "id": "commodity-prices-monthly",
+     "title": "Commodity prices: gold, copper, oil, gas, coffee, wheat, fertiliser and more"
+    }
+   ],
+   "note": "Thirty-five prices, every month since 1960."
+  },
+  {
+   "name": "Robert Shiller stock market data",
+   "region": "US",
+   "domain": "Economy",
+   "url": "https://datahub.io/core/s-and-p-500",
+   "licence": "Free to use with the source named",
+   "commercial": "check",
+   "update": "monthly",
+   "api": true,
+   "buyers": "Finance, teachers",
+   "status": "live",
+   "status_label": "On the site",
+   "datasets": [
+    {
+     "id": "us-stock-market-monthly",
+     "title": "US stock market since 1871: the S&P 500, dividends, earnings and valuation"
+    },
+    {
+     "id": "gold-price-yearly",
+     "title": "The price of gold since 1833"
+    }
+   ],
+   "note": "Through DataHub, which also keeps the long gold price record."
+  },
+  {
+   "name": "The Economist Big Mac index",
+   "region": "World",
+   "domain": "Economy",
+   "url": "https://github.com/TheEconomist/big-mac-data",
+   "licence": "CC BY 4.0",
+   "commercial": "yes",
+   "update": "annual",
+   "api": true,
+   "buyers": "Teachers, media",
+   "status": "live",
+   "status_label": "On the site",
+   "datasets": [
+    {
+     "id": "big-mac-index",
+     "title": "The Big Mac index: is a currency cheap or dear?"
+    }
+   ],
+   "note": "Last survey of each year."
+  },
+  {
+   "name": "WRI Global Power Plant Database",
+   "region": "World",
+   "domain": "Energy",
+   "url": "https://datasets.wri.org/dataset/globalpowerplantdatabase",
+   "licence": "CC BY 4.0",
+   "commercial": "yes",
+   "update": "varies",
+   "api": true,
+   "buyers": "Energy analysts",
+   "status": "live",
+   "status_label": "On the site",
+   "datasets": [
+    {
+     "id": "power-plants",
+     "title": "The world's power plants: where they are, their size and fuel"
+    }
+   ],
+   "note": "Plants of 25 megawatts or more. The list ended in 2021."
+  },
+  {
+   "name": "OurAirports",
+   "region": "World",
+   "domain": "Transport",
+   "url": "https://ourairports.com/data/",
+   "licence": "Public domain",
+   "commercial": "yes",
+   "update": "daily",
+   "api": true,
+   "buyers": "Travel, logistics",
+   "status": "live",
+   "status_label": "On the site",
+   "datasets": [
+    {
+     "id": "airports",
+     "title": "Airports with scheduled flights"
+    }
+   ],
+   "note": "Airports with scheduled flights."
+  },
+  {
+   "name": "NSIDC Sea Ice Index",
+   "region": "World",
+   "domain": "Environment and climate",
+   "url": "https://nsidc.org/data/seaice_index",
+   "licence": "Free with the source named",
+   "commercial": "check",
+   "update": "daily",
+   "api": true,
+   "buyers": "Climate researchers, media",
+   "status": "live",
+   "status_label": "On the site",
+   "datasets": [
+    {
+     "id": "sea-ice-monthly",
+     "title": "Sea ice in the Arctic and the Antarctic"
+    }
+   ],
+   "note": "Monthly averages for both poles."
+  },
+  {
+   "name": "NOAA Climate Prediction Center (El Ni\u00f1o)",
+   "region": "World",
+   "domain": "Environment and climate",
+   "url": "https://www.cpc.ncep.noaa.gov/data/indices/",
+   "licence": "Public domain (US federal data)",
+   "commercial": "yes",
+   "update": "monthly",
+   "api": true,
+   "buyers": "Farmers, forecasters",
+   "status": "live",
+   "status_label": "On the site",
+   "datasets": [
+    {
+     "id": "el-nino-and-sunspots-monthly",
+     "title": "El Ni\u00f1o, La Ni\u00f1a and sunspots"
+    }
+   ],
+   "note": "With sunspot counts from NOAA's space weather center."
+  },
+  {
+   "name": "NOAA hurricane database (HURDAT2)",
+   "region": "World",
+   "domain": "Environment and climate",
+   "url": "https://www.nhc.noaa.gov/data/#hurdat",
+   "licence": "Public domain (US federal data)",
+   "commercial": "yes",
+   "update": "annual",
+   "api": true,
+   "buyers": "Insurers, researchers",
+   "status": "live",
+   "status_label": "On the site",
+   "datasets": [
+    {
+     "id": "atlantic-hurricanes-by-year",
+     "title": "Atlantic hurricanes and tropical storms by year"
+    },
+    {
+     "id": "atlantic-hurricanes-list",
+     "title": "Every Atlantic hurricane and tropical storm since 1851"
+    }
+   ],
+   "note": "Every Atlantic storm since 1851."
+  },
+  {
+   "name": "NOAA volcano and tsunami records",
+   "region": "World",
+   "domain": "Environment and climate",
+   "url": "https://www.ngdc.noaa.gov/hazard/",
+   "licence": "Public domain (US federal data)",
+   "commercial": "yes",
+   "update": "varies",
+   "api": true,
+   "buyers": "Insurers, researchers, teachers",
+   "status": "live",
+   "status_label": "On the site",
+   "datasets": [
+    {
+     "id": "volcanic-eruptions-list",
+     "title": "Significant volcanic eruptions since 1500"
+    },
+    {
+     "id": "tsunamis-list",
+     "title": "Tsunamis since 1500"
+    }
+   ],
+   "note": "Since 1500."
+  },
+  {
+   "name": "NASA Exoplanet Archive",
+   "region": "World",
+   "domain": "Science and tech",
+   "url": "https://exoplanetarchive.ipac.caltech.edu",
+   "licence": "Public domain (US federal data)",
+   "commercial": "yes",
+   "update": "weekly",
+   "api": true,
+   "buyers": "Astronomers, teachers",
+   "status": "live",
+   "status_label": "On the site",
+   "datasets": [
+    {
+     "id": "exoplanets-list",
+     "title": "Every confirmed planet around another star"
+    },
+    {
+     "id": "exoplanets-by-year",
+     "title": "Planets found around other stars, by year"
+    }
+   ],
+   "note": "Every confirmed planet."
+  },
+  {
+   "name": "NASA JPL close approaches (CNEOS)",
+   "region": "World",
+   "domain": "Science and tech",
+   "url": "https://cneos.jpl.nasa.gov/ca/",
+   "licence": "Public domain (US federal data)",
+   "commercial": "yes",
+   "update": "daily",
+   "api": true,
+   "buyers": "Media, teachers",
+   "status": "live",
+   "status_label": "On the site",
+   "datasets": [
+    {
+     "id": "asteroids-passing-earth",
+     "title": "Asteroids passing Earth: the last 60 days and the next 120"
+    }
+   ],
+   "note": "The last 60 days and the next 120."
+  },
+  {
+   "name": "Nobel Prize API",
+   "region": "World",
+   "domain": "Science and tech",
+   "url": "https://www.nobelprize.org/about/developer-zone-2/",
+   "licence": "CC0",
+   "commercial": "yes",
+   "update": "annual",
+   "api": true,
+   "buyers": "Media, teachers",
+   "status": "live",
+   "status_label": "On the site",
+   "datasets": [
+    {
+     "id": "nobel-prizes",
+     "title": "Every Nobel Prize winner since 1901"
+    }
+   ],
+   "note": "Every winner since 1901."
+  },
+  {
+   "name": "Copernicus climate data by country",
+   "region": "World",
+   "domain": "Environment and climate",
+   "url": "https://ourworldindata.org/temperature-anomaly",
+   "licence": "CC BY 4.0 (Our World in Data)",
+   "commercial": "yes",
+   "update": "annual",
+   "api": true,
+   "buyers": "Climate researchers, media",
+   "status": "via",
+   "status_label": "On the site, through another publisher",
+   "datasets": [
+    {
+     "id": "weather-by-country",
+     "title": "Temperature and rain by country, every year since 1940"
+    }
+   ],
+   "note": "ERA5 averaged over each country, through Our World in Data."
+  },
+  {
+   "name": "UN Demographic Yearbook (cities)",
+   "region": "World",
+   "domain": "Development and society",
+   "url": "https://data.un.org",
+   "licence": "Free to copy, citing UN data",
+   "commercial": "yes",
+   "update": "annual",
+   "api": true,
+   "buyers": "Planners, teachers",
+   "status": "via",
+   "status_label": "On the site, through another publisher",
+   "datasets": [
+    {
+     "id": "city-populations",
+     "title": "Cities of more than 100,000 people"
+    }
+   ],
+   "note": "Through DataHub."
   }
  ]
 }

@@ -1544,7 +1544,7 @@ details.brainbox[open]>summary{margin-bottom:12px}
 .cp-eye a{color:var(--accent-text);text-decoration:none}.cp-eye a:hover{text-decoration:underline}
 .cp-top h1{font-size:clamp(40px,5.4vw,80px);line-height:.98;margin:0;overflow-wrap:break-word}
 .cp-top .lead{font-size:clamp(17px,1.35vw,19px);line-height:1.5;color:var(--ink2);max-width:52ch;margin:20px 0 26px}
-.cp-acts{display:flex;flex-wrap:wrap;gap:10px}
+.cp-acts{display:flex;flex-wrap:wrap;gap:10px}.cp-acts .btn{white-space:normal;max-width:100%}
 .cp-map{width:100%;height:auto;display:block;border-radius:22px;background:var(--panel);border:1px solid var(--line)}
 .cp-map path{fill:var(--line2);stroke:var(--panel);stroke-width:1.2}
 .cp-map path.on{fill:var(--accent)}

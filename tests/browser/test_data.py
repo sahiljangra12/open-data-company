@@ -67,7 +67,7 @@ with sync_playwright() as pw:
     c, p, errs = make(b)
     p.goto(BASE + "index.html"); p.wait_for_selector("#rows .ds"); p.wait_for_timeout(800)
     n = p.locator("#topics button").count(); rows = p.locator("#rows .ds").count(); more = p.locator(".morerows button").inner_text() if p.locator(".morerows button").count() else ""
-    check("home: eight topics, a short list and a way to see all", n == 8 and rows == 9 and re.search(r"show all \d\d datasets", more.lower()), (n, rows, more))
+    check("home: eight topics, a short list and a way to see all", n == 8 and rows == 9 and re.search(r"show all \d{2,3} datasets", more.lower()), (n, rows, more))
     check("home: every topic picture loads", p.evaluate("[...document.querySelectorAll('#topics img')].every(i => i.complete && i.naturalWidth > 0)"))
     p.click(".morerows button"); total = p.locator("#rows .ds").count(); check("home: the button opens the whole list", total >= 57 and p.locator(".morerows").count() == 0, total)
     p.locator("#topics button", has_text="Health").click(); hl = p.locator("#rows .ds").count(); check("home: a topic filters the list", 3 <= hl <= 9 and all("health" in x.lower() for x in p.locator("#rows .ds .where").all_inner_texts()), hl)

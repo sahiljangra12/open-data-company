@@ -27810,7 +27810,7 @@
    "columns": [
     {
      "name": "people_living_in_towns_and_cities",
-     "title": "People living in towns and cities",
+     "title": "Urban population, number of people",
      "unit": "people",
      "description": "World Bank indicator SP.URB.TOTL: Urban population.",
      "type": "num",
@@ -27866,7 +27866,7 @@
     },
     {
      "name": "electricity_access_in_towns_and_cities",
-     "title": "Electricity access in towns and cities",
+     "title": "Electricity access in urban areas",
      "unit": "% of urban population",
      "description": "World Bank indicator EG.ELC.ACCS.UR.ZS: Access to electricity, urban (% of urban population).",
      "type": "num",

@@ -31,6 +31,8 @@ Five things a visitor can do:
 | `tests/check_stats.py` | Checks `stats.js` against scipy, statsmodels and pymannkendall |
 | `scripts/build_datasets.py` | Fetches the first nine datasets; writes the CSVs, the manifest, latest values, the sample table and the change log |
 | `scripts/sources.py` | The builders for the wider catalog: World Bank sets, IMF, UN, WHO, Our World in Data charts, FRED, US agencies, research and more |
+| `scripts/sources_world.py` | More builders: commodity, stock and gold prices, power plants, airports, cities, storms, volcanoes, sea ice, El Niño, planets, asteroids, Nobel prizes, COVID-19 |
+| `scripts/build_countries.py` | `docs/countries.html` and one static page for each country, worked out from the CSV files after each refresh |
 | `scripts/build_site.py` | Stamps the shared header and footer into every page; writes `datasets.html`, `llms.txt`, `sitemap.xml` |
 | `scripts/build_catalog.py` | Source list for the catalog, with the standing of each source checked against the datasets that were actually built |
 | `scripts/build_scorecard.py` | PJM forecast-versus-actual scorecard |
@@ -252,6 +254,19 @@ there, and `docs/mydata.html` forwards old links. The studio still uses this rep
 keeps checking that mode. Since December 2026 that mode also offers `run_python` (the model writes pandas code, which the
 visitor's browser runs on their table) and reads pictures: an image is the one kind of file sent to the model, with the
 first question, and `make_table` turns a table in it into data.
+
+## Country pages
+
+`scripts/build_countries.py` writes a page for each country (`docs/country/<name>.html`): key figures, where it is near the top or bottom of the
+world, six charts and a table per topic. The measures are the lists `T`, `HEAD` and `CHARTS` at the top of the script. Places in the world only use
+figures from the last six years or so, shared places are not called out, and measures whose definition differs between countries (inequality, poverty)
+are never headlined. `<base href="../">` lets the pages use the same relative addresses as the rest of the site.
+
+## Code and citation
+
+The Explorer's "Cite and code" tab (`docs/assets/cite.js`) writes Python, R and Stata code for the table on screen, reading the files at the commit that
+last changed them, so the same code returns the same numbers later. `tests/browser/test_country.py` runs the Python and compares it with the table.
+The R code was checked the same way by hand; the Stata code has not been run in Stata. Do not rewrite the history of `main`, or old links stop working.
 
 ## Updates and the change log
 

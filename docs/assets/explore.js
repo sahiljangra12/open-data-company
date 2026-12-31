@@ -59,7 +59,7 @@ function compute() {
   return { cols, B, MI, n: B.length, val, get: (r, c) => val(c, B[r], MI[r]) };
 }
 
-const fmt = (v, c) => empty(v) ? "" : c.type !== "num" || c.key ? String(v) :
+const fmt = (v, c) => empty(v) ? "" : c.type !== "num" || c.key || c.unit === "year" || (S && c.src === "b" && c.col === S.ds.time.col) ? String(c.type === "num" ? +(+v).toFixed(1) : v) :
   Math.abs(v) >= 1000 ? v.toLocaleString("en-US", { maximumFractionDigits: 2 }) : String(+v.toPrecision(5));
 const raw = v => empty(v) ? "" : v;
 

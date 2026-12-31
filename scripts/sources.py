@@ -244,9 +244,9 @@ def wgi_label(label, ind):
 
 
 WB_PLAIN = {  # everyday names for the indicators in the sets added in December 2026
-    "SP.URB.TOTL": ("People living in towns and cities", "people"), "SP.URB.GROW": ("Urban population growth", "% a year"), "SP.RUR.TOTL.ZG": ("Rural population growth", "% a year"),
+    "SP.URB.TOTL": ("Urban population, number of people", "people"), "SP.URB.GROW": ("Urban population growth", "% a year"), "SP.RUR.TOTL.ZG": ("Rural population growth", "% a year"),
     "EN.URB.MCTY": ("People in cities of more than a million", "people"), "EN.URB.MCTY.TL.ZS": ("Share of people in cities of more than a million", "% of population"), "EN.URB.LCTY": ("People in the largest city", "people"),
-    "EN.URB.LCTY.UR.ZS": ("Share of city dwellers in the largest city", "% of urban population"), "EG.ELC.ACCS.UR.ZS": ("Electricity access in towns and cities", "% of urban population"), "SH.H2O.BASW.UR.ZS": ("Basic drinking water, towns and cities", "% of urban population"),
+    "EN.URB.LCTY.UR.ZS": ("Share of city dwellers in the largest city", "% of urban population"), "EG.ELC.ACCS.UR.ZS": ("Electricity access in urban areas", "% of urban population"), "SH.H2O.BASW.UR.ZS": ("Basic drinking water, towns and cities", "% of urban population"),
     "SH.H2O.BASW.RU.ZS": ("Basic drinking water, countryside", "% of rural population"), "SH.STA.BASS.UR.ZS": ("Basic sanitation, towns and cities", "% of urban population"), "SH.STA.BASS.RU.ZS": ("Basic sanitation, countryside", "% of rural population"),
     "SH.STA.ODFC.ZS": ("People without any toilet (open defecation)", "% of population"), "SH.STA.HYGN.ZS": ("Handwashing with soap and water at home", "% of population"), "SH.STA.WASH.P5": ("Deaths from unsafe water, sanitation and hygiene", "per 100,000 people"),
     "ER.H2O.FWAG.ZS": ("Freshwater used by farms", "% of all freshwater taken"), "ER.H2O.FWDM.ZS": ("Freshwater used by homes and services", "% of all freshwater taken"), "ER.H2O.FWIN.ZS": ("Freshwater used by industry", "% of all freshwater taken"),

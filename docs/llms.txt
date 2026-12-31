@@ -82,7 +82,7 @@ The average temperature of each country, how far it is from the 1991 to 2020 ave
 
 Every earthquake of magnitude 2.5 or greater recorded worldwide in the past 30 days, with location, depth and magnitude.
 
-- File: https://sahillab.com/open-data-company/data/sets/earthquakes-past-30-days.csv (2,303 rows, 404 KB)
+- File: https://sahillab.com/open-data-company/data/sets/earthquakes-past-30-days.csv (2,313 rows, 406 KB)
 - Keys: id, time. Covers Rolling 30 days.
 - Source: US Geological Survey, Earthquake Hazards Program (https://earthquake.usgs.gov/earthquakes/feed/). Licence: Public domain (US federal data).
 - Variables: `magnitude` Magnitude; `place` Nearest place; `latitude` Latitude (degrees); `longitude` Longitude (degrees); `depth_km` Depth (km); `magnitude_type` Magnitude type; `event_type` Event type; `significance` Significance score (0-1000); `tsunami_flag` Tsunami flag; `felt_reports` Felt reports (reports); `url` USGS event page
@@ -283,7 +283,7 @@ Urban life by country and year: people living in towns and cities, in the larges
 - File: https://sahillab.com/open-data-company/data/sets/cities-and-urban-life.csv (17,226 rows, 1.3 MB)
 - Keys: code, year. Covers 1960 to 2025.
 - Source: World Bank, World Development Indicators (UN World Urbanization Prospects and others) (https://data.worldbank.org). Licence: CC BY 4.0.
-- Variables: `people_living_in_towns_and_cities` People living in towns and cities (people); `urban_population_growth` Urban population growth (% a year); `rural_population_growth` Rural population growth (% a year); `people_in_cities_of_more_than_a_million` People in cities of more than a million (people); `share_of_people_in_cities_of_more_than_a_million` Share of people in cities of more than a million (% of population); `people_in_the_largest_city` People in the largest city (people); `share_of_city_dwellers_in_the_largest_city` Share of city dwellers in the largest city (% of urban population); `electricity_access_in_towns_and_cities` Electricity access in towns and cities (% of urban population)
+- Variables: `people_living_in_towns_and_cities` Urban population, number of people (people); `urban_population_growth` Urban population growth (% a year); `rural_population_growth` Rural population growth (% a year); `people_in_cities_of_more_than_a_million` People in cities of more than a million (people); `share_of_people_in_cities_of_more_than_a_million` Share of people in cities of more than a million (% of population); `people_in_the_largest_city` People in the largest city (people); `share_of_city_dwellers_in_the_largest_city` Share of city dwellers in the largest city (% of urban population); `electricity_access_in_towns_and_cities` Electricity access in urban areas (% of urban population)
 
 ### Migrants: people living outside the country where they were born
 
@@ -730,7 +730,7 @@ How many records of animals, plants and fungi GBIF holds for each country. More 
 
 How many birdwatching lists are sent in each day, and how many kinds of bird they report, for the United States, India and the United Kingdom.
 
-- File: https://sahillab.com/open-data-company/data/sets/bird-observations-daily.csv (67 rows, 3 KB)
+- File: https://sahillab.com/open-data-company/data/sets/bird-observations-daily.csv (68 rows, 3 KB)
 - Keys: date. Covers 2026.
 - Source: eBird, Cornell Lab of Ornithology (https://ebird.org). Licence: eBird API terms: free for non-commercial use with the source named.
 - Variables: `checklists_us` Bird checklists sent in from the United States that day (checklists); `species_us` Bird species reported in the United States that day (species); `checklists_india` Bird checklists sent in from India that day (checklists); `species_india` Bird species reported in India that day (species); `checklists_uk` Bird checklists sent in from the United Kingdom that day (checklists); `species_uk` Bird species reported in the United Kingdom that day (species)
@@ -991,7 +991,7 @@ How many research projects the US National Institutes of Health pays for in each
 
 How much water eight major US rivers carry, month by month, from stream gauges that have run for decades.
 
-- File: https://sahillab.com/open-data-company/data/sets/us-river-flow-monthly.csv (923 rows, 51 KB)
+- File: https://sahillab.com/open-data-company/data/sets/us-river-flow-monthly.csv (923 rows, 56 KB)
 - Keys: date. Covers 1950 to 2026.
 - Source: US Geological Survey, National Water Information System (https://waterdata.usgs.gov). Licence: Public domain (US federal data).
 - Variables: `mississippi_at_st_louis` Flow of the Mississippi River at St. Louis, monthly average (cubic feet per second); `missouri_at_hermann` Flow of the Missouri River at Hermann, monthly average (cubic feet per second); `ohio_at_louisville` Flow of the Ohio River at Louisville, monthly average (cubic feet per second); `columbia_at_the_dalles` Flow of the Columbia River at The Dalles, monthly average (cubic feet per second); `colorado_at_lees_ferry` Flow of the Colorado River at Lees Ferry, monthly average (cubic feet per second); `potomac_near_washington` Flow of the Potomac River near Washington, DC, monthly average (cubic feet per second); `hudson_at_green_island` Flow of the Hudson River at Green Island, monthly average (cubic feet per second); `sacramento_at_freeport` Flow of the Sacramento River at Freeport, monthly average (cubic feet per second)

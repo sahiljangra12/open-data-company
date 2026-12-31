@@ -18,6 +18,9 @@ with sync_playwright() as pw:
     t = ask(p, "oil pumped by Saudi Arabia"); check("a question it is unsure of is asked back", "Which of these do you mean for Saudi Arabia" in t.inner_text() and t.locator(".answer").count() == 0, t.inner_text()[:120])
     n = p.locator(".turn").count(); t.locator(".meant button", has_text="Oil production").first.click(); p.wait_for_function("n => document.querySelectorAll('.turn').length > n && !document.querySelector('.thinking') && !document.querySelector('#ask-go').disabled", arg=n)
     t = p.locator(".turn").last; check("the measure picked is the one answered", "Oil production" in t.locator(".readas").inner_text() and "Saudi Arabia" in t.inner_text() and t.locator(".answer").count() == 1, t.locator(".readas").inner_text())
+    for q, want in (("how many electric cars were sold in Norway", "Electric cars sold"), ("price of gold", "Price of gold"), ("hurricanes in 2005", "Atlantic hurricanes"), ("average temperature in India", "Average temperature in the year"),
+                    ("how many immigrants live in Germany", "Immigrants living in the country"), ("top 5 wheat producers", "Wheat production"), ("wildfires in Canada", "Area burnt"), ("arctic sea ice", "Arctic sea ice")):
+        t = ask(p, q); check(f"new data: {q}", want in t.inner_text(), t.inner_text()[:140])
     t = ask(p, "best pizza in town"); check("an off-topic question is not forced onto a dataset", "outside the datasets" in t.inner_text() and t.locator(".answer").count() == 0, t.inner_text()[:120])
     check("no errors", not errs, errs[:3]); c.close()
     c, p, errs = make(b, ai=False); p.route("**/matcher/model.bin*", lambda r: r.abort()); p.goto(BASE+"ask.html"); p.wait_for_selector("#examples button"); p.wait_for_timeout(500)
