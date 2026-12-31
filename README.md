@@ -181,7 +181,7 @@ One system, written as the last layer of `docs/assets/site.css` ("The design sys
 near-black frame and opening screen, light pages by default with a full dark mode, hairlines and space instead of outlines and tints.
 The home page pictures are the data: `scripts/build_topic_art.py` redraws the warming stripes, the earthquake map and six
 more every day from the CSVs and writes their captions to `docs/data/topic-art.json`. The menu bar and footer are written
-once in `scripts/build_site.py`. After changing any asset, run `python tools/stamp_assets.py docs/*.html`.
+once in `scripts/build_site.py`. After changing any asset, run `python tools/stamp_assets.py docs/*.html docs/country/*.html`.
 
 ## The question matcher: answer when sure, ask when not
 

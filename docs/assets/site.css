@@ -1528,6 +1528,87 @@ details.brainbox[open]>summary{margin-bottom:12px}
 
 @media(max-width:380px){.dock .wrap .btn.get{padding:11px 6px;font-size:13px!important;flex:1 0 auto}.dock .seg button{padding:8px 8px;font-size:13px!important}.app .composer .btn{padding:11px 12px;min-width:max-content;flex:none}}
 
+/* ---- explorer: code and citation ---- */
+.citectl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 10px}
+.citectl .seg{max-width:100%;overflow-x:auto;scrollbar-width:none;margin-right:auto}.citectl .seg button{flex:none}
+.citectl .btn{padding:9px 14px;font-size:14px}
+.citebox{margin:10px 0 0;max-height:520px;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;font-size:13.5px;line-height:1.6;color:var(--ink);tab-size:2}
+.citebox code{white-space:pre;background:none;padding:0;border:0;color:inherit}
+.citebox:has(code[data-lang=cite]) code{white-space:pre-wrap;overflow-wrap:anywhere;font:450 15px/1.6 var(--body)}
+@media(max-width:640px){.citebox{padding:14px;font-size:12.5px;max-height:440px}.citectl .btn{flex:1 1 auto}.view .tabs{overflow-x:auto;scrollbar-width:none}.view .tabs button{flex:none}}
+
+/* ---- country pages ---- */
+.cp-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:40px;align-items:center;padding:clamp(28px,5vh,56px) 0 34px}
+.cp-top>div:only-child{grid-column:1/-1}
+.cp-eye{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 14px;font-size:14px;line-height:1.4;color:var(--ink3)}
+.cp-eye a{color:var(--accent-text);text-decoration:none}.cp-eye a:hover{text-decoration:underline}
+.cp-top h1{font-size:clamp(40px,5.4vw,80px);line-height:.98;margin:0;overflow-wrap:break-word}
+.cp-top .lead{font-size:clamp(17px,1.35vw,19px);line-height:1.5;color:var(--ink2);max-width:52ch;margin:20px 0 26px}
+.cp-acts{display:flex;flex-wrap:wrap;gap:10px}
+.cp-map{width:100%;height:auto;display:block;border-radius:22px;background:var(--panel);border:1px solid var(--line)}
+.cp-map path{fill:var(--line2);stroke:var(--panel);stroke-width:1.2}
+.cp-map path.on{fill:var(--accent)}
+.cp-ks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cp-k{display:flex;flex-direction:column;gap:6px;padding:20px 16px 18px;color:inherit;text-decoration:none;border-left:1px solid var(--line);min-width:0}
+.cp-k:first-child{border-left:0;padding-left:0}
+.cp-k span{font-size:14px;line-height:1.3;color:var(--ink2);min-height:2.6em}
+.cp-k strong{font:500 clamp(20px,1.75vw,27px)/1.1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.cp-k small{font-size:13px;line-height:1.35;color:var(--ink3)}
+.cp-k .cp-sp{margin-top:auto;width:100%;height:34px}
+.cp-k:hover strong,.cp-k:focus-visible strong{color:var(--accent-text)}
+.cp-sp{display:block;width:100px;height:30px;overflow:visible}
+.cp-sp path{fill:none;stroke:var(--accent);stroke-width:1.8;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.cp>section{padding:clamp(36px,5vw,60px) 0 0;border:0}
+.cp>section>h2{font-size:clamp(26px,2.6vw,38px);margin:0 0 20px}
+.cp-st{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cp-st a{display:flex;flex-direction:column;gap:6px;height:100%;padding:20px;border:1px solid var(--line);border-radius:18px;color:inherit;text-decoration:none;background:var(--bg);transition:border-color .16s}
+.cp-st a:hover{border-color:var(--ink3)}
+.cp-st strong{font:500 clamp(22px,2vw,28px)/1.1 var(--display);letter-spacing:-.03em}
+.cp-st strong::first-letter{text-transform:uppercase}
+.cp-st span{font-size:15.5px;line-height:1.4;color:var(--ink)}
+.cp-st small{font-size:13px;color:var(--ink3);margin-top:auto}
+.cp-figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 28px}
+.cp-fig{margin:0;min-width:0}
+.cp-fig figcaption{display:grid;gap:3px;margin:0 0 10px;text-align:left}
+.cp-fig b{font:550 17px/1.3 var(--display);letter-spacing:-.018em}
+.cp-fig figcaption>span{font-size:14.5px;color:var(--ink2)}
+.cp-fig figcaption strong{color:var(--ink);font-weight:550}
+.cp-key{display:flex;align-items:center;gap:6px}.cp-key i{width:14px;height:3px;border-radius:2px;background:var(--accent)}.cp-key i.w{background:var(--ink3);margin-left:10px}
+.cp-fig svg{width:100%;height:auto;display:block}
+.cp-fig path{fill:none}.cp-fig .g{stroke:var(--line);stroke-width:1}.cp-fig .c{stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}.cp-fig .w{stroke:var(--ink3);stroke-width:1.8;stroke-linejoin:round}
+.cp-fig circle{fill:var(--accent);stroke:var(--bg);stroke-width:2}
+.cp-fig .t{font:450 13px var(--body);fill:var(--ink3);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}.cp-fig .e{text-anchor:end}
+.cp-fig>a{display:inline-block;padding:8px 0;font-size:14px;color:var(--accent-text);text-decoration:none}.cp-fig>a:hover{text-decoration:underline}
+.cp-t{padding:0 0 30px;border:0}.cp-t h3{font:550 19px/1.3 var(--display);letter-spacing:-.02em;margin:0 0 8px}
+.cp-t table,.cp-all table{width:100%;font-size:15px}
+.cp-t table{table-layout:fixed}
+.cp-t th:nth-child(1){width:38%}.cp-t th.s{width:130px}
+.cp-t tbody th,.cp-all tbody th{font-weight:450;text-align:left;text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink);white-space:normal;background:none;position:static}
+.cp-t tbody a,.cp-all tbody a{color:inherit;text-decoration:none}.cp-t tbody a:hover,.cp-all tbody a:hover{color:var(--accent-text);text-decoration:underline}
+.cp-t td b{font-weight:550}.cp-t td small{display:block;font-size:12.5px;color:var(--ink3)}.cp-t td.w{color:var(--ink2)}
+.cp-all .tablewrap{max-height:560px;overflow:auto}
+.cp-all input{width:100%;max-width:520px}
+.cp-near{display:flex;flex-wrap:wrap;gap:8px}
+.cp-near a{border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:14.5px;line-height:1.2;color:var(--ink);text-decoration:none}.cp-near a:hover{border-color:var(--ink)}
+.cl{padding:26px 0 8px;border:0}.cl[hidden]{display:none}.cl h2{font-size:clamp(20px,1.8vw,26px);margin:0 0 12px}
+.cl-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.cl-g a{display:flex;flex-direction:column;gap:3px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;color:inherit;text-decoration:none;min-width:0}.cl-g a[hidden]{display:none}
+.cl-g a:hover{border-color:var(--ink3)}.cl-g b{font:550 16px/1.3 var(--display);letter-spacing:-.015em}.cl-g span{font-size:13.5px;color:var(--ink3)}.cl-g span:empty{display:none}
+@media(max-width:1240px){.cp-ks{grid-template-columns:repeat(3,minmax(0,1fr))}.cp-k:nth-child(3n+1){border-left:0;padding-left:0}.cp-k:nth-child(n+4){border-top:1px solid var(--line)}.cp-top{grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:28px}.cp-k span{min-height:0}}
+@media(max-width:820px){.cp-top{grid-template-columns:minmax(0,1fr)}.cp-map{max-height:300px}.cp-st{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+  .cp-ks{grid-template-columns:repeat(2,minmax(0,1fr))}.cp-k,.cp-k:nth-child(3n+1){border-left:1px solid var(--line);padding:16px 12px}.cp-k:nth-child(odd){border-left:0;padding-left:0}.cp-k:nth-child(n+3){border-top:1px solid var(--line)}
+  .cp-st,.cp-figs{grid-template-columns:minmax(0,1fr)}.cp-st a{padding:16px}
+  .cp-t table{table-layout:auto}.cp-t .s,.cp-t thead{display:none}.cp-t th:nth-child(1){width:auto}
+  .cp-t tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .cp-t tbody th{grid-column:1/-1;padding:0;border:0}.cp-t tbody td{padding:4px 0 0;border:0;text-align:left;white-space:normal}
+  .cp-t td.w::after{content:"World";display:block;font-size:12.5px;color:var(--ink3)}
+  .cp-t .tablewrap{border:0;overflow:visible}
+  .cp-fig .t{font-size:17px}
+  .cl-g{grid-template-columns:repeat(2,minmax(0,1fr))}.cl-g a{padding:12px}
+  .cp-acts .btn{flex:1 1 auto;text-align:center}
+}
+
 /* the shared Sahil Lab strip above every page is 30px tall: the chat window gives up that much, so its message box stays on screen */
 body:has(#sl-bar) .app{height:calc(100dvh - var(--nav) - var(--tab) - 30px)}
 

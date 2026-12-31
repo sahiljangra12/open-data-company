@@ -3,7 +3,8 @@ a changed file at once instead of using a copy cached for up to 10 minutes. Run 
 `--check` only reports pages whose tags are out of date (the tests run it that way)."""
 import hashlib, os, re, sys
 def stamp(html_path, check=False):
-    base = os.path.dirname(html_path); s = open(html_path, encoding="utf-8").read()
+    s = open(html_path, encoding="utf-8").read(); base = os.path.dirname(html_path)
+    if '<base href="../">' in s: base = os.path.dirname(base)              # country pages: their addresses start one folder up
     def fix(m):
         attr, path = m.group(1), m.group(2)
         f = os.path.join(base, path)

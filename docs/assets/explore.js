@@ -170,7 +170,7 @@ function refresh() {
     const big = S.fmt === "xlsx" && R.n * R.cols.length > 2e6;
     $("#dl").disabled = !R.n || big; $("#dl").textContent = `Download ${FMT[S.fmt]}`;
     $("#dl-note").textContent = big ? "This table is too large for Excel here. Switch to CSV, or narrow the selection." : "";
-    drawPreview(); drawStats(); if (!$("#pane-chart").hidden) drawChart(); saveHash();
+    drawPreview(); drawStats(); if (!$("#pane-chart").hidden) drawChart(); saveHash(); $("#cite-pack").disabled = !R.n; CITE.draw();
   }, 90);
 }
 
@@ -227,15 +227,20 @@ function saveHash() {
   [...r].forEach(([k, v]) => { if (v === "") r.delete(k); }); const tr = $("#to-research"); if (tr) tr.href = "research.html#" + r.toString();
 }
 
+/* the table as text, in pieces so a very long one never needs one huge string */
+function tableText(f) {
+  const sep = f === "csv" ? "," : "\t", q = v => { v = String(raw(v)); return f === "csv" ? (/[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v) : v.replace(/[\t\n]/g, " "); };
+  const parts = [R.cols.map(c => c.name).join(sep) + "\n"]; let buf = "";
+  for (let r = 0; r < R.n; r++) { buf += R.cols.map(c => q(R.get(r, c))).join(sep) + "\n"; if (r % 5000 === 4999) { parts.push(buf); buf = ""; } }
+  parts.push(buf); return parts;
+}
+
 function download() {
   const f = S.fmt, name = `${S.ds.id}${S.merge && S.merge.data ? "_merged" : ""}_${new Date().toISOString().slice(0, 10)}`;
   const head = R.cols.map(c => c.name);
   const save = (blob, ext) => { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${name}.${ext}`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
   if (f === "csv" || f === "tsv") {
-    const sep = f === "csv" ? "," : "\t", q = v => { v = String(raw(v)); return f === "csv" ? (/[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v) : v.replace(/[\t\n]/g, " "); };
-    const parts = [head.join(sep) + "\n"]; let buf = "";
-    for (let r = 0; r < R.n; r++) { buf += R.cols.map(c => q(R.get(r, c))).join(sep) + "\n"; if (r % 5000 === 4999) { parts.push(buf); buf = ""; } }
-    parts.push(buf); save(new Blob(parts, { type: f === "csv" ? "text/csv" : "text/tab-separated-values" }), f);
+    save(new Blob(tableText(f), { type: f === "csv" ? "text/csv" : "text/tab-separated-values" }), f);
   } else if (f === "json") {
     const parts = ["[\n"];
     for (let r = 0; r < R.n; r++) { const o = {}; R.cols.forEach(c => { const v = R.get(r, c); o[c.name] = empty(v) ? null : v; }); parts.push((r ? ",\n" : "") + JSON.stringify(o)); }
@@ -296,7 +301,8 @@ async function init() {
   $("#add-filter").onclick = () => { S.filters.push({ ref: `b:${(S.ds.columns.find(c => S.vars.has(c.name)) || S.ds.columns[0]).name}`, op: ">", val: "" }); drawFilters(); $(".rule:last-child input")?.focus(); };
   $("#filters").addEventListener("input", e => { const i = +e.target.closest(".rule").dataset.i, k = e.target.dataset.k; if (k && k !== "x") { S.filters[i][k] = e.target.value; if (k === "op") drawFilters(); refresh(); } });
   $("#filters").addEventListener("click", e => { if (e.target.dataset.k === "x") { S.filters.splice(+e.target.closest(".rule").dataset.i, 1); drawFilters(); refresh(); } });
-  $$(".tabs button").forEach(b => b.onclick = () => { $$(".tabs button").forEach(x => x.classList.toggle("on", x === b)); $$(".pane").forEach(p => p.hidden = p.id !== "pane-" + b.dataset.t); if (b.dataset.t === "chart") drawChart(); });
+  $$(".tabs button").forEach(b => b.onclick = () => { $$(".tabs button").forEach(x => x.classList.toggle("on", x === b)); $$(".pane").forEach(p => p.hidden = p.id !== "pane-" + b.dataset.t); if (b.dataset.t === "chart") drawChart(); if (b.dataset.t === "cite") CITE.draw(); });
+  CITE.init();
   $("#chart-var").onchange = drawChart; $("#chart-index").onchange = drawChart;
   $("#fmt").onclick = e => { const b = e.target.closest("button"); if (!b) return; S.fmt = b.dataset.f; $$("#fmt button").forEach(x => x.setAttribute("aria-pressed", x === b)); refresh(); };
   $("#dl").onclick = download;

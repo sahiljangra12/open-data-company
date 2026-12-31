@@ -146,6 +146,20 @@ Stack Exchange data dump|World|Science and tech|https://archive.org/details/stac
 Common Crawl|World|Science and tech|https://commoncrawl.org|Open corpus; page content has own rights|check|monthly|yes|Search and AI companies
 Wikidata|World|Science and tech|https://www.wikidata.org|CC0|yes|realtime|yes|Knowledge-graph and search products
 Wikipedia pageviews|World|Science and tech|https://dumps.wikimedia.org/other/pageviews/|CC0|yes|daily|yes|Media, brand and trend tracking
+World Bank Commodity Markets (Pink Sheet)|World|Economy|https://www.worldbank.org/en/research/commodity-markets|CC BY 4.0|yes|monthly|yes|Traders, farmers, economists
+Robert Shiller stock market data|US|Economy|https://datahub.io/core/s-and-p-500|Free to use with the source named|check|monthly|yes|Finance, teachers
+The Economist Big Mac index|World|Economy|https://github.com/TheEconomist/big-mac-data|CC BY 4.0|yes|annual|yes|Teachers, media
+WRI Global Power Plant Database|World|Energy|https://datasets.wri.org/dataset/globalpowerplantdatabase|CC BY 4.0|yes|varies|yes|Energy analysts
+OurAirports|World|Transport|https://ourairports.com/data/|Public domain|yes|daily|yes|Travel, logistics
+NSIDC Sea Ice Index|World|Environment and climate|https://nsidc.org/data/seaice_index|Free with the source named|check|daily|yes|Climate researchers, media
+NOAA Climate Prediction Center (El Niño)|World|Environment and climate|https://www.cpc.ncep.noaa.gov/data/indices/|Public domain (US federal data)|yes|monthly|yes|Farmers, forecasters
+NOAA hurricane database (HURDAT2)|World|Environment and climate|https://www.nhc.noaa.gov/data/#hurdat|Public domain (US federal data)|yes|annual|yes|Insurers, researchers
+NOAA volcano and tsunami records|World|Environment and climate|https://www.ngdc.noaa.gov/hazard/|Public domain (US federal data)|yes|varies|yes|Insurers, researchers, teachers
+NASA Exoplanet Archive|World|Science and tech|https://exoplanetarchive.ipac.caltech.edu|Public domain (US federal data)|yes|weekly|yes|Astronomers, teachers
+NASA JPL close approaches (CNEOS)|World|Science and tech|https://cneos.jpl.nasa.gov/ca/|Public domain (US federal data)|yes|daily|yes|Media, teachers
+Nobel Prize API|World|Science and tech|https://www.nobelprize.org/about/developer-zone-2/|CC0|yes|annual|yes|Media, teachers
+Copernicus climate data by country|World|Environment and climate|https://ourworldindata.org/temperature-anomaly|CC BY 4.0 (Our World in Data)|yes|annual|yes|Climate researchers, media
+UN Demographic Yearbook (cities)|World|Development and society|https://data.un.org|Free to copy, citing UN data|yes|annual|yes|Planners, teachers
 """
 
 # Where each source stands on this site. One entry for every source above; main() checks that none is missing.
@@ -174,9 +188,26 @@ STATUS = {
     "NIH RePORTER": ("live", ["us-nih-research-projects"], "Projects funded each fiscal year."),
     "Federal Register": ("live", ["us-federal-register"], "Rules and executive orders, by year."),
     "World Bank Open Data": ("live", ["world-bank-development", "health-indicators", "education-indicators", "gender-indicators", "poverty-and-inequality", "environment-indicators",
-                                      "trade-and-finance", "technology-and-transport", "labour-indicators", "food-and-agriculture"], "About 250 indicators in ten sets."),
+                                      "trade-and-finance", "technology-and-transport", "labour-indicators", "food-and-agriculture",
+                                      "cities-and-urban-life", "water-and-sanitation", "debt-and-aid", "mothers-and-newborns", "business-and-innovation", "exports-by-kind"], "About 320 indicators in sixteen sets."),
+    "World Bank Commodity Markets (Pink Sheet)": ("live", ["commodity-prices-monthly"], "Thirty-five prices, every month since 1960."),
+    "Robert Shiller stock market data": ("live", ["us-stock-market-monthly", "gold-price-yearly"], "Through DataHub, which also keeps the long gold price record."),
+    "The Economist Big Mac index": ("live", ["big-mac-index"], "Last survey of each year."),
+    "WRI Global Power Plant Database": ("live", ["power-plants"], "Plants of 25 megawatts or more. The list ended in 2021."),
+    "OurAirports": ("live", ["airports"], "Airports with scheduled flights."),
+    "NSIDC Sea Ice Index": ("live", ["sea-ice-monthly"], "Monthly averages for both poles."),
+    "NOAA Climate Prediction Center (El Niño)": ("live", ["el-nino-and-sunspots-monthly"], "With sunspot counts from NOAA's space weather center."),
+    "NOAA hurricane database (HURDAT2)": ("live", ["atlantic-hurricanes-by-year", "atlantic-hurricanes-list"], "Every Atlantic storm since 1851."),
+    "NOAA volcano and tsunami records": ("live", ["volcanic-eruptions-list", "tsunamis-list"], "Since 1500."),
+    "NASA Exoplanet Archive": ("live", ["exoplanets-list", "exoplanets-by-year"], "Every confirmed planet."),
+    "NASA JPL close approaches (CNEOS)": ("live", ["asteroids-passing-earth"], "The last 60 days and the next 120."),
+    "Nobel Prize API": ("live", ["nobel-prizes"], "Every winner since 1901."),
+    "Copernicus climate data by country": ("via", ["weather-by-country"], "ERA5 averaged over each country, through " + OWID + "."),
+    "UN Demographic Yearbook (cities)": ("via", ["city-populations"], "Through DataHub."),
     "Our World in Data": ("live", ["co2-and-greenhouse-gases", "energy", "democracy-and-rights", "conflict-and-security", "emissions-by-sector", "wellbeing-and-schooling",
-                                   "forests-wildlife-and-plastic", "natural-disasters", "food-supply", "top-incomes", "renewable-capacity", "space-and-ai"], "Its emissions and energy files, and charts from many original sources."),
+                                   "forests-wildlife-and-plastic", "natural-disasters", "food-supply", "top-incomes", "renewable-capacity", "space-and-ai",
+                                   "child-vaccination", "infectious-diseases", "long-run-health", "marriage-and-families", "migrants", "tourism", "electric-cars", "cost-of-renewables", "crops", "livestock-and-pesticides",
+                                   "wildfires", "school-test-scores", "tax-and-public-spending", "trust", "hunger", "battery-minerals", "covid-19"], "Its emissions and energy files, and charts from many original sources."),
     "IMF Data": ("live", ["imf-world-economic-outlook", "imf-projections"], "World Economic Outlook, with projections kept apart."),
     "Penn World Table": ("live", ["penn-world-table"], ""),
     "UNDP Human Development Data": ("live", ["human-development-index"], ""),
@@ -213,23 +244,23 @@ STATUS = {
     "ILOSTAT": ("via", ["labour-indicators", "world-bank-development"], "Employment estimates, through " + WB + "."),
     "UNESCO Institute for Statistics": ("via", ["education-indicators"], "Through " + WB + "."),
     "World Inequality Database": ("via", ["top-incomes"], "Through " + OWID + "."),
-    "UNICEF Data": ("via", ["health-indicators"], "Child health and nutrition, through " + WB + "."),
+    "UNICEF Data": ("via", ["health-indicators", "mothers-and-newborns", "child-vaccination"], "Child health and nutrition, through " + WB + "."),
     "Ember electricity data": ("via", ["energy"], "Through " + OWID + "."),
-    "Energy Institute Statistical Review": ("via", ["energy"], "Through " + OWID + "."),
-    "IRENA statistics": ("via", ["renewable-capacity"], "Solar and wind capacity, through " + OWID + "."),
+    "Energy Institute Statistical Review": ("via", ["energy", "battery-minerals"], "Through " + OWID + "."),
+    "IRENA statistics": ("via", ["renewable-capacity", "cost-of-renewables"], "Solar and wind capacity and costs, through " + OWID + "."),
     "Global Carbon Project": ("via", ["co2-and-greenhouse-gases"], "Through " + OWID + "."),
     "EDGAR emissions database": ("via", ["environment-indicators"], "Greenhouse gases per person, through " + WB + "."),
     "Climate Watch": ("via", ["emissions-by-sector"], "Through " + OWID + "."),
     "Global Forest Watch": ("via", ["forests-wildlife-and-plastic"], "Tree cover loss, through " + OWID + "."),
-    "FAOSTAT": ("via", ["food-supply", "food-and-agriculture"], "Through " + OWID + " and " + WB + "."),
+    "FAOSTAT": ("via", ["food-supply", "food-and-agriculture", "crops", "livestock-and-pesticides", "hunger"], "Through " + OWID + " and " + WB + "."),
     "IUCN Red List": ("via", ["forests-wildlife-and-plastic", "environment-indicators"], "The Red List Index and counts of threatened species."),
-    "FAO AQUASTAT": ("via", ["environment-indicators"], "Freshwater withdrawals, through " + WB + "."),
+    "FAO AQUASTAT": ("via", ["environment-indicators", "water-and-sanitation"], "Freshwater withdrawals, through " + WB + "."),
     "V-Dem": ("via", ["democracy-and-rights"], "Through " + OWID + "."),
     "Corruption Perceptions Index": ("via", ["democracy-and-rights"], "Through " + OWID + "."),
     "UCDP conflict data": ("via", ["conflict-and-security"], "Deaths in armed conflicts, through " + OWID + "."),
 
     "IHME Global Burden of Disease": ("terms", [], "Free for non-commercial use only, and it turned away this site's automatic requests."),
-    "IEA data": ("terms", [], "Most of it is sold. A few IEA figures reach the site through " + WB + "."),
+    "IEA data": ("via", ["electric-cars"], "Most of it is sold. Its Global EV Outlook is open (CC BY 4.0) and comes through " + OWID + "."),
 }
 KEY = """data.gov|SAM.gov contract opportunities|Census American Community Survey|Census County Business Patterns|HUD User datasets|USPTO patents and trademarks|NREL data (NSRDB, ATB)|
 EPA Air Quality System|NASA Earthdata|USDA NASS Quick Stats|USDA FoodData Central|FMCSA carrier safety data|College Scorecard|O*NET|Congress.gov|Regulations.gov|FEC campaign finance|

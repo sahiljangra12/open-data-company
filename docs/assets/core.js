@@ -175,12 +175,12 @@ function picker(root, o) {
 (function () {
   const btn = $("#find"); if (!btn) return;
   const PAGES = [["Data AI", "Ask anything about the data, by typing or voice", "ask.html", "ask ai chat question"], ["Datasets", "Every dataset, with search, topics and downloads", "datasets.html", "list catalog download"],
-    ["Explorer", "Pick variables, places and years; download the table", "explore.html", "filter shape merge download"], ["Researcher mode", "Test a hypothesis with the right method", "research.html", "test hypothesis regression"],
+    ["Explorer", "Pick variables, places and years; download the table", "explore.html", "filter shape merge download"], ["Countries", "One page for every country, with its figures and place in the world", "countries.html", "country nation profile"], ["Researcher mode", "Test a hypothesis with the right method", "research.html", "test hypothesis regression"],
     ["Data AI Studio", "Chat with your own table or PDF (a sister site)", "https://studio.sahillab.com/", "upload file pdf csv excel analyse chat your data"], ["Updates", "When each dataset last changed, and what changed", "updates.html", "fresh changed log"],
     ["Daily brief", "What the data agent noticed today", "brief.html", "news brief today"], ["Guide", "How to use each part of the site", "guide.html", "help how"], ["Sources", "Every open source tracked", "catalog.html", "catalog sources"]];
-  let M = null, dlg = null, input, list, items = [], act = 0;
+  let M = null, P = [], dlg = null, input, list, items = [], act = 0;
   const norm = s => String(s).toLowerCase();
-  async function data() { if (M) return M; try { M = (await getJSON("data/datasets.json")).datasets || []; } catch (e) { M = []; } return M; }
+  async function data() { if (M) return M; const [m, p] = await Promise.all([getJSON("data/datasets.json").catch(() => ({})), getJSON("data/country-pages.json").catch(() => ({}))]); P = Object.entries(p); M = m.datasets || []; return M; }
   function build() {
     dlg = el("div", "palette"); dlg.hidden = true; dlg.setAttribute("role", "dialog"); dlg.setAttribute("aria-modal", "true"); dlg.setAttribute("aria-label", "Search the site");
     const box = el("div", "pal-in"), bar = el("div", "pal-bar"); input = el("input"); input.type = "search"; input.placeholder = "Search datasets, variables and pages, or ask a question"; input.setAttribute("aria-label", "Search"); input.autocomplete = "off";
@@ -204,9 +204,10 @@ function picker(root, o) {
     const ds = (M || []).map(d => ({ kind: d.region === "US" ? "Dataset, US" : "Dataset", title: d.title, sub: `${d.domain}, ${d.columns.length} variables, ${String(d.time.min).slice(0, 4)}–${String(d.time.max).slice(0, 4)}`, href: `explore.html#d=${encodeURIComponent(d.id)}`, sc: words.length ? score(words, norm(d.title + " " + d.description + " " + d.domain + " " + d.source)) * 2 : 0 })).filter(x => x.sc).sort((a, b) => b.sc - a.sc);
     const vars = []; if (words.length) for (const d of M || []) for (const c of d.columns) { const sc = score(words, norm(c.title + " " + c.name + " " + (c.unit || ""))); if (sc) vars.push({ kind: "Variable", title: c.title, sub: d.title + (c.unit ? `, ${c.unit}` : ""), href: `explore.html#d=${encodeURIComponent(d.id)}&v=${encodeURIComponent(c.name)}`, sc: sc + (norm(c.title).startsWith(words[0]) ? 2 : 0) }); }
     vars.sort((a, b) => b.sc - a.sc);
+    const lands = words.length ? P.map(([code, [n, s, wb]]) => ({ kind: "Country", title: n, sub: "Key figures, charts and place in the world", href: `country/${s}.html`, sc: score(words, norm(`${n} ${wb} ${code}`)) + (norm(n).startsWith(words[0]) ? 3 : 0) })).filter(x => x.sc && x.sc >= 3).sort((a, b) => b.sc - a.sc || a.title.length - b.title.length).slice(0, 3) : [];
     if (!words.length) out.push(...pages.slice(0, 6));
-    else { out.push(...ds.slice(0, 5), ...vars.slice(0, 6), ...pages.slice(0, 3)); if (ds.length > 5 || vars.length > 6) out.push({ kind: "More", title: `See every match on the Datasets page`, sub: `${ds.length} datasets, ${vars.length} variables`, href: "datasets.html?q=" + encodeURIComponent(raw) }); }
-    items = out; act = raw && out.length > 1 && out[1].kind.startsWith("Dataset") ? 1 : 0;
+    else { out.push(...lands, ...ds.slice(0, 5), ...vars.slice(0, 6), ...pages.slice(0, 3)); if (ds.length > 5 || vars.length > 6) out.push({ kind: "More", title: `See every match on the Datasets page`, sub: `${ds.length} datasets, ${vars.length} variables`, href: "datasets.html?q=" + encodeURIComponent(raw) }); }
+    items = out; act = raw && out.length > 1 && /^(Dataset|Country)/.test(out[1].kind) ? 1 : 0;
     list.replaceChildren(...out.map((it, i) => { const li = el("li"), a = el("a"); a.href = it.href; a.id = "pal-" + i; a.setAttribute("role", "option"); a.dataset.k = it.kind.split(",")[0].toLowerCase();
       a.append(el("span", "pal-k", it.kind), el("b", "", it.title), el("small", "", it.sub)); li.append(a); a.onmousemove = () => { if (act !== i) { act = i; mark(); } }; return li; }));
     if (words.length && out.length === 1) list.append(el("li", "pal-none", "No dataset or variable matches. Ask Data AI above, or try another word."));
