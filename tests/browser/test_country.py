@@ -14,6 +14,9 @@ def commits(r):                                                         # stands
 with sync_playwright() as pw:
     b = pw.chromium.launch()
     c, p, errs = make(b)
+    import glob
+    bare = [os.path.relpath(f, ROOT) for f in glob.glob(os.path.join(ROOT, "docs", "*.html")) + glob.glob(os.path.join(ROOT, "docs", "country", "*.html")) if "sahillab.com/assets/lab/lab-bar.js" not in open(f, encoding="utf-8").read() and os.path.basename(f) not in ("chat.html", "mydata.html")]
+    check("every page has the Sahil Lab strip, which also counts visits", not bare, bare[:4])
     pages = json.load(open(os.path.join(ROOT, "docs", "data", "country-pages.json")))
     check("a page for every country", len(pages) >= 215 and all(os.path.exists(os.path.join(ROOT, "docs", "country", s + ".html")) for _, s, _ in pages.values()), len(pages))
     text = open(os.path.join(ROOT, "docs", "country", "india.html"), encoding="utf-8").read()

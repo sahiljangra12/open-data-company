@@ -75,6 +75,7 @@ def footer():
 
 
 FOOTER = footer()
+LAB = '<script src="https://sahillab.com/assets/lab/lab-bar.js" defer></script>'      # the strip every Sahil Lab site shares; it also counts visits
 
 
 def write(path, text):
@@ -100,6 +101,8 @@ def stamp(s, name):
     s = re.sub(r'(<meta name="description" content="[^"]*">)', lambda m: m[1] + seo, s, count=1)
     s = re.sub(r"<script>try\{document\.documentElement\.dataset\.theme=.*?</script>", lambda m: THEME, s, count=1, flags=re.S)
     s = re.sub(r'<header class="top">.*?</header>', lambda m: header(page), s, count=1, flags=re.S)
+    s = re.sub(r'<script src="https://[^"]*/assets/lab/lab-bar\.js"[^>]*></script>', "", s)
+    s = s.replace("</body>", LAB + "</body>", 1)
     return re.sub(r"<footer>.*?</footer>", lambda m: FOOTER, s, count=1, flags=re.S)
 
 
