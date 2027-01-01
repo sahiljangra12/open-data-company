@@ -1,6 +1,17 @@
 {
  "briefs": [
   {
+   "at": "2027-01-01T15:16:50Z",
+   "model": "qwen3:4b-instruct",
+   "tools": [
+    "find_variables",
+    "get_series",
+    "get_values",
+    "earthquakes_live"
+   ],
+   "markdown": "**Global temperature was 1.74°C above the 1951–1980 average in November 2026**\n\n### What changed\n- Global temperature against the 1951–1980 average: 1.74°C (NASA, 2026-11-01)\n- Real GDP growth (IMF): 2.7% (Aruba, 2027), 1.8% (Advanced economies, 2027), 4.5% (Africa, 2027)\n- Population (UN): 108,141 (Aruba, 2027), 46,258,910 (Afghanistan, 2027), 41,415,120 (Angola, 2027)\n- Greenhouse gas emissions (Climate TRACE): 1,440,300 tonnes (Aruba, 2026), 43,033,880 (Afghanistan, 2026), 70,573,320 (Angola, 2026)\n\n### Worth a look\n- **Global temperature**: See the full monthly record with NASA data [here](https://sahillab.com/open-data-company/data/sets/global-temperature.csv)\n- **Earthquakes**: Explore the past day’s seismic events via the USGS feed [here](https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson)"
+  },
+  {
    "at": "2026-12-31T13:59:31Z",
    "model": "qwen3:4b-instruct",
    "tools": [
