@@ -11,7 +11,7 @@ When you answer a question with these numbers, give the value, its year and the 
 - Newest value of every variable for every country (JSON, country-and-year datasets): https://sahillab.com/open-data-company/data/latest/<dataset id>.json
 - Country list with World Bank region and income group (JSON): https://sahillab.com/open-data-company/data/countries.json
 - Country-and-year files have the columns `code` (ISO alpha-3, or a World Bank or Our World in Data code for a region), `country`, `year`, then one column per variable. Empty cells mean no data.
-- Last checked: 2026-12-31T13:54:41Z. Checked daily at about 05:23 UTC.
+- Last checked: 2027-01-01T15:10:20Z. Checked daily at about 05:23 UTC.
 
 ## Datasets
 
@@ -82,7 +82,7 @@ The average temperature of each country, how far it is from the 1991 to 2020 ave
 
 Every earthquake of magnitude 2.5 or greater recorded worldwide in the past 30 days, with location, depth and magnitude.
 
-- File: https://sahillab.com/open-data-company/data/sets/earthquakes-past-30-days.csv (2,295 rows, 403 KB)
+- File: https://sahillab.com/open-data-company/data/sets/earthquakes-past-30-days.csv (2,213 rows, 388 KB)
 - Keys: id, time. Covers Rolling 30 days.
 - Source: US Geological Survey, Earthquake Hazards Program (https://earthquake.usgs.gov/earthquakes/feed/). Licence: Public domain (US federal data).
 - Variables: `magnitude` Magnitude; `place` Nearest place; `latitude` Latitude (degrees); `longitude` Longitude (degrees); `depth_km` Depth (km); `magnitude_type` Magnitude type; `event_type` Event type; `significance` Significance score (0-1000); `tsunami_flag` Tsunami flag; `felt_reports` Felt reports (reports); `url` USGS event page
@@ -100,8 +100,8 @@ What the world pays for raw materials, month by month since 1960: energy, food, 
 
 The IMF's own figures for every economy, from 1980 to this year. The latest years are estimates.
 
-- File: https://sahillab.com/open-data-company/data/sets/imf-world-economic-outlook.csv (10,010 rows, 913 KB)
-- Keys: code, year. Covers 1980 to 2026.
+- File: https://sahillab.com/open-data-company/data/sets/imf-world-economic-outlook.csv (10,233 rows, 934 KB)
+- Keys: code, year. Covers 1980 to 2027.
 - Source: International Monetary Fund, World Economic Outlook (https://www.imf.org/external/datamapper/datasets/WEO). Licence: Free to use with attribution (IMF copyright and usage terms).
 - Variables: `real_gdp_growth` Real GDP growth (IMF) (% per year); `gdp` GDP, current prices (IMF) (current US$); `gdp_per_person` GDP per person, current prices (IMF) (current US$); `gdp_per_person_ppp` GDP per person, purchasing power parity (IMF) (current international $); `share_of_world_gdp` Share of world GDP, purchasing power parity (IMF) (% of world GDP); `inflation` Inflation, average consumer prices (IMF) (% per year); `inflation_end_of_year` Inflation, end of year (IMF) (% per year); `unemployment_rate` Unemployment rate (IMF) (% of labor force); `population` Population (IMF) (people); `current_account_balance` Current account balance (IMF) (% of GDP); `government_debt` Government gross debt (IMF) (% of GDP); `government_balance` Government net lending or borrowing (IMF) (% of GDP)
 
@@ -118,8 +118,8 @@ Official statistics for the countries of Europe, harmonised so that they compare
 
 The United Nations' demographic figures for every country: population, age, fertility, life expectancy, deaths and migration.
 
-- File: https://sahillab.com/open-data-company/data/sets/un-population.csv (18,326 rows, 2.7 MB)
-- Keys: code, year. Covers 1950 to 2026.
+- File: https://sahillab.com/open-data-company/data/sets/un-population.csv (18,564 rows, 2.8 MB)
+- Keys: code, year. Covers 1950 to 2027.
 - Source: United Nations, World Population Prospects 2024 (https://population.un.org/wpp/). Licence: CC BY 3.0 IGO.
 - Variables: `population` Population (UN) (people); `population_density` Population density (UN) (people per km²); `median_age` Median age (years); `population_growth_rate` Population growth rate (UN) (% per year); `total_fertility_rate` Total fertility rate (UN) (births per woman); `birth_rate` Birth rate (UN) (births per 1,000 people); `death_rate` Death rate (UN) (deaths per 1,000 people); `life_expectancy` Life expectancy at birth (UN) (years); `life_expectancy_men` Life expectancy at birth, men (UN) (years); `life_expectancy_women` Life expectancy at birth, women (UN) (years); `infant_mortality_rate` Infant mortality rate (UN) (deaths per 1,000 live births); `under_5_mortality_rate` Under-five mortality rate (UN) (deaths per 1,000 live births); `births` Births in the year (births); `deaths` Deaths in the year (deaths); `net_migration` Net migration in the year (UN) (people); `net_migration_rate` Net migration rate (per 1,000 people); `sex_ratio` Sex ratio (men per 100 women); `natural_change_rate` Rate of natural change (per 1,000 people)
 
@@ -478,8 +478,8 @@ Where each country's emissions come from: electricity and heat, transport, indus
 
 Greenhouse gas emissions for every country, estimated from satellites and sensors rather than from national reports.
 
-- File: https://sahillab.com/open-data-company/data/sets/climate-trace-emissions.csv (2,739 rows, 153 KB)
-- Keys: code, year. Covers 2015 to 2025.
+- File: https://sahillab.com/open-data-company/data/sets/climate-trace-emissions.csv (2,988 rows, 167 KB)
+- Keys: code, year. Covers 2015 to 2026.
 - Source: Climate TRACE (https://climatetrace.org). Licence: CC BY 4.0.
 - Variables: `greenhouse_gas_emissions` Greenhouse gas emissions (Climate TRACE) (tonnes of CO2 equivalent); `co2` Carbon dioxide emissions (Climate TRACE) (tonnes); `ch4` Methane emissions (Climate TRACE) (tonnes of methane); `n2o` Nitrous oxide emissions (Climate TRACE) (tonnes of nitrous oxide)
 
@@ -640,7 +640,7 @@ Satellites and other objects launched each year by country, and research papers 
 
 Known asteroids and comets coming within 7.5 million kilometres of Earth, with how close, how fast and roughly how big.
 
-- File: https://sahillab.com/open-data-company/data/sets/asteroids-passing-earth.csv (438 rows, 29 KB)
+- File: https://sahillab.com/open-data-company/data/sets/asteroids-passing-earth.csv (437 rows, 29 KB)
 - Keys: id. Covers 2026 to 2027.
 - Source: NASA Jet Propulsion Laboratory, Center for Near Earth Object Studies (https://cneos.jpl.nasa.gov/ca/). Licence: Public domain (US federal data).
 - Variables: `date` Date; `asteroid` Asteroid; `distance_moons` Closest distance (times the distance to the Moon); `distance_km` Closest distance (kilometres); `speed_km_per_hour` Speed (kilometres per hour); `size_m` Rough size across (metres)
@@ -649,8 +649,8 @@ Known asteroids and comets coming within 7.5 million kilometres of Earth, with h
 
 How many planets beyond our solar system were confirmed from discoveries in each year.
 
-- File: https://sahillab.com/open-data-company/data/sets/exoplanets-by-year.csv (35 rows, 1 KB)
-- Keys: date. Covers 1992 to 2026.
+- File: https://sahillab.com/open-data-company/data/sets/exoplanets-by-year.csv (36 rows, 1 KB)
+- Keys: date. Covers 1992 to 2027.
 - Source: NASA Exoplanet Archive, Caltech/IPAC (https://exoplanetarchive.ipac.caltech.edu). Licence: Public domain (US federal data).
 - Variables: `planets_found` Planets found around other stars (planets); `planets_found_by_transit` Planets found by watching a star dim (transits) (planets)
 
@@ -676,8 +676,8 @@ One line for each winner: the prize, the year, where they were born, where they 
 
 How much research the world publishes: works indexed by OpenAlex, the share that is free to read, records registered with Crossref, and preprints posted to arXiv.
 
-- File: https://sahillab.com/open-data-company/data/sets/research-papers-by-year.csv (76 rows, 3 KB)
-- Keys: date. Covers 1950 to 2025.
+- File: https://sahillab.com/open-data-company/data/sets/research-papers-by-year.csv (77 rows, 3 KB)
+- Keys: date. Covers 1950 to 2026.
 - Source: OpenAlex, Crossref and arXiv (https://openalex.org). Licence: CC0.
 - Variables: `works` Research works published in the year (OpenAlex) (works); `open_access_share` Share of research works that are free to read (OpenAlex) (% of works); `crossref_records` Scholarly records registered with Crossref, by year published (records); `arxiv_papers` Papers submitted to arXiv in the year (papers)
 
@@ -685,8 +685,8 @@ How much research the world publishes: works indexed by OpenAlex, the share that
 
 How many research works have at least one author working in each country, by year of publication.
 
-- File: https://sahillab.com/open-data-company/data/sets/research-papers-by-country.csv (5,214 rows, 125 KB)
-- Keys: code, year. Covers 2000 to 2025.
+- File: https://sahillab.com/open-data-company/data/sets/research-papers-by-country.csv (5,414 rows, 129 KB)
+- Keys: code, year. Covers 2000 to 2026.
 - Source: OpenAlex (https://openalex.org). Licence: CC0.
 - Variables: `works` Research works with an author in the country (works)
 
@@ -694,7 +694,7 @@ How many research works have at least one author working in each country, by yea
 
 How many pages people read on Wikipedia each month since July 2015, in total and for nine languages.
 
-- File: https://sahillab.com/open-data-company/data/sets/wikipedia-pageviews.csv (137 rows, 16 KB)
+- File: https://sahillab.com/open-data-company/data/sets/wikipedia-pageviews.csv (138 rows, 16 KB)
 - Keys: date. Covers 2015 to 2026.
 - Source: Wikimedia Foundation, Pageviews API (https://wikitech.wikimedia.org/wiki/Analytics/AQS/Pageviews). Licence: CC0.
 - Variables: `all_wikipedias_and_sister_projects` Wikimedia page views, all projects, monthly (page views); `english_wikipedia` English Wikipedia page views, monthly (page views); `spanish_wikipedia` Spanish Wikipedia page views, monthly (page views); `german_wikipedia` German Wikipedia page views, monthly (page views); `japanese_wikipedia` Japanese Wikipedia page views, monthly (page views); `french_wikipedia` French Wikipedia page views, monthly (page views); `russian_wikipedia` Russian Wikipedia page views, monthly (page views); `chinese_wikipedia` Chinese Wikipedia page views, monthly (page views); `hindi_wikipedia` Hindi Wikipedia page views, monthly (page views); `portuguese_wikipedia` Portuguese Wikipedia page views, monthly (page views)
@@ -712,8 +712,8 @@ How many developers, repositories and organizations each country has on GitHub, 
 
 How many sightings and specimens of animals, plants and fungi were recorded in each year, as shared through GBIF.
 
-- File: https://sahillab.com/open-data-company/data/sets/biodiversity-records-by-year.csv (126 rows, 5 KB)
-- Keys: date. Covers 1900 to 2025.
+- File: https://sahillab.com/open-data-company/data/sets/biodiversity-records-by-year.csv (127 rows, 5 KB)
+- Keys: date. Covers 1900 to 2026.
 - Source: Global Biodiversity Information Facility (GBIF) (https://www.gbif.org). Licence: CC BY 4.0 (GBIF; individual datasets CC0, CC BY or CC BY-NC).
 - Variables: `all_records` Records of living things, by year observed (GBIF) (records); `animal_records` Animal records, by year observed (GBIF) (records); `plant_records` Plant records, by year observed (GBIF) (records); `fungus_records` Fungus records, by year observed (GBIF) (records)
 
@@ -721,8 +721,8 @@ How many sightings and specimens of animals, plants and fungi were recorded in e
 
 How many records of animals, plants and fungi GBIF holds for each country. More records means more observing, not necessarily more species.
 
-- File: https://sahillab.com/open-data-company/data/sets/biodiversity-records-by-country.csv (250 rows, 12 KB)
-- Keys: code, year. Covers 2026.
+- File: https://sahillab.com/open-data-company/data/sets/biodiversity-records-by-country.csv (500 rows, 24 KB)
+- Keys: code, year. Covers 2026 to 2027.
 - Source: Global Biodiversity Information Facility (GBIF) (https://www.gbif.org). Licence: CC BY 4.0 (GBIF; individual datasets CC0, CC BY or CC BY-NC).
 - Variables: `all_records` Records of living things located in the country (GBIF) (records); `animal_records` Animal records located in the country (GBIF) (records); `plant_records` Plant records located in the country (GBIF) (records); `fungus_records` Fungus records located in the country (GBIF) (records)
 
@@ -730,7 +730,7 @@ How many records of animals, plants and fungi GBIF holds for each country. More 
 
 How many birdwatching lists are sent in each day, and how many kinds of bird they report, for the United States, India and the United Kingdom.
 
-- File: https://sahillab.com/open-data-company/data/sets/bird-observations-daily.csv (68 rows, 3 KB)
+- File: https://sahillab.com/open-data-company/data/sets/bird-observations-daily.csv (69 rows, 3 KB)
 - Keys: date. Covers 2026.
 - Source: eBird, Cornell Lab of Ornithology (https://ebird.org). Licence: eBird API terms: free for non-commercial use with the source named.
 - Variables: `checklists_us` Bird checklists sent in from the United States that day (checklists); `species_us` Bird species reported in the United States that day (species); `checklists_india` Bird checklists sent in from India that day (checklists); `species_india` Bird species reported in India that day (species); `checklists_uk` Bird checklists sent in from the United Kingdom that day (checklists); `species_uk` Bird species reported in the United Kingdom that day (species)
@@ -739,8 +739,8 @@ How many birdwatching lists are sent in each day, and how many kinds of bird the
 
 How many medical studies begin each year, from the world's largest trial registry.
 
-- File: https://sahillab.com/open-data-company/data/sets/clinical-trials-started.csv (27 rows, 1 KB)
-- Keys: date. Covers 2000 to 2026.
+- File: https://sahillab.com/open-data-company/data/sets/clinical-trials-started.csv (28 rows, 1 KB)
+- Keys: date. Covers 2000 to 2027.
 - Source: US National Library of Medicine, ClinicalTrials.gov (https://clinicaltrials.gov). Licence: Public domain (US federal data).
 - Variables: `studies_started` Clinical studies started in the year (studies); `interventional_studies_started` Clinical trials (interventional studies) started in the year (trials); `phase_3_trials_started` Phase 3 clinical trials started in the year (trials)
 
@@ -758,7 +758,7 @@ The latest population each country has reported to the United Nations for its ci
 Every airport in the world with scheduled passenger flights: code, city, country, size, height and position.
 
 - File: https://sahillab.com/open-data-company/data/sets/airports.csv (4,335 rows, 385 KB)
-- Keys: id. Covers 2026.
+- Keys: id. Covers 2027.
 - Source: OurAirports (https://ourairports.com/data/). Licence: Public domain.
 - Variables: `airport` Airport; `iata_code` Airport code (IATA); `city` City; `country` Country; `size` Size; `elevation_ft` Height above sea level (feet); `latitude` Latitude (degrees); `longitude` Longitude (degrees); `list_year` List year
 
@@ -802,8 +802,8 @@ Prices, jobs and output in the United Kingdom, month by month, from its national
 
 What the IMF expects for growth, inflation, debt and jobs in each economy over the coming years. Projections, not measurements.
 
-- File: https://sahillab.com/open-data-company/data/sets/imf-projections.csv (1,111 rows, 103 KB)
-- Keys: code, year. Covers 2027 to 2031.
+- File: https://sahillab.com/open-data-company/data/sets/imf-projections.csv (888 rows, 82 KB)
+- Keys: code, year. Covers 2028 to 2031.
 - Source: International Monetary Fund, World Economic Outlook (https://www.imf.org/external/datamapper/datasets/WEO). Licence: Free to use with attribution (IMF copyright and usage terms).
 - Variables: `real_gdp_growth` Real GDP growth, IMF projection (% per year); `gdp` GDP, current prices, IMF projection (current US$); `gdp_per_person` GDP per person, current prices, IMF projection (current US$); `gdp_per_person_ppp` GDP per person, purchasing power parity, IMF projection (current international $); `share_of_world_gdp` Share of world GDP, purchasing power parity, IMF projection (% of world GDP); `inflation` Inflation, average consumer prices, IMF projection (% per year); `inflation_end_of_year` Inflation, end of year, IMF projection (% per year); `unemployment_rate` Unemployment rate, IMF projection (% of labor force); `population` Population, IMF projection (people); `current_account_balance` Current account balance, IMF projection (% of GDP); `government_debt` Government gross debt, IMF projection (% of GDP); `government_balance` Government net lending or borrowing, IMF projection (% of GDP)
 
@@ -811,8 +811,8 @@ What the IMF expects for growth, inflation, debt and jobs in each economy over t
 
 Where the United Nations expects each country's population, ageing, births and life expectancy to go by 2100, in its medium scenario.
 
-- File: https://sahillab.com/open-data-company/data/sets/un-population-projections.csv (17,612 rows, 2.6 MB)
-- Keys: code, year. Covers 2027 to 2100.
+- File: https://sahillab.com/open-data-company/data/sets/un-population-projections.csv (17,374 rows, 2.6 MB)
+- Keys: code, year. Covers 2028 to 2100.
 - Source: United Nations, World Population Prospects 2024 (https://population.un.org/wpp/). Licence: CC BY 3.0 IGO.
 - Variables: `population` Population, UN projection (people); `population_density` Population density, UN projection (people per km²); `median_age` Median age, UN projection (years); `population_growth_rate` Population growth rate, UN projection (% per year); `total_fertility_rate` Total fertility rate, UN projection (births per woman); `birth_rate` Birth rate, UN projection (births per 1,000 people); `death_rate` Death rate, UN projection (deaths per 1,000 people); `life_expectancy` Life expectancy at birth, UN projection (years); `life_expectancy_men` Life expectancy at birth, men, UN projection (years); `life_expectancy_women` Life expectancy at birth, women, UN projection (years); `infant_mortality_rate` Infant mortality rate, UN projection (deaths per 1,000 live births); `under_5_mortality_rate` Under-five mortality rate, UN projection (deaths per 1,000 live births); `births` Births in the year, UN projection (births); `deaths` Deaths in the year, UN projection (deaths); `net_migration` Net migration in the year, UN projection (people); `net_migration_rate` Net migration rate, UN projection (per 1,000 people); `sex_ratio` Sex ratio, UN projection (men per 100 women); `natural_change_rate` Rate of natural change, UN projection (per 1,000 people)
 
@@ -856,7 +856,7 @@ Quarterly figures for the United States: real GDP and its growth, GDP per person
 
 Daily Treasury yields, the federal funds rate, the yield curve, expected inflation, and the dollar against the euro, rupee, yuan and yen.
 
-- File: https://sahillab.com/open-data-company/data/sets/us-rates-and-currencies-daily.csv (26,481 rows, 1.2 MB)
+- File: https://sahillab.com/open-data-company/data/sets/us-rates-and-currencies-daily.csv (26,482 rows, 1.2 MB)
 - Keys: date. Covers 1954 to 2026.
 - Source: US Bureau of Labor Statistics, Bureau of Economic Analysis, Census Bureau, Federal Reserve and FHFA, via FRED (https://fred.stlouisfed.org). Licence: Public domain (US federal data), retrieved from FRED, Federal Reserve Bank of St. Louis.
 - Variables: `federal_funds_rate_daily` US federal funds rate, daily (% a year); `treasury_2_year` US 2-year Treasury yield (% a year); `treasury_10_year` US 10-year Treasury yield (% a year); `treasury_30_year` US 30-year Treasury yield (% a year); `yield_curve_10_year_minus_2_year` US yield curve: 10-year minus 2-year Treasury yield (percentage points); `expected_inflation_10_year` US expected inflation over 10 years (breakeven rate) (% a year); `dollars_per_euro` US dollars per euro (US$ per euro); `rupees_per_dollar` Indian rupees per US dollar (rupees per US$); `yuan_per_dollar` Chinese yuan per US dollar (yuan per US$); `yen_per_dollar` Japanese yen per US dollar (yen per US$)
@@ -865,7 +865,7 @@ Daily Treasury yields, the federal funds rate, the yield curve, expected inflati
 
 What the US federal government owes, to the penny, for every business day since 1993.
 
-- File: https://sahillab.com/open-data-company/data/sets/us-national-debt.csv (8,464 rows, 389 KB)
+- File: https://sahillab.com/open-data-company/data/sets/us-national-debt.csv (8,465 rows, 389 KB)
 - Keys: date. Covers 1993 to 2026.
 - Source: US Treasury, Fiscal Data: Debt to the Penny (https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/). Licence: Public domain (US federal data).
 - Variables: `total_public_debt` US national debt (current US$); `debt_held_by_the_public` US debt held by the public (current US$); `intragovernmental_holdings` US debt held by government accounts (current US$)
@@ -883,7 +883,7 @@ How many home loans US lenders made each year, how much they lent, and how many 
 
 How much electricity the main US power grids deliver each day, from the grid operators' own reports.
 
-- File: https://sahillab.com/open-data-company/data/sets/us-grid-demand-daily.csv (2,921 rows, 212 KB)
+- File: https://sahillab.com/open-data-company/data/sets/us-grid-demand-daily.csv (2,922 rows, 212 KB)
 - Keys: date. Covers 2019 to 2026.
 - Source: US Energy Information Administration, Hourly Electric Grid Monitor (data from PJM, MISO, ERCOT, CAISO, SPP, NYISO and ISO New England) (https://www.eia.gov/electricity/gridmonitor/). Licence: Public domain (US federal data).
 - Variables: `demand_us48` Electricity demand in the lower 48 states, daily (megawatt-hours in the day); `demand_pjm` Electricity demand in PJM (mid-Atlantic and Midwest), daily (megawatt-hours in the day); `demand_miso` Electricity demand in MISO (Midwest and South), daily (megawatt-hours in the day); `demand_erco` Electricity demand in ERCOT (Texas), daily (megawatt-hours in the day); `demand_ciso` Electricity demand in California ISO, daily (megawatt-hours in the day); `demand_swpp` Electricity demand in Southwest Power Pool, daily (megawatt-hours in the day); `demand_nyis` Electricity demand in New York ISO, daily (megawatt-hours in the day); `demand_isne` Electricity demand in ISO New England, daily (megawatt-hours in the day)
@@ -910,8 +910,8 @@ What a modest home rents for in each US state, from the federal government's yea
 
 How much corn, soybeans, wheat, cotton and rice US farms grow each year, and how much they get from each acre.
 
-- File: https://sahillab.com/open-data-company/data/sets/us-crop-production.csv (160 rows, 11 KB)
-- Keys: date. Covers 1866 to 2025.
+- File: https://sahillab.com/open-data-company/data/sets/us-crop-production.csv (161 rows, 11 KB)
+- Keys: date. Covers 1866 to 2026.
 - Source: US Department of Agriculture, National Agricultural Statistics Service (Quick Stats) (https://quickstats.nass.usda.gov). Licence: Public domain (US federal data).
 - Variables: `corn_production` US corn production (bushels); `corn_yield` US corn yield (bushels per acre); `soybean_production` US soybean production (bushels); `soybean_yield` US soybean yield (bushels per acre); `wheat_production` US wheat production (bushels); `wheat_yield` US wheat yield (bushels per acre); `cotton_production` US cotton production (bales of 480 pounds); `rice_production` US rice production (hundredweight (100 pounds))
 
@@ -919,7 +919,7 @@ How much corn, soybeans, wheat, cotton and rice US farms grow each year, and how
 
 How the public network for charging electric cars has grown in the United States.
 
-- File: https://sahillab.com/open-data-company/data/sets/us-ev-charging-stations.csv (199 rows, 6 KB)
+- File: https://sahillab.com/open-data-company/data/sets/us-ev-charging-stations.csv (200 rows, 6 KB)
 - Keys: date. Covers 2010 to 2026.
 - Source: US Department of Energy and National Renewable Energy Laboratory, Alternative Fuels Data Center (https://afdc.energy.gov/stations). Licence: Public domain (US federal data).
 - Variables: `charging_stations` US public electric vehicle charging stations (stations); `charging_ports` US public electric vehicle charging ports (ports); `fast_charging_ports` US public fast-charging ports (ports)
@@ -929,7 +929,7 @@ How the public network for charging electric cars has grown in the United States
 The thousand largest US colleges and universities: how many students, how hard to get in, what it costs, how many finish and what they earn later.
 
 - File: https://sahillab.com/open-data-company/data/sets/us-colleges.csv (1,000 rows, 85 KB)
-- Keys: id, year. Covers 2026.
+- Keys: id, year. Covers 2027.
 - Source: US Department of Education, College Scorecard (https://collegescorecard.ed.gov/data/). Licence: Public domain (US federal data).
 - Variables: `city` City; `state` State; `undergraduates` Undergraduate students (students); `admission_rate` Share of applicants admitted (% of applicants); `tuition_in_state` Tuition and fees for in-state students (US$ a year); `tuition_out_of_state` Tuition and fees for out-of-state students (US$ a year); `graduation_rate` Share of students who complete their course (% of students); `median_earnings_after_10_years` Median earnings ten years after starting (US$ a year)
 
@@ -938,7 +938,7 @@ The thousand largest US colleges and universities: how many students, how hard t
 Laboratory measurements of the nutrients in a few hundred everyday foods, per 100 grams.
 
 - File: https://sahillab.com/open-data-company/data/sets/food-nutrients.csv (413 rows, 35 KB)
-- Keys: food_id, year. Covers 2026.
+- Keys: food_id, year. Covers 2027.
 - Source: US Department of Agriculture, FoodData Central (https://fdc.nal.usda.gov). Licence: Public domain (CC0).
 - Variables: `calories` Calories (kilocalories per 100 g); `protein` Protein (g per 100 g); `fat` Fat (g per 100 g); `carbohydrate` Carbohydrate (g per 100 g); `fibre` Fibre (g per 100 g); `sugars` Sugars (g per 100 g); `sodium` Sodium (mg per 100 g); `calcium` Calcium (mg per 100 g); `iron` Iron (mg per 100 g); `vitamin_c` Vitamin c (mg per 100 g)
 
@@ -982,8 +982,8 @@ How common obesity, diabetes, smoking, high blood pressure and other conditions 
 
 How many research projects the US National Institutes of Health pays for in each fiscal year.
 
-- File: https://sahillab.com/open-data-company/data/sets/us-nih-research-projects.csv (37 rows, 1 KB)
-- Keys: date. Covers 1990 to 2026.
+- File: https://sahillab.com/open-data-company/data/sets/us-nih-research-projects.csv (38 rows, 1 KB)
+- Keys: date. Covers 1990 to 2027.
 - Source: US National Institutes of Health, RePORTER (https://reporter.nih.gov). Licence: Public domain (US federal data).
 - Variables: `projects_funded` Research projects funded by the US National Institutes of Health (projects)
 
@@ -991,16 +991,16 @@ How many research projects the US National Institutes of Health pays for in each
 
 How much water eight major US rivers carry, month by month, from stream gauges that have run for decades.
 
-- File: https://sahillab.com/open-data-company/data/sets/us-river-flow-monthly.csv (923 rows, 46 KB)
+- File: https://sahillab.com/open-data-company/data/sets/us-river-flow-monthly.csv (924 rows, 56 KB)
 - Keys: date. Covers 1950 to 2026.
 - Source: US Geological Survey, National Water Information System (https://waterdata.usgs.gov). Licence: Public domain (US federal data).
-- Variables: `mississippi_at_st_louis` Flow of the Mississippi River at St. Louis, monthly average (cubic feet per second); `missouri_at_hermann` Flow of the Missouri River at Hermann, monthly average (cubic feet per second); `ohio_at_louisville` Flow of the Ohio River at Louisville, monthly average (cubic feet per second); `columbia_at_the_dalles` Flow of the Columbia River at The Dalles, monthly average (cubic feet per second); `colorado_at_lees_ferry` Flow of the Colorado River at Lees Ferry, monthly average (cubic feet per second); `potomac_near_washington` Flow of the Potomac River near Washington, DC, monthly average (cubic feet per second)
+- Variables: `mississippi_at_st_louis` Flow of the Mississippi River at St. Louis, monthly average (cubic feet per second); `missouri_at_hermann` Flow of the Missouri River at Hermann, monthly average (cubic feet per second); `ohio_at_louisville` Flow of the Ohio River at Louisville, monthly average (cubic feet per second); `columbia_at_the_dalles` Flow of the Columbia River at The Dalles, monthly average (cubic feet per second); `colorado_at_lees_ferry` Flow of the Colorado River at Lees Ferry, monthly average (cubic feet per second); `potomac_near_washington` Flow of the Potomac River near Washington, DC, monthly average (cubic feet per second); `hudson_at_green_island` Flow of the Hudson River at Green Island, monthly average (cubic feet per second); `sacramento_at_freeport` Flow of the Sacramento River at Freeport, monthly average (cubic feet per second)
 
 ### US drug and device safety reports and recalls, monthly
 
 Monthly counts of side-effect reports for drugs, problem reports for medical devices, and recalls of drugs, food and devices.
 
-- File: https://sahillab.com/open-data-company/data/sets/us-fda-reports.csv (275 rows, 9 KB)
+- File: https://sahillab.com/open-data-company/data/sets/us-fda-reports.csv (276 rows, 9 KB)
 - Keys: date. Covers 2004 to 2026.
 - Source: US Food and Drug Administration, openFDA (https://open.fda.gov). Licence: CC0 (openFDA).
 - Variables: `drug_side_effect_reports` US reports of drug side effects received in the month (reports); `device_problem_reports` US reports of medical device problems received in the month (reports); `drug_recalls` US drug recalls reported in the month (recalls); `food_recalls` US food recalls reported in the month (recalls); `device_recalls` US medical device recalls reported in the month (recalls)
@@ -1027,8 +1027,8 @@ One line for each federally declared disaster, with its date, state, type and na
 
 How much the US government regulates: final rules, proposed rules, presidential documents and executive orders published in the Federal Register each year since 1995.
 
-- File: https://sahillab.com/open-data-company/data/sets/us-federal-register.csv (32 rows, 1 KB)
-- Keys: date. Covers 1995 to 2026.
+- File: https://sahillab.com/open-data-company/data/sets/us-federal-register.csv (33 rows, 1 KB)
+- Keys: date. Covers 1995 to 2027.
 - Source: US National Archives, Federal Register (https://www.federalregister.gov). Licence: Public domain (US federal data).
 - Variables: `final_rules` US federal final rules published in the year (documents); `proposed_rules` US federal proposed rules published in the year (documents); `presidential_documents` US presidential documents published in the year (documents); `executive_orders` US executive orders published in the year (orders)
 
@@ -1036,8 +1036,8 @@ How much the US government regulates: final rules, proposed rules, presidential 
 
 How many bills Congress takes up and passes, and how much federal agencies post and the public comments on.
 
-- File: https://sahillab.com/open-data-company/data/sets/us-congress-and-rulemaking.csv (38 rows, 1 KB)
-- Keys: date. Covers 1973 to 2026.
+- File: https://sahillab.com/open-data-company/data/sets/us-congress-and-rulemaking.csv (39 rows, 1 KB)
+- Keys: date. Covers 1973 to 2027.
 - Source: Library of Congress (Congress.gov) and US General Services Administration (Regulations.gov) (https://api.data.gov). Licence: Public domain (US federal data).
 - Variables: `bills_introduced` Bills introduced in the US Congress that began that year (bills); `laws_enacted` Laws enacted by the US Congress that began that year (laws); `regulatory_documents_posted` Documents posted on Regulations.gov in the year (documents); `public_comments_posted` Public comments posted on Regulations.gov in the year (comments)
 
@@ -1054,17 +1054,17 @@ How many people register to run for president, the Senate and the House in each 
 
 Violent crime, property crime, homicides and vehicle thefts reported by US police agencies each month.
 
-- File: https://sahillab.com/open-data-company/data/sets/us-crime-monthly.csv (140 rows, 5 KB)
+- File: https://sahillab.com/open-data-company/data/sets/us-crime-monthly.csv (141 rows, 3 KB)
 - Keys: date. Covers 2015 to 2026.
 - Source: US Federal Bureau of Investigation, Crime Data Explorer (https://cde.ucr.cjis.gov). Licence: Public domain (US federal data).
-- Variables: `violent_crimes` US violent crimes reported to police in the month (offences); `property_crimes` US property crimes reported to police in the month (offences); `homicides` US homicides reported to police in the month (offences); `motor_vehicle_thefts` US motor vehicle thefts reported to police in the month (offences)
+- Variables: `violent_crimes` US violent crimes reported to police in the month (offences)
 
 ### US court opinions, year by year
 
 How many written decisions US courts publish each year.
 
-- File: https://sahillab.com/open-data-company/data/sets/us-court-opinions.csv (77 rows, 1 KB)
-- Keys: date. Covers 1950 to 2026.
+- File: https://sahillab.com/open-data-company/data/sets/us-court-opinions.csv (78 rows, 1 KB)
+- Keys: date. Covers 1950 to 2027.
 - Source: CourtListener, Free Law Project (https://www.courtlistener.com). Licence: Public domain court documents; CourtListener metadata CC BY-ND.
 - Variables: `court_opinions` US court opinions published in the year (opinions)
 
@@ -1081,8 +1081,8 @@ What each federal agency may spend, has committed and has paid out in the curren
 
 How many banks failed in the United States each year since 1934, and how large they were.
 
-- File: https://sahillab.com/open-data-company/data/sets/us-bank-failures.csv (93 rows, 2 KB)
-- Keys: date. Covers 1934 to 2026.
+- File: https://sahillab.com/open-data-company/data/sets/us-bank-failures.csv (94 rows, 2 KB)
+- Keys: date. Covers 1934 to 2027.
 - Source: Federal Deposit Insurance Corporation, BankFind (https://banks.data.fdic.gov). Licence: Public domain (US federal data).
 - Variables: `bank_failures` US bank failures in the year (banks); `assets_of_failed_banks` Assets of US banks that failed in the year (current US$)
 
@@ -1099,7 +1099,7 @@ One line for each failed bank: date, name, place, assets, deposits and the estim
 
 Crimes reported in Chicago each month since 2001, in total and for the ten most common types.
 
-- File: https://sahillab.com/open-data-company/data/sets/chicago-crime-monthly.csv (311 rows, 20 KB)
+- File: https://sahillab.com/open-data-company/data/sets/chicago-crime-monthly.csv (312 rows, 20 KB)
 - Keys: date. Covers 2001 to 2026.
 - Source: City of Chicago Data Portal, Chicago Police Department (https://data.cityofchicago.org/Public-Safety/Crimes-2001-to-Present/ijzp-q8t2). Licence: Chicago Data Portal terms of use (free to use with attribution).
 - Variables: `all_reported_crimes` Chicago: all reported crimes in the month (incidents); `thefts` Chicago: thefts in the month (incidents); `batteries` Chicago: batteries in the month (incidents); `criminal_damage` Chicago: criminal damage in the month (incidents); `assaults` Chicago: assaults in the month (incidents); `vehicle_thefts` Chicago: vehicle thefts in the month (incidents); `burglaries` Chicago: burglaries in the month (incidents); `robberies` Chicago: robberies in the month (incidents); `narcotics_offences` Chicago: narcotics offences in the month (incidents); `homicides` Chicago: homicides in the month (incidents); `weapons_violations` Chicago: weapons violations in the month (incidents)
@@ -1108,7 +1108,7 @@ Crimes reported in Chicago each month since 2001, in total and for the ten most 
 
 Motor vehicle collisions reported by the NYPD each month since mid-2012, with the people injured and killed.
 
-- File: https://sahillab.com/open-data-company/data/sets/nyc-traffic-crashes-monthly.csv (173 rows, 5 KB)
+- File: https://sahillab.com/open-data-company/data/sets/nyc-traffic-crashes-monthly.csv (174 rows, 5 KB)
 - Keys: date. Covers 2012 to 2026.
 - Source: NYC Open Data, New York Police Department (https://data.cityofnewyork.us/Public-Safety/Motor-Vehicle-Collisions-Crashes/h9gi-nx95). Licence: NYC Open Data terms of use (free to use).
 - Variables: `crashes` New York City: motor vehicle crashes in the month (crashes); `people_injured` New York City: people injured in crashes in the month (people); `people_killed` New York City: people killed in crashes in the month (people); `pedestrians_killed` New York City: pedestrians killed in crashes in the month (people); `cyclists_killed` New York City: cyclists killed in crashes in the month (people)

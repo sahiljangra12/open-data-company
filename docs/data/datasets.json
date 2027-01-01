@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-31T13:54:41Z",
+ "checked": "2027-01-01T15:10:20Z",
  "cron": "23 5 * * *",
  "datasets": [
   {
@@ -5934,8 +5934,8 @@
      "filled": 2100
     }
    ],
-   "bytes": 65121,
-   "built": "2026-12-27",
+   "bytes": 65112,
+   "built": "2027-01-01",
    "coverage": "1850 to 2026",
    "cadence": "A new month about once a month"
   },
@@ -6940,11 +6940,11 @@
    "time": {
     "col": "time",
     "type": "date",
-    "min": "2026-12-01T13:19:30Z",
-    "max": "2026-12-31T12:09:00Z"
+    "min": "2026-12-02T13:55:47Z",
+    "max": "2027-01-01T10:33:55Z"
    },
    "entity": null,
-   "rows": 2295,
+   "rows": 2213,
    "columns": [
     {
      "name": "magnitude",
@@ -6952,7 +6952,7 @@
      "unit": "",
      "description": "",
      "type": "num",
-     "filled": 2295
+     "filled": 2213
     },
     {
      "name": "place",
@@ -6960,7 +6960,7 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 2294
+     "filled": 2212
     },
     {
      "name": "latitude",
@@ -6968,7 +6968,7 @@
      "unit": "degrees",
      "description": "",
      "type": "num",
-     "filled": 2295
+     "filled": 2213
     },
     {
      "name": "longitude",
@@ -6976,7 +6976,7 @@
      "unit": "degrees",
      "description": "",
      "type": "num",
-     "filled": 2295
+     "filled": 2213
     },
     {
      "name": "depth_km",
@@ -6984,7 +6984,7 @@
      "unit": "km",
      "description": "",
      "type": "num",
-     "filled": 2295
+     "filled": 2213
     },
     {
      "name": "magnitude_type",
@@ -6992,7 +6992,7 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 2295
+     "filled": 2213
     },
     {
      "name": "event_type",
@@ -7000,7 +7000,7 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 2295
+     "filled": 2213
     },
     {
      "name": "significance",
@@ -7008,7 +7008,7 @@
      "unit": "0-1000",
      "description": "USGS score combining magnitude, felt reports and estimated impact.",
      "type": "num",
-     "filled": 2295
+     "filled": 2213
     },
     {
      "name": "tsunami_flag",
@@ -7016,7 +7016,7 @@
      "unit": "",
      "description": "1 if the event was in an oceanic region and may warrant tsunami information; not a warning.",
      "type": "num",
-     "filled": 2295
+     "filled": 2213
     },
     {
      "name": "felt_reports",
@@ -7024,7 +7024,7 @@
      "unit": "reports",
      "description": "",
      "type": "num",
-     "filled": 219
+     "filled": 216
     },
     {
      "name": "url",
@@ -7032,11 +7032,11 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 2295
+     "filled": 2213
     }
    ],
-   "bytes": 402668,
-   "built": "2026-12-31",
+   "bytes": 388152,
+   "built": "2027-01-01",
    "coverage": "Rolling 30 days",
    "default_vars": [
     "magnitude",
@@ -7375,14 +7375,14 @@
     "col": "year",
     "type": "year",
     "min": "1980",
-    "max": "2026"
+    "max": "2027"
    },
    "entity": {
     "col": "code",
     "label_col": "country",
     "label": "Country or region"
    },
-   "rows": 10010,
+   "rows": 10233,
    "columns": [
     {
      "name": "real_gdp_growth",
@@ -7390,7 +7390,7 @@
      "unit": "% per year",
      "description": "IMF World Economic Outlook series NGDP_RPCH. Recent years are IMF estimates.",
      "type": "num",
-     "filled": 9810
+     "filled": 10033
     },
     {
      "name": "gdp",
@@ -7398,7 +7398,7 @@
      "unit": "current US$",
      "description": "IMF World Economic Outlook series NGDPD. Recent years are IMF estimates.",
      "type": "num",
-     "filled": 9913
+     "filled": 10134
     },
     {
      "name": "gdp_per_person",
@@ -7406,7 +7406,7 @@
      "unit": "current US$",
      "description": "IMF World Economic Outlook series NGDPDPC. Recent years are IMF estimates.",
      "type": "num",
-     "filled": 9733
+     "filled": 9954
     },
     {
      "name": "gdp_per_person_ppp",
@@ -7414,7 +7414,7 @@
      "unit": "current international $",
      "description": "IMF World Economic Outlook series PPPPC. Recent years are IMF estimates.",
      "type": "num",
-     "filled": 9750
+     "filled": 9972
     },
     {
      "name": "share_of_world_gdp",
@@ -7422,7 +7422,7 @@
      "unit": "% of world GDP",
      "description": "IMF World Economic Outlook series PPPSH. Recent years are IMF estimates.",
      "type": "num",
-     "filled": 9856
+     "filled": 10078
     },
     {
      "name": "inflation",
@@ -7430,7 +7430,7 @@
      "unit": "% per year",
      "description": "IMF World Economic Outlook series PCPIPCH. Recent years are IMF estimates.",
      "type": "num",
-     "filled": 9703
+     "filled": 9925
     },
     {
      "name": "inflation_end_of_year",
@@ -7438,7 +7438,7 @@
      "unit": "% per year",
      "description": "IMF World Economic Outlook series PCPIEPCH. Recent years are IMF estimates.",
      "type": "num",
-     "filled": 9094
+     "filled": 9315
     },
     {
      "name": "unemployment_rate",
@@ -7446,7 +7446,7 @@
      "unit": "% of labor force",
      "description": "IMF World Economic Outlook series LUR. Recent years are IMF estimates.",
      "type": "num",
-     "filled": 4631
+     "filled": 4737
     },
     {
      "name": "population",
@@ -7454,7 +7454,7 @@
      "unit": "people",
      "description": "IMF World Economic Outlook series LP. Recent years are IMF estimates.",
      "type": "num",
-     "filled": 9862
+     "filled": 10085
     },
     {
      "name": "current_account_balance",
@@ -7462,7 +7462,7 @@
      "unit": "% of GDP",
      "description": "IMF World Economic Outlook series BCA_NGDPD. Recent years are IMF estimates.",
      "type": "num",
-     "filled": 9449
+     "filled": 9671
     },
     {
      "name": "government_debt",
@@ -7470,7 +7470,7 @@
      "unit": "% of GDP",
      "description": "IMF World Economic Outlook series GGXWDG_NGDP. Recent years are IMF estimates.",
      "type": "num",
-     "filled": 7003
+     "filled": 7222
     },
     {
      "name": "government_balance",
@@ -7478,12 +7478,12 @@
      "unit": "% of GDP",
      "description": "IMF World Economic Outlook series GGXCNL_NGDP. Recent years are IMF estimates.",
      "type": "num",
-     "filled": 7708
+     "filled": 7929
     }
    ],
-   "bytes": 912951,
-   "built": "2026-11-24",
-   "coverage": "1980 to 2026",
+   "bytes": 933874,
+   "built": "2027-01-01",
+   "coverage": "1980 to 2027",
    "entities": 229,
    "chart_entities": [
     "WLD",
@@ -8775,14 +8775,14 @@
     "col": "year",
     "type": "year",
     "min": "1950",
-    "max": "2026"
+    "max": "2027"
    },
    "entity": {
     "col": "code",
     "label_col": "country",
     "label": "Country or region"
    },
-   "rows": 18326,
+   "rows": 18564,
    "columns": [
     {
      "name": "population",
@@ -8790,7 +8790,7 @@
      "unit": "people",
      "description": "UN World Population Prospects 2024, medium variant, column TPopulation1July. Figures up to 2023 are estimates; later years are projections.",
      "type": "num",
-     "filled": 18326
+     "filled": 18564
     },
     {
      "name": "population_density",
@@ -8798,7 +8798,7 @@
      "unit": "people per km²",
      "description": "UN World Population Prospects 2024, medium variant, column PopDensity. Figures up to 2023 are estimates; later years are projections.",
      "type": "num",
-     "filled": 18326
+     "filled": 18564
     },
     {
      "name": "median_age",
@@ -8806,7 +8806,7 @@
      "unit": "years",
      "description": "UN World Population Prospects 2024, medium variant, column MedianAgePop. Figures up to 2023 are estimates; later years are projections.",
      "type": "num",
-     "filled": 18326
+     "filled": 18564
     },
     {
      "name": "population_growth_rate",
@@ -8814,7 +8814,7 @@
      "unit": "% per year",
      "description": "UN World Population Prospects 2024, medium variant, column PopGrowthRate. Figures up to 2023 are estimates; later years are projections.",
      "type": "num",
-     "filled": 18326
+     "filled": 18564
     },
     {
      "name": "total_fertility_rate",
@@ -8822,7 +8822,7 @@
      "unit": "births per woman",
      "description": "UN World Population Prospects 2024, medium variant, column TFR. Figures up to 2023 are estimates; later years are projections.",
      "type": "num",
-     "filled": 18326
+     "filled": 18564
     },
     {
      "name": "birth_rate",
@@ -8830,7 +8830,7 @@
      "unit": "births per 1,000 people",
      "description": "UN World Population Prospects 2024, medium variant, column CBR. Figures up to 2023 are estimates; later years are projections.",
      "type": "num",
-     "filled": 18326
+     "filled": 18564
     },
     {
      "name": "death_rate",
@@ -8838,7 +8838,7 @@
      "unit": "deaths per 1,000 people",
      "description": "UN World Population Prospects 2024, medium variant, column CDR. Figures up to 2023 are estimates; later years are projections.",
      "type": "num",
-     "filled": 18326
+     "filled": 18564
     },
     {
      "name": "life_expectancy",
@@ -8846,7 +8846,7 @@
      "unit": "years",
      "description": "UN World Population Prospects 2024, medium variant, column LEx. Figures up to 2023 are estimates; later years are projections.",
      "type": "num",
-     "filled": 18326
+     "filled": 18564
     },
     {
      "name": "life_expectancy_men",
@@ -8854,7 +8854,7 @@
      "unit": "years",
      "description": "UN World Population Prospects 2024, medium variant, column LExMale. Figures up to 2023 are estimates; later years are projections.",
      "type": "num",
-     "filled": 18326
+     "filled": 18564
     },
     {
      "name": "life_expectancy_women",
@@ -8862,7 +8862,7 @@
      "unit": "years",
      "description": "UN World Population Prospects 2024, medium variant, column LExFemale. Figures up to 2023 are estimates; later years are projections.",
      "type": "num",
-     "filled": 18326
+     "filled": 18564
     },
     {
      "name": "infant_mortality_rate",
@@ -8870,7 +8870,7 @@
      "unit": "deaths per 1,000 live births",
      "description": "UN World Population Prospects 2024, medium variant, column IMR. Figures up to 2023 are estimates; later years are projections.",
      "type": "num",
-     "filled": 18326
+     "filled": 18564
     },
     {
      "name": "under_5_mortality_rate",
@@ -8878,7 +8878,7 @@
      "unit": "deaths per 1,000 live births",
      "description": "UN World Population Prospects 2024, medium variant, column Q5. Figures up to 2023 are estimates; later years are projections.",
      "type": "num",
-     "filled": 18326
+     "filled": 18564
     },
     {
      "name": "births",
@@ -8886,7 +8886,7 @@
      "unit": "births",
      "description": "UN World Population Prospects 2024, medium variant, column Births. Figures up to 2023 are estimates; later years are projections.",
      "type": "num",
-     "filled": 18326
+     "filled": 18564
     },
     {
      "name": "deaths",
@@ -8894,7 +8894,7 @@
      "unit": "deaths",
      "description": "UN World Population Prospects 2024, medium variant, column Deaths. Figures up to 2023 are estimates; later years are projections.",
      "type": "num",
-     "filled": 18326
+     "filled": 18564
     },
     {
      "name": "net_migration",
@@ -8902,7 +8902,7 @@
      "unit": "people",
      "description": "UN World Population Prospects 2024, medium variant, column NetMigrations. Figures up to 2023 are estimates; later years are projections.",
      "type": "num",
-     "filled": 18326
+     "filled": 18564
     },
     {
      "name": "net_migration_rate",
@@ -8910,7 +8910,7 @@
      "unit": "per 1,000 people",
      "description": "UN World Population Prospects 2024, medium variant, column CNMR. Figures up to 2023 are estimates; later years are projections.",
      "type": "num",
-     "filled": 18326
+     "filled": 18564
     },
     {
      "name": "sex_ratio",
@@ -8918,7 +8918,7 @@
      "unit": "men per 100 women",
      "description": "UN World Population Prospects 2024, medium variant, column PopSexRatio. Figures up to 2023 are estimates; later years are projections.",
      "type": "num",
-     "filled": 18326
+     "filled": 18564
     },
     {
      "name": "natural_change_rate",
@@ -8926,12 +8926,12 @@
      "unit": "per 1,000 people",
      "description": "UN World Population Prospects 2024, medium variant, column NatChangeRT. Figures up to 2023 are estimates; later years are projections.",
      "type": "num",
-     "filled": 18326
+     "filled": 18564
     }
    ],
-   "bytes": 2747181,
-   "built": "2026-11-24",
-   "coverage": "1950 to 2026",
+   "bytes": 2782598,
+   "built": "2027-01-01",
+   "coverage": "1950 to 2027",
    "entities": 238,
    "chart_entities": [
     "WLD",
@@ -50187,14 +50187,14 @@
     "col": "year",
     "type": "year",
     "min": "2015",
-    "max": "2025"
+    "max": "2026"
    },
    "entity": {
     "col": "code",
     "label_col": "country",
     "label": "Country or region"
    },
-   "rows": 2739,
+   "rows": 2988,
    "columns": [
     {
      "name": "greenhouse_gas_emissions",
@@ -50202,7 +50202,7 @@
      "unit": "tonnes of CO2 equivalent",
      "description": "All greenhouse gases over 100 years, estimated independently from satellites and other sensors rather than from what countries report.",
      "type": "num",
-     "filled": 2739
+     "filled": 2988
     },
     {
      "name": "co2",
@@ -50210,7 +50210,7 @@
      "unit": "tonnes",
      "description": "",
      "type": "num",
-     "filled": 2739
+     "filled": 2988
     },
     {
      "name": "ch4",
@@ -50218,7 +50218,7 @@
      "unit": "tonnes of methane",
      "description": "",
      "type": "num",
-     "filled": 2739
+     "filled": 2988
     },
     {
      "name": "n2o",
@@ -50226,12 +50226,12 @@
      "unit": "tonnes of nitrous oxide",
      "description": "",
      "type": "num",
-     "filled": 2739
+     "filled": 2988
     }
    ],
-   "bytes": 153068,
-   "built": "2026-12-23",
-   "coverage": "2015 to 2025",
+   "bytes": 166993,
+   "built": "2027-01-01",
+   "coverage": "2015 to 2026",
    "entities": 249,
    "chart_entities": [
     "WLD",
@@ -60333,11 +60333,11 @@
    "time": {
     "col": "date",
     "type": "date",
-    "min": "2026-11-01",
-    "max": "2027-04-29"
+    "min": "2026-11-02",
+    "max": "2027-04-30"
    },
    "entity": null,
-   "rows": 438,
+   "rows": 437,
    "columns": [
     {
      "name": "date",
@@ -60345,7 +60345,7 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 438
+     "filled": 437
     },
     {
      "name": "asteroid",
@@ -60353,7 +60353,7 @@
      "unit": "",
      "description": "",
      "type": "str",
-     "filled": 438
+     "filled": 437
     },
     {
      "name": "distance_moons",
@@ -60361,7 +60361,7 @@
      "unit": "times the distance to the Moon",
      "description": "",
      "type": "num",
-     "filled": 438
+     "filled": 437
     },
     {
      "name": "distance_km",
@@ -60369,7 +60369,7 @@
      "unit": "kilometres",
      "description": "",
      "type": "num",
-     "filled": 438
+     "filled": 437
     },
     {
      "name": "speed_km_per_hour",
@@ -60377,7 +60377,7 @@
      "unit": "kilometres per hour",
      "description": "",
      "type": "num",
-     "filled": 438
+     "filled": 437
     },
     {
      "name": "size_m",
@@ -60385,11 +60385,11 @@
      "unit": "metres",
      "description": "Measured where known, otherwise worked out from brightness, which can be off by a factor of two.",
      "type": "num",
-     "filled": 438
+     "filled": 437
     }
    ],
-   "bytes": 29014,
-   "built": "2026-12-31",
+   "bytes": 28954,
+   "built": "2027-01-01",
    "coverage": "2026 to 2027",
    "cadence": "Every day"
   },
@@ -60410,10 +60410,10 @@
     "col": "date",
     "type": "date",
     "min": "1992-01-01",
-    "max": "2026-01-01"
+    "max": "2027-01-01"
    },
    "entity": null,
-   "rows": 35,
+   "rows": 36,
    "columns": [
     {
      "name": "planets_found",
@@ -60421,7 +60421,7 @@
      "unit": "planets",
      "description": "",
      "type": "num",
-     "filled": 35
+     "filled": 36
     },
     {
      "name": "planets_found_by_transit",
@@ -60429,12 +60429,12 @@
      "unit": "planets",
      "description": "",
      "type": "num",
-     "filled": 35
+     "filled": 36
     }
    ],
-   "bytes": 682,
-   "built": "2026-12-31",
-   "coverage": "1992 to 2026",
+   "bytes": 698,
+   "built": "2027-01-01",
+   "coverage": "1992 to 2027",
    "step": "year",
    "partial": true,
    "cadence": "Every week or so"
@@ -60648,10 +60648,10 @@
     "col": "date",
     "type": "date",
     "min": "1950-01-01",
-    "max": "2025-01-01"
+    "max": "2026-01-01"
    },
    "entity": null,
-   "rows": 76,
+   "rows": 77,
    "columns": [
     {
      "name": "works",
@@ -60659,7 +60659,7 @@
      "unit": "works",
      "description": "Papers, books, datasets and other scholarly works indexed by OpenAlex, by year of publication.",
      "type": "num",
-     "filled": 76
+     "filled": 77
     },
     {
      "name": "open_access_share",
@@ -60667,7 +60667,7 @@
      "unit": "% of works",
      "description": "",
      "type": "num",
-     "filled": 76
+     "filled": 77
     },
     {
      "name": "crossref_records",
@@ -60675,7 +60675,7 @@
      "unit": "records",
      "description": "Journal articles, books, preprints and other items with a Crossref DOI, by publication year.",
      "type": "num",
-     "filled": 76
+     "filled": 77
     },
     {
      "name": "arxiv_papers",
@@ -60683,12 +60683,12 @@
      "unit": "papers",
      "description": "Preprints first submitted to arXiv in the year, counted through arXiv's public search.",
      "type": "num",
-     "filled": 35
+     "filled": 36
     }
    ],
-   "bytes": 3068,
-   "built": "2026-12-31",
-   "coverage": "1950 to 2025",
+   "bytes": 3115,
+   "built": "2027-01-01",
+   "coverage": "1950 to 2026",
    "step": "year",
    "cadence": "Counts grow every day as papers are indexed"
   },
@@ -60710,14 +60710,14 @@
     "col": "year",
     "type": "year",
     "min": "2000",
-    "max": "2025"
+    "max": "2026"
    },
    "entity": {
     "col": "code",
     "label_col": "country",
     "label": "Country or region"
    },
-   "rows": 5214,
+   "rows": 5414,
    "columns": [
     {
      "name": "works",
@@ -60725,13 +60725,13 @@
      "unit": "works",
      "description": "OpenAlex works with at least one author affiliated with an institution in the country. A work with authors in several countries counts once for each.",
      "type": "num",
-     "filled": 5214
+     "filled": 5414
     }
    ],
-   "bytes": 124556,
-   "built": "2026-12-30",
-   "coverage": "2000 to 2025",
-   "entities": 222,
+   "bytes": 129456,
+   "built": "2027-01-01",
+   "coverage": "2000 to 2026",
+   "entities": 223,
    "chart_entities": [
     "WLD",
     "CHN",
@@ -61331,6 +61331,10 @@
      "Nigeria"
     ],
     [
+     "NIU",
+     "Niue"
+    ],
+    [
      "PRK",
      "North Korea"
     ],
@@ -61649,10 +61653,10 @@
     "col": "date",
     "type": "date",
     "min": "2015-07-01",
-    "max": "2026-11-01"
+    "max": "2026-12-01"
    },
    "entity": null,
-   "rows": 137,
+   "rows": 138,
    "columns": [
     {
      "name": "all_wikipedias_and_sister_projects",
@@ -61660,7 +61664,7 @@
      "unit": "page views",
      "description": "Views by people (not bots) of all-projects in the month, all devices.",
      "type": "num",
-     "filled": 137
+     "filled": 138
     },
     {
      "name": "english_wikipedia",
@@ -61668,7 +61672,7 @@
      "unit": "page views",
      "description": "Views by people (not bots) of en.wikipedia in the month, all devices.",
      "type": "num",
-     "filled": 137
+     "filled": 138
     },
     {
      "name": "spanish_wikipedia",
@@ -61676,7 +61680,7 @@
      "unit": "page views",
      "description": "Views by people (not bots) of es.wikipedia in the month, all devices.",
      "type": "num",
-     "filled": 137
+     "filled": 138
     },
     {
      "name": "german_wikipedia",
@@ -61684,7 +61688,7 @@
      "unit": "page views",
      "description": "Views by people (not bots) of de.wikipedia in the month, all devices.",
      "type": "num",
-     "filled": 137
+     "filled": 138
     },
     {
      "name": "japanese_wikipedia",
@@ -61692,7 +61696,7 @@
      "unit": "page views",
      "description": "Views by people (not bots) of ja.wikipedia in the month, all devices.",
      "type": "num",
-     "filled": 137
+     "filled": 138
     },
     {
      "name": "french_wikipedia",
@@ -61700,7 +61704,7 @@
      "unit": "page views",
      "description": "Views by people (not bots) of fr.wikipedia in the month, all devices.",
      "type": "num",
-     "filled": 137
+     "filled": 138
     },
     {
      "name": "russian_wikipedia",
@@ -61708,7 +61712,7 @@
      "unit": "page views",
      "description": "Views by people (not bots) of ru.wikipedia in the month, all devices.",
      "type": "num",
-     "filled": 137
+     "filled": 138
     },
     {
      "name": "chinese_wikipedia",
@@ -61716,7 +61720,7 @@
      "unit": "page views",
      "description": "Views by people (not bots) of zh.wikipedia in the month, all devices.",
      "type": "num",
-     "filled": 137
+     "filled": 138
     },
     {
      "name": "hindi_wikipedia",
@@ -61724,7 +61728,7 @@
      "unit": "page views",
      "description": "Views by people (not bots) of hi.wikipedia in the month, all devices.",
      "type": "num",
-     "filled": 137
+     "filled": 138
     },
     {
      "name": "portuguese_wikipedia",
@@ -61732,11 +61736,11 @@
      "unit": "page views",
      "description": "Views by people (not bots) of pt.wikipedia in the month, all devices.",
      "type": "num",
-     "filled": 137
+     "filled": 138
     }
    ],
-   "bytes": 15984,
-   "built": "2026-12-02",
+   "bytes": 16098,
+   "built": "2027-01-01",
    "coverage": "2015 to 2026",
    "step": "month",
    "cadence": "A new month at the start of each month"
@@ -62774,10 +62778,10 @@
     "col": "date",
     "type": "date",
     "min": "1900-01-01",
-    "max": "2025-01-01"
+    "max": "2026-01-01"
    },
    "entity": null,
-   "rows": 126,
+   "rows": 127,
    "columns": [
     {
      "name": "all_records",
@@ -62785,7 +62789,7 @@
      "unit": "records",
      "description": "Occurrence records shared through GBIF: sightings, specimens and samples of living things. Counted by the year the organism was observed or collected.",
      "type": "num",
-     "filled": 126
+     "filled": 127
     },
     {
      "name": "animal_records",
@@ -62793,7 +62797,7 @@
      "unit": "records",
      "description": "Occurrence records shared through GBIF: sightings, specimens and samples of living things. Counted by the year the organism was observed or collected.",
      "type": "num",
-     "filled": 126
+     "filled": 127
     },
     {
      "name": "plant_records",
@@ -62801,7 +62805,7 @@
      "unit": "records",
      "description": "Occurrence records shared through GBIF: sightings, specimens and samples of living things. Counted by the year the organism was observed or collected.",
      "type": "num",
-     "filled": 126
+     "filled": 127
     },
     {
      "name": "fungus_records",
@@ -62809,12 +62813,12 @@
      "unit": "records",
      "description": "Occurrence records shared through GBIF: sightings, specimens and samples of living things. Counted by the year the organism was observed or collected.",
      "type": "num",
-     "filled": 126
+     "filled": 127
     }
    ],
-   "bytes": 5414,
-   "built": "2026-11-24",
-   "coverage": "1900 to 2025",
+   "bytes": 5461,
+   "built": "2027-01-01",
+   "coverage": "1900 to 2026",
    "step": "year",
    "cadence": "Records are added every day"
   },
@@ -62836,14 +62840,14 @@
     "col": "year",
     "type": "year",
     "min": "2026",
-    "max": "2026"
+    "max": "2027"
    },
    "entity": {
     "col": "code",
     "label_col": "country",
     "label": "Country or region"
    },
-   "rows": 250,
+   "rows": 500,
    "columns": [
     {
      "name": "all_records",
@@ -62851,7 +62855,7 @@
      "unit": "records",
      "description": "Occurrence records shared through GBIF: sightings, specimens and samples of living things. All records located in the country, counted in the year shown.",
      "type": "num",
-     "filled": 250
+     "filled": 500
     },
     {
      "name": "animal_records",
@@ -62859,7 +62863,7 @@
      "unit": "records",
      "description": "Occurrence records shared through GBIF: sightings, specimens and samples of living things. All records located in the country, counted in the year shown.",
      "type": "num",
-     "filled": 250
+     "filled": 500
     },
     {
      "name": "plant_records",
@@ -62867,7 +62871,7 @@
      "unit": "records",
      "description": "Occurrence records shared through GBIF: sightings, specimens and samples of living things. All records located in the country, counted in the year shown.",
      "type": "num",
-     "filled": 250
+     "filled": 500
     },
     {
      "name": "fungus_records",
@@ -62875,12 +62879,12 @@
      "unit": "records",
      "description": "Occurrence records shared through GBIF: sightings, specimens and samples of living things. All records located in the country, counted in the year shown.",
      "type": "num",
-     "filled": 249
+     "filled": 498
     }
    ],
-   "bytes": 11846,
-   "built": "2026-12-16",
-   "coverage": "2026",
+   "bytes": 23617,
+   "built": "2027-01-01",
+   "coverage": "2026 to 2027",
    "entities": 250,
    "chart_entities": [
     "WLD",
@@ -63911,10 +63915,10 @@
     "col": "date",
     "type": "date",
     "min": "2026-10-22",
-    "max": "2026-12-28"
+    "max": "2026-12-29"
    },
    "entity": null,
-   "rows": 68,
+   "rows": 69,
    "columns": [
     {
      "name": "checklists_us",
@@ -63922,7 +63926,7 @@
      "unit": "checklists",
      "description": "eBird, Cornell Lab of Ornithology: lists of birds seen, sent in by birdwatchers. The newest three days are left out because lists are still arriving.",
      "type": "num",
-     "filled": 68
+     "filled": 69
     },
     {
      "name": "species_us",
@@ -63930,7 +63934,7 @@
      "unit": "species",
      "description": "eBird, Cornell Lab of Ornithology.",
      "type": "num",
-     "filled": 68
+     "filled": 69
     },
     {
      "name": "checklists_india",
@@ -63938,7 +63942,7 @@
      "unit": "checklists",
      "description": "eBird, Cornell Lab of Ornithology: lists of birds seen, sent in by birdwatchers. The newest three days are left out because lists are still arriving.",
      "type": "num",
-     "filled": 68
+     "filled": 69
     },
     {
      "name": "species_india",
@@ -63946,7 +63950,7 @@
      "unit": "species",
      "description": "eBird, Cornell Lab of Ornithology.",
      "type": "num",
-     "filled": 68
+     "filled": 69
     },
     {
      "name": "checklists_uk",
@@ -63954,7 +63958,7 @@
      "unit": "checklists",
      "description": "eBird, Cornell Lab of Ornithology: lists of birds seen, sent in by birdwatchers. The newest three days are left out because lists are still arriving.",
      "type": "num",
-     "filled": 68
+     "filled": 69
     },
     {
      "name": "species_uk",
@@ -63962,11 +63966,11 @@
      "unit": "species",
      "description": "eBird, Cornell Lab of Ornithology.",
      "type": "num",
-     "filled": 68
+     "filled": 69
     }
    ],
-   "bytes": 2777,
-   "built": "2026-12-31",
+   "bytes": 2817,
+   "built": "2027-01-01",
    "coverage": "2026",
    "step": "day",
    "cadence": "Every day"
@@ -63988,10 +63992,10 @@
     "col": "date",
     "type": "date",
     "min": "2000-01-01",
-    "max": "2026-01-01"
+    "max": "2027-01-01"
    },
    "entity": null,
-   "rows": 27,
+   "rows": 28,
    "columns": [
     {
      "name": "studies_started",
@@ -63999,7 +64003,7 @@
      "unit": "studies",
      "description": "Studies registered on ClinicalTrials.gov by the year they started, worldwide. The current year includes studies registered to start before it ends.",
      "type": "num",
-     "filled": 27
+     "filled": 28
     },
     {
      "name": "interventional_studies_started",
@@ -64007,7 +64011,7 @@
      "unit": "trials",
      "description": "",
      "type": "num",
-     "filled": 27
+     "filled": 28
     },
     {
      "name": "phase_3_trials_started",
@@ -64015,12 +64019,12 @@
      "unit": "trials",
      "description": "",
      "type": "num",
-     "filled": 27
+     "filled": 28
     }
    ],
-   "bytes": 843,
-   "built": "2026-11-24",
-   "coverage": "2000 to 2026",
+   "bytes": 869,
+   "built": "2027-01-01",
+   "coverage": "2000 to 2027",
    "step": "year",
    "partial": true,
    "cadence": "Every day"
@@ -64117,8 +64121,8 @@
    "time": {
     "col": "list_year",
     "type": "year",
-    "min": "2026",
-    "max": "2026"
+    "min": "2027",
+    "max": "2027"
    },
    "entity": null,
    "rows": 4335,
@@ -64197,8 +64201,8 @@
     }
    ],
    "bytes": 385449,
-   "built": "2026-12-31",
-   "coverage": "2026",
+   "built": "2027-01-01",
+   "coverage": "2027",
    "cadence": "Every day"
   },
   {
@@ -64558,7 +64562,7 @@
    "time": {
     "col": "year",
     "type": "year",
-    "min": "2027",
+    "min": "2028",
     "max": "2031"
    },
    "entity": {
@@ -64566,7 +64570,7 @@
     "label_col": "country",
     "label": "Country or region"
    },
-   "rows": 1111,
+   "rows": 888,
    "columns": [
     {
      "name": "real_gdp_growth",
@@ -64574,7 +64578,7 @@
      "unit": "% per year",
      "description": "IMF World Economic Outlook series NGDP_RPCH. These are projections, not measurements.",
      "type": "num",
-     "filled": 1111
+     "filled": 888
     },
     {
      "name": "gdp",
@@ -64582,7 +64586,7 @@
      "unit": "current US$",
      "description": "IMF World Economic Outlook series NGDPD. These are projections, not measurements.",
      "type": "num",
-     "filled": 1101
+     "filled": 880
     },
     {
      "name": "gdp_per_person",
@@ -64590,7 +64594,7 @@
      "unit": "current US$",
      "description": "IMF World Economic Outlook series NGDPDPC. These are projections, not measurements.",
      "type": "num",
-     "filled": 1101
+     "filled": 880
     },
     {
      "name": "gdp_per_person_ppp",
@@ -64598,7 +64602,7 @@
      "unit": "current international $",
      "description": "IMF World Economic Outlook series PPPPC. These are projections, not measurements.",
      "type": "num",
-     "filled": 1106
+     "filled": 884
     },
     {
      "name": "share_of_world_gdp",
@@ -64606,7 +64610,7 @@
      "unit": "% of world GDP",
      "description": "IMF World Economic Outlook series PPPSH. These are projections, not measurements.",
      "type": "num",
-     "filled": 1106
+     "filled": 884
     },
     {
      "name": "inflation",
@@ -64614,7 +64618,7 @@
      "unit": "% per year",
      "description": "IMF World Economic Outlook series PCPIPCH. These are projections, not measurements.",
      "type": "num",
-     "filled": 1106
+     "filled": 884
     },
     {
      "name": "inflation_end_of_year",
@@ -64622,7 +64626,7 @@
      "unit": "% per year",
      "description": "IMF World Economic Outlook series PCPIEPCH. These are projections, not measurements.",
      "type": "num",
-     "filled": 1101
+     "filled": 880
     },
     {
      "name": "unemployment_rate",
@@ -64630,7 +64634,7 @@
      "unit": "% of labor force",
      "description": "IMF World Economic Outlook series LUR. These are projections, not measurements.",
      "type": "num",
-     "filled": 530
+     "filled": 424
     },
     {
      "name": "population",
@@ -64638,7 +64642,7 @@
      "unit": "people",
      "description": "IMF World Economic Outlook series LP. These are projections, not measurements.",
      "type": "num",
-     "filled": 1111
+     "filled": 888
     },
     {
      "name": "current_account_balance",
@@ -64646,7 +64650,7 @@
      "unit": "% of GDP",
      "description": "IMF World Economic Outlook series BCA_NGDPD. These are projections, not measurements.",
      "type": "num",
-     "filled": 1106
+     "filled": 884
     },
     {
      "name": "government_debt",
@@ -64654,7 +64658,7 @@
      "unit": "% of GDP",
      "description": "IMF World Economic Outlook series GGXWDG_NGDP. These are projections, not measurements.",
      "type": "num",
-     "filled": 1095
+     "filled": 876
     },
     {
      "name": "government_balance",
@@ -64662,13 +64666,13 @@
      "unit": "% of GDP",
      "description": "IMF World Economic Outlook series GGXCNL_NGDP. These are projections, not measurements.",
      "type": "num",
-     "filled": 1105
+     "filled": 884
     }
    ],
-   "bytes": 103100,
-   "built": "2026-11-24",
-   "coverage": "2027 to 2031",
-   "entities": 223,
+   "bytes": 82177,
+   "built": "2027-01-01",
+   "coverage": "2028 to 2031",
+   "entities": 222,
    "chart_entities": [
     "WLD",
     "CHN",
@@ -65540,10 +65544,6 @@
      "Vanuatu"
     ],
     [
-     "VEN",
-     "Venezuela"
-    ],
-    [
      "VNM",
      "Vietnam"
     ],
@@ -65590,7 +65590,7 @@
    "time": {
     "col": "year",
     "type": "year",
-    "min": "2027",
+    "min": "2028",
     "max": "2100"
    },
    "entity": {
@@ -65598,7 +65598,7 @@
     "label_col": "country",
     "label": "Country or region"
    },
-   "rows": 17612,
+   "rows": 17374,
    "columns": [
     {
      "name": "population",
@@ -65606,7 +65606,7 @@
      "unit": "people",
      "description": "UN World Population Prospects 2024, medium-variant projection. A projection, not a measurement.",
      "type": "num",
-     "filled": 17612
+     "filled": 17374
     },
     {
      "name": "population_density",
@@ -65614,7 +65614,7 @@
      "unit": "people per km²",
      "description": "UN World Population Prospects 2024, medium-variant projection. A projection, not a measurement.",
      "type": "num",
-     "filled": 17612
+     "filled": 17374
     },
     {
      "name": "median_age",
@@ -65622,7 +65622,7 @@
      "unit": "years",
      "description": "UN World Population Prospects 2024, medium-variant projection. A projection, not a measurement.",
      "type": "num",
-     "filled": 17612
+     "filled": 17374
     },
     {
      "name": "population_growth_rate",
@@ -65630,7 +65630,7 @@
      "unit": "% per year",
      "description": "UN World Population Prospects 2024, medium-variant projection. A projection, not a measurement.",
      "type": "num",
-     "filled": 17612
+     "filled": 17374
     },
     {
      "name": "total_fertility_rate",
@@ -65638,7 +65638,7 @@
      "unit": "births per woman",
      "description": "UN World Population Prospects 2024, medium-variant projection. A projection, not a measurement.",
      "type": "num",
-     "filled": 17612
+     "filled": 17374
     },
     {
      "name": "birth_rate",
@@ -65646,7 +65646,7 @@
      "unit": "births per 1,000 people",
      "description": "UN World Population Prospects 2024, medium-variant projection. A projection, not a measurement.",
      "type": "num",
-     "filled": 17612
+     "filled": 17374
     },
     {
      "name": "death_rate",
@@ -65654,7 +65654,7 @@
      "unit": "deaths per 1,000 people",
      "description": "UN World Population Prospects 2024, medium-variant projection. A projection, not a measurement.",
      "type": "num",
-     "filled": 17612
+     "filled": 17374
     },
     {
      "name": "life_expectancy",
@@ -65662,7 +65662,7 @@
      "unit": "years",
      "description": "UN World Population Prospects 2024, medium-variant projection. A projection, not a measurement.",
      "type": "num",
-     "filled": 17612
+     "filled": 17374
     },
     {
      "name": "life_expectancy_men",
@@ -65670,7 +65670,7 @@
      "unit": "years",
      "description": "UN World Population Prospects 2024, medium-variant projection. A projection, not a measurement.",
      "type": "num",
-     "filled": 17612
+     "filled": 17374
     },
     {
      "name": "life_expectancy_women",
@@ -65678,7 +65678,7 @@
      "unit": "years",
      "description": "UN World Population Prospects 2024, medium-variant projection. A projection, not a measurement.",
      "type": "num",
-     "filled": 17612
+     "filled": 17374
     },
     {
      "name": "infant_mortality_rate",
@@ -65686,7 +65686,7 @@
      "unit": "deaths per 1,000 live births",
      "description": "UN World Population Prospects 2024, medium-variant projection. A projection, not a measurement.",
      "type": "num",
-     "filled": 17612
+     "filled": 17374
     },
     {
      "name": "under_5_mortality_rate",
@@ -65694,7 +65694,7 @@
      "unit": "deaths per 1,000 live births",
      "description": "UN World Population Prospects 2024, medium-variant projection. A projection, not a measurement.",
      "type": "num",
-     "filled": 17612
+     "filled": 17374
     },
     {
      "name": "births",
@@ -65702,7 +65702,7 @@
      "unit": "births",
      "description": "UN World Population Prospects 2024, medium-variant projection. A projection, not a measurement.",
      "type": "num",
-     "filled": 17612
+     "filled": 17374
     },
     {
      "name": "deaths",
@@ -65710,7 +65710,7 @@
      "unit": "deaths",
      "description": "UN World Population Prospects 2024, medium-variant projection. A projection, not a measurement.",
      "type": "num",
-     "filled": 17612
+     "filled": 17374
     },
     {
      "name": "net_migration",
@@ -65718,7 +65718,7 @@
      "unit": "people",
      "description": "UN World Population Prospects 2024, medium-variant projection. A projection, not a measurement.",
      "type": "num",
-     "filled": 17612
+     "filled": 17374
     },
     {
      "name": "net_migration_rate",
@@ -65726,7 +65726,7 @@
      "unit": "per 1,000 people",
      "description": "UN World Population Prospects 2024, medium-variant projection. A projection, not a measurement.",
      "type": "num",
-     "filled": 17612
+     "filled": 17374
     },
     {
      "name": "sex_ratio",
@@ -65734,7 +65734,7 @@
      "unit": "men per 100 women",
      "description": "UN World Population Prospects 2024, medium-variant projection. A projection, not a measurement.",
      "type": "num",
-     "filled": 17612
+     "filled": 17374
     },
     {
      "name": "natural_change_rate",
@@ -65742,12 +65742,12 @@
      "unit": "per 1,000 people",
      "description": "UN World Population Prospects 2024, medium-variant projection. A projection, not a measurement.",
      "type": "num",
-     "filled": 17612
+     "filled": 17374
     }
    ],
-   "bytes": 2621816,
-   "built": "2026-11-24",
-   "coverage": "2027 to 2100",
+   "bytes": 2586399,
+   "built": "2027-01-01",
+   "coverage": "2028 to 2100",
    "entities": 238,
    "chart_entities": [
     "WLD",
@@ -67140,10 +67140,10 @@
     "col": "date",
     "type": "date",
     "min": "1954-07-01",
-    "max": "2026-12-30"
+    "max": "2026-12-31"
    },
    "entity": null,
-   "rows": 26481,
+   "rows": 26482,
    "columns": [
     {
      "name": "federal_funds_rate_daily",
@@ -67151,7 +67151,7 @@
      "unit": "% a year",
      "description": "Published by Federal Reserve; FRED series DFF.",
      "type": "num",
-     "filled": 26480
+     "filled": 26481
     },
     {
      "name": "treasury_2_year",
@@ -67159,7 +67159,7 @@
      "unit": "% a year",
      "description": "Published by Federal Reserve; FRED series DGS2.",
      "type": "num",
-     "filled": 12640
+     "filled": 12641
     },
     {
      "name": "treasury_10_year",
@@ -67167,7 +67167,7 @@
      "unit": "% a year",
      "description": "Published by Federal Reserve; FRED series DGS10.",
      "type": "num",
-     "filled": 16232
+     "filled": 16233
     },
     {
      "name": "treasury_30_year",
@@ -67175,7 +67175,7 @@
      "unit": "% a year",
      "description": "Published by Federal Reserve; FRED series DGS30.",
      "type": "num",
-     "filled": 12462
+     "filled": 12463
     },
     {
      "name": "yield_curve_10_year_minus_2_year",
@@ -67183,7 +67183,7 @@
      "unit": "percentage points",
      "description": "Published by Federal Reserve; FRED series T10Y2Y.",
      "type": "num",
-     "filled": 12641
+     "filled": 12642
     },
     {
      "name": "expected_inflation_10_year",
@@ -67191,7 +67191,7 @@
      "unit": "% a year",
      "description": "Published by Federal Reserve; FRED series T10YIE.",
      "type": "num",
-     "filled": 6002
+     "filled": 6003
     },
     {
      "name": "dollars_per_euro",
@@ -67226,8 +67226,8 @@
      "filled": 14031
     }
    ],
-   "bytes": 1168921,
-   "built": "2026-12-30",
+   "bytes": 1168966,
+   "built": "2027-01-01",
    "coverage": "1954 to 2026",
    "step": "day",
    "cadence": "Every business day"
@@ -67249,10 +67249,10 @@
     "col": "date",
     "type": "date",
     "min": "1993-04-01",
-    "max": "2026-12-29"
+    "max": "2026-12-30"
    },
    "entity": null,
-   "rows": 8464,
+   "rows": 8465,
    "columns": [
     {
      "name": "total_public_debt",
@@ -67260,7 +67260,7 @@
      "unit": "current US$",
      "description": "Total public debt outstanding: everything the federal government owes.",
      "type": "num",
-     "filled": 8464
+     "filled": 8465
     },
     {
      "name": "debt_held_by_the_public",
@@ -67268,7 +67268,7 @@
      "unit": "current US$",
      "description": "Federal debt held by investors outside the government.",
      "type": "num",
-     "filled": 5506
+     "filled": 5507
     },
     {
      "name": "intragovernmental_holdings",
@@ -67276,11 +67276,11 @@
      "unit": "current US$",
      "description": "Federal debt held by government trust funds such as Social Security.",
      "type": "num",
-     "filled": 5506
+     "filled": 5507
     }
    ],
-   "bytes": 388650,
-   "built": "2026-12-30",
+   "bytes": 388706,
+   "built": "2027-01-01",
    "coverage": "1993 to 2026",
    "step": "day",
    "cadence": "Every business day"
@@ -67355,10 +67355,10 @@
     "col": "date",
     "type": "date",
     "min": "2019-01-01",
-    "max": "2026-12-30"
+    "max": "2026-12-31"
    },
    "entity": null,
-   "rows": 2921,
+   "rows": 2922,
    "columns": [
     {
      "name": "demand_us48",
@@ -67366,7 +67366,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority US48.",
      "type": "num",
-     "filled": 2921
+     "filled": 2922
     },
     {
      "name": "demand_pjm",
@@ -67374,7 +67374,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority PJM.",
      "type": "num",
-     "filled": 2920
+     "filled": 2921
     },
     {
      "name": "demand_miso",
@@ -67382,7 +67382,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority MISO.",
      "type": "num",
-     "filled": 2921
+     "filled": 2922
     },
     {
      "name": "demand_erco",
@@ -67390,7 +67390,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority ERCO.",
      "type": "num",
-     "filled": 2921
+     "filled": 2922
     },
     {
      "name": "demand_ciso",
@@ -67398,7 +67398,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority CISO.",
      "type": "num",
-     "filled": 2921
+     "filled": 2922
     },
     {
      "name": "demand_swpp",
@@ -67406,7 +67406,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority SWPP.",
      "type": "num",
-     "filled": 2921
+     "filled": 2922
     },
     {
      "name": "demand_nyis",
@@ -67414,7 +67414,7 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority NYIS.",
      "type": "num",
-     "filled": 2921
+     "filled": 2922
     },
     {
      "name": "demand_isne",
@@ -67422,11 +67422,11 @@
      "unit": "megawatt-hours in the day",
      "description": "US Energy Information Administration, Hourly Electric Grid Monitor, balancing authority ISNE.",
      "type": "num",
-     "filled": 2921
+     "filled": 2922
     }
    ],
-   "bytes": 212306,
-   "built": "2026-12-31",
+   "bytes": 212379,
+   "built": "2027-01-01",
    "coverage": "2019 to 2026",
    "step": "day",
    "cadence": "Every day"
@@ -68088,10 +68088,10 @@
     "col": "date",
     "type": "date",
     "min": "1866-01-01",
-    "max": "2025-01-01"
+    "max": "2026-01-01"
    },
    "entity": null,
-   "rows": 160,
+   "rows": 161,
    "columns": [
     {
      "name": "corn_production",
@@ -68099,7 +68099,7 @@
      "unit": "bushels",
      "description": "USDA National Agricultural Statistics Service, survey estimate: Corn, Grain - Production, Measured In Bu.",
      "type": "num",
-     "filled": 160
+     "filled": 161
     },
     {
      "name": "corn_yield",
@@ -68107,7 +68107,7 @@
      "unit": "bushels per acre",
      "description": "USDA National Agricultural Statistics Service, survey estimate: Corn, Grain - Yield, Measured In Bu / Acre.",
      "type": "num",
-     "filled": 160
+     "filled": 161
     },
     {
      "name": "soybean_production",
@@ -68115,7 +68115,7 @@
      "unit": "bushels",
      "description": "USDA National Agricultural Statistics Service, survey estimate: Soybeans - Production, Measured In Bu.",
      "type": "num",
-     "filled": 102
+     "filled": 103
     },
     {
      "name": "soybean_yield",
@@ -68123,7 +68123,7 @@
      "unit": "bushels per acre",
      "description": "USDA National Agricultural Statistics Service, survey estimate: Soybeans - Yield, Measured In Bu / Acre.",
      "type": "num",
-     "filled": 102
+     "filled": 103
     },
     {
      "name": "wheat_production",
@@ -68131,7 +68131,7 @@
      "unit": "bushels",
      "description": "USDA National Agricultural Statistics Service, survey estimate: Wheat - Production, Measured In Bu.",
      "type": "num",
-     "filled": 160
+     "filled": 161
     },
     {
      "name": "wheat_yield",
@@ -68139,7 +68139,7 @@
      "unit": "bushels per acre",
      "description": "USDA National Agricultural Statistics Service, survey estimate: Wheat - Yield, Measured In Bu / Acre.",
      "type": "num",
-     "filled": 160
+     "filled": 161
     },
     {
      "name": "cotton_production",
@@ -68147,7 +68147,7 @@
      "unit": "bales of 480 pounds",
      "description": "USDA National Agricultural Statistics Service, survey estimate: Cotton - Production, Measured In 480 Lb Bales.",
      "type": "num",
-     "filled": 160
+     "filled": 161
     },
     {
      "name": "rice_production",
@@ -68155,12 +68155,12 @@
      "unit": "hundredweight (100 pounds)",
      "description": "USDA National Agricultural Statistics Service, survey estimate: Rice - Production, Measured In Cwt.",
      "type": "num",
-     "filled": 131
+     "filled": 132
     }
    ],
-   "bytes": 11389,
-   "built": "2026-11-24",
-   "coverage": "1866 to 2025",
+   "bytes": 11470,
+   "built": "2027-01-01",
+   "coverage": "1866 to 2026",
    "step": "year",
    "cadence": "A few times a year"
   },
@@ -68181,10 +68181,10 @@
     "col": "date",
     "type": "date",
     "min": "2010-01-01",
-    "max": "2026-11-01"
+    "max": "2026-12-01"
    },
    "entity": null,
-   "rows": 199,
+   "rows": 200,
    "columns": [
     {
      "name": "charging_stations",
@@ -68192,7 +68192,7 @@
      "unit": "stations",
      "description": "US Department of Energy, Alternative Fuels Data Center, kept by the National Renewable Energy Laboratory. Counts stations open to the public today by the month they opened, so stations that have since closed are not in earlier months.",
      "type": "num",
-     "filled": 199
+     "filled": 200
     },
     {
      "name": "charging_ports",
@@ -68200,7 +68200,7 @@
      "unit": "ports",
      "description": "US Department of Energy, Alternative Fuels Data Center, kept by the National Renewable Energy Laboratory. Counts stations open to the public today by the month they opened, so stations that have since closed are not in earlier months.",
      "type": "num",
-     "filled": 199
+     "filled": 200
     },
     {
      "name": "fast_charging_ports",
@@ -68208,11 +68208,11 @@
      "unit": "ports",
      "description": "US Department of Energy, Alternative Fuels Data Center, kept by the National Renewable Energy Laboratory. Counts stations open to the public today by the month they opened, so stations that have since closed are not in earlier months.",
      "type": "num",
-     "filled": 199
+     "filled": 200
     }
    ],
-   "bytes": 5639,
-   "built": "2026-12-17",
+   "bytes": 5670,
+   "built": "2027-01-01",
    "coverage": "2010 to 2026",
    "step": "month",
    "cadence": "Every day"
@@ -68234,8 +68234,8 @@
    "time": {
     "col": "year",
     "type": "year",
-    "min": "2026",
-    "max": "2026"
+    "min": "2027",
+    "max": "2027"
    },
    "entity": {
     "col": "id",
@@ -68310,8 +68310,8 @@
     }
    ],
    "bytes": 84640,
-   "built": "2026-11-24",
-   "coverage": "2026",
+   "built": "2027-01-01",
+   "coverage": "2027",
    "entities": 1000,
    "cadence": "Once or twice a year",
    "places": [
@@ -69520,11 +69520,11 @@
      "Germanna Community College"
     ],
     [
-     "115001",
+     "104708",
      "Glendale Community College"
     ],
     [
-     "104708",
+     "115001",
      "Glendale Community College"
     ],
     [
@@ -72334,8 +72334,8 @@
    "time": {
     "col": "year",
     "type": "year",
-    "min": "2026",
-    "max": "2026"
+    "min": "2027",
+    "max": "2027"
    },
    "entity": {
     "col": "food_id",
@@ -72426,8 +72426,8 @@
     }
    ],
    "bytes": 35473,
-   "built": "2026-11-24",
-   "coverage": "2026",
+   "built": "2027-01-01",
+   "coverage": "2027",
    "entities": 413,
    "cadence": "Twice a year",
    "places": [
@@ -75021,10 +75021,10 @@
     "col": "date",
     "type": "date",
     "min": "1990-01-01",
-    "max": "2026-01-01"
+    "max": "2027-01-01"
    },
    "entity": null,
-   "rows": 37,
+   "rows": 38,
    "columns": [
     {
      "name": "projects_funded",
@@ -75032,12 +75032,12 @@
      "unit": "projects",
      "description": "Project records in NIH RePORTER for each US government fiscal year (October to September), including continuing awards. The current year is not complete.",
      "type": "num",
-     "filled": 37
+     "filled": 38
     }
    ],
-   "bytes": 688,
-   "built": "2026-11-24",
-   "coverage": "1990 to 2026",
+   "bytes": 705,
+   "built": "2027-01-01",
+   "coverage": "1990 to 2027",
    "step": "year",
    "partial": true,
    "cadence": "Every week"
@@ -75059,10 +75059,10 @@
     "col": "date",
     "type": "date",
     "min": "1950-01-01",
-    "max": "2026-11-01"
+    "max": "2026-12-01"
    },
    "entity": null,
-   "rows": 923,
+   "rows": 924,
    "columns": [
     {
      "name": "mississippi_at_st_louis",
@@ -75070,7 +75070,7 @@
      "unit": "cubic feet per second",
      "description": "US Geological Survey stream gauge 07010000: the average of the daily mean flow in each month with at least 25 days recorded.",
      "type": "num",
-     "filled": 923
+     "filled": 924
     },
     {
      "name": "missouri_at_hermann",
@@ -75078,7 +75078,7 @@
      "unit": "cubic feet per second",
      "description": "US Geological Survey stream gauge 06934500: the average of the daily mean flow in each month with at least 25 days recorded.",
      "type": "num",
-     "filled": 923
+     "filled": 924
     },
     {
      "name": "ohio_at_louisville",
@@ -75086,7 +75086,7 @@
      "unit": "cubic feet per second",
      "description": "US Geological Survey stream gauge 03294500: the average of the daily mean flow in each month with at least 25 days recorded.",
      "type": "num",
-     "filled": 923
+     "filled": 924
     },
     {
      "name": "columbia_at_the_dalles",
@@ -75094,7 +75094,7 @@
      "unit": "cubic feet per second",
      "description": "US Geological Survey stream gauge 14105700: the average of the daily mean flow in each month with at least 25 days recorded.",
      "type": "num",
-     "filled": 923
+     "filled": 924
     },
     {
      "name": "colorado_at_lees_ferry",
@@ -75102,7 +75102,7 @@
      "unit": "cubic feet per second",
      "description": "US Geological Survey stream gauge 09380000: the average of the daily mean flow in each month with at least 25 days recorded.",
      "type": "num",
-     "filled": 923
+     "filled": 924
     },
     {
      "name": "potomac_near_washington",
@@ -75110,11 +75110,27 @@
      "unit": "cubic feet per second",
      "description": "US Geological Survey stream gauge 01646500: the average of the daily mean flow in each month with at least 25 days recorded.",
      "type": "num",
-     "filled": 923
+     "filled": 924
+    },
+    {
+     "name": "hudson_at_green_island",
+     "title": "Flow of the Hudson River at Green Island, monthly average",
+     "unit": "cubic feet per second",
+     "description": "US Geological Survey stream gauge 01358000: the average of the daily mean flow in each month with at least 25 days recorded.",
+     "type": "num",
+     "filled": 889
+    },
+    {
+     "name": "sacramento_at_freeport",
+     "title": "Flow of the Sacramento River at Freeport, monthly average",
+     "unit": "cubic feet per second",
+     "description": "US Geological Survey stream gauge 11447650: the average of the daily mean flow in each month with at least 25 days recorded.",
+     "type": "num",
+     "filled": 789
     }
    ],
-   "bytes": 45955,
-   "built": "2026-12-31",
+   "bytes": 55824,
+   "built": "2027-01-01",
    "coverage": "1950 to 2026",
    "step": "month",
    "cadence": "A new month every month"
@@ -75136,10 +75152,10 @@
     "col": "date",
     "type": "date",
     "min": "2004-01-01",
-    "max": "2026-11-01"
+    "max": "2026-12-01"
    },
    "entity": null,
-   "rows": 275,
+   "rows": 276,
    "columns": [
     {
      "name": "drug_side_effect_reports",
@@ -75163,7 +75179,7 @@
      "unit": "recalls",
      "description": "From openFDA. Reports are unverified and do not show that a product caused harm.",
      "type": "num",
-     "filled": 174
+     "filled": 175
     },
     {
      "name": "food_recalls",
@@ -75171,7 +75187,7 @@
      "unit": "recalls",
      "description": "From openFDA. Reports are unverified and do not show that a product caused harm.",
      "type": "num",
-     "filled": 174
+     "filled": 175
     },
     {
      "name": "device_recalls",
@@ -75179,11 +75195,11 @@
      "unit": "recalls",
      "description": "From openFDA. Reports are unverified and do not show that a product caused harm.",
      "type": "num",
-     "filled": 174
+     "filled": 175
     }
    ],
-   "bytes": 9086,
-   "built": "2026-12-12",
+   "bytes": 9110,
+   "built": "2027-01-01",
    "coverage": "2004 to 2026",
    "step": "month",
    "cadence": "Every week or so"
@@ -75415,10 +75431,10 @@
     "col": "date",
     "type": "date",
     "min": "1995-01-01",
-    "max": "2026-01-01"
+    "max": "2027-01-01"
    },
    "entity": null,
-   "rows": 32,
+   "rows": 33,
    "columns": [
     {
      "name": "final_rules",
@@ -75426,7 +75442,7 @@
      "unit": "documents",
      "description": "",
      "type": "num",
-     "filled": 32
+     "filled": 33
     },
     {
      "name": "proposed_rules",
@@ -75434,7 +75450,7 @@
      "unit": "documents",
      "description": "",
      "type": "num",
-     "filled": 32
+     "filled": 33
     },
     {
      "name": "presidential_documents",
@@ -75442,7 +75458,7 @@
      "unit": "documents",
      "description": "",
      "type": "num",
-     "filled": 32
+     "filled": 33
     },
     {
      "name": "executive_orders",
@@ -75450,12 +75466,12 @@
      "unit": "orders",
      "description": "",
      "type": "num",
-     "filled": 32
+     "filled": 33
     }
    ],
-   "bytes": 1002,
-   "built": "2026-11-24",
-   "coverage": "1995 to 2026",
+   "bytes": 1022,
+   "built": "2027-01-01",
+   "coverage": "1995 to 2027",
    "step": "year",
    "partial": true,
    "cadence": "Every business day"
@@ -75477,10 +75493,10 @@
     "col": "date",
     "type": "date",
     "min": "1973-01-01",
-    "max": "2026-01-01"
+    "max": "2027-01-01"
    },
    "entity": null,
-   "rows": 38,
+   "rows": 39,
    "columns": [
     {
      "name": "bills_introduced",
@@ -75488,7 +75504,7 @@
      "unit": "bills",
      "description": "Congress.gov. Each Congress lasts two years, so there is one figure every second year; the current Congress is not finished.",
      "type": "num",
-     "filled": 27
+     "filled": 28
     },
     {
      "name": "laws_enacted",
@@ -75496,7 +75512,7 @@
      "unit": "laws",
      "description": "Congress.gov.",
      "type": "num",
-     "filled": 27
+     "filled": 28
     },
     {
      "name": "regulatory_documents_posted",
@@ -75504,7 +75520,7 @@
      "unit": "documents",
      "description": "Rules, proposed rules, notices and supporting papers posted by US federal agencies.",
      "type": "num",
-     "filled": 21
+     "filled": 22
     },
     {
      "name": "public_comments_posted",
@@ -75512,12 +75528,12 @@
      "unit": "comments",
      "description": "",
      "type": "num",
-     "filled": 21
+     "filled": 22
     }
    ],
-   "bytes": 1153,
-   "built": "2026-11-30",
-   "coverage": "1973 to 2026",
+   "bytes": 1173,
+   "built": "2027-01-01",
+   "coverage": "1973 to 2027",
    "step": "year",
    "partial": true,
    "cadence": "Every day"
@@ -75601,10 +75617,10 @@
     "col": "date",
     "type": "date",
     "min": "2015-01-01",
-    "max": "2026-08-01"
+    "max": "2026-09-01"
    },
    "entity": null,
-   "rows": 140,
+   "rows": 141,
    "columns": [
     {
      "name": "violent_crimes",
@@ -75612,35 +75628,11 @@
      "unit": "offences",
      "description": "FBI Crime Data Explorer, from the police agencies that report. The three newest months are left out, because agencies are still sending their reports for them.",
      "type": "num",
-     "filled": 140
-    },
-    {
-     "name": "property_crimes",
-     "title": "US property crimes reported to police in the month",
-     "unit": "offences",
-     "description": "FBI Crime Data Explorer, from the police agencies that report. The three newest months are left out, because agencies are still sending their reports for them.",
-     "type": "num",
-     "filled": 140
-    },
-    {
-     "name": "homicides",
-     "title": "US homicides reported to police in the month",
-     "unit": "offences",
-     "description": "FBI Crime Data Explorer, from the police agencies that report. The three newest months are left out, because agencies are still sending their reports for them.",
-     "type": "num",
-     "filled": 140
-    },
-    {
-     "name": "motor_vehicle_thefts",
-     "title": "US motor vehicle thefts reported to police in the month",
-     "unit": "offences",
-     "description": "FBI Crime Data Explorer, from the police agencies that report. The three newest months are left out, because agencies are still sending their reports for them.",
-     "type": "num",
-     "filled": 140
+     "filled": 141
     }
    ],
-   "bytes": 5170,
-   "built": "2026-12-29",
+   "bytes": 2621,
+   "built": "2027-01-01",
    "coverage": "2015 to 2026",
    "step": "month",
    "cadence": "A new month every month"
@@ -75662,10 +75654,10 @@
     "col": "date",
     "type": "date",
     "min": "1950-01-01",
-    "max": "2026-01-01"
+    "max": "2027-01-01"
    },
    "entity": null,
-   "rows": 77,
+   "rows": 78,
    "columns": [
     {
      "name": "court_opinions",
@@ -75673,12 +75665,12 @@
      "unit": "opinions",
      "description": "Written decisions of federal and state courts collected by CourtListener (Free Law Project). Coverage of lower courts is incomplete; the current year is not over. Earlier years are added a few at a time.",
      "type": "num",
-     "filled": 77
+     "filled": 78
     }
    ],
-   "bytes": 1430,
-   "built": "2026-12-08",
-   "coverage": "1950 to 2026",
+   "bytes": 1444,
+   "built": "2027-01-01",
+   "coverage": "1950 to 2027",
    "step": "year",
    "partial": true,
    "cadence": "Every day"
@@ -76212,10 +76204,10 @@
     "col": "date",
     "type": "date",
     "min": "1934-01-01",
-    "max": "2026-01-01"
+    "max": "2027-01-01"
    },
    "entity": null,
-   "rows": 93,
+   "rows": 94,
    "columns": [
     {
      "name": "bank_failures",
@@ -76223,7 +76215,7 @@
      "unit": "banks",
      "description": "",
      "type": "num",
-     "filled": 93
+     "filled": 94
     },
     {
      "name": "assets_of_failed_banks",
@@ -76231,12 +76223,12 @@
      "unit": "current US$",
      "description": "",
      "type": "num",
-     "filled": 93
+     "filled": 94
     }
    ],
-   "bytes": 2282,
-   "built": "2026-12-08",
-   "coverage": "1934 to 2026",
+   "bytes": 2298,
+   "built": "2027-01-01",
+   "coverage": "1934 to 2027",
    "step": "year",
    "partial": true,
    "cadence": "Whenever a bank fails"
@@ -76342,10 +76334,10 @@
     "col": "date",
     "type": "date",
     "min": "2001-01-01",
-    "max": "2026-11-01"
+    "max": "2026-12-01"
    },
    "entity": null,
-   "rows": 311,
+   "rows": 312,
    "columns": [
     {
      "name": "all_reported_crimes",
@@ -76353,7 +76345,7 @@
      "unit": "incidents",
      "description": "Incidents reported to the Chicago Police Department, counted by the month they happened.",
      "type": "num",
-     "filled": 311
+     "filled": 312
     },
     {
      "name": "thefts",
@@ -76361,7 +76353,7 @@
      "unit": "incidents",
      "description": "Incidents reported to the Chicago Police Department, counted by the month they happened.",
      "type": "num",
-     "filled": 311
+     "filled": 312
     },
     {
      "name": "batteries",
@@ -76369,7 +76361,7 @@
      "unit": "incidents",
      "description": "Incidents reported to the Chicago Police Department, counted by the month they happened.",
      "type": "num",
-     "filled": 311
+     "filled": 312
     },
     {
      "name": "criminal_damage",
@@ -76377,7 +76369,7 @@
      "unit": "incidents",
      "description": "Incidents reported to the Chicago Police Department, counted by the month they happened.",
      "type": "num",
-     "filled": 311
+     "filled": 312
     },
     {
      "name": "assaults",
@@ -76385,7 +76377,7 @@
      "unit": "incidents",
      "description": "Incidents reported to the Chicago Police Department, counted by the month they happened.",
      "type": "num",
-     "filled": 311
+     "filled": 312
     },
     {
      "name": "vehicle_thefts",
@@ -76393,7 +76385,7 @@
      "unit": "incidents",
      "description": "Incidents reported to the Chicago Police Department, counted by the month they happened.",
      "type": "num",
-     "filled": 311
+     "filled": 312
     },
     {
      "name": "burglaries",
@@ -76401,7 +76393,7 @@
      "unit": "incidents",
      "description": "Incidents reported to the Chicago Police Department, counted by the month they happened.",
      "type": "num",
-     "filled": 311
+     "filled": 312
     },
     {
      "name": "robberies",
@@ -76409,7 +76401,7 @@
      "unit": "incidents",
      "description": "Incidents reported to the Chicago Police Department, counted by the month they happened.",
      "type": "num",
-     "filled": 311
+     "filled": 312
     },
     {
      "name": "narcotics_offences",
@@ -76417,7 +76409,7 @@
      "unit": "incidents",
      "description": "Incidents reported to the Chicago Police Department, counted by the month they happened.",
      "type": "num",
-     "filled": 311
+     "filled": 312
     },
     {
      "name": "homicides",
@@ -76425,7 +76417,7 @@
      "unit": "incidents",
      "description": "Incidents reported to the Chicago Police Department, counted by the month they happened.",
      "type": "num",
-     "filled": 311
+     "filled": 312
     },
     {
      "name": "weapons_violations",
@@ -76433,11 +76425,11 @@
      "unit": "incidents",
      "description": "Incidents reported to the Chicago Police Department, counted by the month they happened.",
      "type": "num",
-     "filled": 311
+     "filled": 312
     }
    ],
-   "bytes": 19937,
-   "built": "2026-12-05",
+   "bytes": 19998,
+   "built": "2027-01-01",
    "coverage": "2001 to 2026",
    "step": "month",
    "cadence": "Every day, about a week behind"
@@ -76459,10 +76451,10 @@
     "col": "date",
     "type": "date",
     "min": "2012-07-01",
-    "max": "2026-11-01"
+    "max": "2026-12-01"
    },
    "entity": null,
-   "rows": 173,
+   "rows": 174,
    "columns": [
     {
      "name": "crashes",
@@ -76470,7 +76462,7 @@
      "unit": "crashes",
      "description": "",
      "type": "num",
-     "filled": 173
+     "filled": 174
     },
     {
      "name": "people_injured",
@@ -76478,7 +76470,7 @@
      "unit": "people",
      "description": "",
      "type": "num",
-     "filled": 173
+     "filled": 174
     },
     {
      "name": "people_killed",
@@ -76486,7 +76478,7 @@
      "unit": "people",
      "description": "",
      "type": "num",
-     "filled": 173
+     "filled": 174
     },
     {
      "name": "pedestrians_killed",
@@ -76494,7 +76486,7 @@
      "unit": "people",
      "description": "",
      "type": "num",
-     "filled": 173
+     "filled": 174
     },
     {
      "name": "cyclists_killed",
@@ -76502,11 +76494,11 @@
      "unit": "people",
      "description": "",
      "type": "num",
-     "filled": 173
+     "filled": 174
     }
    ],
-   "bytes": 5290,
-   "built": "2026-12-02",
+   "bytes": 5319,
+   "built": "2027-01-01",
    "coverage": "2012 to 2026",
    "step": "month",
    "cadence": "Every day"
