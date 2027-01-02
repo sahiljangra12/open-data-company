@@ -32,7 +32,7 @@ const cssVar = name => getComputedStyle(document.documentElement).getPropertyVal
   window.addEventListener("appinstalled", () => { offer = null; if (install) install.hidden = true; });
   if (install) install.onclick = async () => { if (!offer) return; offer.prompt(); await offer.userChoice.catch(() => null); offer = null; install.hidden = true; };
   // the helper that lets the installed app open offline runs only on the public site, never on a developer's machine or in tests
-  if ("serviceWorker" in navigator && location.hostname.endsWith("github.io")) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => null));
+  if ("serviceWorker" in navigator && /(^|\.)(sahillab\.com|github\.io)$/.test(location.hostname)) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => null));
 })();
 const SITE = "https://sahillab.com/open-data-company/";
 const DATA_AI_URL = "https://open-data-ai.netlify.app/api/data-ai";      // the assistant's service (ai/ in the repo). Empty string turns AI answers off.

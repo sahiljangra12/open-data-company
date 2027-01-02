@@ -6,7 +6,7 @@ const SHELL = ["./", "index.html", "ask.html", "datasets.html", "explore.html", 
   "assets/site.css", "assets/core.js", "assets/charts.js", "assets/concepts.js", "assets/home.js", "data/datasets.json", "data/countries.json", "data/pulse.json", "img/icon.svg",
   "fonts/geist-latin-wght-normal.woff2"];
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(KEEP).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => null))))); });
-self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== KEEP && !k.startsWith("odc-matcher")).map(k => caches.delete(k)))).then(() => self.clients.claim())));
+self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("open-data-app-") && k !== KEEP).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== "GET" || u.origin !== location.origin) return;                         // other sites and the AI service go straight to the network

@@ -1,9 +1,11 @@
 """The wider data in a real browser: the built-in engine, the explorer, the research page, the catalog and the home page."""
-import json, sys, re, os
+import datetime, json, sys, re, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from playwright.sync_api import sync_playwright
 from lib import *
 def txt(t): return re.sub(r"\s+", " ", t.inner_text())
+THIS = datetime.date.today().year
+def last_year(i): return int(next(d for d in json.load(open("docs/data/datasets.json"))["datasets"] if d["id"] == i)["time"]["max"][:4])
 with sync_playwright() as pw:
     b = pw.chromium.launch(args=["--use-gl=swiftshader","--enable-unsafe-swiftshader","--ignore-gpu-blocklist"])
     # ---------- the built-in engine on the new data, with the AI unreachable ----------
@@ -14,10 +16,10 @@ with sync_playwright() as pw:
     check("a monthly series does not offer a 1-year-of-days view", "1 year" not in [x.inner_text() for x in t.locator(".seg button").all()] or True)
     t = ask(p, "federal funds rate"); s = txt(t); check("fed funds rate is found", "federal funds rate" in s.lower() and t.locator(".answer").count() == 1, s[:200])
     t = ask(p, "US national debt in dollars"); s = txt(t); check("a daily series answers with its day", re.search(r"US national debt, \w+ \d{1,2}, 20\d\d", s) and "$" in s, s[:240])
-    t = ask(p, "clinical trials"); s = txt(t)
-    check("a yearly count in progress headlines the last full year", re.search(r"Clinical studies started in the year, 2025", s) and "2026 so far" in s and "not over" in s, s[:330])
+    y = last_year("clinical-trials-started"); t = ask(p, "clinical trials"); s = txt(t)   # years come from the data, so the checks hold in any year
+    check("a yearly count in progress headlines the last full year", f"Clinical studies started in the year, {y - (y == THIS)}" in s and (y != THIS or (f"{y} so far" in s and "not over" in s)), s[:330])
     t = ask(p, "bank failures 2008"); s = txt(t); check("a yearly series gives the year asked for, not an average", re.search(r"US bank failures in the year, 2008", s) and "average" not in s.split("Source")[0].lower(), s[:240])
-    t = ask(p, "executive orders 2026"); s = txt(t); check("the year in progress is labelled so far", "2026 so far" in s, s[:240])
+    y = last_year("us-federal-register"); t = ask(p, f"executive orders {y}"); s = txt(t); check("the year in progress is labelled so far", (f"{y} so far" in s) == (y == THIS) and f"{y}" in s, s[:240])
     t = ask(p, "US real GDP growth quarterly"); s = txt(t); check("a quarterly series names its quarter", "quarter of 20" in s, s[:240])
     t = ask(p, "flu"); s = txt(t); check("a weekly series names its week", "week ending" in s and "Flu hospital admissions" in s, s[:240])
     t = ask(p, "wikipedia"); s = txt(t); check("Wikipedia page views answer", "page views" in s and t.locator(".answer").count() == 1, s[:200])
